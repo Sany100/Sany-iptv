@@ -367,9 +367,13 @@ class MainActivity : AppCompatActivity() {
         // WorkManager initialization must not be able to terminate the whole app at launch.
         try {
             EpgRepository.scheduleDaily(this)
-            PlaylistAutoSync.schedule(this)
         } catch (error: Throwable) {
             android.util.Log.e("SANY-STARTUP", "Daily EPG scheduling unavailable; continuing startup", error)
+        }
+        try {
+            PlaylistAutoSync.schedule(this)
+        } catch (error: Throwable) {
+            android.util.Log.e("SANY-STARTUP", "Automatic playlist scheduling unavailable; continuing startup", error)
         }
         // Refresh EPG on every fresh app launch, without blocking the first screen.
         // The existing daily worker remains as a background safety-net.
