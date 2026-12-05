@@ -31,15 +31,29 @@ object CloudStreamPlaybackBridge {
                 headers = subtitle.headers.orEmpty()
             )
         }
-        val mime = when (link.type) {
-            ExtractorLinkType.M3U8 -> "application/x-mpegURL"
-            ExtractorLinkType.DASH -> "application/dash+xml"
-            ExtractorLinkType.VIDEO -> "video/*"
+        // Some extractors label an HLS/DASH URL as a generic VIDEO link.
+        // Prefer the explicit extractor type, then inspect the URL path (not its
+        // query string) so signed URLs still receive the correct Media3 source type.
+        val streamUrl = link.url.trim()
+        val streamPath = runCatching {
+            java.net.URI(streamUrl).path.orEmpty().lowercase()
+        }.getOrDefault(streamUrl.substringBefore('?').substringBefore('#').lowercase())
+        val mime = when {
+            link.type == ExtractorLinkType.M3U8 ||
+                streamPath.endsWith(".m3u8") ||
+                streamPath.contains("/hls/") -> "application/x-mpegURL"
+            link.type == ExtractorLinkType.DASH ||
+                streamPath.endsWith(".mpd") ||
+                streamPath.contains("/dash/") -> "application/dash+xml"
+            streamPath.endsWith(".mp4") || streamPath.endsWith(".m4v") -> "video/mp4"
+            streamPath.endsWith(".webm") -> "video/webm"
+            streamPath.endsWith(".ts") -> "video/mp2t"
+            link.type == ExtractorLinkType.VIDEO -> "video/*"
             else -> null
         }
         return SanyPlaybackRequest(
             title = title,
-            url = link.url,
+            url = streamUrl,
             provider = provider,
             streamMimeType = mime,
             quality = link.quality.takeIf { it > 0 }?.let { "${it}p" },
