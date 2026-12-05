@@ -143,7 +143,16 @@ class MainActivity : AppCompatActivity() {
     private var checkerListAdapter: android.widget.BaseAdapter? = null
     private val checkerUiHandler = Handler(Looper.getMainLooper())
     private val checkerUiRefreshQueued = java.util.concurrent.atomic.AtomicBoolean(false)
-    private val permanentPlaylistUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/migration/cloudstream-runtime-toolchain/playlist.m3u"
+    private val permanentPlaylistUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/main/playlist.m3u"
+    private val playlistAutoSyncHandler = Handler(Looper.getMainLooper())
+    @Volatile private var playlistAutoSyncInProgress = false
+    private val playlistAutoSyncRunnable = object : Runnable {
+        override fun run() {
+            if (isFinishing || isDestroyed) return
+            syncPermanentPlaylist()
+            playlistAutoSyncHandler.postDelayed(this, 15L * 60L * 1000L)
+        }
+    }
     private val playlistUrls = mutableListOf<String>()
     private var selectedGroup = "All"
     private var liveTvSelectedGroup = "Select category"
@@ -458,6 +467,7 @@ class MainActivity : AppCompatActivity() {
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, true)
         applySystemBars()
         buildShell(showSplash = !restoringBackground && !returningFromBackground)
+        startAutomaticPlaylistSync()
         // Show a report saved by the Application-level crash handler before optional startup work.
         showPreviousCrashReport()
         // Automatically sync and load every allowlisted Anime provider from the
@@ -5610,8 +5620,8 @@ class MainActivity : AppCompatActivity() {
     // Try multiple public delivery routes; use the last successful local copy offline.
     private fun fetchPlaylistText(url: String): String {
         val candidates = if (url == permanentPlaylistUrl) listOf(
-            "https://cdn.jsdelivr.net/gh/Sany100/Sany-iptv@main/playlist.m3u",
             permanentPlaylistUrl,
+            "https://cdn.jsdelivr.net/gh/Sany100/Sany-iptv@main/playlist.m3u",
             "https://github.com/Sany100/Sany-iptv/raw/refs/heads/main/playlist.m3u"
         ) else listOf(url)
         var lastError: Exception? = null
@@ -5690,6 +5700,63 @@ class MainActivity : AppCompatActivity() {
                 runOnUiThread {
                     toast("Playlist unavailable: " + (e.message ?: "network error").take(90))
                 }
+            }
+        }
+    }
+
+    // Keep the permanent SANY channel catalogue synchronized without interrupting playback.
+    // The source is checked at launch and every 15 minutes while the app process is alive.
+    private fun startAutomaticPlaylistSync() {
+        playlistAutoSyncHandler.removeCallbacks(playlistAutoSyncRunnable)
+        syncPermanentPlaylist()
+        playlistAutoSyncHandler.postDelayed(playlistAutoSyncRunnable, 15L * 60L * 1000L)
+    }
+
+    private fun syncPermanentPlaylist() {
+        if (playlistAutoSyncInProgress || isFinishing || isDestroyed) return
+        playlistAutoSyncInProgress = true
+        thread(name = "SANY-Playlist-AutoSync") {
+            try {
+                val content = fetchPlaylistText(permanentPlaylistUrl)
+                val fetched = M3uParser.parse(content)
+                if (fetched.isEmpty()) throw java.io.IOException("The updated playlist contains no channels")
+                // Cache only a successfully parsed response. A network or server failure
+                // must never replace the last known channel list with an empty list.
+                try { playlistCacheFile(permanentPlaylistUrl).writeText(content) } catch (_: Exception) { }
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    val previous = channels
+                    val previousUrls = previous.mapTo(HashSet()) { it.url.trim() }
+                    // Prefer fresh source metadata, retain previously known entries that
+                    // are not present in the current source, and remove URL/name duplicates.
+                    val mergedByUrl = (fetched + previous).distinctBy { it.url.trim() }
+                    val merged = mergedByUrl.distinctBy {
+                        it.name.trim().lowercase(java.util.Locale.ROOT) + "|" +
+                            it.group.trim().lowercase(java.util.Locale.ROOT)
+                    }
+                    val addedCount = merged.count { it.url.trim() !in previousUrls }
+                    val changed = merged != previous
+                    if (changed) {
+                        channels = merged
+                        val currentUrls = merged.mapTo(HashSet()) { it.url }
+                        streamChecks.keys.retainAll(currentUrls)
+                        saveStreamCheckResults()
+                        // Do not rebuild the UI over an active player or another section.
+                        if (section == "Live TV" && player == null) renderHome()
+                    }
+                    if (addedCount > 0) {
+                        android.util.Log.i("SANY-Playlist", "Auto-sync added $addedCount new channels")
+                        toast("নতুন $addedCount টি চ্যানেল স্বয়ংক্রিয়ভাবে যোগ হয়েছে")
+                        startPlaylistCheck(false)
+                    } else {
+                        android.util.Log.d("SANY-Playlist", "Auto-sync complete; no new channels")
+                    }
+                }
+            } catch (error: Exception) {
+                // Keep cached and in-memory channels on any failed/invalid response.
+                android.util.Log.w("SANY-Playlist", "Automatic playlist sync failed; keeping saved channels", error)
+            } finally {
+                playlistAutoSyncInProgress = false
             }
         }
     }
@@ -7690,6 +7757,7 @@ class MainActivity : AppCompatActivity() {
         playbackRetryHandler.removeCallbacksAndMessages(null)
         player?.stop()
         pipPlaybackActionHandler = null
+        playlistAutoSyncHandler.removeCallbacks(playlistAutoSyncRunnable)
         playerView?.player = null
         // Release codec, audio and renderer resources as soon as playback is closed.
         player?.release()
