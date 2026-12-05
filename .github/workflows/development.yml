@@ -35,7 +35,7 @@ jobs:
           echo "SANY_KEYSTORE_PATH=$RUNNER_TEMP/sany-release.jks" >> "$GITHUB_ENV"
       - name: Pin CloudStream Android SDK to installed platform
         run: sed -i 's/^compileSdk = "37"$/compileSdk = "36"/' cloudstream-upstream/gradle/libs.versions.toml
-      - name: Build production-signed Phone APK
+      - name: Build production-signed Smartphone and Android TV APKs
         env:
           SANY_KEYSTORE_PASSWORD: ${{ secrets.SANY_RELEASE_STORE_PASSWORD }}
           SANY_KEY_ALIAS: ${{ secrets.SANY_RELEASE_KEY_ALIAS }}
@@ -44,9 +44,11 @@ jobs:
           test -n "$SANY_KEYSTORE_PASSWORD" || (echo "Missing production store password" && exit 1)
           test -n "$SANY_KEY_ALIAS" || (echo "Missing production key alias" && exit 1)
           test -n "$SANY_KEY_PASSWORD" || (echo "Missing production key password" && exit 1)
-          gradle :app:assembleMobileRelease -PAPP_VERSION_NAME="1.2.452" -PAPP_VERSION_CODE="452000"
+          gradle assembleMobileRelease assembleTvRelease -PAPP_VERSION_NAME="1.2.452" -PAPP_VERSION_CODE="452000"
       - uses: actions/upload-artifact@v4
         with:
-          name: sany-iptv-1.2.452-production-signed
-          path: app/build/outputs/apk/mobile/release/app-mobile-release.apk
+          name: sany-iptv-1.2.452-phone-tv-production-signed
+          path: |
+            app/build/outputs/apk/mobile/release/app-mobile-release.apk
+            app/build/outputs/apk/tv/release/app-tv-release.apk
           retention-days: 14
