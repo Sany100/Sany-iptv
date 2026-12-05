@@ -386,6 +386,7 @@ class MainActivity : AppCompatActivity() {
         // WorkManager initialization must not be able to terminate the whole app at launch.
         try {
             EpgRepository.scheduleDaily(this)
+            PlaylistAutoSync.schedule(this)
         } catch (error: Throwable) {
             android.util.Log.e("SANY-STARTUP", "Daily EPG scheduling unavailable; continuing startup", error)
         }
