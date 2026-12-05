@@ -2053,8 +2053,14 @@ class MainActivity : AppCompatActivity() {
         thread(name = "SANY-LiveSports-Resolve") {
             val result = runCatching {
                 kotlinx.coroutines.runBlocking {
-                    kotlinx.coroutines.withTimeout(25_000L) {
-                        SanyCloudStreamPluginRuntime.resolvePlayback(providerName, title, data)
+                    kotlinx.coroutines.withTimeout(30_000L) {
+                        // Match CloudStream's normal Live-event flow on both form factors:
+                        // load the event first so serialized event data is normalized before
+                        // the provider's extractor is asked to resolve stream links.
+                        val loadedEvent = SanyCloudStreamPluginRuntime.load(providerName, data)
+                            ?: error("এই Live Sports event-এর details পাওয়া যায়নি")
+                        val playbackData = loadedEvent.url.takeIf { it.isNotBlank() } ?: data
+                        SanyCloudStreamPluginRuntime.resolvePlayback(providerName, title, playbackData)
                     }
                 }
             }
@@ -6268,7 +6274,7 @@ class MainActivity : AppCompatActivity() {
                                 else -> 4000
                             }
                         } else if (section == "Live TV") {
-                            1000
+                            500
                         } else when {
                             wifiOn24Ghz -> 4500
                             wifiOnHighBand -> 2500
@@ -6305,7 +6311,7 @@ class MainActivity : AppCompatActivity() {
                         },
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 1800 else if (wifiOnHighBand) 1000 else 1500
-                        } else if (section == "Live TV") 500 else when {
+                        } else if (section == "Live TV") 250 else when {
                             wifiOn24Ghz -> 1200
                             wifiOnHighBand -> 800
                             highSpeedStreaming -> 1200
@@ -6319,7 +6325,7 @@ class MainActivity : AppCompatActivity() {
                         // Keep the rebuffer threshold below the selected minimum for every mode.
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 3000 else if (wifiOnHighBand) 2000 else 3000
-                        } else if (section == "Live TV") 750 else when {
+                        } else if (section == "Live TV") 500 else when {
                             wifiOn24Ghz -> 2500
                             wifiOnHighBand -> 1500
                             highSpeedStreaming -> 2500
