@@ -3254,6 +3254,7 @@ class MainActivity : AppCompatActivity() {
         val ordered = requests.distinctBy { it.url }.filter { it.url.isNotBlank() }
         if (selectedIndex !in ordered.indices) return
         animeFallbackRequests = ordered
+        if (section == "Live Sports" || section == "Movies") playerSidePlaybackOptions = ordered
         animeFallbackIndex = selectedIndex
         playSanyPlaybackRequest(ordered[selectedIndex], preserveFallbackQueue = true)
         // Rebuild the Anime catalogue for direct catalogue playback, but keep a
