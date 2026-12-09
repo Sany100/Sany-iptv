@@ -1183,8 +1183,8 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
             if (playerScreen != null) {
-                // Live TV fullscreen side-list: Right opens, Left closes.
-                if (isPlayerFullscreen && section == "Live TV" &&
+                // Fullscreen side-list for Live TV, Live Sports and Movies.
+                if (isPlayerFullscreen && section in setOf("Live TV", "Live Sports", "Movies") &&
                     currentChannel?.let { !isAnime(it) && !isSeries(it) } == true) {
                     val channelList = playerChannelScroll
                     when (keyCode) {
@@ -1209,6 +1209,20 @@ class MainActivity : AppCompatActivity() {
                         }
                         KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
                             if (channelList?.visibility == View.VISIBLE) return super.onKeyDown(keyCode, event)
+                            if (section == "Live TV") {
+                                playAdjacentChannel(if (keyCode == KeyEvent.KEYCODE_DPAD_UP) 1 else -1)
+                                return true
+                            }
+                            val sources = animeFallbackRequests
+                            if (sources.isNotEmpty()) {
+                                val currentUrl = currentChannel?.url
+                                val currentIndex = sources.indexOfFirst { it.url == currentUrl }.let { if (it >= 0) it else animeFallbackIndex.coerceAtLeast(0) }
+                                val direction = if (keyCode == KeyEvent.KEYCODE_DPAD_UP) 1 else -1
+                                val nextIndex = (currentIndex + direction + sources.size) % sources.size
+                                animeFallbackIndex = nextIndex
+                                playSanyPlaybackRequest(sources[nextIndex], preserveFallbackQueue = true)
+                                return true
+                            }
                         }
                     }
                 }
@@ -6268,6 +6282,7 @@ class MainActivity : AppCompatActivity() {
         if (oldChannel != null && oldChannel.url != channel.url) previousChannel = oldChannel
         closePlayer(keepOrientation = true)
         currentChannel = channel
+        renderMinimizedPlayerChannels()
         if (section == "Movies") {
             prefs.edit()
                 .putString("movies_now_playing_title", channel.name.trim())
@@ -6711,6 +6726,7 @@ class MainActivity : AppCompatActivity() {
         })
         playerChannelScroll = miniChannelScroll
         playerChannelRows = miniChannelRows
+        renderMinimizedPlayerChannels()
 
         // Custom control dock sits below the video, keeping the channel list unobstructed.
         val controlsPanel = LinearLayout(this).apply {
@@ -7433,6 +7449,41 @@ class MainActivity : AppCompatActivity() {
             setPadding(dp(4), dp(4), dp(4), dp(10))
             letterSpacing = 0.04f
         })
+        if (section == "Live Sports" || section == "Movies") {
+            val sources = animeFallbackRequests
+            if (sources.isEmpty()) {
+                container.addView(text(currentChannel?.name ?: "Currently playing", 13, white, true).apply {
+                    setPadding(dp(10), dp(12), dp(10), dp(12))
+                })
+            }
+            sources.forEachIndexed { index, request ->
+                val isPlaying = currentChannel?.url == request.url
+                val row = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    isFocusable = true
+                    tag = request.url
+                    setPadding(dp(10), dp(8), dp(10), dp(8))
+                    background = if (isPlaying) GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                        intArrayOf(0xFF126BDF.toInt(), 0xEE0845A4.toInt())).apply {
+                        cornerRadius = dp(10).toFloat()
+                        setStroke(dp(2), 0xFF35B8FF.toInt())
+                    } else glass(10)
+                    applyTvFocusStyle(this)
+                    setOnClickListener {
+                        animeFallbackIndex = index
+                        playSanyPlaybackRequest(request, preserveFallbackQueue = true)
+                        renderMinimizedPlayerChannels()
+                    }
+                }
+                val quality = request.quality?.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()
+                row.addView(text("${(index + 1).toString().padStart(2, '0')}  ${request.provider.ifBlank { "Source ${index + 1}" }}$quality",
+                    12, if (isPlaying) Color.WHITE else white, true))
+                if (isPlaying) row.addView(text("▶", 15, Color.WHITE, true))
+                container.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(5) })
+            }
+            return
+        }
         channels.forEachIndexed { index, channel ->
             val isPlaying = currentChannel?.url == channel.url
             val row = LinearLayout(this).apply {
