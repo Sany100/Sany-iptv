@@ -1059,9 +1059,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateHomeHeaderVisibility() {
-        // Keep the branded title header visible throughout the app and embedded-player
-        // screens. Only true fullscreen playback hides the app header.
-        homeHeaderContainer?.visibility = if (isPlayerFullscreen) View.GONE else View.VISIBLE
+        // Preserve the original header behavior: hide the app header whenever
+        // the player screen is open, and show it again after the player closes.
+        homeHeaderContainer?.visibility =
+            if (isPlayerFullscreen || playerView != null) View.GONE else View.VISIBLE
     }
 
     private fun renderHome() {
@@ -7348,8 +7349,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun setPlayerFullscreen(enabled: Boolean) {
         isPlayerFullscreen = enabled
-        if (::bottomNav.isInitialized) bottomNav.visibility =
-            if (startupFinished && !enabled && !isInPictureInPictureMode) View.VISIBLE else View.GONE
+        if (::bottomNav.isInitialized) {
+            bottomNav.visibility =
+                if (startupFinished && !enabled && !isInPictureInPictureMode) View.VISIBLE else View.GONE
+            // Keep the navigation dock above the embedded FIT/PiP player surface.
+            if (!enabled && !isInPictureInPictureMode) bottomNav.bringToFront()
+        }
         updateAnimeFullscreenBuffering()
         if (enabled) {
             // A channel selected from the inline category search can leave the
@@ -7648,8 +7653,11 @@ class MainActivity : AppCompatActivity() {
             // not part of the video, so hide it while Android displays the PiP window.
             animePlayerTitleOverlay?.visibility = View.GONE
         } else if (playerView != null) {
-            if (::bottomNav.isInitialized) bottomNav.visibility =
-                if (startupFinished && !isPlayerFullscreen) View.VISIBLE else View.GONE
+            if (::bottomNav.isInitialized) {
+                bottomNav.visibility =
+                    if (startupFinished && !isPlayerFullscreen) View.VISIBLE else View.GONE
+                if (!isPlayerFullscreen) bottomNav.bringToFront()
+            }
             // Restore the normal embedded-player container after PiP closes.
             playerScreen?.layoutParams = FrameLayout.LayoutParams(
                 -1, if (isPlayerFullscreen) -1 else dp(235), Gravity.TOP
