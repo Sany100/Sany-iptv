@@ -198,6 +198,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var categoryRow: LinearLayout
     private lateinit var categoryHeaderContainer: LinearLayout
     private lateinit var bottomNav: LinearLayout
+    // The navigation dock is unavailable until the startup splash has fully finished.
+    private var startupFinished = false
     private lateinit var listContainer: LinearLayout
     private var playerScreen: FrameLayout? = null
     private var animeEpisodePanel: View? = null
@@ -891,6 +893,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun buildShell(showSplash: Boolean = true) {
+        startupFinished = !showSplash
         root = FrameLayout(this).apply { setBackgroundColor(bg) }
         home = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -900,10 +903,8 @@ class MainActivity : AppCompatActivity() {
         setContentView(root)
         renderHome()
         if (showSplash) {
-            if (::bottomNav.isInitialized) bottomNav.visibility = View.GONE
             showStartupAnimation()
         } else {
-            if (::bottomNav.isInitialized) bottomNav.visibility = View.VISIBLE
             scheduleAutoUpdateCheck()
         }
     }
@@ -1035,6 +1036,7 @@ class MainActivity : AppCompatActivity() {
                     logoGlow.cancel()
                     splash.animate().alpha(0f).setDuration(350).withEndAction {
                         root.removeView(splash)
+                        startupFinished = true
                         if (::bottomNav.isInitialized && playerScreen == null &&
                             !isInPictureInPictureMode && !isPlayerFullscreen) {
                             bottomNav.visibility = View.VISIBLE
@@ -1215,7 +1217,9 @@ class MainActivity : AppCompatActivity() {
             clipChildren = false
             clipToPadding = false
         }
-        root.addView(bottomNav, FrameLayout.LayoutParams(-1, dp(72), Gravity.BOTTOM).apply {
+        bottomNav.visibility = if (startupFinished && playerScreen == null &&
+            !isInPictureInPictureMode && !isPlayerFullscreen) View.VISIBLE else View.GONE
+        root.addView(bottomNav, FrameLayout.LayoutParams(-1, dp(66), Gravity.BOTTOM).apply {
             leftMargin = dp(18)
             rightMargin = dp(18)
             bottomMargin = dp(8)
@@ -6516,7 +6520,7 @@ class MainActivity : AppCompatActivity() {
         playerScreen = screen
         isPlayerFullscreen = keepFullscreenMode
         if (::bottomNav.isInitialized) bottomNav.visibility =
-            if (keepFullscreenMode || isInPictureInPictureMode) View.GONE else View.VISIBLE
+            if (startupFinished && !keepFullscreenMode && !isInPictureInPictureMode) View.VISIBLE else View.GONE
         playerHeader = null
 
         val view = (layoutInflater.inflate(R.layout.player_view_texture, screen, false) as PlayerView).apply {
@@ -7348,7 +7352,7 @@ class MainActivity : AppCompatActivity() {
     private fun setPlayerFullscreen(enabled: Boolean) {
         isPlayerFullscreen = enabled
         if (::bottomNav.isInitialized) bottomNav.visibility =
-            if (enabled || isInPictureInPictureMode) View.GONE else View.VISIBLE
+            if (startupFinished && !enabled && !isInPictureInPictureMode) View.VISIBLE else View.GONE
         updateAnimeFullscreenBuffering()
         if (enabled) {
             // A channel selected from the inline category search can leave the
@@ -7647,7 +7651,7 @@ class MainActivity : AppCompatActivity() {
             animePlayerTitleOverlay?.visibility = View.GONE
         } else if (playerView != null) {
             if (::bottomNav.isInitialized) bottomNav.visibility =
-                if (isPlayerFullscreen) View.GONE else View.VISIBLE
+                if (startupFinished && !isPlayerFullscreen) View.VISIBLE else View.GONE
             // Restore the normal embedded-player container after PiP closes.
             playerScreen?.layoutParams = FrameLayout.LayoutParams(
                 -1, if (isPlayerFullscreen) -1 else dp(235), Gravity.TOP
