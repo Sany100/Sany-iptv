@@ -5935,7 +5935,9 @@ class MainActivity : AppCompatActivity() {
                 while (true) {
                     val index = nextIndex.getAndIncrement()
                     if (index >= snapshot.size || Thread.currentThread().isInterrupted) break
-                    while (checkerPaused && !Thread.currentThread().isInterrupted) {
+                    // Yield all playlist-probe workers while the TV player is visible;
+                    // resume automatically after playback closes.
+                    while ((checkerPaused || (isTvDevice && playerView != null)) && !Thread.currentThread().isInterrupted) {
                         try { Thread.sleep(150L) } catch (_: InterruptedException) {
                             Thread.currentThread().interrupt()
                             break
