@@ -6560,20 +6560,8 @@ class MainActivity : AppCompatActivity() {
             episodePanel.visibility = View.GONE
             screen.addView(episodePanel, FrameLayout.LayoutParams(-1, -1, Gravity.END))
         }
-        if (isVodPlayer) {
-            val animeTitle = TextView(this).apply {
-                text = channel.name
-                textSize = 14f
-                typeface = Typeface.DEFAULT_BOLD
-                setTextColor(Color.WHITE)
-                maxLines = 2
-                ellipsize = android.text.TextUtils.TruncateAt.END
-                setPadding(dp(14), dp(10), dp(14), dp(10))
-                background = glass(18)
-            }
-            animePlayerTitleOverlay = animeTitle
-            screen.addView(animeTitle, FrameLayout.LayoutParams(-1, dp(58), Gravity.TOP))
-        }
+        // Do not draw a duplicate title strip over the video.
+        // The media title remains available in the lower details/content area.
         // Register PiP parameters only after the real video view has a laid-out
         // screen rectangle. Refresh it whenever the player bounds change so the
         // system animates directly from video instead of briefly showing the app icon.
