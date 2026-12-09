@@ -1185,26 +1185,30 @@ class MainActivity : AppCompatActivity() {
 
         contentArea = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            // Anime, Movies, and Live Sports use full-width layouts without black side gutters.
+            // Keep the page edge-to-edge while reserving scrollable room beneath the floating dock.
             val edgeToEdgeSection = section == "Series" || section == "Movies" || section == "Live Sports"
             setPadding(if (edgeToEdgeSection) 0 else dp(18), 0,
-                if (edgeToEdgeSection) 0 else dp(18), 0)
+                if (edgeToEdgeSection) 0 else dp(18), dp(96))
+            clipToPadding = false
             setBackgroundColor(if (edgeToEdgeSection && isLight) Color.WHITE else bg)
         }
         home.addView(contentArea, LinearLayout.LayoutParams(-1, 0, 1f))
+        // The dock is an overlay on the page, not a reserved row: content remains visible behind it.
+        if (::bottomNav.isInitialized) (bottomNav.parent as? ViewGroup)?.removeView(bottomNav)
         bottomNav = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
             setPadding(dp(7), dp(5), dp(7), dp(5))
-            // Floating cinematic glass dock, inset from the screen edges.
-            background = glass(24)
-            elevation = dp(20).toFloat()
-            translationZ = dp(9).toFloat()
+            background = glass(38).apply { alpha = 198 }
+            elevation = dp(22).toFloat()
+            translationZ = dp(12).toFloat()
+            clipChildren = false
+            clipToPadding = false
         }
-        home.addView(bottomNav, LinearLayout.LayoutParams(-1, dp(72)).apply {
-            leftMargin = dp(10)
-            rightMargin = dp(10)
-            bottomMargin = dp(7)
+        root.addView(bottomNav, FrameLayout.LayoutParams(-1, dp(78), Gravity.BOTTOM).apply {
+            leftMargin = dp(12)
+            rightMargin = dp(12)
+            bottomMargin = dp(8)
         })
         renderSection()
         renderBottomNav()
@@ -4077,7 +4081,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun renderBottomNav() {
         bottomNav.removeAllViews()
-        listOf("Live TV" to "📺", "Live Sports" to "🏆", "Movies" to "🎬", "Series" to "▥", "Settings" to "⚙").forEach { (name, symbol) ->
+        listOf("Live TV" to "⌂", "Live Sports" to "🏆", "Movies" to "▣", "Series" to "▤", "Settings" to "⚙").forEach { (name, symbol) ->
             val active = section == name
             val item = LinearLayout(this).apply {
                 isFocusable = true
@@ -4085,16 +4089,11 @@ class MainActivity : AppCompatActivity() {
                 applyTvFocusStyle(this)
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                // Make the selected destination unmistakable with a filled glass pill,
-                // bright outline and a small top indicator; inactive tabs stay transparent.
-                background = if (active) glass(17) else android.graphics.drawable.ColorDrawable(Color.TRANSPARENT)
-                setPadding(dp(3), dp(4), dp(3), dp(3))
-                scaleX = if (active) 1.025f else 1f
-                scaleY = if (active) 1.025f else 1f
-                translationY = 0f
+                background = if (active) glass(30).apply { alpha = 170 }
+                    else android.graphics.drawable.ColorDrawable(Color.TRANSPARENT)
+                setPadding(dp(2), dp(5), dp(2), dp(5))
                 setOnClickListener {
                     if (section == name) return@setOnClickListener
-                    // Switch immediately; keep the transition animation lightweight.
                     val previousSection = section
                     if (previousSection == "Live TV") {
                         liveTvSelectedGroup = selectedGroup
@@ -4112,9 +4111,6 @@ class MainActivity : AppCompatActivity() {
                         searchQuery = ""
                     }
                     displayedLimit = initialDisplayedLimit
-                    // Reuse the existing shell and header; rebuild only the page content
-                    // and the five small navigation items. This avoids a full-screen layout
-                    // pass on every menu tap.
                     headerTitleView?.text = if (section == "Series") "Anime Series" else section
                     playlistSelectorContainer?.visibility =
                         if (section == "Live TV" || section == "Checker") View.VISIBLE else View.GONE
@@ -4141,42 +4137,40 @@ class MainActivity : AppCompatActivity() {
                 }
                 val spinner = ProgressBar(this, null, android.R.attr.progressBarStyleSmall).apply {
                     isIndeterminate = true
-                    indeterminateTintList = android.content.res.ColorStateList.valueOf(if (active) accent else Color.rgb(64, 170, 255))
+                    indeterminateTintList = android.content.res.ColorStateList.valueOf(if (active) accent else muted)
                 }
-                loadingRow.addView(spinner, LinearLayout.LayoutParams(dp(17), dp(17)).apply {
-                    rightMargin = dp(5)
+                loadingRow.addView(spinner, LinearLayout.LayoutParams(dp(15), dp(15)).apply {
+                    rightMargin = dp(4)
                 })
-                val navLabel = text(liveTvProgressLabel(), 13, if (active) accent else Color.rgb(64, 170, 255), true).apply {
+                val navLabel = text(liveTvProgressLabel(), 10, if (active) white else muted, active).apply {
                     gravity = Gravity.CENTER
                     setPadding(0, dp(2), 0, 0)
+                    maxLines = 1
                 }
                 liveTvNavLabel = navLabel
                 loadingRow.addView(navLabel)
                 item.addView(loadingRow, LinearLayout.LayoutParams(-1, -2))
             } else {
-                if (active) {
-                    item.addView(android.view.View(this).apply {
-                        background = android.graphics.drawable.GradientDrawable().apply {
-                            shape = android.graphics.drawable.GradientDrawable.OVAL
-                            setColor(Color.rgb(80, 175, 255))
-                        }
-                    }, LinearLayout.LayoutParams(dp(5), dp(5)).apply {
-                        bottomMargin = dp(2)
-                    })
-                } else {
-                    item.addView(android.view.View(this), LinearLayout.LayoutParams(dp(5), dp(5)))
-                }
-                item.addView(text(symbol, if (name == "Live TV" || name == "Movies") 16 else 20, if (active) Color.rgb(95, 180, 255) else muted, true).apply {
+                item.addView(text(symbol, if (name == "Live Sports") 20 else 22,
+                    if (active) white else muted, true).apply {
                     gravity = Gravity.CENTER
-                })
-                val navLabel = text(if (name == "Live TV") liveTvProgressLabel() else if (name == "Series") "Anime Series" else name, 12, if (active) Color.rgb(115, 190, 255) else muted, active).apply {
+                    includeFontPadding = false
+                }, LinearLayout.LayoutParams(-1, dp(29)))
+                val label = if (name == "Series") "Anime Series" else name
+                val navLabel = text(label, 10,
+                    if (active) white else muted, active).apply {
                     gravity = Gravity.CENTER
-                    setPadding(0, 0, 0, 0)
+                    maxLines = 1
+                    includeFontPadding = false
+                    setPadding(0, dp(2), 0, 0)
                 }
                 if (name == "Live TV") liveTvNavLabel = navLabel
-                item.addView(navLabel)
+                item.addView(navLabel, LinearLayout.LayoutParams(-1, -2))
             }
-            bottomNav.addView(item, LinearLayout.LayoutParams(0, -1, 1f))
+            bottomNav.addView(item, LinearLayout.LayoutParams(0, -1, 1f).apply {
+                leftMargin = dp(2)
+                rightMargin = dp(2)
+            })
         }
     }
 
