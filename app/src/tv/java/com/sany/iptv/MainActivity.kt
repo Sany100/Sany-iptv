@@ -203,22 +203,37 @@ class MainActivity : AppCompatActivity() {
     private var animeEpisodePanel: View? = null
     private var animeCenterPlayButton: TextView? = null
     private var animePlayerTitleOverlay: TextView? = null
-    // Scale UI work to the device's available memory instead of assuming a flagship phone.
+    // TV memory tiers: 1 GB = entry-level, 2 GB = standard, 3–4 GB+ = preferred.
+    // Never block a supported TV by RAM; scale initial rendering and background work instead.
+    private val totalRamBytes: Long by lazy {
+        val info = android.app.ActivityManager.MemoryInfo()
+        (getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager)
+            ?.getMemoryInfo(info)
+        info.totalMem
+    }
+    private val ramGb: Double get() = totalRamBytes / (1024.0 * 1024.0 * 1024.0)
     private val isLowMemoryDevice: Boolean by lazy {
         val manager = getSystemService(android.app.ActivityManager::class.java)
-        manager?.isLowRamDevice == true || (manager?.memoryClass ?: 256) <= 128
+        manager?.isLowRamDevice == true || ramGb < 1.6 ||
+            (manager?.memoryClass ?: 256) <= 128
     }
-    private val isLowRamTvDevice: Boolean get() = isTvDevice && isLowMemoryDevice
+    private val isLowRamTvDevice: Boolean get() = isTvDevice && ramGb < 1.6
+    private val isStandardRamTvDevice: Boolean get() = isTvDevice && ramGb >= 1.6 && ramGb < 2.8
+    private val isHighRamTvDevice: Boolean get() = isTvDevice && ramGb >= 2.8
     private val initialDisplayedLimit: Int get() = when {
         isLowRamTvDevice -> 6
-        isTvDevice -> 12
-        isLowMemoryDevice -> 24
+        isStandardRamTvDevice -> 10
+        isHighRamTvDevice -> 18
+        isLowMemoryDevice -> 6
+        isTvDevice -> 10
         else -> 60
     }
     private val displayedLimitIncrement: Int get() = when {
-        isLowRamTvDevice -> 12
-        isTvDevice -> 24
-        isLowMemoryDevice -> 48
+        isLowRamTvDevice -> 8
+        isStandardRamTvDevice -> 16
+        isHighRamTvDevice -> 30
+        isLowMemoryDevice -> 12
+        isTvDevice -> 16
         else -> 120
     }
     private var displayedLimit = 60
