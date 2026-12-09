@@ -4128,8 +4128,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun filteredChannels(): List<Channel> {
-        // Live TV shows only streams positively verified by the Checker.
-        val liveCandidates = if (isTvDevice && section == "Live TV") channels.filter { streamChecks[it.url]?.first == "Working" } else if (section == "Live TV" || section == "Live Sports") liveTvVisibleCandidates() else channels
+        // On TV, do not make first launch wait for the entire playlist health scan.
+        // Show unchecked streams immediately; hide only URLs already confirmed unusable.
+        // This lets the user select/play a channel while the background checker continues.
+        val liveCandidates = if (isTvDevice && section == "Live TV") {
+            channels.filter { channel ->
+                val status = streamChecks[channel.url]?.first
+                status != "Offline" && status != "Restricted" && status != "Error"
+            }
+        } else if (section == "Live TV" || section == "Live Sports") liveTvVisibleCandidates() else channels
         return liveCandidates.filter { c ->
             val typeMatch = when (section) {
                 "Movies" -> isMovie(c) || (selectedGroup != "All" && matchesMovieCategory(c, selectedGroup))
