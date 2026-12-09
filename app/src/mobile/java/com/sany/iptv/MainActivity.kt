@@ -899,7 +899,13 @@ class MainActivity : AppCompatActivity() {
         root.addView(home, FrameLayout.LayoutParams(-1, -1))
         setContentView(root)
         renderHome()
-        if (showSplash) showStartupAnimation() else scheduleAutoUpdateCheck()
+        if (showSplash) {
+            if (::bottomNav.isInitialized) bottomNav.visibility = View.GONE
+            showStartupAnimation()
+        } else {
+            if (::bottomNav.isInitialized) bottomNav.visibility = View.VISIBLE
+            scheduleAutoUpdateCheck()
+        }
     }
 
     private fun showStartupAnimation() {
@@ -1029,6 +1035,10 @@ class MainActivity : AppCompatActivity() {
                     logoGlow.cancel()
                     splash.animate().alpha(0f).setDuration(350).withEndAction {
                         root.removeView(splash)
+                        if (::bottomNav.isInitialized && playerScreen == null &&
+                            !isInPictureInPictureMode && !isPlayerFullscreen) {
+                            bottomNav.visibility = View.VISIBLE
+                        }
                         scheduleAutoUpdateCheck()
                     }.start()
                 }
@@ -1205,9 +1215,9 @@ class MainActivity : AppCompatActivity() {
             clipChildren = false
             clipToPadding = false
         }
-        root.addView(bottomNav, FrameLayout.LayoutParams(-1, dp(78), Gravity.BOTTOM).apply {
-            leftMargin = dp(12)
-            rightMargin = dp(12)
+        root.addView(bottomNav, FrameLayout.LayoutParams(-1, dp(72), Gravity.BOTTOM).apply {
+            leftMargin = dp(18)
+            rightMargin = dp(18)
             bottomMargin = dp(8)
         })
         renderSection()
