@@ -4762,12 +4762,8 @@ class MainActivity : AppCompatActivity() {
         box.addView(text("PLAYER & PLAYLIST", 11, accent, true).apply { setPadding(0, dp(22), 0, dp(12)) })
         settingsCard(box, "Playlist manager", "Save multiple M3U links and switch between them") { showPlaylistDialog() }
         settingsCard(box, "Playlist Checker", "Test channel links and report Working, Offline, Restricted or Error") { checkPlaylistStreams() }
-        settingsToggleCard(box, "Floating window", "Show video in a floating window when you leave the app", "floating_window_enabled", true) { enabled ->
-            if (!enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && isInPictureInPictureMode) {
-                closePlayer()
-            }
-            refreshPictureInPictureParams()
-        }
+        // Floating window / PiP is disabled in the Android TV flavor.
+        prefs.edit().putBoolean("floating_window_enabled", false).apply()
         settingsCard(box, "Reload playlist", "Fetch the saved playlist again") {
             loadFromUrl(permanentPlaylistUrl)
         }
