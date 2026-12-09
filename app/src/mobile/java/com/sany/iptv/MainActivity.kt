@@ -106,9 +106,9 @@ class MainActivity : AppCompatActivity() {
             else -> false
         }
     // Day mode uses a clean pure-white canvas and white surfaces throughout.
-    private val bg get() = if (isLight) Color.rgb(242, 246, 252) else Color.BLACK
-    private val panel get() = if (isLight) Color.WHITE else Color.rgb(10, 10, 10)
-    private val panel2 get() = if (isLight) Color.rgb(232, 239, 249) else Color.rgb(18, 18, 18)
+    private val bg get() = if (isLight) Color.rgb(237, 243, 252) else Color.rgb(5, 10, 20)
+    private val panel get() = if (isLight) Color.rgb(250, 252, 255) else Color.rgb(13, 23, 39)
+    private val panel2 get() = if (isLight) Color.rgb(226, 236, 250) else Color.rgb(20, 34, 55)
     private val accent: Int
         get() = when (prefs.getString("accent_color", "blue")) {
             "blue" -> Color.rgb(55, 145, 255)
@@ -1086,7 +1086,7 @@ class MainActivity : AppCompatActivity() {
             ) else if (settingsHeader) GradientDrawable(
                 GradientDrawable.Orientation.TL_BR,
                 intArrayOf(Color.rgb(8, 20, 39), Color.rgb(13, 31, 56), Color.rgb(7, 17, 34))
-            ) else glassWithoutTopStroke(0)
+            ) else glassWithoutTopStroke(22)
             cameraDistance = 11000f * resources.displayMetrics.density
             rotationX = 0f
             translationZ = dp(10).toFloat()
@@ -1164,11 +1164,9 @@ class MainActivity : AppCompatActivity() {
         home.addView(top, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply {
-            // Add a little breathing room above the full-width brand header,
-            // moving the circled header area down from the status bar.
-            topMargin = dp(if (isTvDevice) 10 else 10)
-            leftMargin = 0
-            rightMargin = 0
+            topMargin = dp(10)
+            leftMargin = dp(10)
+            rightMargin = dp(10)
         })
         updateHomeHeaderVisibility()
         // Keep Android 6 rendering simple; newer devices retain the header transition.
@@ -1197,13 +1195,17 @@ class MainActivity : AppCompatActivity() {
         bottomNav = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            setPadding(dp(5), dp(2), dp(5), dp(2))
-            // Full-width Liquid Glass navigation dock; translucent in both themes.
-            background = glass(0)
-            elevation = dp(18).toFloat()
-            translationZ = dp(8).toFloat()
+            setPadding(dp(7), dp(5), dp(7), dp(5))
+            // Floating cinematic glass dock, inset from the screen edges.
+            background = glass(24)
+            elevation = dp(20).toFloat()
+            translationZ = dp(9).toFloat()
         }
-        home.addView(bottomNav, LinearLayout.LayoutParams(-1, dp(if (isTvDevice) 62 else 74)))
+        home.addView(bottomNav, LinearLayout.LayoutParams(-1, dp(72)).apply {
+            leftMargin = dp(10)
+            rightMargin = dp(10)
+            bottomMargin = dp(7)
+        })
         renderSection()
         renderBottomNav()
         if (isTvDevice) root.post { focusInitialTvControl() }
@@ -3761,8 +3763,9 @@ class MainActivity : AppCompatActivity() {
                 isFocusableInTouchMode = false
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(10), dp(9), dp(10), dp(9))
-                background = glass(12)
+                setPadding(dp(12), dp(11), dp(12), dp(11))
+                background = glass(18)
+                elevation = dp(3).toFloat()
                 applyTvFocusStyle(this)
             }
             val number = text((index + 1).toString().padStart(2, '0'), 12, accent, true).apply {
@@ -4081,21 +4084,10 @@ class MainActivity : AppCompatActivity() {
                 gravity = Gravity.CENTER
                 // Make the selected destination unmistakable with a filled glass pill,
                 // bright outline and a small top indicator; inactive tabs stay transparent.
-                background = if (active) {
-                    android.graphics.drawable.GradientDrawable(
-                        android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                        intArrayOf(
-                            Color.argb(82, 45, 145, 255),
-                            Color.argb(38, 35, 105, 220)
-                        )
-                    ).apply {
-                        cornerRadius = dp(14).toFloat()
-                        setStroke(dp(1), Color.argb(190, 75, 165, 255))
-                    }
-                } else {
-                    android.graphics.drawable.ColorDrawable(Color.TRANSPARENT)
-                }
+                background = if (active) glass(17) else android.graphics.drawable.ColorDrawable(Color.TRANSPARENT)
                 setPadding(dp(3), dp(4), dp(3), dp(3))
+                scaleX = if (active) 1.025f else 1f
+                scaleY = if (active) 1.025f else 1f
                 translationY = 0f
                 setOnClickListener {
                     if (section == name) return@setOnClickListener
@@ -4123,8 +4115,17 @@ class MainActivity : AppCompatActivity() {
                     headerTitleView?.text = if (section == "Series") "Anime Series" else section
                     playlistSelectorContainer?.visibility =
                         if (section == "Live TV" || section == "Checker") View.VISIBLE else View.GONE
+                    contentArea.alpha = 0.94f
+                    contentArea.translationY = dp(5).toFloat()
                     renderSection()
                     renderBottomNav()
+                    if (Build.VERSION.SDK_INT > Build.VERSION_CODES.M && !prefs.getBoolean("reduce_ui_motion", true)) {
+                        contentArea.animate().alpha(1f).translationY(0f)
+                            .setDuration(210).setInterpolator(DecelerateInterpolator()).start()
+                    } else {
+                        contentArea.alpha = 1f
+                        contentArea.translationY = 0f
+                    }
                     if (isTvDevice) bottomNav.getChildAt(
                         listOf("Live TV", "Live Sports", "Movies", "Series", "Settings").indexOf(section)
                     )?.requestFocus()
@@ -5188,8 +5189,9 @@ class MainActivity : AppCompatActivity() {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(15), dp(12), dp(12), dp(12))
-            background = glass(12)
+            setPadding(dp(17), dp(14), dp(14), dp(14))
+            background = glass(18)
+            elevation = dp(2).toFloat()
         }
         val labels = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         labels.addView(text(title, 15, white, true))
@@ -5209,8 +5211,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun settingsCard(parent: LinearLayout, title: String, subtitle: String, action: () -> Unit) {
         val card = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; setPadding(dp(15), dp(14), dp(15), dp(14))
-            background = glass(12); setOnClickListener { action() }
+            orientation = LinearLayout.VERTICAL; setPadding(dp(17), dp(16), dp(17), dp(16))
+            background = glass(18); elevation = dp(2).toFloat(); setOnClickListener { action() }
         }
         card.addView(text(title, 15, white, true))
         card.addView(text(subtitle, 12, muted).apply { setPadding(0, dp(5), 0, 0) })
@@ -6573,8 +6575,8 @@ class MainActivity : AppCompatActivity() {
         val controlsPanel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(dp(8), dp(3), dp(8), dp(3))
-            background = glass(12)
+            setPadding(dp(10), dp(5), dp(10), dp(5))
+            background = glass(18)
             visibility = View.GONE
             alpha = 0f
             elevation = dp(5).toFloat()
