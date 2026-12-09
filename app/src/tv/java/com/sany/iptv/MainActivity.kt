@@ -7454,7 +7454,7 @@ class MainActivity : AppCompatActivity() {
             letterSpacing = 0.04f
         })
         if (section == "Live Sports" || section == "Movies") {
-            val sources = animeFallbackRequests
+            val sources = playerSidePlaybackOptions
             if (sources.isEmpty()) {
                 container.addView(text(currentChannel?.name ?: "Currently playing", 13, white, true).apply {
                     setPadding(dp(10), dp(12), dp(10), dp(12))
