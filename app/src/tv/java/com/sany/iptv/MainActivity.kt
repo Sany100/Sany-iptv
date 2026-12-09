@@ -524,22 +524,11 @@ class MainActivity : AppCompatActivity() {
         checkForMandatoryUpdate()
         checkMaintenanceMode()
         if (!restoringBackground) {
-            // Avoid costly first-frame transforms on Android 6 devices.
-            if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.M || prefs.getBoolean("reduce_ui_motion", true)) {
-                home.alpha = 1f
-                home.translationY = 0f
-                home.scaleX = 1f
-                home.scaleY = 1f
-            } else {
-                home.alpha = 0f
-                home.translationY = dp(14).toFloat()
-                home.scaleX = 0.985f
-                home.scaleY = 0.985f
-                home.post {
-                    home.animate().alpha(1f).translationY(0f).scaleX(1f).scaleY(1f)
-                        .setDuration(300).start()
-                }
-            }
+            // Render the TV home immediately; no entrance animation or transforms.
+            home.alpha = 1f
+            home.translationY = 0f
+            home.scaleX = 1f
+            home.scaleY = 1f
         }
         restoreStreamCheckResults()
         if (!restoringBackground && !savedPlaylist.isNullOrBlank()) {
@@ -741,7 +730,7 @@ class MainActivity : AppCompatActivity() {
                 cornerRadius = dp(26).toFloat()
                 setStroke(dp(1), Color.rgb(55, 105, 165))
             }
-            elevation = dp(12).toFloat()
+            elevation = 0f
         }
         val cardParams = FrameLayout.LayoutParams(
             -1, -2, Gravity.CENTER
@@ -1019,7 +1008,7 @@ class MainActivity : AppCompatActivity() {
             letterSpacing = 0.06f
             setPadding(dp(8), 0, 0, 0)
             gravity = Gravity.CENTER_VERTICAL
-            translationZ = dp(10).toFloat()
+            translationZ = 0f
         }
         brandLine.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
         val connectionStatus = LinearLayout(this).apply {
@@ -1108,8 +1097,8 @@ class MainActivity : AppCompatActivity() {
                 dp(if (isTvDevice) 5 else 5), dp(if (isTvDevice) 5 else 2))
             // TV navigation is a compact vertical rail on the left; phones keep the bottom dock.
             background = glass(0)
-            elevation = dp(18).toFloat()
-            translationZ = dp(8).toFloat()
+            elevation = 0f
+            translationZ = 0f
         }
         if (isTvDevice) {
             home.addView(bottomNav, LinearLayout.LayoutParams(dp(88), -1))
@@ -1708,7 +1697,7 @@ class MainActivity : AppCompatActivity() {
                 orientation = LinearLayout.VERTICAL
                 setPadding(dp(12), dp(14), dp(12), dp(12))
                 background = glass(16)
-                elevation = dp(5).toFloat()
+                elevation = 0f
             }
             providerCard.addView(text("PlayZTVProvider", 18, white, true))
             providerCard.addView(text(
@@ -1928,7 +1917,7 @@ class MainActivity : AppCompatActivity() {
                                         clipToOutline = true
                                         isClickable = true
                                         isFocusable = true
-                                        if (isNowPlaying) elevation = dp(9).toFloat()
+                                        if (isNowPlaying) elevation = 0f
                                         setOnClickListener { playLiveSportsItem(providerName, item.name, item.url) }
                                     }
                                     val image = ImageView(this).apply {
@@ -1971,7 +1960,7 @@ class MainActivity : AppCompatActivity() {
                                     card.addView(text(eventStatus, 9, Color.WHITE, true).apply {
                                         setPadding(dp(7), dp(5), dp(7), dp(5))
                                         background = rounded(statusColor, 14)
-                                        elevation = dp(4).toFloat()
+                                        elevation = 0f
                                     }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply {
                                         setMargins(0, dp(6), dp(6), 0)
                                     })
@@ -3535,8 +3524,8 @@ class MainActivity : AppCompatActivity() {
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(dp(16), dp(5), dp(10), dp(5))
                 background = glass(12)
-                elevation = dp(4).toFloat()
-                translationZ = dp(4).toFloat()
+                elevation = 0f
+                translationZ = 0f
             }
             val categoryTitle = text("‹  ${selectedGroup.uppercase()}", 13, accent, true).apply {
                 gravity = Gravity.CENTER_VERTICAL
@@ -3634,7 +3623,7 @@ class MainActivity : AppCompatActivity() {
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(dp(16), dp(10), dp(15), dp(10))
                 background = glass(10)
-                elevation = dp(2).toFloat()
+                elevation = 0f
                 isFocusable = true
                 applyTvFocusStyle(this)
                 setOnClickListener {
@@ -3820,7 +3809,7 @@ class MainActivity : AppCompatActivity() {
                     cornerRadius = dp(14).toFloat()
                     setStroke(dp(3), 0xFF35B8FF.toInt())
                 }
-                row.elevation = dp(11).toFloat()
+                row.elevation = 0f
                 row.foreground = GradientDrawable().apply {
                     cornerRadius = dp(14).toFloat()
                     setStroke(dp(1), 0x99BCEBFF.toInt())
@@ -3944,7 +3933,7 @@ class MainActivity : AppCompatActivity() {
                         setStroke(dp(3), 0xFF35B8FF.toInt())
                     } else glass(16)
                     if (isPlayingChannel) {
-                        elevation = dp(10).toFloat()
+                        elevation = 0f
                         foreground = GradientDrawable().apply {
                             cornerRadius = dp(16).toFloat()
                             setStroke(dp(1), 0x99BCEBFF.toInt())
@@ -4852,7 +4841,7 @@ class MainActivity : AppCompatActivity() {
                             shape = GradientDrawable.OVAL
                             setColor(Color.rgb(24, 119, 242))
                         }
-                        elevation = dp(3).toFloat()
+                        elevation = 0f
                         setOnClickListener {
                             try {
                                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.facebook.com/share/1A6x5C9HTM/")))
@@ -4876,7 +4865,7 @@ class MainActivity : AppCompatActivity() {
                             shape = GradientDrawable.OVAL
                             setColor(Color.rgb(0, 136, 204))
                         }
-                        elevation = dp(3).toFloat()
+                        elevation = 0f
                         setOnClickListener {
                             try {
                                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/sanyiptv100")))
@@ -4955,7 +4944,7 @@ class MainActivity : AppCompatActivity() {
                 cornerRadius = dp(26).toFloat()
                 setStroke(dp(1), Color.rgb(105, 205, 255))
             }
-            elevation = dp(12).toFloat()
+            elevation = 0f
         }
         val emblem = TextView(this).apply {
             text = "✓"
@@ -4970,7 +4959,7 @@ class MainActivity : AppCompatActivity() {
                 shape = GradientDrawable.OVAL
                 setStroke(dp(2), Color.argb(180, 220, 255, 255))
             }
-            elevation = dp(8).toFloat()
+            elevation = 0f
         }
         card.addView(emblem, LinearLayout.LayoutParams(dp(68), dp(68)).apply { bottomMargin = dp(14) })
         card.addView(text("SANY IPTV  •  SYSTEM STATUS", 11, Color.rgb(177, 226, 255), true).apply {
@@ -5107,7 +5096,7 @@ class MainActivity : AppCompatActivity() {
             gravity = Gravity.CENTER
             isAllCaps = false
             setPadding(dp(14), dp(15), dp(14), dp(15))
-            elevation = dp(5).toFloat()
+            elevation = 0f
             background = GradientDrawable(
                 GradientDrawable.Orientation.LEFT_RIGHT,
                 intArrayOf(Color.rgb(46, 204, 113), Color.rgb(22, 145, 78))
@@ -6656,7 +6645,7 @@ class MainActivity : AppCompatActivity() {
             background = glass(12)
             visibility = View.GONE
             alpha = 0f
-            elevation = dp(5).toFloat()
+            elevation = 0f
         }
         val transportRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -6942,10 +6931,8 @@ class MainActivity : AppCompatActivity() {
                 listOfNotNull(controlsPanel, playPauseButton, animePlayerTitleOverlay)
             else listOf(controlsPanel)
             groupedOverlays.forEach { overlay ->
-                overlay.animate().cancel()
-                overlay.animate().alpha(0f).setDuration(180).withEndAction {
-                    overlay.visibility = View.GONE
-                }.start()
+                overlay.alpha = 1f
+                overlay.visibility = View.GONE
             }
         }
         fun revealControls(autoHide: Boolean = true) {
@@ -6958,7 +6945,6 @@ class MainActivity : AppCompatActivity() {
                 listOfNotNull(controlsPanel, playPauseButton, animePlayerTitleOverlay)
             else listOf(controlsPanel)
             groupedOverlays.forEach { overlay ->
-                overlay.animate().cancel()
                 overlay.visibility = View.VISIBLE
                 overlay.alpha = 1f
             }
@@ -7386,7 +7372,7 @@ class MainActivity : AppCompatActivity() {
                     cornerRadius = dp(13).toFloat()
                     setStroke(dp(2), 0xFF35B8FF.toInt())
                 } else glass(12)
-                if (isPlaying) elevation = dp(7).toFloat()
+                if (isPlaying) elevation = 0f
                 applyTvFocusStyle(this)
                 setOnClickListener { play(channel) }
             }
@@ -8076,7 +8062,7 @@ class MainActivity : AppCompatActivity() {
             GradientDrawable.Orientation.TL_BR,
             intArrayOf(Color.argb(235, 0, 190, 150), Color.argb(205, 0, 115, 115))
         ).apply { cornerRadius = dp(12).toFloat(); setStroke(dp(1), Color.argb(150, 200, 255, 240)) }
-        elevation = dp(2).toFloat()
+        elevation = 0f
         setOnClickListener { action() }
     }
     private fun iconButton(label: String, action: () -> Unit) = TextView(this).apply {
