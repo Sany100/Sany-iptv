@@ -930,138 +930,30 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showStartupAnimation() {
-        val splash = FrameLayout(this).apply {
-            background = GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                if (isLight) intArrayOf(Color.WHITE, Color.rgb(245, 249, 255), Color.WHITE)
-                else intArrayOf(Color.rgb(5, 15, 38), Color.rgb(13, 48, 91), Color.rgb(42, 22, 82))
-            )
-            elevation = dp(30).toFloat()
-        }
-        val center = LinearLayout(this).apply {
+        // Lightweight static startup screen: no glow, rotation, scaling or fade effects.
+        val splash = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(dp(24), dp(20), dp(24), dp(20))
-            translationY = dp(18).toFloat()
+            setBackgroundColor(bg)
         }
         val logo = ImageView(this).apply {
             setImageResource(com.sany.iptv.R.drawable.sany_logo_icon)
             scaleType = ImageView.ScaleType.FIT_CENTER
             contentDescription = "SANY IPTV logo"
-            alpha = 0f
-            scaleX = 0.72f
-            scaleY = 0.72f
-            rotationY = -78f
-            rotationX = 24f
-            cameraDistance = 9000f * resources.displayMetrics.density
-            translationZ = dp(18).toFloat()
-            setLayerType(View.LAYER_TYPE_HARDWARE, null)
         }
-        center.addView(logo, LinearLayout.LayoutParams(dp(260), dp(260)).apply {
-            // Lift the splash logo higher while keeping the welcome text and
-            // loading progress grouped comfortably below it.
-            topMargin = dp(5)
-            bottomMargin = dp(0)
-        })
-
-        val welcomeText = android.text.SpannableString("Welcome to my SANY IPTV app").apply {
-            val nameStart = indexOf("SANY IPTV")
-            if (nameStart >= 0) setSpan(
-                android.text.style.StyleSpan(Typeface.BOLD),
-                nameStart, nameStart + "SANY IPTV".length,
-                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-            )
-        }
-        val welcome = text(welcomeText.toString(), 20, Color.WHITE, false).apply {
-            this.text = welcomeText
+        splash.addView(logo, LinearLayout.LayoutParams(dp(150), dp(150)))
+        splash.addView(text("SANY IPTV", 22, white, true).apply {
             gravity = Gravity.CENTER
-            letterSpacing = 0.01f
-            setPadding(dp(8), 0, dp(8), 0)
-            alpha = 0f
-            translationY = dp(-40).toFloat()
-        }
-        center.addView(welcome, LinearLayout.LayoutParams(-1, -2).apply {
-            bottomMargin = dp(4)
+            setPadding(0, dp(12), 0, dp(18))
         })
-
-        val thankYou = text("Thank you for choosing SANY IPTV", 12, Color.rgb(126, 220, 255), true).apply {
-            gravity = Gravity.CENTER
-            letterSpacing = 0.025f
-            setPadding(0, dp(7), 0, dp(14))
-            alpha = 0f
-            // Keep this line in its own layout row beneath the welcome message.
-            translationY = 0f
-        }
-        center.addView(thankYou, LinearLayout.LayoutParams(-1, -2).apply {
-            bottomMargin = dp(10)
-        })
-
-        // Static welcome text colors: color/lighting animation intentionally disabled.
-        welcome.setTextColor(if (isLight) Color.rgb(25, 55, 100) else Color.WHITE)
-        thankYou.setTextColor(if (isLight) Color.rgb(0, 130, 190) else Color.rgb(126, 220, 255))
-
-        val loadingBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
-            isIndeterminate = false
-            max = 100
-            progress = 0
-            progressTintList = android.content.res.ColorStateList.valueOf(Color.rgb(64, 170, 255))
-            progressBackgroundTintList = android.content.res.ColorStateList.valueOf(Color.argb(85, 210, 230, 255))
-            translationY = 0f
-        }
-        center.addView(loadingBar, LinearLayout.LayoutParams(dp(230), dp(7)))
-        val percentLabel = text("0%", 13, Color.WHITE, true).apply {
-            gravity = Gravity.CENTER
-            setPadding(0, dp(9), 0, 0)
-            translationY = 0f
-        }
-        center.addView(percentLabel)
-        splash.addView(center, FrameLayout.LayoutParams(-1, -1))
+        splash.addView(ProgressBar(this).apply { isIndeterminate = true })
         root.addView(splash, FrameLayout.LayoutParams(-1, -1))
-
-        val logoGlow = ValueAnimator.ofFloat(0.985f, 1.02f).apply {
-            duration = 1200L
-            repeatMode = ValueAnimator.REVERSE
-            repeatCount = ValueAnimator.INFINITE
-            addUpdateListener { animator ->
-                val scale = animator.animatedValue as Float
-                logo.scaleX = scale
-                logo.scaleY = scale
+        splash.postDelayed({
+            if (!isFinishing && !isDestroyed) {
+                root.removeView(splash)
+                scheduleAutoUpdateCheck()
             }
-            start()
-        }
-        logo.animate()
-            .alpha(1f).scaleX(1f).scaleY(1f)
-            .rotationY(360f).rotationX(0f)
-            .setDuration(1150)
-            .setInterpolator(DecelerateInterpolator(1.6f))
-            .start()
-        welcome.animate().alpha(1f).translationY(0f)
-            .setStartDelay(350).setDuration(650)
-            .setInterpolator(DecelerateInterpolator()).start()
-        center.getChildAt(2).animate().alpha(1f)
-            .setStartDelay(650).setDuration(500)
-            .setInterpolator(DecelerateInterpolator()).start()
-
-        // Keep the welcome screen visible for five seconds and show live percentage progress.
-        val progressAnimator = ValueAnimator.ofInt(0, 100).apply {
-            duration = 3_000L
-            interpolator = android.view.animation.LinearInterpolator()
-            addUpdateListener { animator ->
-                val progress = animator.animatedValue as Int
-                loadingBar.progress = progress
-                percentLabel.text = "$progress%"
-            }
-            addListener(object : android.animation.AnimatorListenerAdapter() {
-                override fun onAnimationEnd(animation: android.animation.Animator) {
-                    logoGlow.cancel()
-                    splash.animate().alpha(0f).setDuration(350).withEndAction {
-                        root.removeView(splash)
-                        scheduleAutoUpdateCheck()
-                    }.start()
-                }
-            })
-            start()
-        }
+        }, 700L)
     }
 
     private fun scheduleAutoUpdateCheck() {
@@ -1110,18 +1002,12 @@ class MainActivity : AppCompatActivity() {
                 dp(if (isTvDevice) 18 else if (settingsHeader) 24 else 16),
                 dp(if (isTvDevice) 14 else 12)
             )
-            // Settings uses the approved cool blue-grey header; other sections retain glass.
-            background = if (settingsHeader && isLight) GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                intArrayOf(Color.rgb(224, 232, 244), Color.rgb(184, 199, 220), Color.rgb(207, 218, 235))
-            ) else if (settingsHeader) GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                intArrayOf(Color.rgb(8, 20, 39), Color.rgb(13, 31, 56), Color.rgb(7, 17, 34))
-            ) else glassWithoutTopStroke(0)
-            cameraDistance = 11000f * resources.displayMetrics.density
-            rotationX = 0f
-            translationZ = dp(10).toFloat()
-            elevation = dp(14).toFloat()
+            // Flat, opaque header for low-overhead TV rendering.
+            background = if (settingsHeader && isLight) rounded(Color.rgb(232, 237, 245), 0)
+                else if (settingsHeader) rounded(Color.rgb(18, 29, 44), 0)
+                else glassWithoutTopStroke(0)
+            elevation = 0f
+            translationZ = 0f
         }
         // Keep the original stacked brand header. Move connection status below
         // SANY IPTV instead of showing it as a pill on the right side.
@@ -1132,7 +1018,6 @@ class MainActivity : AppCompatActivity() {
         val brand = text("SANY IPTV", if (isTvDevice) 23 else 29,
             if (settingsHeader && isLight) Color.rgb(38, 119, 245) else accent, true).apply {
             letterSpacing = 0.06f
-            if (!settingsHeader) setShadowLayer(dp(12).toFloat(), 0f, 0f, Color.argb(150, 55, 145, 255))
             setPadding(dp(8), 0, 0, 0)
             gravity = Gravity.CENTER_VERTICAL
             translationZ = dp(10).toFloat()
@@ -1202,19 +1087,10 @@ class MainActivity : AppCompatActivity() {
         if (isTvDevice) tvContentColumn?.addView(top, headerLayoutParams)
         else home.addView(top, headerLayoutParams)
         updateHomeHeaderVisibility()
-        // Keep Android 6 rendering simple; newer devices retain the header transition.
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.M || prefs.getBoolean("reduce_ui_motion", true)) {
-            top.alpha = 1f
-            top.translationY = 0f
-            top.rotationX = 0f
-        } else {
-            top.alpha = 0f
-            top.translationY = dp(-8).toFloat()
-            top.post {
-                top.animate().alpha(1f).translationY(0f).rotationX(0f)
-                    .setDuration(320).setInterpolator(DecelerateInterpolator()).start()
-            }
-        }
+        // TV section headers render immediately without transition effects.
+        top.alpha = 1f
+        top.translationY = 0f
+        top.rotationX = 0f
 
         contentArea = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -3253,7 +3129,6 @@ class MainActivity : AppCompatActivity() {
                         textSize = 23f
                         setTextColor(Color.WHITE)
                         setTypeface(null, android.graphics.Typeface.BOLD)
-                        setShadowLayer(8f, 1f, 2f, Color.BLACK)
                         setPadding(dp(16), dp(12), dp(16), dp(12))
                         gravity = Gravity.BOTTOM or Gravity.START
                     }
@@ -3558,13 +3433,11 @@ class MainActivity : AppCompatActivity() {
         }
         val emblem = text("▥", 58, accent, true).apply {
             gravity = Gravity.CENTER
-            setShadowLayer(dp(18).toFloat(), 0f, 0f, Color.argb(125, 55, 145, 255))
         }
         page.addView(emblem, LinearLayout.LayoutParams(-1, dp(82)))
         val title = text("COMING SOON", 36, accent, true).apply {
             gravity = Gravity.CENTER
-            letterSpacing = 0.07f
-            setShadowLayer(dp(16).toFloat(), 0f, 0f, Color.argb(145, 55, 145, 255))
+            letterSpacing = 0.02f
         }
         page.addView(title, LinearLayout.LayoutParams(-1, -2).apply {
             topMargin = dp(16)
@@ -3576,23 +3449,7 @@ class MainActivity : AppCompatActivity() {
         })
         contentArea.addView(page, LinearLayout.LayoutParams(-1, -1))
 
-        val pulse = ValueAnimator.ofFloat(0.82f, 1.04f).apply {
-            duration = 1050
-            repeatCount = ValueAnimator.INFINITE
-            repeatMode = ValueAnimator.REVERSE
-            addUpdateListener { animator ->
-                val scale = animator.animatedValue as Float
-                title.scaleX = scale
-                title.scaleY = scale
-                title.alpha = 0.78f + (scale - 0.82f) * 1.15f
-                emblem.scaleX = 0.94f + (scale - 0.82f) * 0.35f
-                emblem.scaleY = emblem.scaleX
-            }
-        }
-        title.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
-            override fun onViewAttachedToWindow(view: View) { pulse.start() }
-            override fun onViewDetachedFromWindow(view: View) { pulse.cancel() }
-        })
+
     }
 
     private fun showChannelSearchDialog() {
@@ -4026,7 +3883,6 @@ class MainActivity : AppCompatActivity() {
                         cornerRadius = dp(20).toFloat()
                         setStroke(dp(2), 0xFFD7F3FF.toInt())
                     }
-                    setShadowLayer(dp(9).toFloat(), 0f, 0f, 0xFF168BFF.toInt())
                     setPadding(dp(7), dp(2), dp(7), dp(2))
                     // Keep the now-playing badge static to reduce UI-thread animation work.
                     alpha = 1f
@@ -4107,7 +3963,6 @@ class MainActivity : AppCompatActivity() {
                 topLine.addView(text("  •  ${channel.group.ifBlank { "Other" }}", 11, muted))
                 if (isPlayingChannel) {
                     topLine.addView(text("  ▶ NOW PLAYING", 10, 0xFF8DDCFF.toInt(), true).apply {
-                        setShadowLayer(dp(6).toFloat(), 0f, 0f, 0xFF168BFF.toInt())
                     })
                 }
                 card.addView(topLine)
@@ -8226,16 +8081,8 @@ class MainActivity : AppCompatActivity() {
         isFocusableInTouchMode = false
         applyTvFocusStyle(this)
         text = label; textSize = if (isTvDevice) 28f else 22f; setTextColor(white); gravity = Gravity.CENTER
-        background = glass(12); elevation = dp(5).toFloat()
-        setShadowLayer(dp(7).toFloat(), 0f, 0f, Color.argb(75, 75, 135, 255))
-        setOnClickListener {
-            // Run the requested action on the same tap; animation is only visual feedback.
-            action()
-            animate().cancel()
-            scaleX = 0.94f; scaleY = 0.94f
-            animate().scaleX(1f).scaleY(1f).setDuration(110)
-                .setInterpolator(DecelerateInterpolator()).start()
-        }
+        background = glass(12); elevation = 0f
+        setOnClickListener { action() }
         layoutParams = LinearLayout.LayoutParams(dp(42), dp(42)).apply { leftMargin = dp(8) }
     }
     private fun pill(label: String, color: Int) = TextView(this).apply {
@@ -8254,11 +8101,19 @@ class MainActivity : AppCompatActivity() {
     )
 
     // Shared Liquid Glass material used across Home, Live TV, Sports, Settings and player controls.
+    // TV-only flat surfaces: no blur, translucent glass, glow or expensive shadow rendering.
     private fun glass(radius: Int) =
-        SanyLiquidGlass.background(this, radius, isLight, accent)
+        GradientDrawable().apply {
+            setColor(if (isLight) Color.rgb(238, 242, 248) else Color.rgb(25, 36, 52))
+            cornerRadius = dp(radius).toFloat()
+            setStroke(dp(1), if (isLight) Color.rgb(214, 222, 233) else Color.rgb(48, 65, 86))
+        }
 
     private fun glassWithoutTopStroke(radius: Int) =
-        SanyLiquidGlass.background(this, radius, isLight, accent, topRim = false)
+        GradientDrawable().apply {
+            setColor(if (isLight) Color.rgb(238, 242, 248) else Color.rgb(25, 36, 52))
+            cornerRadius = dp(radius).toFloat()
+        }
 
     private fun rounded(color: Int, radius: Int, strokeColor: Int = 0, strokeWidth: Int = 0, ignored: Int = 0) =
         GradientDrawable().apply { setColor(color); cornerRadius = dp(radius).toFloat(); if (strokeWidth > 0) setStroke(dp(strokeWidth), strokeColor) }
