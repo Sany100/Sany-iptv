@@ -1183,6 +1183,35 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
             if (playerScreen != null) {
+                // Live TV fullscreen side-list: Right opens, Left closes.
+                if (isPlayerFullscreen && section == "Live TV" &&
+                    currentChannel?.let { !isAnime(it) && !isSeries(it) } == true) {
+                    val channelList = playerChannelScroll
+                    when (keyCode) {
+                        KeyEvent.KEYCODE_DPAD_RIGHT -> {
+                            if (channelList?.visibility != View.VISIBLE) {
+                                channelList?.visibility = View.VISIBLE
+                                channelList?.bringToFront()
+                                val selected = playerChannelRows?.let { rows ->
+                                    (0 until rows.childCount).map { rows.getChildAt(it) }
+                                        .firstOrNull { it.tag == currentChannel?.url }
+                                }
+                                (selected ?: playerChannelRows?.getChildAt(1))?.requestFocus()
+                            }
+                            return true
+                        }
+                        KeyEvent.KEYCODE_DPAD_LEFT -> {
+                            if (channelList?.visibility == View.VISIBLE) {
+                                channelList.visibility = View.GONE
+                                playerView?.requestFocus()
+                            }
+                            return true
+                        }
+                        KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
+                            if (channelList?.visibility == View.VISIBLE) return super.onKeyDown(keyCode, event)
+                        }
+                    }
+                }
                 when (keyCode) {
                     KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
                     KeyEvent.KEYCODE_MEDIA_PLAY -> {
@@ -6664,16 +6693,21 @@ class MainActivity : AppCompatActivity() {
         val miniChannelScroll = ScrollView(this).apply {
             isVerticalScrollBarEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
-            setBackgroundColor(bg)
+            setBackgroundColor(0xE6101724.toInt())
             visibility = View.GONE
+            elevation = dp(8).toFloat()
+            isFocusable = true
+            descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
         }
         val miniChannelRows = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12), dp(8), dp(12), dp(12))
         }
         miniChannelScroll.addView(miniChannelRows)
-        screen.addView(miniChannelScroll, FrameLayout.LayoutParams(-1, -1).apply {
-            topMargin = dp(235)
+        screen.addView(miniChannelScroll, FrameLayout.LayoutParams(dp(300), -1, Gravity.RIGHT).apply {
+            topMargin = dp(12)
+            bottomMargin = dp(12)
+            rightMargin = dp(12)
         })
         playerChannelScroll = miniChannelScroll
         playerChannelRows = miniChannelRows
@@ -7405,7 +7439,8 @@ class MainActivity : AppCompatActivity() {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
                 isFocusable = true
-                setPadding(dp(10), dp(8), dp(10), dp(8))
+                tag = channel.url
+                setPadding(dp(10), dp(6), dp(10), dp(6))
                 background = if (isPlaying) GradientDrawable(
                     GradientDrawable.Orientation.TL_BR,
                     intArrayOf(0xFF126BDF.toInt(), 0xEE0845A4.toInt(), 0xDD071F52.toInt())
@@ -7525,6 +7560,17 @@ class MainActivity : AppCompatActivity() {
         playerSettingsButton?.visibility = if (enabled) View.VISIBLE else View.GONE
         playerMinimizeButton?.visibility = if (enabled) View.VISIBLE else View.GONE
         playerChannelScroll?.visibility = View.GONE
+        playerChannelScroll?.let { list ->
+            (list.layoutParams as? FrameLayout.LayoutParams)?.let { lp ->
+                lp.width = dp(300)
+                lp.height = -1
+                lp.gravity = Gravity.RIGHT
+                lp.topMargin = dp(12)
+                lp.bottomMargin = dp(12)
+                lp.rightMargin = dp(12)
+                list.layoutParams = lp
+            }
+        }
         requestedOrientation = if (enabled) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
             else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         playerScreen?.setBackgroundColor(if (enabled) Color.BLACK else Color.TRANSPARENT)
