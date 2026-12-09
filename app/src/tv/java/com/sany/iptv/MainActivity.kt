@@ -318,6 +318,8 @@ class MainActivity : AppCompatActivity() {
                     // Channel marks and poster tiles are small on screen; decode only
                     // enough pixels for their target bounds to avoid full-size bitmap RAM spikes.
                     val targetPixels = when {
+                        image.contentDescription == "live-sports-banner" ->
+                            dp(if (isLowRamTvDevice) 360 else 640)
                         isLowRamTvDevice -> dp(32)
                         isTvDevice -> dp(48)
                         image.scaleType == ImageView.ScaleType.CENTER_CROP -> dp(240)
@@ -517,32 +519,7 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
                 report.failures.forEach { android.util.Log.e("SANY-CS", "Anime plugin sync failed: $it") }
-                val removedVegaMovies = SanyMovieExtensionManager.removeVegaMovies(applicationContext)
-                if (removedVegaMovies > 0) {
-                    android.util.Log.i("SANY-MOVIE", "Removed $removedVegaMovies retired VegaMovies extension(s)")
-                }
-                val multiMoviesAutoSync = runCatching {
-                    SanyMovieExtensionManager.syncBuiltInMultiMovies(applicationContext)
-                }.onFailure { error ->
-                    android.util.Log.e("SANY-MOVIE", "Built-in MultiMovies auto-install/update failed", error)
-                }.getOrNull()
-                if (multiMoviesAutoSync != null) {
-                    if (multiMoviesAutoSync.success) {
-                        android.util.Log.i("SANY-MOVIE", "Built-in MultiMovies v51+ auto-installed/updated, selected and loaded")
-                    } else {
-                        android.util.Log.e("SANY-MOVIE", "Built-in MultiMovies auto-load failed: ${multiMoviesAutoSync.error}")
-                    }
-                }
-                SanyMovieExtensionManager.loadInstalled(
-                    applicationContext,
-                    if (multiMoviesAutoSync?.success == true) setOf("multimovies") else emptySet()
-                ).forEach { result ->
-                    if (result.success) {
-                        android.util.Log.i("SANY-MOVIE", "Movie extension restored: ${result.pluginName}")
-                    } else {
-                        android.util.Log.e("SANY-MOVIE", "Movie extension restore failed: ${result.error}")
-                    }
-                }
+                // Movie provider sync runs independently below; do not queue it behind Anime downloads.
             } catch (error: Throwable) {
                 android.util.Log.e("SANY-CS", "Anime plugin auto-sync failed", error)
             } finally {
@@ -552,6 +529,36 @@ class MainActivity : AppCompatActivity() {
                     if (!isFinishing && !isDestroyed &&
                         (section == "Series" || section == "Movies")
                     ) renderSection()
+                }
+            }
+        }
+        // Start the built-in Movies provider independently instead of waiting for
+        // the Anime repository sync to finish first. This reduces first-open delay.
+        if (!isLowRamTvDevice) {
+            thread(name = "SANY-Movie-Provider-AutoSync") {
+                try {
+                    val removed = SanyMovieExtensionManager.removeVegaMovies(applicationContext)
+                    if (removed > 0) android.util.Log.i("SANY-MOVIE", "Removed $removed retired VegaMovies extension(s)")
+                    val synced = runCatching {
+                        SanyMovieExtensionManager.syncBuiltInMultiMovies(applicationContext)
+                    }.onFailure { android.util.Log.e("SANY-MOVIE", "Built-in MultiMovies auto-sync failed", it) }.getOrNull()
+                    val restored = SanyMovieExtensionManager.loadInstalled(
+                        applicationContext,
+                        if (synced?.success == true) setOf("multimovies") else emptySet()
+                    )
+                    restored.forEach { result ->
+                        if (result.success) android.util.Log.i("SANY-MOVIE", "Movie extension ready: ${result.pluginName}")
+                        else android.util.Log.e("SANY-MOVIE", "Movie extension restore failed: ${result.error}")
+                    }
+                } catch (error: Throwable) {
+                    android.util.Log.e("SANY-MOVIE", "Movie provider auto-sync crashed", error)
+                } finally {
+                    runOnUiThread {
+                        if (!isFinishing && !isDestroyed && section == "Movies") {
+                            moviesNativeView = null
+                            renderNativeMovies(false)
+                        }
+                    }
                 }
             }
         }
@@ -2029,6 +2036,7 @@ class MainActivity : AppCompatActivity() {
                                     }
                                     val image = ImageView(this).apply {
                                         scaleType = ImageView.ScaleType.CENTER_CROP
+                                        contentDescription = "live-sports-banner"
                                         setBackgroundColor(if (isLight) Color.WHITE else 0xFF202D43.toInt())
                                     }
                                     val placeholder = TextView(this).apply {
