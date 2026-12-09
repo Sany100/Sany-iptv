@@ -1168,7 +1168,7 @@ class MainActivity : AppCompatActivity() {
             // Keep the focused row visible while the remote moves through long lists.
             // Smooth scrolling prevents abrupt jumps and follows rapid DPAD key repeats.
             if (hasFocus) focusedView.requestRectangleOnScreen(
-                android.graphics.Rect(0, 0, focusedView.width, focusedView.height), true
+                android.graphics.Rect(0, 0, focusedView.width, focusedView.height), false
             )
         }
     }
@@ -3797,7 +3797,9 @@ class MainActivity : AppCompatActivity() {
         var renderIndex = 0
         fun renderNextChannelBatch() {
             if (renderToken != channelRenderGeneration || (isTvDevice && section != "Live TV")) return
-            val batchEnd = minOf(renderIndex + if (isTvDevice) 24 else channelsToRender.size, channelsToRender.size)
+            // Larger batches reduce the time before the full TV channel list is ready.
+            // The batch remains bounded so low-memory TV devices keep scrolling responsive.
+            val batchEnd = minOf(renderIndex + if (isTvDevice) 48 else channelsToRender.size, channelsToRender.size)
             for (index in renderIndex until batchEnd) {
                 val channel = channelsToRender[index]
                 val row = LinearLayout(this).apply {
@@ -3906,11 +3908,11 @@ class MainActivity : AppCompatActivity() {
             }
             renderIndex = batchEnd
             if (isTvDevice && renderIndex < channelsToRender.size) {
-                container.postDelayed({
+                container.post {
                     if (renderToken == channelRenderGeneration && container.parent != null && section == "Live TV") {
                         renderNextChannelBatch()
                     }
-                }, 16L)
+                }
             }
         }
         renderNextChannelBatch()
@@ -6272,13 +6274,42 @@ class MainActivity : AppCompatActivity() {
         val wifiBandCode = if (wifiSmartStreaming) currentWifiBandCode() else 0
         val wifiOn24Ghz = wifiBandCode == 2
         val wifiOnHighBand = wifiBandCode == 5
-        val httpFactory = OkHttpDataSource.Factory(
-            SanyNetworkBypasses.client(
-                this,
-                connectTimeoutMs = if (highSpeedStreaming) 10_000 else 5_000,
-                readTimeoutMs = if (highSpeedStreaming) 30_000 else 15_000
-            )
+        val baseStreamingClient = SanyNetworkBypasses.client(
+            this,
+            connectTimeoutMs = if (highSpeedStreaming) 10_000 else 5_000,
+            readTimeoutMs = if (highSpeedStreaming) 30_000 else 15_000
         )
+        // Some IPTV/CDN hosts reject a direct native-player request with HTTP 403
+        // unless it carries a same-origin browser Referer/Origin. Retry that request
+        // once with those standard headers, preserving any provider-supplied headers.
+        // The retry is not repeated and cannot bypass server-side token/IP/region checks.
+        val streamingClient = baseStreamingClient.newBuilder()
+            .addInterceptor { chain ->
+                val request = chain.request()
+                val response = chain.proceed(request)
+                if (response.code != 403 || request.tag(Boolean::class.java) == true ||
+                    request.header("Referer") != null || request.header("Origin") != null
+                ) {
+                    response
+                } else {
+                    val origin = request.url.newBuilder()
+                        .encodedPath("/")
+                        .query(null)
+                        .fragment(null)
+                        .build()
+                        .toString()
+                        .trimEnd('/')
+                    response.close()
+                    val retryRequest = request.newBuilder()
+                        .header("Referer", "$origin/")
+                        .header("Origin", origin)
+                        .tag(Boolean::class.java, true)
+                        .build()
+                    chain.proceed(retryRequest)
+                }
+            }
+            .build()
+        val httpFactory = OkHttpDataSource.Factory(streamingClient)
             // Keep standard IPTV headers, and add provider-specific headers only
             // for AniLight playback (including HLS segments and subtitle requests).
             .setUserAgent(
