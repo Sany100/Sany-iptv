@@ -118,10 +118,8 @@ class MainActivity : AppCompatActivity() {
     private val muted get() = if (isLight) Color.rgb(90, 101, 118) else Color.rgb(148, 160, 180)
     private val white get() = if (isLight) Color.rgb(20, 27, 38) else Color.WHITE
     private val prefs by lazy { getSharedPreferences("sany_iptv", MODE_PRIVATE) }
-    // API 23–33 (Android 6–13): favor low-data, fast-start defaults for older devices.
-    // API 34+ (Android 14+): allow unrestricted adaptive quality on faster devices.
-    private val defaultLowInternetMode: Boolean
-        get() = Build.VERSION.SDK_INT <= Build.VERSION_CODES.TIRAMISU
+    // TV playback defaults to unrestricted adaptive quality on every Android version.
+    private val defaultLowInternetMode: Boolean = false
     private val defaultNetworkBufferMode: String
         get() = if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.TIRAMISU) "low" else "balanced"
     private val pickFile = 41
@@ -351,6 +349,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // One-time migration: turn Low internet mode OFF for existing TV installs too.
+        if (!prefs.getBoolean("low_data_mode_default_off_applied", false)) {
+            prefs.edit()
+                .putBoolean("low_data_mode", false)
+                .putBoolean("low_data_mode_default_off_applied", true)
+                .apply()
+        }
         // Resolve device RAM capabilities only after the Activity has an attached Context.
         displayedLimit = initialDisplayedLimit
         // Install crash capture before any app/CloudStream initialization.
@@ -4672,7 +4677,7 @@ class MainActivity : AppCompatActivity() {
                     renderHome()
                 }.setNegativeButton("CANCEL", null).show()
         }
-        settingsToggleCard(box, "Low internet mode", "Android 6–13: ON by default for faster loading; Android 14+: OFF for unrestricted quality", "low_data_mode", defaultLowInternetMode)
+        settingsToggleCard(box, "Low internet mode", "OFF by default on Android TV for unrestricted video quality and adaptive streaming", "low_data_mode", defaultLowInternetMode)
         settingsToggleCard(box, "Reduce UI animations", "ON by default for a smoother, faster interface", "reduce_ui_motion", true)
         settingsCard(box, "App theme", "Choose Day (light), Night (dark), or follow your phone") {
             val modes = arrayOf("Day mode", "Night mode", "System default")
