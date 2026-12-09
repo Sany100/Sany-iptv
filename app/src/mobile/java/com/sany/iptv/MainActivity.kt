@@ -1176,9 +1176,9 @@ class MainActivity : AppCompatActivity() {
         home.addView(top, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply {
-            topMargin = dp(10)
-            leftMargin = dp(10)
-            rightMargin = dp(10)
+            topMargin = dp(0)
+            leftMargin = if (isTvDevice) dp(10) else 0
+            rightMargin = if (isTvDevice) dp(10) else 0
         })
         updateHomeHeaderVisibility()
         // Keep Android 6 rendering simple; newer devices retain the header transition.
