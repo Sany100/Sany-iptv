@@ -6393,22 +6393,20 @@ class MainActivity : AppCompatActivity() {
                             ) {
                                 return@runOnUiThread
                             }
-                            if (httpStatus != null) {
-                                toast("সার্ভার HTTP $httpStatus দিয়েছে — অন্য stream link চেষ্টা করুন")
-                            } else if (currentChannel?.url?.startsWith("ftp://", true) == true) {
-                                toast("FTP stream চালানো যায়নি। Username/password, server permission ও FTP port পরীক্ষা করুন।")
-                            } else {
-                                toast("প্লে হচ্ছে না: ${error.errorCodeName}")
-                            }
-                            val permanentHttpError = httpStatus == 401 || httpStatus == 403 || httpStatus == 404
+                            // Keep raw server/HTTP diagnostics out of the player UI.
+                            // Transient CDN/proxy responses (including non-standard codes)
+                            // get silent automatic retries instead of exposing server text.
                             val isCurrentFtp = currentChannel?.url?.startsWith("ftp://", true) == true
-                            if (!isCurrentFtp && prefs.getBoolean("auto_retry_playback", true) && !permanentHttpError && playbackRetryCount < 2) {
+                            if (!isCurrentFtp && prefs.getBoolean("auto_retry_playback", true) && playbackRetryCount < 3) {
                                 playbackRetryCount++
-                                toast("Auto retry ${playbackRetryCount}/2…")
+                                val retryDelayMs = 1200L * playbackRetryCount
+                                android.util.Log.w(
+                                    "SANY-PLAYER",
+                                    "Silent playback retry ${playbackRetryCount}/3 after ${httpStatus ?: error.errorCodeName}"
+                                )
                                 playbackRetryHandler.postDelayed({
                                     if (player === this@MainActivity.player && playerView != null) {
-                                        // A retry is a fresh load: keep audio/video held until
-                                        // the next first frame, just like the initial request.
+                                        // Retry the current source without showing raw HTTP/server errors.
                                         animeAutoPlayWhenReady = prefs.getBoolean("auto_play", true)
                                         animeFirstFrameRendered = false
                                         animePlaybackLoadingRequested = true
@@ -6416,7 +6414,9 @@ class MainActivity : AppCompatActivity() {
                                         updateAnimeFullscreenBuffering()
                                         player?.prepare()
                                     }
-                                }, 1800L)
+                                }, retryDelayMs)
+                            } else if (isCurrentFtp) {
+                                android.util.Log.w("SANY-PLAYER", "FTP playback failed; verify credentials and server availability", error)
                             }
                         }
                     }
