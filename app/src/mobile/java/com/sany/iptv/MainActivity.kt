@@ -6482,6 +6482,8 @@ class MainActivity : AppCompatActivity() {
         val isVodPlayer = isAnimeEpisode || section == "Movies"
         playerScreen = screen
         isPlayerFullscreen = keepFullscreenMode
+        if (::bottomNav.isInitialized) bottomNav.visibility =
+            if (keepFullscreenMode || isInPictureInPictureMode) View.GONE else View.VISIBLE
         playerHeader = null
 
         val view = (layoutInflater.inflate(R.layout.player_view_texture, screen, false) as PlayerView).apply {
@@ -7312,6 +7314,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun setPlayerFullscreen(enabled: Boolean) {
         isPlayerFullscreen = enabled
+        if (::bottomNav.isInitialized) bottomNav.visibility =
+            if (enabled || isInPictureInPictureMode) View.GONE else View.VISIBLE
         updateAnimeFullscreenBuffering()
         if (enabled) {
             // A channel selected from the inline category search can leave the
@@ -7592,6 +7596,7 @@ class MainActivity : AppCompatActivity() {
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
         if (isInPictureInPictureMode) {
+            if (::bottomNav.isInitialized) bottomNav.visibility = View.GONE
             // Android 12+ can auto-enter PiP directly from the Home gesture,
             // without onUserLeaveHint. Expand the video and its clipping parent
             // here as well so the PiP surface contains only the video.
@@ -7608,6 +7613,8 @@ class MainActivity : AppCompatActivity() {
             // not part of the video, so hide it while Android displays the PiP window.
             animePlayerTitleOverlay?.visibility = View.GONE
         } else if (playerView != null) {
+            if (::bottomNav.isInitialized) bottomNav.visibility =
+                if (isPlayerFullscreen) View.GONE else View.VISIBLE
             // Restore the normal embedded-player container after PiP closes.
             playerScreen?.layoutParams = FrameLayout.LayoutParams(
                 -1, if (isPlayerFullscreen) -1 else dp(235), Gravity.TOP
