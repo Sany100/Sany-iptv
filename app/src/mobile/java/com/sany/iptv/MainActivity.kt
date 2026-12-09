@@ -2169,7 +2169,7 @@ class MainActivity : AppCompatActivity() {
         val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12), dp(8), dp(12), dp(24))
-            setBackgroundColor(Color.BLACK)
+            setBackgroundColor(bg)
         }
         val scroll = ScrollView(this).apply {
             isFillViewport = true
@@ -2187,7 +2187,8 @@ class MainActivity : AppCompatActivity() {
             gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
             setPadding(dp(14), dp(10), dp(14), dp(10))
-            background = rounded(0xFF242832.toInt(), 12)
+            background = glass(16)
+            elevation = dp(3).toFloat()
             setOnClickListener { restoreMovieDetailsParent() }
         }
         header.addView(back)
@@ -2197,7 +2198,8 @@ class MainActivity : AppCompatActivity() {
         page.addView(header, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
 
         val hero = FrameLayout(this).apply {
-            background = rounded(0xFF20242C.toInt(), 18)
+            background = glass(22)
+            elevation = dp(4).toFloat()
             clipToOutline = true
         }
         val heroImage = ImageView(this).apply {
@@ -2247,7 +2249,8 @@ class MainActivity : AppCompatActivity() {
                     orientation = LinearLayout.HORIZONTAL
                     gravity = Gravity.CENTER_VERTICAL
                     setPadding(dp(14), dp(13), dp(14), dp(13))
-                    background = rounded(0xFF1D222B.toInt(), 13)
+                    background = glass(16)
+                    elevation = dp(2).toFloat()
                     isFocusable = true
                     setOnClickListener {
                         resolveMovieExtensionPlayback(providerName, "$title • $episodeLabel", episode.data)
@@ -6535,10 +6538,7 @@ class MainActivity : AppCompatActivity() {
                 maxLines = 2
                 ellipsize = android.text.TextUtils.TruncateAt.END
                 setPadding(dp(14), dp(10), dp(14), dp(10))
-                background = android.graphics.drawable.GradientDrawable(
-                    android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                    intArrayOf(0x99000000.toInt(), Color.TRANSPARENT)
-                )
+                background = glass(18)
             }
             animePlayerTitleOverlay = animeTitle
             screen.addView(animeTitle, FrameLayout.LayoutParams(-1, dp(58), Gravity.TOP))
@@ -8003,8 +8003,8 @@ class MainActivity : AppCompatActivity() {
     }
     private fun premiumBackdrop() = GradientDrawable(
         GradientDrawable.Orientation.TL_BR,
-        if (isLight) intArrayOf(Color.WHITE, Color.WHITE, Color.WHITE)
-        else intArrayOf(Color.BLACK, Color.BLACK, Color.BLACK)
+        if (isLight) intArrayOf(Color.rgb(245, 249, 255), Color.rgb(235, 243, 255), Color.rgb(225, 237, 252))
+        else intArrayOf(Color.rgb(5, 10, 20), Color.rgb(9, 18, 32), Color.rgb(12, 25, 43))
     )
 
     // Shared Liquid Glass material used across Home, Live TV, Sports, Settings and player controls.
