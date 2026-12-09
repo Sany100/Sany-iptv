@@ -83,7 +83,7 @@ def check_one(item):
                 return {"name": name, "url": url, "status": classify_http_error(code), "http_code": code, "detail": "Unexpected HTTP response"}
             if not sample:
                 return {"name": name, "url": url, "status": "Error", "http_code": code, "detail": "Empty response"}
-            text_sample = sample.lstrip(b"\\xef\\xbb\\xbf \\t\\r\\n").lower()
+            text_sample = sample.lstrip(b"\xef\xbb\xbf \t\r\n").lower()
             path = urlparse(final_url).path.lower()
             if "text/html" in content_type or text_sample.startswith((b"<!doctype html", b"<html")):
                 return {"name": name, "url": url, "status": "Error", "http_code": code, "detail": "HTTP page returned instead of stream"}
