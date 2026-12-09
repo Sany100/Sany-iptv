@@ -17,9 +17,10 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
-PLAYLIST = Path("playlist.m3u")
-JSON_OUT = Path("channel-check-report.json")
-MD_OUT = Path("channel-check-report.md")
+ROOT = Path(__file__).resolve().parent.parent
+PLAYLIST = ROOT / "playlist.m3u"
+JSON_OUT = ROOT / "channel-check-report.json"
+MD_OUT = ROOT / "channel-check-report.md"
 WORKERS = 24
 TIMEOUT_SECONDS = 12
 RETRIES = 1
@@ -27,10 +28,13 @@ USER_AGENT = "SANY-IPTV-Playlist-Health-Checker/1.0"
 
 
 def read_entries(path: Path):
+    if not path.is_file():
+        raise SystemExit(f"Playlist file not found: {path}")
     lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
-    # Playlist sources may prepend comments/credits before the actual header.
-    # Validate the header anywhere in the file, not only in the first 10 lines.
-    if not any(line.strip().upper().startswith("#EXTM3U") for line in lines):
+    # Allow credits/comments before the M3U header and tolerate a BOM on any line.
+    header_line = next((i for i, line in enumerate(lines, 1)
+                        if line.lstrip("\\ufeff").strip().upper().startswith("#EXTM3U")), None)
+    if header_line is None:
         raise SystemExit("Invalid playlist: #EXTM3U header missing")
     entries = []
     current_name = None
@@ -101,11 +105,16 @@ def check_one(item):
             last_error = f"{type(exc).__name__}: {str(exc)[:180]}"
             if attempt == RETRIES:
                 return {"name": name, "url": url, "status": "Error", "http_code": None, "detail": last_error}
+        except Exception as exc:
+            # A malformed response from one provider must not abort the whole scan.
+            return {"name": name, "url": url, "status": "Error", "http_code": None,
+                    "detail": f"Unexpected checker error: {type(exc).__name__}: {str(exc)[:160]}"}
         time.sleep(1.0 * (attempt + 1))
     return {"name": name, "url": url, "status": "Error", "http_code": None, "detail": last_error}
 
 
 def main():
+    print(f"Reading playlist: {PLAYLIST}")
     entries = read_entries(PLAYLIST)
     started = dt.datetime.now(dt.timezone.utc)
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
@@ -140,7 +149,7 @@ def main():
         safe_name = row["name"].replace("|", "\\|")
         safe_detail = row["detail"].replace("|", "\\|")
         lines.append(f"| {safe_name} | {row['status']} | {row['http_code'] or '-'} | {safe_detail} |")
-    MD_OUT.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    MD_OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Checked {len(results)} channels: " + ", ".join(f"{k}={v}" for k, v in counts.items()))
     print("The checker did not modify playlist.m3u.")
 
