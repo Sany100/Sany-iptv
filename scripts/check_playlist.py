@@ -119,7 +119,7 @@ def main():
         "note": "Reachability check only; not a guarantee of continuous playback. Playlist entries were not modified.",
         "results": results,
     }
-    JSON_OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    JSON_OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = [
         "# SANY IPTV Channel Check",
         "",
