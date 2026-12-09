@@ -7811,6 +7811,14 @@ class MainActivity : AppCompatActivity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
+        // Back navigation must never leave the floating dock hidden on normal
+        // app pages. Keep it visible outside fullscreen/PiP video presentation.
+        if (::bottomNav.isInitialized) {
+            bottomNav.visibility = if (startupFinished &&
+                !isInPictureInPictureMode && !isPlayerFullscreen
+            ) View.VISIBLE else View.GONE
+        }
+
         // First Back from fullscreen (or a downward swipe) changes only the
         // presentation to FIT. The same player and playback position remain active.
         if (playerView != null && isPlayerFullscreen) {
