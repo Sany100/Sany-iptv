@@ -1304,17 +1304,23 @@ class MainActivity : AppCompatActivity() {
                         closePlayer()
                         return true
                     }
-                    // OK/Enter on the fullscreen video toggles play/pause.
-                    // In menus, OK remains the normal focused-item click action.
+                    // OK/Enter toggles playback whenever a Live TV, Live Sports,
+                    // or Movies video surface is active (fullscreen or inline).
+                    // Ignore DPAD key-repeat so holding OK cannot rapidly toggle.
+                    // In menus without an active video player, OK remains normal selection.
                     KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
-                        if (isPlayerFullscreen) {
+                        if (event.repeatCount == 0 &&
+                            section in setOf("Live TV", "Live Sports", "Movies") &&
+                            playerScreen != null && player != null) {
                             player?.let { active ->
-                                if (active.isPlaying) {
+                                if (active.isPlaying || active.playWhenReady) {
                                     saveAnimeResumePosition(active, currentChannel)
                                     active.pause()
                                     active.playWhenReady = false
                                 } else {
-                                    if (active.playbackState == Player.STATE_ENDED) active.seekToDefaultPosition()
+                                    if (active.playbackState == Player.STATE_ENDED) {
+                                        active.seekToDefaultPosition()
+                                    }
                                     active.playWhenReady = true
                                     active.play()
                                 }
