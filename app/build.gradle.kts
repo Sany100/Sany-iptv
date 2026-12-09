@@ -80,7 +80,9 @@ android {
         create("tv") {
             dimension = "device"
             applicationIdSuffix = ".tv"
-            minSdk = 29
+            // Android TV supports Android 7.0 (API 24) and newer.
+            // This flavor-only override leaves the mobile minimum SDK unchanged.
+            minSdk = 24
             manifestPlaceholders["appLabel"] = "SANY IPTV Android TV"
         }
     }
