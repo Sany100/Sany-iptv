@@ -1216,10 +1216,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (isTvDevice) {
-            // Stop playback and reveal the exact page/view that launched it.
+            // Back from TV playback must stop the video and return to the exact
+            // section/category/page that launched it, never the Live TV home.
             if ((keyCode == KeyEvent.KEYCODE_BACK || keyCode == KeyEvent.KEYCODE_ESCAPE) &&
                 playerScreen != null) {
-                closePlayer()
+                closeTvPlaybackAtOrigin()
                 lastBackPressedAt = 0L
                 return true
             }
@@ -7787,6 +7788,44 @@ class MainActivity : AppCompatActivity() {
             View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
     }
 
+    /**
+     * Stop TV playback and restore the precise origin captured when Play was pressed.
+     * The page itself remains attached underneath the player; only rebuild the home
+     * shell if another callback changed the active section while playback was open.
+     */
+    private fun closeTvPlaybackAtOrigin() {
+        val originSection = playbackReturnSection
+        val originGroup = playbackReturnGroup
+        val originSearch = playbackReturnSearch
+        val originScrollY = playbackReturnScrollY
+        closePlayer()
+        val sectionChanged = section != originSection
+        section = originSection
+        selectedGroup = originGroup
+        searchQuery = originSearch
+        if (section == "Live TV") {
+            liveTvSelectedGroup = originGroup
+            liveTvSearchQuery = originSearch
+        }
+        prefs.edit()
+            .putString("ui_section", section)
+            .putString("ui_group", selectedGroup)
+            .putString("ui_search", searchQuery)
+            .putString("live_tv_group", liveTvSelectedGroup)
+            .putString("live_tv_search", liveTvSearchQuery)
+            .apply()
+        if (sectionChanged) {
+            restoringNavigation = true
+            renderHome()
+        }
+        if (::listContainer.isInitialized) {
+            (listContainer.parent as? ScrollView)?.post {
+                (listContainer.parent as? ScrollView)?.scrollTo(0, originScrollY)
+            }
+        }
+        lastBackPressedAt = 0L
+    }
+
     private fun closePlayer(keepOrientation: Boolean = false, reusePlayer: Boolean = false) {
         val tvVisibleSection = if (isTvDevice && !keepOrientation) section else null
         val tvVisibleGroup = if (isTvDevice && !keepOrientation) selectedGroup else null
@@ -8153,10 +8192,10 @@ class MainActivity : AppCompatActivity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        // On TV, the first Back press closes playback and reveals the exact
-        // channel/episode page that was visible immediately before Play.
+        // Keep TV playback Back behavior identical even when Android routes
+        // the key through onBackPressed instead of onKeyDown.
         if (isTvDevice && playerScreen != null) {
-            closePlayer()
+            closeTvPlaybackAtOrigin()
             lastBackPressedAt = 0L
             return
         }
