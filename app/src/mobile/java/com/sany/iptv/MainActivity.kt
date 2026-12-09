@@ -1694,14 +1694,14 @@ class MainActivity : AppCompatActivity() {
             isFillViewport = true
             isNestedScrollingEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
-            setBackgroundColor(if (isLight) Color.WHITE else bg)
+            setBackgroundColor(bg)
         }
         val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(0, dp(14), 0, dp(28))
             clipChildren = false
             clipToPadding = false
-            setBackgroundColor(if (isLight) Color.WHITE else bg)
+            setBackgroundColor(bg)
         }
         page.addView(text("LIVE SPORTS", 22, white, true))
 
@@ -1762,7 +1762,7 @@ class MainActivity : AppCompatActivity() {
                     orientation = LinearLayout.VERTICAL
                     // Keep the provider panel full width; only its controls get inner spacing.
                     setPadding(0, dp(10), 0, dp(10))
-                    setBackgroundColor(if (isLight) Color.WHITE else 0xFF101820.toInt())
+                    background = glass(18)
                 }
                 card.addView(text(provider.name, 17, white, true).apply {
                     setPadding(dp(12), dp(3), dp(12), 0)
@@ -1945,8 +1945,8 @@ class MainActivity : AppCompatActivity() {
                                             prefs.getString("sany_last_played_title", "").equals(item.name, true))
                                     val card = FrameLayout(this).apply {
                                         background = GradientDrawable().apply {
-                                            setColor(if (isNowPlaying) 0xFF123E70.toInt() else if (isLight) Color.WHITE else 0xFF202D43.toInt())
-                                            cornerRadius = dp(8).toFloat()
+                                            setColor(if (isNowPlaying) 0xFF123E70.toInt() else panel2)
+                                            cornerRadius = dp(16).toFloat()
                                             if (isNowPlaying) setStroke(dp(3), 0xFF35B8FF.toInt())
                                         }
                                         clipToOutline = true
@@ -1957,14 +1957,14 @@ class MainActivity : AppCompatActivity() {
                                     }
                                     val image = ImageView(this).apply {
                                         scaleType = ImageView.ScaleType.CENTER_CROP
-                                        setBackgroundColor(if (isLight) Color.WHITE else 0xFF202D43.toInt())
+                                        setBackgroundColor(panel2)
                                     }
                                     val placeholder = TextView(this).apply {
                                         text = "▶  LIVE SPORTS"
                                         textSize = 11f
                                         gravity = Gravity.CENTER
                                         setTextColor(white)
-                                        setBackgroundColor(if (isLight) Color.WHITE else 0xFF202D43.toInt())
+                                        setBackgroundColor(panel2)
                                     }
                                     card.addView(image, FrameLayout.LayoutParams(-1, -1))
                                     card.addView(placeholder, FrameLayout.LayoutParams(-1, -1))
@@ -2705,7 +2705,7 @@ class MainActivity : AppCompatActivity() {
         val nativeView = aniLightNativeView ?: return
         (nativeView.parent as? android.view.ViewGroup)?.removeView(nativeView)
         val animePage = LinearLayout(this).apply {
-            setBackgroundColor(if (isLight) Color.WHITE else bg)
+            setBackgroundColor(bg)
         }
         animePage.addView(nativeView, LinearLayout.LayoutParams(-1, -1))
         contentArea.addView(animePage, LinearLayout.LayoutParams(-1, -1))
@@ -3107,9 +3107,9 @@ class MainActivity : AppCompatActivity() {
                             gravity = Gravity.CENTER_VERTICAL
                             setPadding(dp(13), dp(13), dp(13), dp(13))
                             background = android.graphics.drawable.GradientDrawable().apply {
-                                setColor(0xFF171D28.toInt())
-                                cornerRadius = dp(11).toFloat()
-                                setStroke(dp(1), 0xFF303B4D.toInt())
+                                setColor(if (isLight) Color.rgb(245, 249, 255) else 0xD51B2B43.toInt())
+                                cornerRadius = dp(16).toFloat()
+                                setStroke(dp(1), if (isLight) 0x668BA7C8 else 0x668BB6E8)
                             }
                             isClickable = true
                             isFocusable = true
@@ -4763,7 +4763,7 @@ class MainActivity : AppCompatActivity() {
         })
         box.addView(text("ABOUT", 11, accent, true).apply { setPadding(0, dp(22), 0, dp(12)) })
         box.addView(text("SANY IPTV  •  Version 1.1\nM3U / M3U8 playlist player powered by Media3.", 13, muted).apply {
-            setPadding(dp(15), dp(16), dp(15), dp(16)); background = rounded(panel, 12)
+            setPadding(dp(15), dp(16), dp(15), dp(16)); background = glass(18)
         })
         box.addView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -5876,7 +5876,7 @@ class MainActivity : AppCompatActivity() {
             filterGroup.addView(text(filter + " (" + count + ")", 11, if (checkerFilter == filter) bg else muted, true).apply {
                 gravity = Gravity.CENTER
                 setPadding(dp(12), 0, dp(10), 0)
-                background = if (checkerFilter == filter) rounded(accent, 24) else null
+                background = if (checkerFilter == filter) glass(24) else glass(24)
                 setOnClickListener {
                     checkerFilter = filter
                     renderCheckerSection()
@@ -6796,11 +6796,7 @@ class MainActivity : AppCompatActivity() {
             textSize = 21f
             minWidth = dp(38)
             minHeight = dp(34)
-            background = GradientDrawable().apply {
-                setColor(0xB5102745.toInt())
-                cornerRadius = dp(9).toFloat()
-                setStroke(dp(1), Color.rgb(25, 135, 255))
-            }
+            background = glass(12)
         }
         playerMinimizeButton = minimizeButton
         val fullscreenButton = playerAction("⛶", "Fullscreen / Minimize") {
