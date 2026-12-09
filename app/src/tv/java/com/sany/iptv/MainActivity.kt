@@ -248,6 +248,7 @@ class MainActivity : AppCompatActivity() {
     private var playerTopActions: View? = null
     private var playerChannelScroll: ScrollView? = null
     private var playerChannelRows: LinearLayout? = null
+    private var playerSidePlaybackOptions: List<SanyPlaybackRequest> = emptyList()
     private var playerControlsPanel: View? = null
     private var headerTitleView: TextView? = null
     @Volatile private var liveSportsProviderLastAttemptAt = 0L
@@ -1213,7 +1214,7 @@ class MainActivity : AppCompatActivity() {
                                 playAdjacentChannel(if (keyCode == KeyEvent.KEYCODE_DPAD_UP) 1 else -1)
                                 return true
                             }
-                            val sources = animeFallbackRequests
+                            val sources = playerSidePlaybackOptions
                             if (sources.isNotEmpty()) {
                                 val currentUrl = currentChannel?.url
                                 val currentIndex = sources.indexOfFirst { it.url == currentUrl }.let { if (it >= 0) it else animeFallbackIndex.coerceAtLeast(0) }
@@ -2150,6 +2151,7 @@ class MainActivity : AppCompatActivity() {
                         // Keep every returned Sports stream as a fallback. Some hosts
                         // resolve successfully but return a stream that never renders video.
                         animeFallbackRequests = sources
+                        playerSidePlaybackOptions = sources.toList()
                         animeFallbackIndex = 0
                         // Keep the exact Live Sports catalogue attached underneath
                         // the player. Rebuilding it here used to reset category/scroll state.
@@ -2444,6 +2446,8 @@ class MainActivity : AppCompatActivity() {
         if (movieStreamingPlaybackStarted) {
             // Keep later-arriving links available to the existing playback fallback queue.
             animeFallbackRequests = movieStreamingSourceRequests.toList()
+            playerSidePlaybackOptions = animeFallbackRequests.toList()
+            renderMinimizedPlayerChannels()
             return
         }
         if (movieStreamingPickerDismissed || movieStreamingSourceRequests.isEmpty()) return
@@ -7471,6 +7475,7 @@ class MainActivity : AppCompatActivity() {
                     } else glass(10)
                     applyTvFocusStyle(this)
                     setOnClickListener {
+                        animeFallbackRequests = playerSidePlaybackOptions
                         animeFallbackIndex = index
                         playSanyPlaybackRequest(request, preserveFallbackQueue = true)
                         renderMinimizedPlayerChannels()
