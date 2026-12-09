@@ -42,6 +42,7 @@ import android.webkit.WebView
 import android.webkit.CookieManager
 import android.webkit.WebViewClient
 import android.webkit.WebChromeClient
+import android.media.audiofx.LoudnessEnhancer
 import androidx.appcompat.app.AppCompatActivity
 import androidx.media3.common.MediaItem
 import androidx.media3.common.C
@@ -148,6 +149,9 @@ class MainActivity : AppCompatActivity() {
     private var searchQuery = ""
     private var liveTvSearchQuery = ""
     private var player: ExoPlayer? = null
+    // App-wide default audio gain for every Media3 playback category.
+    private var defaultAudioBoost: LoudnessEnhancer? = null
+    private var defaultAudioBoostSessionId = 0
     private var trackSelector: DefaultTrackSelector? = null
     // Provider-supplied track preferences remain active when the player settings are reapplied.
     private var activeProviderAudioLanguages: List<String>? = null
@@ -6601,6 +6605,10 @@ class MainActivity : AppCompatActivity() {
             )
             .build().also { created ->
                 created.addListener(object : Player.Listener {
+                    @androidx.media3.common.util.UnstableApi
+                    override fun onAudioSessionIdChanged(audioSessionId: Int) {
+                        applyDefaultAudioBoost(audioSessionId)
+                    }
                     override fun onPlayerError(error: PlaybackException) {
                         android.util.Log.e("SANY-PLAYER", "Media3 playback failure: ${error.errorCodeName}", error)
                         var cause: Throwable? = error
@@ -7413,6 +7421,27 @@ class MainActivity : AppCompatActivity() {
         prefs.edit().putString("last_channel", streamUrl).apply()
     }
 
+
+    // Apply a modest app-level gain to the active Media3 audio session.
+    // The platform effect is isolated to this app's player and is best-effort on devices
+    // whose audio HAL does not expose LoudnessEnhancer support.
+    private fun applyDefaultAudioBoost(audioSessionId: Int) {
+        if (audioSessionId <= 0 || defaultAudioBoostSessionId == audioSessionId) return
+        try {
+            defaultAudioBoost?.release()
+            defaultAudioBoost = LoudnessEnhancer(audioSessionId).apply {
+                setTargetGain(4000) // +4 dB; conservative default boost.
+                enabled = true
+            }
+            defaultAudioBoostSessionId = audioSessionId
+            android.util.Log.i("SANY-AUDIO", "Default audio boost enabled for session $audioSessionId")
+        } catch (error: Throwable) {
+            defaultAudioBoost?.release()
+            defaultAudioBoost = null
+            defaultAudioBoostSessionId = 0
+            android.util.Log.w("SANY-AUDIO", "Device audio boost effect unavailable; using normal audio", error)
+        }
+    }
 
     private fun showAnimeTrackSelection(trackType: Int, title: String, allowDisable: Boolean) {
         if (section != "Series" && section != "Movies") return
@@ -8311,6 +8340,9 @@ class MainActivity : AppCompatActivity() {
         playerView?.player = null
         moviesWebView?.apply { stopLoading(); destroy() }
         moviesWebView = null
+        defaultAudioBoost?.release()
+        defaultAudioBoost = null
+        defaultAudioBoostSessionId = 0
         player?.release(); player = null
         logoExecutor.shutdownNow()
         if (CommonActivity.activity === this) CommonActivity.setActivityInstance(null)
