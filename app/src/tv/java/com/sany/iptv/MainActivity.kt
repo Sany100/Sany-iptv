@@ -250,6 +250,28 @@ class MainActivity : AppCompatActivity() {
     private var playerChannelRows: LinearLayout? = null
     private var playerSidePlaybackOptions: List<SanyPlaybackRequest> = emptyList()
     private var playerControlsPanel: View? = null
+    private val tvFocusStyledViews = java.util.Collections.newSetFromMap(
+        java.util.WeakHashMap<View, Boolean>()
+    )
+
+    // Apply the same visible focus state to every interactive/focusable TV control,
+    // including controls created later inside Settings, dialogs, catalogues and player overlays.
+    private fun installTvFocusRecursively(view: View) {
+        if (!isTvDevice) return
+        if ((view.isClickable || view.isFocusable || view is EditText || view is android.widget.SeekBar) &&
+            tvFocusStyledViews.add(view)) {
+            applyTvFocusStyle(view)
+        }
+        if (view is ViewGroup) {
+            view.setOnHierarchyChangeListener(object : ViewGroup.OnHierarchyChangeListener {
+                override fun onChildViewAdded(parent: View?, child: View?) {
+                    child?.let { installTvFocusRecursively(it) }
+                }
+                override fun onChildViewRemoved(parent: View?, child: View?) = Unit
+            })
+            for (index in 0 until view.childCount) installTvFocusRecursively(view.getChildAt(index))
+        }
+    }
     private var headerTitleView: TextView? = null
     @Volatile private var liveSportsProviderLastAttemptAt = 0L
     @Volatile private var liveSportsProviderLastError: String? = null
@@ -929,6 +951,8 @@ class MainActivity : AppCompatActivity() {
         }
         root.addView(home, FrameLayout.LayoutParams(-1, -1))
         setContentView(root)
+        // Cover the full TV interface and all subsequently-added controls.
+        installTvFocusRecursively(root)
         renderHome()
         if (showSplash) showStartupAnimation() else scheduleAutoUpdateCheck()
     }
