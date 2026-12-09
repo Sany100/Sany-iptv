@@ -6235,6 +6235,35 @@ class MainActivity : AppCompatActivity() {
         input.requestFocus()
     }
 
+    // Live TV playlists can contain multiple entries for the same channel name/group.
+    // If one URL returns 404, try another listed URL for that exact channel before
+    // asking the viewer to choose a different channel.
+    private val liveTvFallbackTriedUrls = linkedSetOf<String>()
+    private var liveTvFallbackInProgress = false
+
+    private fun tryNextLiveTvFallback(): Boolean {
+        if (section != "Live TV") return false
+        val failed = currentChannel ?: return false
+        if (liveTvFallbackTriedUrls.isEmpty()) liveTvFallbackTriedUrls.add(failed.url)
+        if (liveTvFallbackTriedUrls.size >= 4) return false
+        val normalizedName = failed.name.trim().replace(Regex("\\s+"), " ").lowercase()
+        val normalizedGroup = failed.group.trim().lowercase()
+        val alternative = channels.firstOrNull { candidate ->
+            candidate.url.isNotBlank() && candidate.url !in liveTvFallbackTriedUrls &&
+                candidate.name.trim().replace(Regex("\\s+"), " ").lowercase() == normalizedName &&
+                candidate.group.trim().lowercase() == normalizedGroup
+        } ?: return false
+        liveTvFallbackTriedUrls.add(alternative.url)
+        liveTvFallbackInProgress = true
+        toast("এই চ্যানেলের বিকল্প stream চেষ্টা হচ্ছে…")
+        return try {
+            play(alternative)
+            true
+        } finally {
+            liveTvFallbackInProgress = false
+        }
+    }
+
     private fun play(
         channel: Channel,
         startPlayback: Boolean = true,
@@ -6248,6 +6277,10 @@ class MainActivity : AppCompatActivity() {
         externalAudioTracks: List<SanyAudioTrack> = emptyList()
     ) {
         if (section != "Live TV" && section != "Live Sports" && section != "Movies" && section != "Series") return
+        if (section == "Live TV" && !liveTvFallbackInProgress) {
+            liveTvFallbackTriedUrls.clear()
+            liveTvFallbackTriedUrls.add(channel.url)
+        }
         if (channel.url.isBlank()) {
             toast("এই চ্যানেলের stream link নেই")
             return
@@ -6557,6 +6590,11 @@ class MainActivity : AppCompatActivity() {
                         }
                         runOnUiThread {
                             if (section == "Series") showAnimePlaybackLoading("", false)
+                            if (section == "Live TV" && (httpStatus == 404 || httpStatus == 410) &&
+                                tryNextLiveTvFallback()
+                            ) {
+                                return@runOnUiThread
+                            }
                             if ((section == "Series" || section == "Movies" || section == "Live Sports") &&
                                 tryNextAnimeFallback()
                             ) {
