@@ -5924,10 +5924,11 @@ class MainActivity : AppCompatActivity() {
         // A fixed number of workers pull the next channel from an atomic index.
         // This avoids creating thousands of queued Runnables for huge playlists.
         val nextIndex = java.util.concurrent.atomic.AtomicInteger(0)
-        // Use higher parallelism on Android 10+ while keeping older devices
-        // conservative to avoid memory pressure and excessive socket contention.
-        // Android 10+ uses 48 workers; Android 6-9 uses 8 workers.
-        val maxWorkers = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) 48 else 8
+        // TV boxes often have only 1–2 GB RAM. Large checker bursts compete with
+        // Media3 decoders and can trigger process kills during playback.
+        // Keep TV health checks deliberately small; phone behavior is unchanged.
+        val maxWorkers = if (isTvDevice) { if (isLowRamTvDevice) 2 else 4 }
+            else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) 48 else 8
         val workerCount = minOf(maxWorkers, snapshot.size)
         val workers = (0 until workerCount).map { worker ->
             thread(name = "SANY-Stream-Check-$worker") {
@@ -6143,7 +6144,9 @@ class MainActivity : AppCompatActivity() {
 
     private val offlineRecheckRunnable = object : Runnable {
         override fun run() {
-            if (isFinishing || isDestroyed || channels.isEmpty() || checkerRunning) return
+            // Never run background channel probes while video is active. They can
+            // compete with HLS segment requests and decoder memory on low-RAM TVs.
+            if (isFinishing || isDestroyed || channels.isEmpty() || checkerRunning || playerView != null) return
             val retry = channels.filter { streamChecks[it.url]?.first != "Working" }
             if (retry.isNotEmpty()) {
                 thread(name = "SANY-Offline-Recheck") {
@@ -6162,7 +6165,7 @@ class MainActivity : AppCompatActivity() {
                     workers.forEach { it.join() }
                     saveStreamCheckResults()
                     runOnUiThread {
-                        if (!isFinishing && (section == "Live TV" || section == "Live Sports")) renderHome()
+                        if (!isFinishing && playerView == null && (section == "Live TV" || section == "Live Sports")) renderListOnly()
                         else updateLiveTvProgress()
                     }
                 }
@@ -6367,7 +6370,7 @@ class MainActivity : AppCompatActivity() {
         val keepFullscreenMode = if (wasAlreadyPlaying) isPlayerFullscreen else true
         val oldChannel = currentChannel
         if (oldChannel != null && oldChannel.url != channel.url) previousChannel = oldChannel
-        closePlayer(keepOrientation = true)
+        closePlayer(keepOrientation = true, reusePlayer = wasAlreadyPlaying && section == "Live TV")
         currentChannel = channel
         renderMinimizedPlayerChannels()
         if (section == "Movies") {
@@ -6508,7 +6511,7 @@ class MainActivity : AppCompatActivity() {
                                 else -> 4000
                             }
                         } else if (section == "Live TV") {
-                            1000
+                            800
                         } else when {
                             wifiOn24Ghz -> 4500
                             wifiOnHighBand -> 2500
@@ -6528,10 +6531,10 @@ class MainActivity : AppCompatActivity() {
                             }
                         } else if (section == "Live TV") {
                             when {
-                                wifiOn24Ghz -> 30000
-                                wifiOnHighBand -> 18000
-                                highSpeedStreaming -> 24000
-                                else -> 20000
+                                wifiOn24Ghz -> 18000
+                                wifiOnHighBand -> 14000
+                                highSpeedStreaming -> 18000
+                                else -> 16000
                             }
                         } else when {
                             wifiOn24Ghz -> 36000
@@ -6545,7 +6548,7 @@ class MainActivity : AppCompatActivity() {
                         },
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 1800 else if (wifiOnHighBand) 1000 else 1500
-                        } else if (section == "Live TV") 500 else when {
+                        } else if (section == "Live TV") 250 else when {
                             wifiOn24Ghz -> 1200
                             wifiOnHighBand -> 800
                             highSpeedStreaming -> 1200
@@ -6559,7 +6562,7 @@ class MainActivity : AppCompatActivity() {
                         // Keep the rebuffer threshold below the selected minimum for every mode.
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 3000 else if (wifiOnHighBand) 2000 else 3000
-                        } else if (section == "Live TV") 750 else when {
+                        } else if (section == "Live TV") 500 else when {
                             wifiOn24Ghz -> 2500
                             wifiOnHighBand -> 1500
                             highSpeedStreaming -> 2500
@@ -7730,7 +7733,7 @@ class MainActivity : AppCompatActivity() {
             View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
     }
 
-    private fun closePlayer(keepOrientation: Boolean = false) {
+    private fun closePlayer(keepOrientation: Boolean = false, reusePlayer: Boolean = false) {
         val tvVisibleSection = if (isTvDevice && !keepOrientation) section else null
         val tvVisibleGroup = if (isTvDevice && !keepOrientation) selectedGroup else null
         val tvVisibleSearch = if (isTvDevice && !keepOrientation) searchQuery else null
@@ -7766,10 +7769,16 @@ class MainActivity : AppCompatActivity() {
         player?.stop()
         pipPlaybackActionHandler = null
         playerView?.player = null
-        // Release codec, audio and renderer resources as soon as playback is closed.
-        player?.release()
-        player = null
-        trackSelector = null
+        // Reuse the existing Media3 engine for Live TV channel changes. Rebuilding
+        // ExoPlayer + codecs for every channel caused avoidable delay and memory churn.
+        // All other close paths still release every decoder/network resource.
+        if (reusePlayer) {
+            player?.stop()
+        } else {
+            player?.release()
+            player = null
+            trackSelector = null
+        }
         playerView = null
         animeEpisodePanel = null
         animeCenterPlayButton = null
