@@ -6,7 +6,6 @@ import com.lagradost.cloudstream3.newEpisode
 
 import android.app.Activity
 import android.content.Context
-import android.animation.ValueAnimator
 import android.view.animation.DecelerateInterpolator
 import android.app.AlertDialog
 import android.app.PictureInPictureParams
@@ -6714,7 +6713,11 @@ class MainActivity : AppCompatActivity() {
             transportRow.visibility = View.GONE
             transportRow.removeView(playPauseButton)
             playPauseButton.textSize = 34f
-            playPauseButton.background = SanyLiquidGlass.background(this@MainActivity, 50, false, accent)
+            playPauseButton.background = GradientDrawable().apply {
+                setColor(Color.rgb(25, 36, 52))
+                cornerRadius = dp(50).toFloat()
+                setStroke(dp(1), Color.rgb(48, 65, 86))
+            }
             animeCenterPlayButton = playPauseButton
         }
 
