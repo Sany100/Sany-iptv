@@ -1059,9 +1059,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateHomeHeaderVisibility() {
-        // Keep the brand header hidden on every tab while the compact player is active.
-        // Closing the player restores the header in the normal home layout.
-        homeHeaderContainer?.visibility = if (playerView != null) View.GONE else View.VISIBLE
+        // Keep the branded title header visible throughout the app and embedded-player
+        // screens. Only true fullscreen playback hides the app header.
+        homeHeaderContainer?.visibility = if (isPlayerFullscreen) View.GONE else View.VISIBLE
     }
 
     private fun renderHome() {
@@ -3482,13 +3482,10 @@ class MainActivity : AppCompatActivity() {
         // Movies opens directly to the movie library; category filters are not shown.
         val movieDirectory = section == "Movies"
         if (movieDirectory) selectedGroup = "All"
-        // Entering a Live TV category switches to an immersive channel view:
-        // hide the branded/title header and playlist selector, then restore them
-        // when the user returns to the category directory.
+        // Keep the branded/title header visible in every section and category.
+        // Fullscreen playback is the only state allowed to hide the app header.
         val immersiveCategory = section == "Live TV" && !categoryDirectory
-        // Category rendering can run after tab changes or playback refreshes; never
-        // let it re-show the branded header while a video player is still attached.
-        homeHeaderContainer?.visibility = if (playerView != null || immersiveCategory) View.GONE else View.VISIBLE
+        updateHomeHeaderVisibility()
         // The Live TV title is shown in the replacement banner below the brand header.
         headerTitleView?.visibility = View.VISIBLE
         playlistSelectorContainer?.visibility =
@@ -7377,6 +7374,7 @@ class MainActivity : AppCompatActivity() {
             }, 350L)
         }
         playerHeader?.visibility = if (enabled) View.GONE else View.VISIBLE
+        updateHomeHeaderVisibility()
         playerFullscreenButton?.text = if (enabled) "⤢" else "⛶"
         animeFullscreenActionButton?.text = if (enabled) "⤢  Fit Screen" else "⛶  Full Screen"
         playerControlsPanel?.let { panel ->
