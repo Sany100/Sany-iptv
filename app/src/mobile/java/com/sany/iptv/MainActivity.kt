@@ -1188,7 +1188,7 @@ class MainActivity : AppCompatActivity() {
             // Keep the page edge-to-edge while reserving scrollable room beneath the floating dock.
             val edgeToEdgeSection = section == "Series" || section == "Movies" || section == "Live Sports"
             setPadding(if (edgeToEdgeSection) 0 else dp(18), 0,
-                if (edgeToEdgeSection) 0 else dp(18), dp(96))
+                if (edgeToEdgeSection) 0 else dp(18), 0)
             clipToPadding = false
             setBackgroundColor(if (edgeToEdgeSection && isLight) Color.WHITE else bg)
         }
@@ -1199,7 +1199,7 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
             setPadding(dp(7), dp(5), dp(7), dp(5))
-            background = glass(38).apply { alpha = 198 }
+            background = glass(38).apply { alpha = 138 }
             elevation = dp(22).toFloat()
             translationZ = dp(12).toFloat()
             clipChildren = false
@@ -1211,6 +1211,7 @@ class MainActivity : AppCompatActivity() {
             bottomMargin = dp(8)
         })
         renderSection()
+        applyFloatingDockScrollInsets()
         renderBottomNav()
         if (isTvDevice) root.post { focusInitialTvControl() }
     }
@@ -1267,6 +1268,27 @@ class MainActivity : AppCompatActivity() {
             }
         }
         return super.onKeyDown(keyCode, event)
+    }
+
+    /**
+     * Let page artwork scroll beneath the translucent bottom dock on every phone section.
+     * Extra scroll range keeps the final row/card reachable instead of hidden behind the dock.
+     */
+    private fun applyFloatingDockScrollInsets() {
+        if (isTvDevice || !::contentArea.isInitialized) return
+        fun applyTo(view: View) {
+            if (view is ScrollView) {
+                view.clipToPadding = false
+                val bottomInset = dp(96)
+                if (view.paddingBottom < bottomInset) {
+                    view.setPadding(view.paddingLeft, view.paddingTop, view.paddingRight, bottomInset)
+                }
+            }
+            if (view is ViewGroup) {
+                for (index in 0 until view.childCount) applyTo(view.getChildAt(index))
+            }
+        }
+        applyTo(contentArea)
     }
 
     private fun renderSection() {
@@ -4117,6 +4139,7 @@ class MainActivity : AppCompatActivity() {
                     contentArea.alpha = 0.94f
                     contentArea.translationY = dp(5).toFloat()
                     renderSection()
+                    applyFloatingDockScrollInsets()
                     renderBottomNav()
                     if (Build.VERSION.SDK_INT > Build.VERSION_CODES.M && !prefs.getBoolean("reduce_ui_motion", true)) {
                         contentArea.animate().alpha(1f).translationY(0f)
