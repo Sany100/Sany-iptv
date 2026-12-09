@@ -1184,8 +1184,28 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
             if (playerScreen != null) {
-                // Fullscreen side-list for Live TV, Live Sports and Movies.
-                if (isPlayerFullscreen && section in setOf("Live TV", "Live Sports", "Movies") &&
+                // Live Sports and Movies use seek-only DPAD controls. Each key-down
+                // repeat advances another 10 seconds, so holding a direction seeks continuously.
+                if (isPlayerFullscreen && section in setOf("Live Sports", "Movies") &&
+                    currentChannel?.let { !isAnime(it) && !isSeries(it) } == true) {
+                    playerChannelScroll?.visibility = View.GONE
+                    when (keyCode) {
+                        KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> return true
+                        KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_LEFT -> {
+                            val activePlayer = player ?: return true
+                            val delta = if (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) 10_000L else -10_000L
+                            val target = (activePlayer.currentPosition + delta).coerceAtLeast(0L)
+                            val duration = activePlayer.duration
+                            activePlayer.seekTo(
+                                if (duration != C.TIME_UNSET && duration > 0L) target.coerceAtMost(duration)
+                                else target
+                            )
+                            return true
+                        }
+                    }
+                }
+                // Live TV retains its channel list and Up/Down channel switching.
+                if (isPlayerFullscreen && section == "Live TV" &&
                     currentChannel?.let { !isAnime(it) && !isSeries(it) } == true) {
                     val channelList = playerChannelScroll
                     when (keyCode) {
