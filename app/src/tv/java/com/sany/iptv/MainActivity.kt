@@ -5931,10 +5931,9 @@ class MainActivity : AppCompatActivity() {
         // A fixed number of workers pull the next channel from an atomic index.
         // This avoids creating thousands of queued Runnables for huge playlists.
         val nextIndex = java.util.concurrent.atomic.AtomicInteger(0)
-        // TV boxes often have only 1–2 GB RAM. Large checker bursts compete with
-        // Media3 decoders and can trigger process kills during playback.
-        // Keep TV health checks deliberately small; phone behavior is unchanged.
-        val maxWorkers = if (isTvDevice) { if (isLowRamTvDevice) 2 else 4 }
+        // Run more parallel probes on TV so large playlists finish sooner.
+        // Keep a conservative limit on low-RAM boxes; phone behavior is unchanged.
+        val maxWorkers = if (isTvDevice) { if (isLowRamTvDevice) 3 else 8 }
             else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) 48 else 8
         val workerCount = minOf(maxWorkers, snapshot.size)
         val workers = (0 until workerCount).map { worker ->
@@ -6201,8 +6200,9 @@ class MainActivity : AppCompatActivity() {
         return try {
             connection = URL(streamUrl).openConnection() as HttpURLConnection
             connection.requestMethod = "GET"
-            connection.connectTimeout = 1600
-            connection.readTimeout = 1900
+            // Short probe deadlines prevent dead hosts from stalling the full scan.
+            connection.connectTimeout = 1200
+            connection.readTimeout = 1400
             connection.instanceFollowRedirects = true
             connection.useCaches = false
             connection.defaultUseCaches = false
