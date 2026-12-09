@@ -1179,7 +1179,7 @@ class MainActivity : AppCompatActivity() {
             // regardless of which section/menu currently sits behind the player.
             if ((keyCode == KeyEvent.KEYCODE_BACK || keyCode == KeyEvent.KEYCODE_ESCAPE) &&
                 playerScreen != null) {
-                closePlayer()
+                closePlayerToSectionHome()
                 lastBackPressedAt = 0L
                 return true
             }
@@ -7510,6 +7510,40 @@ class MainActivity : AppCompatActivity() {
             View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
     }
 
+    // TV remote Back while video is playing returns to the originating section's
+    // main landing page, not the exact category/detail item that launched playback.
+    private fun closePlayerToSectionHome() {
+        if (!isTvDevice || playerScreen == null) {
+            closePlayer()
+            return
+        }
+        section = playbackReturnSection
+            .takeIf { it in setOf("Live TV", "Movies", "Live Sports", "Settings") }
+            ?: "Live TV"
+        selectedGroup = if (section == "Live TV") "Select category" else "All"
+        searchQuery = ""
+        if (section == "Live TV") {
+            liveTvSelectedGroup = "Select category"
+            liveTvSearchQuery = ""
+        }
+        navigationHistory.clear()
+        lastRenderedNavigation = null
+        playbackReturnSection = section
+        playbackReturnGroup = selectedGroup
+        playbackReturnSearch = ""
+        playbackReturnScrollY = 0
+        prefs.edit()
+            .putString("ui_section", section)
+            .putString("ui_group", selectedGroup)
+            .putString("ui_search", "")
+            .putString("live_tv_group", liveTvSelectedGroup)
+            .putString("live_tv_search", liveTvSearchQuery)
+            .apply()
+        closePlayer()
+        renderHome()
+        focusInitialTvControl()
+    }
+
     private fun closePlayer(keepOrientation: Boolean = false) {
         val tvVisibleSection = if (isTvDevice && !keepOrientation) section else null
         val tvVisibleGroup = if (isTvDevice && !keepOrientation) selectedGroup else null
@@ -7873,7 +7907,7 @@ class MainActivity : AppCompatActivity() {
         // The TV APK must stop playback and return to the originating page
         // on the first Back press, including when the TV APK is opened on a phone.
         if (isTvDevice && playerScreen != null) {
-            closePlayer()
+            closePlayerToSectionHome()
             lastBackPressedAt = 0L
             return
         }
