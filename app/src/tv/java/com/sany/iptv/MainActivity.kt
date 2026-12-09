@@ -6550,7 +6550,7 @@ class MainActivity : AppCompatActivity() {
                         },
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 1800 else if (wifiOnHighBand) 1000 else 1500
-                        } else if (section == "Live TV") 250 else when {
+                        } else if (section == "Live TV") 400 else when {
                             wifiOn24Ghz -> 1200
                             wifiOnHighBand -> 800
                             highSpeedStreaming -> 1200
@@ -7379,11 +7379,13 @@ class MainActivity : AppCompatActivity() {
             else p.setMediaSource(mergedSource)
         }
         p.setPlaybackSpeed(prefs.getFloat("playback_speed", 1.0f).coerceIn(0.5f, 2.0f))
-        // Hold both audio and video until Media3 renders the first frame.
-        animeAutoPlayWhenReady = startPlayback
+        // Live TV should start decoding immediately after prepare; waiting for a
+        // first-frame callback before setting playWhenReady added needless channel
+        // switch latency. Keep the guarded first-frame start only for VOD/anime.
+        animeAutoPlayWhenReady = section != "Live TV" && startPlayback
         animeFirstFrameRendered = false
         animePlaybackLoadingRequested = true
-        p.playWhenReady = false
+        p.playWhenReady = if (section == "Live TV") startPlayback else false
         updateAnimeFullscreenBuffering()
         p.prepare()
         if (isAnimeEpisode && startPlayback) animeCenterPlayButton?.visibility = View.GONE
@@ -7768,7 +7770,7 @@ class MainActivity : AppCompatActivity() {
             home.layoutParams = FrameLayout.LayoutParams(-1, -1)
         }
         playbackRetryHandler.removeCallbacksAndMessages(null)
-        player?.stop()
+        if (!reusePlayer) player?.stop()
         pipPlaybackActionHandler = null
         playerView?.player = null
         // Reuse the existing Media3 engine for Live TV channel changes. Rebuilding
