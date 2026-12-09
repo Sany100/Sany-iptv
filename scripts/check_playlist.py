@@ -28,7 +28,9 @@ USER_AGENT = "SANY-IPTV-Playlist-Health-Checker/1.0"
 
 def read_entries(path: Path):
     lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
-    if not any(line.strip().upper().startswith("#EXTM3U") for line in lines[:10]):
+    # Playlist sources may prepend comments/credits before the actual header.
+    # Validate the header anywhere in the file, not only in the first 10 lines.
+    if not any(line.strip().upper().startswith("#EXTM3U") for line in lines):
         raise SystemExit("Invalid playlist: #EXTM3U header missing")
     entries = []
     current_name = None
@@ -81,7 +83,7 @@ def check_one(item):
                 return {"name": name, "url": url, "status": classify_http_error(code), "http_code": code, "detail": "Unexpected HTTP response"}
             if not sample:
                 return {"name": name, "url": url, "status": "Error", "http_code": code, "detail": "Empty response"}
-            text_sample = sample.lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+            text_sample = sample.lstrip(b"\\xef\\xbb\\xbf \\t\\r\\n").lower()
             path = urlparse(final_url).path.lower()
             if "text/html" in content_type or text_sample.startswith((b"<!doctype html", b"<html")):
                 return {"name": name, "url": url, "status": "Error", "http_code": code, "detail": "HTTP page returned instead of stream"}
@@ -117,7 +119,7 @@ def main():
         "note": "Reachability check only; not a guarantee of continuous playback. Playlist entries were not modified.",
         "results": results,
     }
-    JSON_OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    JSON_OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     lines = [
         "# SANY IPTV Channel Check",
         "",
@@ -138,7 +140,7 @@ def main():
         safe_name = row["name"].replace("|", "\\|")
         safe_detail = row["detail"].replace("|", "\\|")
         lines.append(f"| {safe_name} | {row['status']} | {row['http_code'] or '-'} | {safe_detail} |")
-    MD_OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    MD_OUT.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
     print(f"Checked {len(results)} channels: " + ", ".join(f"{k}={v}" for k, v in counts.items()))
     print("The checker did not modify playlist.m3u.")
 
