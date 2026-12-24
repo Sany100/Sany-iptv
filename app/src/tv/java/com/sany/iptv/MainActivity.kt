@@ -1417,7 +1417,7 @@ class MainActivity : AppCompatActivity() {
         contentArea.addView(categoryHeaderContainer, LinearLayout.LayoutParams(-1, dp(42)).apply {
             topMargin = dp(18)
         })
-        val categoriesScroll = ScrollView(this).apply {
+        val categoriesScroll = FastSportsScrollView(this).apply {
             isVerticalScrollBarEnabled = false
             isFillViewport = true
             setBackgroundColor(bg)
@@ -1434,7 +1434,7 @@ class MainActivity : AppCompatActivity() {
         // Build the category directory once, after list/count views are initialized.
         countLabel = text("", 12, muted).apply { setPadding(dp(2), dp(4), 0, dp(8)) }
         contentArea.addView(countLabel)
-        val listScroll = ScrollView(this).apply {
+        val listScroll = FastSportsScrollView(this).apply {
             isFillViewport = true
             setBackgroundColor(bg)
             overScrollMode = View.OVER_SCROLL_NEVER
@@ -1788,7 +1788,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
         contentArea.removeAllViews()
-        val scroll = FastSportsScrollView(this).apply {
+        val scroll = FastSportsFastSportsScrollView(this).apply {
             isFillViewport = true
             isNestedScrollingEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
@@ -2018,7 +2018,7 @@ class MainActivity : AppCompatActivity() {
                                     clipChildren = false
                                     clipToPadding = false
                                 }
-                                val categoryScroller = android.widget.HorizontalScrollView(this).apply {
+                                val categoryScroller = android.widget.HorizontalFastSportsScrollView(this).apply {
                                     isHorizontalScrollBarEnabled = false
                                     isFillViewport = false
                                     overScrollMode = View.OVER_SCROLL_NEVER
@@ -2312,7 +2312,7 @@ class MainActivity : AppCompatActivity() {
             setPadding(dp(12), dp(8), dp(12), dp(24))
             setBackgroundColor(Color.BLACK)
         }
-        val scroll = ScrollView(this).apply {
+        val scroll = FastSportsScrollView(this).apply {
             isFillViewport = true
             overScrollMode = View.OVER_SCROLL_NEVER
             addView(page)
@@ -3949,7 +3949,7 @@ class MainActivity : AppCompatActivity() {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(dp(10), dp(9), dp(10), dp(9))
-                background = glass(12)
+                background = rounded(panel2, 12)
                 applyTvFocusStyle(this)
             }
             val number = text((index + 1).toString().padStart(2, '0'), 12, accent, true).apply {
@@ -3979,7 +3979,7 @@ class MainActivity : AppCompatActivity() {
             }
             val logo = ImageView(this).apply {
                 scaleType = ImageView.ScaleType.FIT_CENTER
-                background = glass(10)
+                background = rounded(panel2, 10)
                 setPadding(dp(4), dp(4), dp(4), dp(4))
                 contentDescription = "${channel.name} logo"
             }
@@ -3994,24 +3994,12 @@ class MainActivity : AppCompatActivity() {
             val details = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, dp(6), 0) }
             details.addView(text(channel.name, 14, if (isPlayingChannel) 0xFF72B9FF.toInt() else white, true))
             details.addView(text(channel.group.ifBlank { "Other" }, 11, muted).apply { setPadding(0, dp(4), 0, 0) })
-            // Subtle channel watermark beneath each channel label.
-            val watermarkLine = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                alpha = 1f
+            // Keep the TV row hierarchy shallow: one compact brand label avoids
+            // allocating an extra nested LinearLayout and indicator TextView per channel.
+            details.addView(text("SANY IPTV", 8, accent, true).apply {
+                letterSpacing = 0.08f
                 setPadding(0, dp(4), 0, 0)
-            }
-            // Soft, continuous blinking green indicator beside every SANY IPTV watermark.
-            val liveDot = text("●", 9, Color.rgb(0, 235, 90), true).apply {
-                contentDescription = "SANY IPTV blinking live indicator"
-                alpha = 1f
-            }
-            if (!isTvDevice) watermarkLine.addView(liveDot, LinearLayout.LayoutParams(-2, -2))
-            watermarkLine.addView(text("SANY IPTV", 8, accent, true).apply {
-                letterSpacing = 0.12f
-                setPadding(dp(4), 0, 0, 0)
             })
-            details.addView(watermarkLine)
             row.addView(details, LinearLayout.LayoutParams(0, -2, 1f))
             if (isPlayingChannel) {
                 val nowPlayingBadge = TextView(this).apply {
@@ -4705,7 +4693,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun renderSettings() {
-        val scroll = ScrollView(this).apply {
+        val scroll = FastSportsScrollView(this).apply {
             setBackgroundColor(bg)
             isFillViewport = true
             overScrollMode = View.OVER_SCROLL_NEVER
@@ -6196,7 +6184,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val filters = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val filterScroll = HorizontalScrollView(this).apply {
+        val filterScroll = HorizontalFastSportsScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
             isFillViewport = false
             setBackgroundColor(bg)
@@ -7048,7 +7036,7 @@ class MainActivity : AppCompatActivity() {
         // The minimized player is a compact top strip. The actual active menu
         // remains visible directly underneath it; never replace menu content with
         // a channel directory while navigating between sections.
-        val miniChannelScroll = ScrollView(this).apply {
+        val miniChannelScroll = FastSportsScrollView(this).apply {
             isVerticalScrollBarEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
             setBackgroundColor(0xE6101724.toInt())
