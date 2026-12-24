@@ -28,7 +28,7 @@ val bundlePlayZtvProvider by tasks.registering {
     doLast {
         val output = bundledPackage.get().asFile
         output.parentFile.mkdirs()
-        val packageUrl = "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/PlayZTVProvider.cs3"
+        val packageUrl = "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/9d1a6bccb5f04342a864e15da4378881e275f92a/PlayZTVProvider.cs3"
         val expectedSha256 = "4a7ec94e922bbaee32f159d2cb6a514050fee550e6f4e50f521078d556e11429"
         URL(packageUrl).openStream().use { input ->
             output.outputStream().buffered().use { destination -> input.copyTo(destination) }
