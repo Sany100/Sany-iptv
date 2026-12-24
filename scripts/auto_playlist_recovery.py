@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Merge SANY playlists and discover verified public fallback streams.
+"""Refresh only broken SANY IPTV channel URLs from public playlist sources.
 
-The custom playlist is persistent and read-only here. Fallback discovery is
-limited to publicly accessible M3U sources. It never bypasses logins, DRM,
-subscriptions, geo restrictions, or HTTP access controls.
+The existing playlist.m3u is the canonical channel inventory. This job never
+adds channels, never duplicates channels, and never overwrites playlist.custom.m3u.
+Only a channel whose current URL fails the public reachability/HLS/DASH probe
+may have its URL replaced by a verified public alternative.
 """
 from __future__ import annotations
 
@@ -11,7 +12,6 @@ import concurrent.futures
 import datetime as dt
 import json
 import re
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -19,17 +19,18 @@ from collections import defaultdict
 from pathlib import Path
 
 SOURCE_URL = "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u"
+PLAYLIST_PATH = Path("playlist.m3u")
 CUSTOM_PATH = Path("playlist.custom.m3u")
+MANIFEST_PATH = Path("playlist.failover.json")
 TIMEOUT = 12
 MAX_BYTES = 60 * 1024 * 1024
 WORKERS = 28
-MAX_BACKUPS = 3
+MAX_CANDIDATES_PER_CHANNEL = 12
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; SANY-IPTV-Public-Fallback/3.0)",
+    "User-Agent": "Mozilla/5.0 (compatible; SANY-IPTV-Public-Fallback/4.0)",
     "Accept": "*/*",
     "Cache-Control": "no-cache",
 }
-# Public playlist collections. Candidates are not trusted until individually tested.
 CANDIDATE_SOURCES = [
     {
         "name": "BDIX-IPTV Master",
@@ -64,10 +65,10 @@ def fetch_text(url: str) -> str:
 
 def channel_key(raw_name: str) -> str:
     name = raw_name.casefold()
-    name = re.sub(r"^\s*\d+\s*[.)_-]\s*", "", name)
-    name = re.sub(r"\b(2160p|1080p|720p|576p|uhd|fhd|hd|sd|4k)\b", " ", name)
-    name = re.sub(r"\s*\(\s*\d+\s*\)", " ", name)
-    name = re.sub(r"\([^)]*\)", " ", name)
+    name = re.sub(r"^\\s*\\d+\\s*[.)_-]\\s*", "", name)
+    name = re.sub(r"\\b(2160p|1080p|720p|576p|uhd|fhd|hd|sd|4k)\\b", " ", name)
+    name = re.sub(r"\\s*\\(\\s*\\d+\\s*\\)", " ", name)
+    name = re.sub(r"\\([^)]*\\)", " ", name)
     compact = re.sub(r"[^a-z0-9]+", "", name)
     return compact or raw_name.casefold()
 
@@ -86,7 +87,7 @@ def parse_entries(text: str) -> list[dict]:
                     if line.strip() and not line.lstrip().startswith("#")), "")
         if not url.startswith(("http://", "https://")) or any(ch.isspace() for ch in url):
             continue
-        match = re.search(r",\s*(.*?)\s*$", extinf)
+        match = re.search(r",\\s*(.*?)\\s*$", extinf)
         name = match.group(1).strip() if match else ""
         if not name:
             match = re.search(r'tvg-name="([^"]+)"', extinf, re.I)
@@ -96,9 +97,10 @@ def parse_entries(text: str) -> list[dict]:
         group = re.search(r'group-title="([^"]*)"', extinf, re.I)
         entries.append({
             "name": name,
+            "key": channel_key(name),
             "group": group.group(1).strip() if group else "Other",
             "url": url,
-            "block": "\n".join((extinf, url)),
+            "extinf": extinf,
         })
     return entries
 
@@ -114,7 +116,7 @@ def unique_entries(entries: list[dict]) -> list[dict]:
 
 
 def probe_url(url: str, depth: int = 0) -> tuple[bool, str]:
-    """Check public HTTP reachability and HLS/DASH playlist structure."""
+    """Check public HTTP reachability and basic HLS/DASH structure."""
     clean_url = urllib.parse.urldefrag(url)[0]
     parsed = urllib.parse.urlparse(clean_url)
     if parsed.scheme not in ("http", "https") or not parsed.netloc:
@@ -128,7 +130,7 @@ def probe_url(url: str, depth: int = 0) -> tuple[bool, str]:
             final_url = response.geturl()
         if code not in (200, 206) or not sample:
             return False, f"HTTP {code} / empty response"
-        body = sample.lstrip(b"\xef\xbb\xbf \t\r\n")
+        body = sample.lstrip(b"\\xef\\xbb\\xbf \\t\\r\\n")
         path = urllib.parse.urlparse(final_url).path.lower()
         if "text/html" in content_type or body.lower().startswith((b"<!doctype html", b"<html")):
             return False, "HTML page, not a stream"
@@ -141,7 +143,6 @@ def probe_url(url: str, depth: int = 0) -> tuple[bool, str]:
                                   if line.strip() and not line.lstrip().startswith("#")), "")
                 if first_uri:
                     child = urllib.parse.urljoin(final_url, first_uri)
-                    # Verify one child playlist or media segment; do not recurse indefinitely.
                     ok, detail = probe_url(child, depth + 1)
                     if not ok:
                         return False, f"HLS child failed: {detail}"
@@ -149,7 +150,7 @@ def probe_url(url: str, depth: int = 0) -> tuple[bool, str]:
             return False, "invalid DASH manifest"
         return True, f"HTTP {code}; stream endpoint responded"
     except urllib.error.HTTPError as exc:
-        # In particular, 401/403/451 are never bypassed.
+        # Never bypass 401/403/451 or any other access restriction.
         return False, f"HTTP {exc.code}"
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
         return False, f"{type(exc).__name__}: {str(exc)[:120]}"
@@ -157,175 +158,207 @@ def probe_url(url: str, depth: int = 0) -> tuple[bool, str]:
         return False, f"{type(exc).__name__}: {str(exc)[:120]}"
 
 
-def build_candidate_index() -> tuple[dict, list]:
-    index = defaultdict(list)
-    source_results = []
-    for source in CANDIDATE_SOURCES:
-        try:
-            entries = parse_entries(fetch_text(source["url"]))
-            for item in entries:
-                key = channel_key(item["name"])
-                if key:
-                    candidate = {**item, "source": source["name"]}
-                    if all(old["url"] != item["url"] for old in index[key]):
-                        index[key].append(candidate)
-            source_results.append({
-                "name": source["name"], "url": source["url"],
-                "status": "loaded", "entries": len(entries),
-            })
-        except Exception as exc:
-            source_results.append({
-                "name": source["name"], "url": source["url"],
-                "status": "unavailable", "detail": f"{type(exc).__name__}: {str(exc)[:160]}",
-            })
-            print(f"Candidate source unavailable: {source['name']}: {exc}")
-    return index, source_results
+def load_previous_manifest() -> dict:
+    if not MANIFEST_PATH.exists():
+        return {}
+    try:
+        data = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        return {row.get("key"): row for row in data.get("channels", []) if row.get("key")}
+    except Exception as exc:
+        print(f"Previous manifest ignored: {exc}")
+        return {}
 
 
-def check_one(item: dict) -> dict:
-    ok, detail = probe_url(item["url"])
-    return {"name": item["name"], "key": channel_key(item["name"]),
-            "url": item["url"], "working": ok, "detail": detail}
+def load_source(url: str, name: str) -> tuple[list[dict], dict]:
+    try:
+        entries = parse_entries(fetch_text(url))
+        return entries, {"name": name, "url": url, "status": "loaded", "entries": len(entries)}
+    except Exception as exc:
+        return [], {"name": name, "url": url, "status": "unavailable",
+                    "detail": f"{type(exc).__name__}: {str(exc)[:160]}"}
 
 
 def main() -> None:
-    upstream_entries = parse_entries(fetch_text(SOURCE_URL))
-    if not upstream_entries:
-        raise SystemExit("Upstream playlist contains no valid channels.")
-    custom_entries = parse_entries(CUSTOM_PATH.read_text(encoding="utf-8-sig")) if CUSTOM_PATH.exists() else []
-    merged = unique_entries(upstream_entries + custom_entries)
-    merged.sort(key=lambda item: (item["name"].casefold(), item["url"].casefold()))
+    # Existing playlist is the authoritative channel inventory. Do not merge
+    # new upstream/custom entries into it: this prevents channel-count growth.
+    if PLAYLIST_PATH.exists():
+        baseline = parse_entries(PLAYLIST_PATH.read_text(encoding="utf-8-sig"))
+    else:
+        # Safe bootstrap only if the generated playlist does not exist yet.
+        primary, _ = load_source(SOURCE_URL, "Primary")
+        custom = parse_entries(CUSTOM_PATH.read_text(encoding="utf-8-sig")) if CUSTOM_PATH.exists() else []
+        baseline = unique_entries(primary + custom)
 
-    candidate_index, source_report = build_candidate_index()
+    baseline = unique_entries(baseline)
+    if not baseline:
+        raise SystemExit("No existing channels found; refusing to publish an empty playlist.")
 
-    # Test current endpoints first. Failed and healthy endpoints both get a
-    # limited number of verified backups, so the app can fail over later.
+    expected_keys = [item["key"] for item in baseline]
+    if len(expected_keys) != len(set(expected_keys)):
+        raise SystemExit("Duplicate channel keys detected; refusing to publish.")
+
+    previous_manifest = load_previous_manifest()
+
+    # Refresh all candidate feeds every run. New/changed upstream URLs are
+    # therefore discovered automatically on the next scheduled sync.
+    source_jobs = [(SOURCE_URL, "Primary upstream")]
+    source_jobs.extend((row["url"], row["name"]) for row in CANDIDATE_SOURCES)
+    source_results = [load_source(url, name) for url, name in source_jobs]
+    source_entries = []
+    source_report = []
+    for entries, report in source_results:
+        source_entries.extend(entries)
+        source_report.append(report)
+
+    candidate_index = defaultdict(list)
+    for item in source_entries:
+        candidate_index[item["key"]].append({
+            "url": item["url"],
+            "source": next((r["name"] for e, r in source_results if item in e), "Public playlist"),
+        })
+
+    current_results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        current_results = list(pool.map(check_one, merged))
+        current_results = list(pool.map(lambda item: probe_url(item["url"]), baseline))
 
-    backup_jobs = []
-    for item, current in zip(merged, current_results):
-        candidates = candidate_index.get(current["key"], [])
-        candidates = [candidate for candidate in candidates if candidate["url"] != item["url"]]
-        # Avoid testing many mirrors from the same host; keep source diversity.
-        chosen, seen_hosts = [], set()
+    # Only failed channels are eligible for URL replacement. Candidate URLs
+    # from current public sources and prior verified fallbacks are re-tested.
+    candidate_jobs = []
+    for item, (working, detail) in zip(baseline, current_results):
+        if working:
+            continue
+        candidates = []
+        for candidate in candidate_index.get(item["key"], []):
+            if candidate["url"] != item["url"] and all(x["url"] != candidate["url"] for x in candidates):
+                candidates.append(candidate)
+        old = previous_manifest.get(item["key"], {})
+        for url in old.get("urls", []):
+            if url != item["url"] and all(x["url"] != url for x in candidates):
+                candidates.append({"url": url, "source": "Previously verified fallback"})
+        # Prefer source diversity; avoid a pile of mirrors on the same host.
+        selected, hosts = [], set()
         for candidate in candidates:
             host = urllib.parse.urlparse(candidate["url"]).netloc.casefold()
-            if host and host not in seen_hosts:
-                seen_hosts.add(host)
-                chosen.append(candidate)
-            if len(chosen) >= MAX_BACKUPS:
+            if not host or host in hosts:
+                continue
+            hosts.add(host)
+            selected.append(candidate)
+            if len(selected) >= MAX_CANDIDATES_PER_CHANNEL:
                 break
-        for candidate in chosen:
-            backup_jobs.append((current["key"], candidate))
+        candidate_jobs.extend((item["key"], candidate) for candidate in selected)
 
-    def check_backup(job):
+    def check_candidate(job):
         key, candidate = job
         ok, detail = probe_url(candidate["url"])
         return key, {**candidate, "working": ok, "detail": detail}
 
-    verified_backups = defaultdict(list)
+    verified = defaultdict(list)
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        for key, result in pool.map(check_backup, backup_jobs):
+        for key, result in pool.map(check_candidate, candidate_jobs):
             if result["working"]:
-                verified_backups[key].append(result)
+                verified[key].append(result)
 
-    current_by_key = {row["key"]: row for row in current_results}
-    metadata = {channel_key(item["name"]): item for item in merged}
-    manifest_channels = []
+    # Deterministic order: retain candidate source order; select first verified
+    # alternative. No URL change is made to channels that passed their probe.
+    replacement_by_key = {}
     report_rows = []
-    for key in sorted(metadata, key=lambda value: metadata[value]["name"].casefold()):
-        item = metadata[key]
-        current = current_by_key[key]
-        backups = verified_backups.get(key, [])
-        urls = []
-        if not current["working"]:
-            urls.extend(row["url"] for row in backups)
-        urls.append(item["url"])
-        if current["working"]:
-            urls.extend(row["url"] for row in backups)
-        urls = list(dict.fromkeys(urls))[:1 + MAX_BACKUPS]
+    manifest_channels = []
+    output_blocks = []
+    for item, (working, detail) in zip(baseline, current_results):
+        current_url = item["url"]
+        replacement = verified[item["key"]][0] if (not working and verified[item["key"]]) else None
+        final_url = replacement["url"] if replacement else current_url
+        output_blocks.append(item["extinf"] + "\\n" + final_url)
+
+        urls = [final_url]
+        if replacement:
+            urls.append(current_url)
+            replacement_by_key[item["key"]] = replacement
         manifest_channels.append({
-            "key": key,
+            "key": item["key"],
             "name": item["name"],
             "group": item["group"],
-            "urls": urls,
+            "urls": list(dict.fromkeys(urls)),
         })
         report_rows.append({
             "name": item["name"],
-            "current_url": item["url"],
-            "current_status": "Working" if current["working"] else "Offline/Error/Restricted",
-            "current_detail": current["detail"],
-            "verified_backup_count": len(backups),
-            "verified_backups": [
-                {"url": row["url"], "source": row["source"], "detail": row["detail"]}
-                for row in backups
-            ],
-            "fallback_found": bool(backups),
+            "key": item["key"],
+            "previous_url": current_url,
+            "current_status": "Working" if working else "Offline/Error/Restricted",
+            "current_detail": detail,
+            "replacement_url": final_url if replacement else None,
+            "replacement_source": replacement["source"] if replacement else None,
+            "replacement_verified": bool(replacement),
         })
 
-    # Keep the public playlist's one-URL-per-EXTINF format unchanged.
-    output = "#EXTM3U\n\n" + "\n\n".join(item["block"] for item in merged) + "\n"
-    playlist_path = Path("playlist.m3u")
-    temp_path = playlist_path.with_suffix(".m3u.tmp")
+    output = "#EXTM3U\\n\\n" + "\\n\\n".join(output_blocks) + "\\n"
+    temp_path = PLAYLIST_PATH.with_suffix(".m3u.tmp")
     temp_path.write_text(output, encoding="utf-8")
     if temp_path.stat().st_size < 100:
         raise SystemExit("Generated playlist is unexpectedly small; refusing to publish.")
-    temp_path.replace(playlist_path)
+    temp_path.replace(PLAYLIST_PATH)
+
+    # Hard guard: exact same channel count and exact same normalized channel set.
+    published = parse_entries(PLAYLIST_PATH.read_text(encoding="utf-8"))
+    published_keys = [row["key"] for row in published]
+    if len(published_keys) != len(baseline) or set(published_keys) != set(expected_keys):
+        raise SystemExit("Channel inventory changed unexpectedly; refusing successful completion.")
+    if len(published_keys) != len(set(published_keys)):
+        raise SystemExit("Duplicate channels detected after generation.")
 
     manifest = {
         "version": 1,
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "primary_source": SOURCE_URL,
         "custom_source": str(CUSTOM_PATH),
+        "channel_inventory_policy": "Existing playlist.m3u is canonical; no channel additions; no duplicate channels.",
+        "replacement_policy": "Only a currently failing channel URL may be replaced, and only by a publicly reachable candidate that passes HTTP/HLS/DASH probes. Healthy channel URLs are unchanged.",
         "candidate_sources": source_report,
         "channels": manifest_channels,
     }
-    Path("playlist.failover.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
 
     counts = {
-        "total": len(merged),
-        "current_working": sum(row["working"] for row in current_results),
-        "current_failed": sum(not row["working"] for row in current_results),
-        "channels_with_verified_backups": sum(bool(verified_backups.get(row["key"])) for row in current_results),
-        "verified_backup_urls": sum(len(rows) for rows in verified_backups.values()),
-        "unresolved_failed_channels": sum(
-            not row["working"] and not verified_backups.get(row["key"]) for row in current_results
+        "total_channels_unchanged": len(baseline),
+        "working_original_urls": sum(ok for ok, _ in current_results),
+        "failed_original_urls": sum(not ok for ok, _ in current_results),
+        "failed_channels_replaced": len(replacement_by_key),
+        "failed_channels_without_public_alternative": sum(
+            not current_results[i][0] and baseline[i]["key"] not in replacement_by_key
+            for i in range(len(baseline))
         ),
+        "duplicate_channels": len(published_keys) - len(set(published_keys)),
     }
     report = {
         "checked_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "counts": counts,
-        "upstream_entries": len(upstream_entries),
-        "custom_entries": len(custom_entries),
-        "merged_unique_channels": len(merged),
-        "custom_file_overwritten": False,
         "candidate_sources": source_report,
         "results": report_rows,
-        "policy": "Only publicly reachable candidate streams that pass HTTP and basic HLS/DASH checks are added. No login, DRM, paywall, geo-block, or HTTP 401/403/451 bypass.",
-        "limitations": "A successful probe is a reachability/manifest check, not a guarantee of sustained playback, audio, or regional availability.",
+        "custom_file_overwritten": False,
+        "policy": "No new channels or duplicates. Only failed channel URLs are replaced with tested public alternatives. No login, DRM, paywall, geo-block, or HTTP 401/403/451 bypass.",
+        "limitations": "A successful probe checks endpoint/manifest reachability, not sustained playback, audio, or regional availability.",
     }
     Path("playlist-health-report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
     )
 
-    print("SANY IPTV fallback discovery complete.")
+    print("SANY IPTV failed-channel URL recovery complete.")
     for key, value in counts.items():
         print(f"{key}: {value}")
-    print(f"Candidate sources loaded: {sum(row['status'] == 'loaded' for row in source_report)}/{len(source_report)}")
+    print(f"Candidate sources loaded: {sum(r['status'] == 'loaded' for r in source_report)}/{len(source_report)}")
     print("playlist.custom.m3u was read only and not overwritten.")
 
     summary = __import__("os").environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as handle:
-            handle.write("## SANY IPTV verified public fallback scan\n\n")
+            handle.write("## SANY IPTV failed-channel URL recovery\\n\\n")
             for key, value in counts.items():
-                handle.write(f"- {key.replace('_', ' ').title()}: **{value}**\n")
-            handle.write("- Custom playlist overwritten: **No**\n")
-            handle.write("- Restricted access bypass attempted: **No**\n")
-            handle.write("- Playback guarantee: **No; endpoint/manifest probe only**\n")
+                handle.write(f"- {key.replace('_', ' ').title()}: **{value}**\\n")
+            handle.write("- New channels added: **No**\\n")
+            handle.write("- Duplicate channels: **0 required**\\n")
+            handle.write("- Custom playlist overwritten: **No**\\n")
+            handle.write("- Restricted access bypass attempted: **No**\\n")
+            handle.write("- Playback guarantee: **No; endpoint/manifest probe only**\\n")
 
 
 if __name__ == "__main__":
