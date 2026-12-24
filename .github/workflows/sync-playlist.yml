@@ -44,6 +44,8 @@ jobs:
 
           def parse(path):
               lines = Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
+              first = next((i for i, line in enumerate(lines) if line.startswith("#EXTINF")), len(lines))
+              header = "\n".join(lines[:first]).strip()
               starts = [i for i, line in enumerate(lines) if line.startswith("#EXTINF")]
               entries = []
               for pos, start in enumerate(starts):
@@ -64,10 +66,10 @@ jobs:
                   })
               if not entries:
                   raise SystemExit(f"No channel entries found in {path}")
-              return entries
+              return header, entries
 
-          upstream = parse("playlist.upstream.m3u")
-          custom = parse("playlist.custom.m3u")
+          upstream_header, upstream = parse("playlist.upstream.m3u")
+          _, custom = parse("playlist.custom.m3u")
 
           custom_bangla = [
               e for e in custom
@@ -78,7 +80,7 @@ jobs:
           # Do not discard custom entries because of matching names or URLs.
           # This intentionally preserves custom alternatives even if upstream has duplicates.
           ordered = custom_bangla + upstream + custom_other
-          output = "#EXTM3U\n\n" + "\n\n".join(e["block"] for e in ordered) + "\n"
+          output = (upstream_header + "\n\n" if upstream_header else "#EXTM3U\n\n") + "\n\n".join(e["block"] for e in ordered) + "\n"
           Path("playlist.m3u").write_text(output, encoding="utf-8")
 
           print(f"Upstream channels: {len(upstream)}")
