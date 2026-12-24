@@ -66,6 +66,8 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "chore: daily IPTV channel health sync and recovery"
+            # Rebase over any app/source commits that landed during the long URL health scan.
+            git pull --rebase origin main
             git push
           fi
 
