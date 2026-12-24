@@ -1953,11 +1953,11 @@ class MainActivity : AppCompatActivity() {
                     .apply { setPadding(dp(8), dp(14), dp(8), dp(7)) }, LinearLayout.LayoutParams(-1, -2))
                 if (items.isEmpty()) {
                     results.addView(text("এই ক্যাটাগরিতে এখন কোনো ইভেন্ট নেই", 12, muted)
-                        .apply { setPadding(dp(8), 0, dp(8), dp(8)) })
+                        .apply { setPadding(dp(4), 0, dp(4), dp(8)) })
                 } else {
                     val screenWidthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
-                    val cardWidth = ((screenWidthDp - 48f) * 0.62f).toInt().coerceIn(190, 320)
-                    val bannerHeight = (cardWidth * 0.56f).toInt().coerceIn(112, 180)
+                    val cardWidth = (screenWidthDp - 24f).toInt().coerceAtLeast(240)
+                    val bannerHeight = (cardWidth * 0.56f).toInt().coerceAtLeast(135)
                     // Each provider category is its own horizontal carousel. TV remote
                     // Left/Right moves through banners without pushing them into a tall grid.
                     val shelfScroll = FastSportsHorizontalScrollView(this).apply {
@@ -1971,7 +1971,7 @@ class MainActivity : AppCompatActivity() {
                     }
                     val row = LinearLayout(this).apply {
                         orientation = LinearLayout.HORIZONTAL
-                        setPadding(dp(8), 0, dp(8), dp(8))
+                        setPadding(dp(4), 0, dp(4), dp(8))
                         clipChildren = false
                         clipToPadding = false
                     }
