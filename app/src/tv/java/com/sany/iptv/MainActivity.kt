@@ -6453,7 +6453,8 @@ class MainActivity : AppCompatActivity() {
             playerScreen?.findViewWithTag<View>("sany-channel-unavailable")?.let { playerScreen?.removeView(it) }
         }
         if (channel.url.isBlank()) {
-            toast("এই চ্যানেলের stream link নেই")
+            if (section == "Live TV") showChannelUnavailable()
+            else toast("এই চ্যানেলের stream link নেই")
             return
         }
         val streamUrl = channel.url.trim()
