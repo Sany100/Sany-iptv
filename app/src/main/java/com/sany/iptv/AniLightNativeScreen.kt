@@ -79,7 +79,7 @@ class AniLightNativeScreen(
     )
     private val bg = if (light) Color.WHITE else Color.BLACK
     private val fg = if (light) 0xFF141B26.toInt() else Color.WHITE
-    private val muted = if (light) 0xFF5A6576.toInt() else 0xFF94A0B4.toInt()
+    private val muted = if (light) 0xFF5A6576.toInt() else 0xFFC6D2E4.toInt()
     private val surface = if (light) Color.WHITE else 0xFF16191F.toInt()
     private val ui = android.os.Handler(android.os.Looper.getMainLooper())
     private lateinit var body: LinearLayout
