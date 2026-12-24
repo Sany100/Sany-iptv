@@ -1,12 +1,14 @@
-name: SANY IPTV Android TV Failover Compile Check
+name: SANY IPTV Phone and TV Failover Compile Check
 
 on:
   push:
     branches: [main]
     paths:
       - "app/src/tv/**"
+      - "app/src/mobile/**"
       - ".github/workflows/android-tv-failover-build.yml"
       - "app/src/main/java/com/sany/iptv/Channel.kt"
+      - "app/src/main/java/com/sany/iptv/M3uParser.kt"
       - "app/src/main/java/com/sany/iptv/M3uParser.kt"
       - "app/build.gradle.kts"
       - "cloudstream-upstream/**"
@@ -47,5 +49,5 @@ jobs:
           set -o pipefail
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
-      - name: Compile Android TV Kotlin sources
-        run: gradle compileTvDebugKotlin -x bundlePlayZtvProvider
+      - name: Compile smartphone and Android TV Kotlin sources
+        run: gradle compileMobileDebugKotlin compileTvDebugKotlin -x bundlePlayZtvProvider
