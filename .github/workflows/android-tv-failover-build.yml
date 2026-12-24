@@ -1,0 +1,58 @@
+name: SANY IPTV Android TV Failover Build Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/src/tv/**"
+      - ".github/workflows/android-tv-failover-build.yml"
+      - "app/src/main/java/com/sany/iptv/Channel.kt"
+      - "app/src/main/java/com/sany/iptv/M3uParser.kt"
+      - "app/build.gradle.kts"
+      - "cloudstream-upstream/**"
+      - "cloudstream-library/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-tv-debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Install Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -i 's/^compileSdk = "37"$/compileSdk = "36"/' cloudstream-upstream/gradle/libs.versions.toml
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          set -o pipefail
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Build Android TV debug APK
+        run: gradle assembleTvDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sany-iptv-tv-failover-debug
+          path: app/build/outputs/apk/tv/debug/app-tv-debug.apk
+          if-no-files-found: error
+          retention-days: 14
