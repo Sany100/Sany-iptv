@@ -164,7 +164,11 @@ jobs:
           cd "$GITHUB_WORKSPACE/source"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 - "$GITHUB_WORKSPACE/movie-output/metadata.json" movie-extensions/index.json <<'PY'
+          # Refresh main before editing; other commits may land after checkout.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 - "$GITHUB_WORKSPACE/movie-output/metadata.json" movie-extensions/index.json <<'PY'
           import json, pathlib, sys
           metadata = json.loads(pathlib.Path(sys.argv[1]).read_text())
           path = pathlib.Path(sys.argv[2])
@@ -175,13 +179,23 @@ jobs:
           item["version"] = metadata["version"]
           item["packageUrl"] = "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/Multimovies.cs3"
           item["sha256"] = metadata["sha256"]
-          path.write_text(json.dumps(index, indent=2) + "\n")
+          path.write_text(json.dumps(index, indent=2) + "\\n")
           PY
-          git add -- movie-extensions/index.json
-          if ! git diff --cached --quiet; then
+            git add -- movie-extensions/index.json
+            if git diff --cached --quiet; then
+              echo "Movie catalogue is already up to date."
+              break
+            fi
             git commit -m "Update MultiMovies package index"
-            git push origin main
-          fi
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "Could not publish catalogue after 5 attempts." >&2
+              exit 1
+            fi
+            echo "main advanced during publish; refreshing and retrying (attempt $attempt)."
+          done
 
       - name: Upload verified Movie provider package
         uses: actions/upload-artifact@v4
