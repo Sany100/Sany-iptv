@@ -152,6 +152,20 @@ class NativeMoviesScreen(
             }
         }
         applyTvFocusStyle(searchField)
+        // Android TV remote: OK on the search field must open the system/TV IME.
+        searchField.isFocusable = true
+        searchField.isFocusableInTouchMode = true
+        if (android.os.Build.VERSION.SDK_INT >= 21) {
+            searchField.showSoftInputOnFocus = true
+        }
+        searchField.setOnClickListener {
+            searchField.requestFocus()
+            searchField.post {
+                val imm = context.getSystemService(android.content.Context.INPUT_METHOD_SERVICE)
+                    as? android.view.inputmethod.InputMethodManager
+                imm?.showSoftInput(searchField, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT)
+            }
+        }
         searchField.imeOptions = EditorInfo.IME_ACTION_SEARCH
         val searchRow = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
