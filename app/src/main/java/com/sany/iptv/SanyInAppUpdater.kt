@@ -55,6 +55,18 @@ object SanyInAppUpdater {
 
     /** Called from MainActivity.onResume; checks in the background and opens an in-app install prompt. */
     fun checkAndShow(activity: Activity) {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            activity.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            val permissionPrefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            if (!permissionPrefs.getBoolean("notification_permission_asked", false)) {
+                permissionPrefs.edit().putBoolean("notification_permission_asked", true).apply()
+                activity.requestPermissions(
+                    arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+                    76202
+                )
+            }
+        }
         val apk = downloadedApk(activity)
         if (apk != null) {
             val snoozeUntil = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong("snooze_until", 0L)
