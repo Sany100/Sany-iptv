@@ -110,3 +110,16 @@ tasks.register("shrinkCs3") {
 tasks.named("make") { finalizedBy("shrinkCs3") }
 
 tasks.named("writeCacheEntry") { dependsOn("shrinkCs3") }
+
+android {
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+}
+
