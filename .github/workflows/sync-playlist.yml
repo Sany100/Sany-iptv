@@ -30,8 +30,11 @@ jobs:
           test -s playlist.upstream.m3u
           grep -q '^#EXTM3U' playlist.upstream.m3u
           grep -q '^#EXTINF' playlist.upstream.m3u
+          test -s playlist.custom.m3u
+          grep -q '^#EXTM3U' playlist.custom.m3u
+          grep -q '^#EXTINF' playlist.custom.m3u
 
-      - name: Merge upstream playlist and preserve custom channels
+      - name: Merge upstream and permanently preserve custom channels
         shell: bash
         run: |
           set -euo pipefail
@@ -41,54 +44,46 @@ jobs:
 
           def parse(path):
               lines = Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
-              first = next((i for i, line in enumerate(lines) if line.startswith("#EXTINF")), len(lines))
-              header = "\n".join(lines[:first]).strip()
-              entries = []
               starts = [i for i, line in enumerate(lines) if line.startswith("#EXTINF")]
+              entries = []
               for pos, start in enumerate(starts):
                   end = starts[pos + 1] if pos + 1 < len(starts) else len(lines)
-                  block = lines[start:end]
-                  extinf = block[0]
+                  block = "\n".join(lines[start:end]).strip()
+                  extinf = lines[start]
                   name_match = re.search(r",([^,]*)$", extinf)
                   group_match = re.search(r'group-title="([^"]*)"', extinf, re.I)
-                  name = name_match.group(1).strip() if name_match else ""
-                  url = next((line.strip() for line in block[1:] if line.strip() and not line.lstrip().startswith("#")), "")
+                  url = next((line.strip() for line in block.splitlines()[1:]
+                              if line.strip() and not line.lstrip().startswith("#")), "")
+                  if not url:
+                      raise SystemExit(f"Invalid playlist entry without URL in {path}: {extinf}")
                   entries.append({
-                      "block": "\n".join(block).strip(),
-                      "name": name,
-                      "url": url,
+                      "block": block,
+                      "name": name_match.group(1).strip() if name_match else "",
                       "group": group_match.group(1).strip().lower() if group_match else "",
+                      "url": url,
                   })
-              return header, entries
+              if not entries:
+                  raise SystemExit(f"No channel entries found in {path}")
+              return entries
 
-          def norm(value):
-              return re.sub(r"[^a-z0-9]", "", value.lower())
+          upstream = parse("playlist.upstream.m3u")
+          custom = parse("playlist.custom.m3u")
 
-          upstream_header, upstream = parse("playlist.upstream.m3u")
-          _, current = parse("playlist.m3u")
+          custom_bangla = [
+              e for e in custom
+              if "bangladesh" in e["group"] or "bangla" in e["group"]
+          ]
+          custom_other = [e for e in custom if e not in custom_bangla]
 
-          upstream_names = {norm(e["name"]) for e in upstream if e["name"]}
-          upstream_urls = {e["url"] for e in upstream if e["url"]}
-          custom_bangla, custom_other = [], []
-          seen_names, seen_urls = set(upstream_names), set(upstream_urls)
-
-          for entry in current:
-              name_key, url = norm(entry["name"]), entry["url"]
-              if not name_key or not url or name_key in seen_names or url in seen_urls:
-                  continue
-              seen_names.add(name_key)
-              seen_urls.add(url)
-              if "bangladesh" in entry["group"] or "bangla" in entry["group"]:
-                  custom_bangla.append(entry)
-              else:
-                  custom_other.append(entry)
-
+          # Do not discard custom entries because of matching names or URLs.
+          # This intentionally preserves custom alternatives even if upstream has duplicates.
           ordered = custom_bangla + upstream + custom_other
-          output = upstream_header + "\n\n" + "\n\n".join(e["block"] for e in ordered) + "\n"
+          output = "#EXTM3U\n\n" + "\n\n".join(e["block"] for e in ordered) + "\n"
           Path("playlist.m3u").write_text(output, encoding="utf-8")
+
           print(f"Upstream channels: {len(upstream)}")
-          print(f"Preserved custom Bangla channels: {len(custom_bangla)}")
-          print(f"Preserved other custom channels: {len(custom_other)}")
+          print(f"Custom Bangla channels preserved: {len(custom_bangla)}")
+          print(f"Other custom channels preserved: {len(custom_other)}")
           print(f"Final playlist channels: {len(ordered)}")
           PY
           test -s playlist.m3u
@@ -106,5 +101,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: merge upstream playlist and preserve custom channels"
+          git commit -m "chore: sync upstream playlist and preserve custom channels"
           git push
