@@ -21,73 +21,140 @@ jobs:
         with:
           ref: main
 
-      - name: Download and validate upstream playlist
+      - name: Download available public playlist sources
         shell: bash
         run: |
           set -euo pipefail
-          SOURCE="https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u"
-          curl --location --fail --silent --show-error --retry 3 --retry-delay 5 --connect-timeout 20 --max-time 240 "$SOURCE" -o playlist.upstream.m3u
-          test -s playlist.upstream.m3u
-          grep -q '^#EXTM3U' playlist.upstream.m3u
-          grep -q '^#EXTINF' playlist.upstream.m3u
+          download() {
+            name="$1"
+            url="$2"
+            if curl --location --fail --silent --show-error --retry 2 --retry-delay 3 --connect-timeout 15 --max-time 180 "$url" -o "playlist.${name}.m3u"; then
+              if grep -q '^#EXTM3U' "playlist.${name}.m3u" && grep -q '^#EXTINF' "playlist.${name}.m3u"; then
+                echo "Loaded source: $name"
+              else
+                echo "Ignoring invalid M3U source: $name"
+                rm -f "playlist.${name}.m3u"
+              fi
+            else
+              echo "Source temporarily unavailable: $name"
+              rm -f "playlist.${name}.m3u"
+            fi
+          }
+
+          download mrgify "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u"
+          download saeid "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/IPTV-Playlist.m3u"
+          download shamim "https://raw.githubusercontent.com/ShamimGraphics/IPTV/master/BDIX-IPTV.m3u8"
+
           test -s playlist.custom.m3u
           grep -q '^#EXTM3U' playlist.custom.m3u
           grep -q '^#EXTINF' playlist.custom.m3u
+          if ! compgen -G 'playlist.*.m3u' | grep -q .; then
+            echo "No downloaded playlist source is available; refusing to overwrite the last good playlist."
+            exit 1
+          fi
 
-      - name: Merge upstream and permanently preserve custom channels
+      - name: Merge sources and remove duplicate channel names
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
           from pathlib import Path
           import re
+          import unicodedata
 
-          def parse(path):
+          # Source order is intentional: manual custom entries first, then the
+          # primary BDIX source, followed by additional public GitHub sources.
+          sources = [
+              ("custom", "playlist.custom.m3u"),
+              ("mrgify", "playlist.mrgify.m3u"),
+              ("saeid", "playlist.saeid.m3u"),
+              ("shamim", "playlist.shamim.m3u"),
+          ]
+
+          def parse(path, source):
               lines = Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
-              first = next((i for i, line in enumerate(lines) if line.startswith("#EXTINF")), len(lines))
-              header = "\n".join(lines[:first]).strip()
               starts = [i for i, line in enumerate(lines) if line.startswith("#EXTINF")]
               entries = []
               for pos, start in enumerate(starts):
                   end = starts[pos + 1] if pos + 1 < len(starts) else len(lines)
-                  block = "\n".join(lines[start:end]).strip()
-                  extinf = lines[start]
-                  name_match = re.search(r",([^,]*)$", extinf)
-                  group_match = re.search(r'group-title="([^"]*)"', extinf, re.I)
-                  url = next((line.strip() for line in block.splitlines()[1:]
+                  block_lines = lines[start:end]
+                  extinf = block_lines[0]
+                  url = next((line.strip() for line in block_lines[1:]
                               if line.strip() and not line.lstrip().startswith("#")), "")
-                  if not url:
-                      raise SystemExit(f"Invalid playlist entry without URL in {path}: {extinf}")
+                  if not url or not re.match(r"^https?://", url, re.I):
+                      continue
+                  name_match = re.search(r",\s*(.*?)\s*$", extinf)
+                  name = name_match.group(1).strip() if name_match else ""
+                  if not name:
+                      name_match = re.search(r'tvg-name="([^"]+)"', extinf, re.I)
+                      name = name_match.group(1).strip() if name_match else ""
+                  if not name:
+                      continue
+                  group_match = re.search(r'group-title="([^"]*)"', extinf, re.I)
+                  tvg_id = re.search(r'tvg-id="([^"]*)"', extinf, re.I)
                   entries.append({
-                      "block": block,
-                      "name": name_match.group(1).strip() if name_match else "",
-                      "group": group_match.group(1).strip().lower() if group_match else "",
+                      "block": "\n".join(block_lines).strip(),
+                      "name": name,
+                      "group": group_match.group(1).strip() if group_match else "Other",
+                      "tvg_id": tvg_id.group(1).strip().lower() if tvg_id else "",
                       "url": url,
+                      "source": source,
                   })
-              if not entries:
-                  raise SystemExit(f"No channel entries found in {path}")
-              return header, entries
+              return entries
 
-          upstream_header, upstream = parse("playlist.upstream.m3u")
-          _, custom = parse("playlist.custom.m3u")
+          def key_for(entry):
+              # Prefer stable EPG IDs. Otherwise normalize display names and
+              # strip numbering / common resolution labels without collapsing
+              # genuinely different channel numbers (e.g. Sports 1 vs Sports 2).
+              if entry["tvg_id"]:
+                  return "id:" + entry["tvg_id"]
+              name = unicodedata.normalize("NFKD", entry["name"]).encode("ascii", "ignore").decode().lower()
+              name = re.sub(r"^\s*\d+\s*[.)_-]\s*", "", name)
+              name = re.sub(r"\b(2160p|1080p|720p|576p|uhd|fhd|hd|sd|4k)\b", " ", name)
+              name = re.sub(r"\([^)]*\)", " ", name)
+              name = re.sub(r"[^a-z0-9]+", "", name)
+              return "name:" + name
 
-          custom_bangla = [
-              e for e in custom
-              if "bangladesh" in e["group"] or "bangla" in e["group"]
-          ]
-          custom_other = [e for e in custom if e not in custom_bangla]
+          all_entries = []
+          source_counts = {}
+          for source, path in sources:
+              if Path(path).is_file():
+                  found = parse(path, source)
+                  source_counts[source] = len(found)
+                  all_entries.extend(found)
 
-          # Do not discard custom entries because of matching names or URLs.
-          # This intentionally preserves custom alternatives even if upstream has duplicates.
-          ordered = custom_bangla + upstream + custom_other
-          output = (upstream_header + "\n\n" if upstream_header else "#EXTM3U\n\n") + "\n\n".join(e["block"] for e in ordered) + "\n"
+          # Keep first occurrence according to source priority. A single M3U
+          # item per normalized channel avoids duplicate tiles in the app.
+          chosen = {}
+          for entry in all_entries:
+              key = key_for(entry)
+              if key == "name:":
+                  continue
+              if key not in chosen:
+                  chosen[key] = entry
+
+          # Use the MRGify header for stable playlist metadata.
+          header = "#EXTM3U"
+          if Path("playlist.mrgify.m3u").is_file():
+              lines = Path("playlist.mrgify.m3u").read_text(encoding="utf-8", errors="replace").splitlines()
+              if lines and lines[0].startswith("#EXTM3U"):
+                  header = lines[0]
+
+          ordered = list(chosen.values())
+          if not ordered:
+              raise SystemExit("No valid channels after parsing; keeping previous playlist unchanged.")
+
+          output = header + "\n\n" + "\n\n".join(e["block"] for e in ordered) + "\n"
           Path("playlist.m3u").write_text(output, encoding="utf-8")
 
-          print(f"Upstream channels: {len(upstream)}")
-          print(f"Custom Bangla channels preserved: {len(custom_bangla)}")
-          print(f"Other custom channels preserved: {len(custom_other)}")
-          print(f"Final playlist channels: {len(ordered)}")
+          print("Source channel counts:")
+          for source, count in source_counts.items():
+              print(f"  {source}: {count}")
+          print(f"Unique channels published: {len(ordered)}")
+          print("Duplicates removed by tvg-id or normalized channel name.")
+          print("Note: GitHub-hosted CI cannot reliably test ISP/region-restricted BDIX streams.")
           PY
+
           test -s playlist.m3u
           grep -q '^#EXTM3U' playlist.m3u
           grep -q '^#EXTINF' playlist.m3u
@@ -103,5 +170,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: sync upstream playlist and preserve custom channels"
+          git commit -m "chore: sync multiple IPTV sources and deduplicate channels"
           git push
