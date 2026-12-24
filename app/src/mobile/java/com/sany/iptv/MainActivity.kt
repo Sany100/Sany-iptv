@@ -145,6 +145,8 @@ class MainActivity : AppCompatActivity() {
     private val checkerUiHandler = Handler(Looper.getMainLooper())
     private val checkerUiRefreshQueued = java.util.concurrent.atomic.AtomicBoolean(false)
     private val permanentPlaylistUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/main/playlist.m3u"
+    // Throttle foreground refreshes so Live TV checks GitHub at most every 30 minutes.
+    @Volatile private var lastPermanentPlaylistRefreshAt = 0L
     private val playlistUrls = mutableListOf<String>()
     private var selectedGroup = "All"
     private var liveTvSelectedGroup = "Select category"
@@ -301,6 +303,16 @@ class MainActivity : AppCompatActivity() {
             } catch (_: Exception) {
                 // Keep the channel-name fallback if the logo is unavailable.
             }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Refresh only while the Live TV directory is visible; never interrupt another section or playback.
+        val now = System.currentTimeMillis()
+        if (section == "Live TV" && player == null &&
+            now - lastPermanentPlaylistRefreshAt >= 30L * 60L * 1000L) {
+            loadFromUrl(permanentPlaylistUrl, false)
         }
     }
 
@@ -5570,6 +5582,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadFromUrl(url: String, showStatus: Boolean = true) {
         if (url.isBlank()) { showPlaylistDialog(); return }
+        if (url == permanentPlaylistUrl) lastPermanentPlaylistRefreshAt = System.currentTimeMillis()
         if (showStatus) toast("Loading playlist…")
         thread(name = "SANY-Playlist-Load") {
             var usedCache = false
