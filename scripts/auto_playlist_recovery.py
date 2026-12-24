@@ -57,11 +57,19 @@ def parse_entries(text: str) -> list[dict]:
         if not name:
             continue
         group = re.search(r'group-title="([^"]*)"', extinf, re.I)
+        # Normalize the selected stream URL in the emitted block. Some upstream
+        # entries indent URL lines; the workflow validator and M3U consumers
+        # expect the URL to begin at column zero.
+        normalized_lines = list(block_lines)
+        for line_index, line in enumerate(normalized_lines[1:], start=1):
+            if line.strip() == url:
+                normalized_lines[line_index] = url
+                break
         entries.append({
             "name": name,
             "group": group.group(1).strip() if group else "Other",
             "url": url,
-            "block": "\n".join(block_lines),
+            "block": "\n".join(normalized_lines),
         })
     if not entries:
         raise ValueError("upstream playlist contains no valid channel entries")
