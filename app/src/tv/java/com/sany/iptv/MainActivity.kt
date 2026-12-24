@@ -4112,19 +4112,14 @@ class MainActivity : AppCompatActivity() {
 
     private fun liveTvVisibleCandidates(): List<Channel> {
         if (!checkerRunning && streamChecks.isEmpty()) return emptyList()
-        val working = channels.filter { streamChecks[it.url]?.first == "Working" }
-        if (!checkerRunning) return working
-        val limit = if (channels.isNotEmpty() && checkerProgressCount.get() * 2 >= channels.size) 60 else 30
-        return working.take(limit)
+        // Never cap the visible Working list at 30/60 on Android TV.
+        return channels.filter { streamChecks[it.url]?.first == "Working" }
     }
 
     private fun filteredChannels(): List<Channel> {
-        // On TV, do not make first launch wait for the entire playlist health scan.
-        // Show unchecked streams immediately; hide only URLs already confirmed unusable.
-        // This lets the user select/play a channel while the background checker continues.
-        // TV Live TV channels have already been filtered against GitHub's latest Working report.
-        val liveCandidates = if (section == "Live TV") channels
-            else if (section == "Live Sports") liveTvVisibleCandidates() else channels
+        // Match the phone app: only locally verified Working streams are shown.
+        val liveCandidates = if (section == "Live TV" || section == "Live Sports")
+            liveTvVisibleCandidates() else channels
         val q = searchQuery.trim().lowercase(java.util.Locale.ROOT)
         return liveCandidates.filter { c ->
             val typeMatch = when (section) {
@@ -5690,8 +5685,6 @@ class MainActivity : AppCompatActivity() {
                     cached.readText()
                 }
                 val parsed = M3uParser.parse(content)
-                val latestWorkingUrls = fetchGitHubWorkingChannelUrls() ?: workingChannelUrls
-                val workingOnly = parsed.filter { it.url in latestWorkingUrls }
                 // Use the cached backup map immediately; refresh it asynchronously
                 // so the daily manifest download never delays opening the channel list.
                 val failoverMap = if (url == permanentPlaylistUrl) readCachedLiveTvFailoverManifest() else emptyMap()
@@ -5703,10 +5696,12 @@ class MainActivity : AppCompatActivity() {
                     if (parsed.isEmpty()) {
                         toast("No playable entries found in this playlist")
                     } else {
-                        val playlistChanged = workingOnly != channels
+                        val playlistChanged = parsed != channels
                         val needsLiveTvRender = playlistChanged || section != "Live TV" ||
                             selectedGroup != "Select category" || searchQuery.isNotEmpty()
-                        channels = workingOnly
+                        // Keep the full playlist on TV, exactly like the phone app.
+                        // The local checker—not an incomplete GitHub report—publishes verified channels.
+                        channels = parsed
                         liveTvFailoverUrlsByKey = if (url == permanentPlaylistUrl) {
                             failoverMap.ifEmpty { readCachedLiveTvFailoverManifest() }
                         } else emptyMap()
@@ -5724,9 +5719,11 @@ class MainActivity : AppCompatActivity() {
                             if (prefs.getBoolean("auto_add_epg", true)) updateEpgData(detectedEpgUrl, false)
                         }
                         if (needsLiveTvRender) renderHome()
-                        toast(if (channels.isEmpty()) "GitHub রিপোর্টে বর্তমানে কোনো Working channel নেই"
-                            else if (usedCache) "Offline mode: loaded ${channels.size} saved Working channels"
-                            else "Loaded ${channels.size} Working channels")
+                        // Check every playlist entry locally instead of dropping URLs
+                        // absent from the latest GitHub health snapshot.
+                        startPlaylistCheck(false)
+                        toast(if (usedCache) "Offline mode: loaded ${channels.size} saved channels — checking streams"
+                            else "Loaded ${channels.size} channels — checking streams")
                     }
                 }
                 if (parsed.isNotEmpty() && url == permanentPlaylistUrl) {
