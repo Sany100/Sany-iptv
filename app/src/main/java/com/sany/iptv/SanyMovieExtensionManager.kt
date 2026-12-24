@@ -211,6 +211,19 @@ object SanyMovieExtensionManager {
      */
     @Synchronized
     fun syncBuiltInMultiMovies(context: Context): SanyCloudStreamPluginRuntime.LoadResult {
+        // IndStream is retired: remove any previously installed copy and its selection
+        // so older app data cannot keep exposing it after the catalogue change.
+        val retiredIndStreamIds = installed(context)
+            .filter { it.id.equals("indstream", true) || it.name.contains("IndStream", true) }
+            .map { it.id }
+        retiredIndStreamIds.forEach { id ->
+            runCatching { uninstall(context, id) }
+                .onFailure { android.util.Log.w("SANY-MOVIE", "Could not remove retired IndStream: $id", it) }
+        }
+        if (retiredIndStreamIds.isNotEmpty()) {
+            setSelectedIds(context, selectedIds(context) - retiredIndStreamIds.toSet())
+        }
+
         val root = JSONObject(downloadText(SANY_MOVIE_CATALOGUE, MAX_INDEX_BYTES))
         require(root.optInt("schema") == 1) { "Unsupported SANY Movie catalogue schema" }
         val entries = root.optJSONArray("extensions") ?: JSONArray()
