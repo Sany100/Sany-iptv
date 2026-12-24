@@ -151,7 +151,7 @@ jobs:
           for source, count in source_counts.items():
               print(f"  {source}: {count}")
           print(f"Unique channels published: {len(ordered)}")
-          print("Duplicates removed by tvg-id or normalized channel name.")
+          print("Duplicates removed by normalized channel name.")
           print("Note: GitHub-hosted CI cannot reliably test ISP/region-restricted BDIX streams.")
           PY
 
