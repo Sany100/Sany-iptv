@@ -719,8 +719,8 @@ class NativeMoviesScreen(
         scroller.addView(rail)
         val screenWidthDp = context.resources.displayMetrics.widthPixels /
             context.resources.displayMetrics.density
-        // Use two larger poster cards so provider banners are easier to see.
-        val cardWidth = ((screenWidthDp - 28f) / 2f).toInt().coerceAtLeast(140)
+        // Show three movie banners across the homepage shelf before horizontal scrolling.
+        val cardWidth = ((screenWidthDp - 24f) / 3f).toInt().coerceAtLeast(96)
         val posterHeight = (cardWidth * 1.45f).toInt()
         cards.forEach { item ->
             val tile = LinearLayout(context).apply {
