@@ -351,12 +351,18 @@ class AniLightNativeScreen(
                             val item = entries.optJSONObject(j) ?: continue
                             val title = item.optString("title").trim()
                             val url = item.optString("url").trim()
-                            if (title.isNotBlank() && url.isNotBlank()) {
+                            val sourceProvider = item.optString("sourceProvider").trim()
+                            val providerKey = sourceProvider.lowercase().replace(Regex("[^a-z0-9]"), "")
+                            // Discard legacy mixed caches (Live Sports/Movie shelves) left by
+                            // earlier builds. Anime home is exclusively these two extensions.
+                            if (title.isNotBlank() && url.isNotBlank() &&
+                                providerKey in setOf("animedubhindi", "animesalt")
+                            ) {
                                 add(SanyProviderItem(
                                     title = title,
                                     url = url,
                                     posterUrl = item.optString("posterUrl"),
-                                    sourceProvider = item.optString("sourceProvider")
+                                    sourceProvider = sourceProvider
                                 ))
                             }
                         }
