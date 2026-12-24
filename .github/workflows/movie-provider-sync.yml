@@ -179,7 +179,7 @@ jobs:
           item["version"] = metadata["version"]
           item["packageUrl"] = "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/Multimovies.cs3"
           item["sha256"] = metadata["sha256"]
-          path.write_text(json.dumps(index, indent=2) + "\\n")
+          path.write_text(json.dumps(index, indent=2))
           PY
             git add -- movie-extensions/index.json
             if git diff --cached --quiet; then
