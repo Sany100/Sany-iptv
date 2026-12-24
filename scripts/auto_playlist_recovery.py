@@ -168,6 +168,62 @@ def parse_entries(text: str) -> list[dict]:
     return entries
 
 
+def classify_channel_group(name: str, current_group: str = "") -> str:
+    """Normalize every channel into the app's canonical content categories."""
+    n = re.sub(r"^\\s*\\[(?:BD|IN|UK|US)\\]\\s*", "", name, flags=re.I).casefold()
+    compact = re.sub(r"[^a-z0-9]+", "", n)
+    if any(k in compact for k in ("sonyyay", "sonyatth", "cartoon", "nickjr", "nickelodeon",
+        "discoverykids", "disneyjunior", "disneyxd", "hungama", "pogo", "baby", "kidstv",
+        "cartoonnetwork", "animax", "toonami", "chutti", "superhungama")):
+        return "Kids"
+    if any(k in compact for k in ("tencricket", "tensports", "starsports", "sports18",
+        "espn", "foxsports", "willow", "skysports", "bein", "eurosport", "ptvsports",
+        "gazitv", "tensports", "sonysports", "sonyten", "dazn", "cricket", "football",
+        "sport", "wwe", "ufc")):
+        return "Sports"
+    if any(k in compact for k in ("bbcnews", "cnn", "aljazeera", "reuters", "ndtv",
+        "abpnews", "aajtak", "zeeNews".casefold(), "timesnow", "news18", "republic",
+        "wion", "skynews", "foxnews", "cnbc", "bloomberg", "atnnews", "somoy",
+        "jamuna", "ekattor", "independent", "channel24", "news")):
+        return "News"
+    if any(k in compact for k in ("bbcearth", "discovery", "natgeo", "nationalgeographic",
+        "animalplanet", "history", "wild", "science", "documentary", "travelxp",
+        "knowledge", "smithsonian")):
+        return "Documentary"
+    if any(k in compact for k in ("sonymax", "sonymax2", "sonypix", "movies",
+        "movie", "cinema", "flix", "starjalsha", "jalshamovies", "zeeclassic",
+        "hbo", "cinemax", "colorscineplex")):
+        return "Movies"
+    if any(k in compact for k in ("music", "mtv", "vh1", "9xm", "b4u music",
+        "zoomtv", "mastiii", "sound")):
+        return "Music"
+    if any(k in compact for k in ("religious", "islam", "peace tv", "madani",
+        "quran", "iqra", "christ", "church", "gospel", "hindu", "bhakti")):
+        return "Religious"
+    if any(k in compact for k in ("sonyentertainment", "sonysab", "sonypal",
+        "sonyath", "colors", "zee", "starplus", "starjalsha", "starbharat",
+        "andtv", "suntv", "vijaytv", "ntv", "rtv", "atnbangla", "channeli",
+        "maasranga", "nagorik", "banglavision", "boishakhi", "mytv", "anandatv",
+        "entertainment", "serial", "drama", "comedy")):
+        return "Entertainment"
+    if any(k in compact for k in ("education", "educational", "university", "learning")):
+        return "Education"
+    # Preserve meaningful upstream classifications, but collapse noisy labels.
+    g = (current_group or "").strip()
+    if g.casefold() in {"kids", "sports", "news", "movies", "entertainment",
+                        "music", "documentary", "education", "religious", "general"}:
+        return g.title()
+    if g.casefold() in {"live event", "live events", "event"}:
+        return "Sports"
+    return "General"
+
+
+def set_group_title(extinf: str, group: str) -> str:
+    if re.search(r'group-title="[^"]*"', extinf, re.I):
+        return re.sub(r'group-title="[^"]*"', f'group-title="{group}"', extinf, count=1, flags=re.I)
+    return re.sub(r"^#EXTINF:([^,]*),", rf'#EXTINF:\\1 group-title="{group}",', extinf, count=1)
+
+
 def unique_entries(entries: list[dict]) -> list[dict]:
     """Keep the first entry for each normalized channel name or stream URL."""
     result, seen_names, seen_urls = [], set(), set()
@@ -281,7 +337,7 @@ def main() -> None:
     if len(expected_keys) != len(set(expected_keys)):
         raise SystemExit("Duplicate channel keys detected; refusing to publish.")
 
-    previous_manifest = load_previous_manifest()
+    # Normalize categories for the complete merged inventory on every sync.\n    for item in baseline:\n        item["group"] = classify_channel_group(item["name"], item["group"])\n        item["extinf"] = set_group_title(item["extinf"], item["group"])\n\n    previous_manifest = load_previous_manifest()
 
     # Refresh public candidate feeds every run for automatic fallback recovery.
     source_results = [
