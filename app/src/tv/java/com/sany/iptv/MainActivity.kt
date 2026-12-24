@@ -143,6 +143,8 @@ class MainActivity : AppCompatActivity() {
     private val checkerUiHandler = Handler(Looper.getMainLooper())
     private val checkerUiRefreshQueued = java.util.concurrent.atomic.AtomicBoolean(false)
     private val permanentPlaylistUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/main/playlist.m3u"
+    private val channelHealthReportUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/main/channel-check-report.json"
+    @Volatile private var workingChannelUrls: Set<String> = emptySet()
     private val playlistUrls = mutableListOf<String>()
     private var selectedGroup = "All"
     private var liveTvSelectedGroup = "Select category"
@@ -500,9 +502,11 @@ class MainActivity : AppCompatActivity() {
         // Returning from background/PiP must not replay a stream or show the startup animation.
         val returningFromBackground = prefs.getBoolean("resume_without_splash", false)
         prefs.edit().putBoolean("resume_without_splash", false).remove("resume_stream").apply()
+        workingChannelUrls = prefs.getStringSet("github_working_channel_urls", emptySet())?.toSet() ?: emptySet()
         val cachedPlaylist = savedPlaylist?.let { playlistCacheFile(it) }
         if (cachedPlaylist?.exists() == true) {
-            try { channels = M3uParser.parse(cachedPlaylist.readText()) } catch (_: Exception) { channels = emptyList() }
+            try { channels = M3uParser.parse(cachedPlaylist.readText()).filter { it.url in workingChannelUrls } }
+            catch (_: Exception) { channels = emptyList() }
         }
         if (savedPlaylist == permanentPlaylistUrl) {
             liveTvFailoverUrlsByKey = readCachedLiveTvFailoverManifest()
@@ -591,12 +595,9 @@ class MainActivity : AppCompatActivity() {
             home.scaleX = 1f
             home.scaleY = 1f
         }
-        restoreStreamCheckResults()
         if (!restoringBackground && !savedPlaylist.isNullOrBlank()) {
-            // Refresh the owner playlist on every fresh launch; loadFromUrl falls back to cache offline.
+            // Refresh playlist and GitHub Working-only report without running checks on the TV.
             loadFromUrl(savedPlaylist, false)
-        } else if (channels.isNotEmpty()) {
-            startPlaylistCheck(false)
         }
     }
 
@@ -4167,12 +4168,9 @@ class MainActivity : AppCompatActivity() {
         // On TV, do not make first launch wait for the entire playlist health scan.
         // Show unchecked streams immediately; hide only URLs already confirmed unusable.
         // This lets the user select/play a channel while the background checker continues.
-        val liveCandidates = if (isTvDevice && section == "Live TV") {
-            channels.filter { channel ->
-                val status = streamChecks[channel.url]?.first
-                status != "Offline" && status != "Restricted" && status != "Error"
-            }
-        } else if (section == "Live TV" || section == "Live Sports") liveTvVisibleCandidates() else channels
+        // TV Live TV channels have already been filtered against GitHub's latest Working report.
+        val liveCandidates = if (section == "Live TV") channels
+            else if (section == "Live Sports") liveTvVisibleCandidates() else channels
         val q = searchQuery.trim().lowercase(java.util.Locale.ROOT)
         return liveCandidates.filter { c ->
             val typeMatch = when (section) {
@@ -5683,6 +5681,43 @@ class MainActivity : AppCompatActivity() {
         return readCachedLiveTvFailoverManifest()
     }
 
+    /**
+     * GitHub Actions is the single source of truth for channel health on TV.
+     * Returns null only when the report cannot be fetched/parsed; an empty set
+     * is a valid report containing zero Working channels.
+     */
+    private fun fetchGitHubWorkingChannelUrls(): Set<String>? {
+        var connection: HttpURLConnection? = null
+        return try {
+            connection = URL(channelHealthReportUrl).openConnection() as HttpURLConnection
+            connection.connectTimeout = 7000
+            connection.readTimeout = 10000
+            connection.instanceFollowRedirects = true
+            connection.useCaches = false
+            connection.setRequestProperty("Cache-Control", "no-cache")
+            connection.setRequestProperty("User-Agent", "SANY-IPTV-Android-TV")
+            if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
+            val body = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            val results = JSONObject(body).optJSONArray("results") ?: return null
+            val working = LinkedHashSet<String>()
+            for (index in 0 until results.length()) {
+                val item = results.optJSONObject(index) ?: continue
+                val url = item.optString("url").trim()
+                if (item.optString("status") == "Working" && url.startsWith("http")) {
+                    working.add(url)
+                }
+            }
+            workingChannelUrls = working
+            prefs.edit().putStringSet("github_working_channel_urls", HashSet(working)).apply()
+            working
+        } catch (error: Exception) {
+            android.util.Log.w("SANY-HEALTH", "GitHub channel report unavailable; using last cached Working list", error)
+            null
+        } finally {
+            connection?.disconnect()
+        }
+    }
+
     private fun loadFromUrl(url: String, showStatus: Boolean = true) {
         if (url.isBlank()) { showPlaylistDialog(); return }
         if (showStatus) toast("Loading playlist…")
@@ -5702,6 +5737,8 @@ class MainActivity : AppCompatActivity() {
                     cached.readText()
                 }
                 val parsed = M3uParser.parse(content)
+                val latestWorkingUrls = fetchGitHubWorkingChannelUrls() ?: workingChannelUrls
+                val workingOnly = parsed.filter { it.url in latestWorkingUrls }
                 // Use the cached backup map immediately; refresh it asynchronously
                 // so the daily manifest download never delays opening the channel list.
                 val failoverMap = if (url == permanentPlaylistUrl) readCachedLiveTvFailoverManifest() else emptyMap()
@@ -5713,10 +5750,10 @@ class MainActivity : AppCompatActivity() {
                     if (parsed.isEmpty()) {
                         toast("No playable entries found in this playlist")
                     } else {
-                        val playlistChanged = parsed != channels
+                        val playlistChanged = workingOnly != channels
                         val needsLiveTvRender = playlistChanged || section != "Live TV" ||
                             selectedGroup != "Select category" || searchQuery.isNotEmpty()
-                        channels = parsed
+                        channels = workingOnly
                         liveTvFailoverUrlsByKey = if (url == permanentPlaylistUrl) {
                             failoverMap.ifEmpty { readCachedLiveTvFailoverManifest() }
                         } else emptyMap()
@@ -8102,8 +8139,7 @@ class MainActivity : AppCompatActivity() {
                                     if (prefs.getBoolean("auto_add_epg", true)) updateEpgData(detectedEpgUrl, false)
                                 }
                                 renderHome()
-                                startPlaylistCheck(false)
-                                toast("Imported ${channels.size} items — checking streams")
+                                toast("Imported playlist; only GitHub-reported Working channels are shown")
                             }
                         }
                     } catch (e: Exception) {
@@ -8232,7 +8268,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        scheduleOfflineChannelRecheck()
         // Restore playback after returning from Android Home. onStop() stops the
         // engine to prevent background audio, so restore the saved position and
         // the exact play/pause intent even when Floating Window is enabled.
