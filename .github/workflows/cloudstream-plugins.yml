@@ -1,4 +1,4 @@
-name: Sync Approved Anime Providers into SANY Repository
+name: Sync Approved Hindi Anime Providers into SANY Repository
 
 on:
   workflow_dispatch:
