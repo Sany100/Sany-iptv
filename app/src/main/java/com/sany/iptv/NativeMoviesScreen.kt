@@ -200,7 +200,7 @@ class NativeMoviesScreen(
             loadMergedExtensionHome(extensionProviders.map { it.name }, homeHost)
         } else {
             body.addView(label(
-                "কোনো Movie Extension নির্বাচন করা হয়নি। ADD / SELECT চাপ দিয়ে ইনস্টল করা Movie provider নির্বাচন করুন।",
+                "Movie provider homepage loading…",
                 13, muted, false
             ).apply { setPadding(dp(4), dp(12), dp(4), dp(16)) })
         }
