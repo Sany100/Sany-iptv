@@ -2076,6 +2076,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun liveSportsEventStatus(title: String, data: String): String {
+        val value = title.trim()
+        return when {
+            value.startsWith("🔴") -> "LIVE NOW"
+            value.startsWith("🔜") -> "UPCOMING"
+            value.startsWith("✅") -> "ENDED"
+            else -> "LIVE EVENT"
+        }
+    }
+
     private fun showLiveSportsSearch(providerName: String, host: LinearLayout) {
         val field = EditText(this).apply {
             hint = "Football, Cricket, WWE…"
