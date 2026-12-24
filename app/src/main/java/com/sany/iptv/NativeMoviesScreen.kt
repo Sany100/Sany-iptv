@@ -82,8 +82,10 @@ class NativeMoviesScreen(
     fun create(): View {
         body = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            // Full-bleed Movie catalogue: remove horizontal gutters.
-            setPadding(0, dp(8), 0, dp(24))
+            // Smartphone Movies follows the app's inset Liquid Glass page layout;
+            // Android TV keeps its original full-bleed layout and dimensions.
+            setPadding(if (useTvFocus) 0 else dp(12), dp(if (useTvFocus) 8 else 12),
+                if (useTvFocus) 0 else dp(12), dp(24))
             setBackgroundColor(bg)
         }
         val scroll = FastMovieScrollView(context).apply {
@@ -131,8 +133,11 @@ class NativeMoviesScreen(
         val searchBanner = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(16), dp(16), dp(16))
-            background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                intArrayOf(accent, 0xFF172B4D.toInt())).apply { cornerRadius = dp(18).toFloat() }
+            background = if (useTvFocus) {
+                GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                    intArrayOf(accent, 0xFF172B4D.toInt())).apply { cornerRadius = dp(18).toFloat() }
+            } else SanyLiquidGlass.background(context, 22, light, accent)
+            if (!useTvFocus) SanyLiquidGlass.elevate(this, context, 8f)
         }
         searchBanner.addView(label("DISCOVER MOVIES", 20, Color.WHITE, true))
         val searchBannerSubtitle = label("Search all selected providers at once", 12, 0xFFE5ECF7.toInt(), false)
@@ -145,11 +150,11 @@ class NativeMoviesScreen(
             setTextColor(Color.WHITE)
             setHintTextColor(0xFFD5DFEF.toInt())
             setPadding(dp(12), dp(10), dp(12), dp(10))
-            background = GradientDrawable().apply {
+            background = if (useTvFocus) GradientDrawable().apply {
                 setColor(0x33202020)
                 cornerRadius = dp(12).toFloat()
                 setStroke(dp(1), 0x88FFFFFF.toInt())
-            }
+            } else SanyLiquidGlass.background(context, 14, light, accent)
         }
         applyTvFocusStyle(searchField)
         // Android TV remote: OK on the search field must open the system/TV IME.
