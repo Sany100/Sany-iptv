@@ -2769,69 +2769,72 @@ class MainActivity : AppCompatActivity() {
             onSearchProvider = { providerName -> showCloudStreamSearch(providerName) },
             onLoadProviderShelves = { onLoaded ->
                 thread(name = "SANY-Provider-Home-Shelves") {
-                    val shelves = runCatching {
+                    val accumulated = java.util.Collections.synchronizedList(
+                        mutableListOf<Pair<String, SanyProviderItem>>()
+                    )
+                    fun buildShelves(entries: List<Pair<String, SanyProviderItem>>): List<SanyProviderShelf> =
+                        entries.groupBy { it.first.trim().lowercase() }
+                            .toSortedMap()
+                            .mapNotNull { (_, categoryEntries) ->
+                                val titles = categoryEntries.map { it.second }
+                                    .distinctBy { it.title.trim().lowercase() }
+                                    .sortedBy { it.title.lowercase() }
+                                val category = categoryEntries.firstOrNull()?.first?.trim().orEmpty()
+                                if (titles.isEmpty()) null else SanyProviderShelf(
+                                    "SANY Anime",
+                                    category.ifBlank { "Anime" }.uppercase(),
+                                    titles
+                                )
+                            }
+
+                    try {
                         kotlinx.coroutines.runBlocking {
-                            // Plugins are synchronized and loaded once during app startup.
-                            // Never repeat repository downloads/hash checks when the user merely
-                            // opens this screen; use the already registered curated providers.
-                            // The provider display name is not guaranteed to match the
-                            // extension's internalName (some plugins register a differently
-                            // cased or branded MainAPI name). These are the only Anime packages
-                            // loaded by the curated Anime sync path, so select by actual
-                            // CloudStream media capabilities rather than brittle name equality.
-                            // Restrict Anime to the two approved Anime extension packages only.
-                            // Movie and Live Sports packages share the runtime but are never Anime sources.
+                            // Anime is restricted to the two approved SANY extensions.
+                            // Load missing packages even when only one provider was registered.
                             var animeProviders = SanyCloudStreamPluginRuntime.providers()
-                                    .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
-                                    .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
-                            // Recover if the user opens Anime before the startup sync has
-                            // registered the curated extensions, or if Android cleared process state.
-                            if (animeProviders.isEmpty()) {
-                                val retryReport = SanyExtensionRepositories.syncOfficialAnimePlugins(applicationContext)
-                                retryReport.packages.forEach { packageFile ->
+                                .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
+                            var animeSyncFailures = emptyList<String>()
+                            val registeredPackages = animeProviders.mapNotNull { provider ->
+                                runCatching { java.io.File(provider.sourcePlugin).nameWithoutExtension.lowercase() }.getOrNull()
+                            }.toSet()
+                            val requiredPackages = setOf("animedubhindi", "animesalt")
+                            if (!registeredPackages.containsAll(requiredPackages)) {
+                                val installedAnimeFiles = SanyExtensionRepositories.syncOfficialAnimePlugins(applicationContext)
+                                animeSyncFailures = installedAnimeFiles.failures
+                                installedAnimeFiles.failures.forEach {
+                                    android.util.Log.e("SANY-Anime-Home", "Anime extension sync: $it")
+                                }
+                                installedAnimeFiles.packages.forEach { packageFile ->
                                     val loaded = SanyCloudStreamPluginRuntime.load(applicationContext, packageFile)
                                     if (!loaded.success) {
-                                        android.util.Log.e("SANY-Anime-Home", "Retry load failed: ${packageFile.name}: ${loaded.error}")
+                                        android.util.Log.e("SANY-Anime-Home", "Extension load failed: ${packageFile.name}: ${loaded.error}")
                                     }
-                                }
-                                retryReport.failures.forEach {
-                                    android.util.Log.e("SANY-Anime-Home", "Retry sync: $it")
                                 }
                                 animeProviders = SanyCloudStreamPluginRuntime.providers()
                                     .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
                             }
                             android.util.Log.i(
                                 "SANY-Anime-Home",
-                                "Loaded Anime homepage providers: " +
-                                    animeProviders.joinToString { "${it.name}[${it.supportedTypes.joinToString()}]" }
+                                "Anime homepage providers: " +
+                                    animeProviders.joinToString { "${it.name} [${it.sourcePlugin}]" }
                             )
-                            // Load every provider independently. A provider without a
-                            // homepage must not prevent the other providers or the fallback
-                            // search catalogue from appearing.
-                            val fallbackQueries = listOf("anime", "popular anime", "latest anime", "hindi dubbed anime", "anime series", "one piece", "naruto", "demon slayer", "jujutsu kaisen")
-                            val providerResults = kotlinx.coroutines.coroutineScope {
-                                animeProviders.map { provider ->
-                                    async(kotlinx.coroutines.Dispatchers.IO) {
-                                        fun mapItems(
-                                            items: List<com.lagradost.cloudstream3.SearchResponse>,
-                                            categoryName: String,
-                                            curatedAnimeProvider: Boolean = false
-                                        ): List<Pair<String, SanyProviderItem>> =
-                                            items.mapNotNull { item ->
+
+                            if (animeProviders.isNotEmpty()) {
+                                kotlinx.coroutines.coroutineScope {
+                                    animeProviders.map { provider ->
+                                        launch(kotlinx.coroutines.Dispatchers.IO) {
+                                            fun mapItems(
+                                                items: List<com.lagradost.cloudstream3.SearchResponse>,
+                                                categoryName: String
+                                            ): List<Pair<String, SanyProviderItem>> = items.mapNotNull { item ->
                                                 val title = item.name.trim()
                                                 val url = item.url.trim()
-                                                val isAnimeMovie = item.type == com.lagradost.cloudstream3.TvType.AnimeMovie
-                                                val isAnimeSeries = item.type == com.lagradost.cloudstream3.TvType.Anime ||
-                                                    item.type == com.lagradost.cloudstream3.TvType.OVA
-                                                // These three packages are explicitly curated as Anime sources.
-                                                // Some CloudStream plugins report generic/incorrect TvType values;
-                                                // do not hide their valid homepage/search entries because of that metadata.
-                                                if (title.isBlank() || url.isBlank() ||
-                                                    (!curatedAnimeProvider && !isAnimeMovie && !isAnimeSeries)
-                                                ) null
-                                                else {
+                                                if (title.isBlank() || url.isBlank()) null else {
                                                     val category = categoryName.trim()
-                                                        .ifBlank { if (isAnimeMovie) "Anime Movies" else "Anime" }
+                                                        .ifBlank {
+                                                            if (item.type == com.lagradost.cloudstream3.TvType.AnimeMovie) "Anime Movies"
+                                                            else "Anime"
+                                                        }
                                                         .replace(Regex("\\s+"), " ")
                                                     category to SanyProviderItem(
                                                         title = title,
@@ -2842,66 +2845,82 @@ class MainActivity : AppCompatActivity() {
                                                 }
                                             }
 
-                                        val homepageItems: List<Pair<String, SanyProviderItem>> =
-                                            runCatching<List<Pair<String, SanyProviderItem>>> {
+                                            val homepageItems = runCatching {
                                                 kotlinx.coroutines.withTimeout(18_000L) {
-                                                    val pages = SanyCloudStreamPluginRuntime.homePage(provider.name, 1)
-                                                    pages.flatMap { page ->
-                                                        mapItems(page.list, page.name, curatedAnimeProvider = true)
-                                                    }
+                                                    SanyCloudStreamPluginRuntime.homePage(provider.name, 1)
+                                                        .flatMap { page -> mapItems(page.list, page.name) }
                                                 }
                                             }.onFailure { error ->
-                                                android.util.Log.w("SANY-Anime-Home", "${provider.name} homepage failed: ${error.message}", error)
+                                                android.util.Log.w(
+                                                    "SANY-Anime-Home",
+                                                    "${provider.name} homepage failed: ${error.message}",
+                                                    error
+                                                )
                                             }.getOrDefault(emptyList())
 
-                                        if (homepageItems.isNotEmpty()) {
-                                            homepageItems
-                                        } else {
-                                            val fallback = mutableListOf<Pair<String, SanyProviderItem>>()
-                                            for (query in fallbackQueries) {
-                                                val matches: List<Pair<String, SanyProviderItem>> =
-                                                    runCatching<List<Pair<String, SanyProviderItem>>> {
-                                                        val responses: List<com.lagradost.cloudstream3.SearchResponse> =
-                                                            kotlinx.coroutines.withTimeout(6_000L) {
-                                                                SanyCloudStreamPluginRuntime.search(provider.name, query)
-                                                            }
-                                                        mapItems(responses, "Anime", curatedAnimeProvider = true)
-                                                    }.getOrDefault(emptyList())
-                                                fallback += matches
-                                                if (fallback.size >= 12) break
+                                            val providerItems = if (homepageItems.isNotEmpty()) {
+                                                homepageItems
+                                            } else {
+                                                // Search fallback queries run concurrently. The old
+                                                // sequential loop could block the whole Anime page
+                                                // for close to a minute when a provider was slow.
+                                                val queries = listOf(
+                                                    "anime", "popular anime",
+                                                    "latest anime", "hindi dubbed anime"
+                                                )
+                                                kotlinx.coroutines.coroutineScope {
+                                                    queries.map { query ->
+                                                        kotlinx.coroutines.async(kotlinx.coroutines.Dispatchers.IO) {
+                                                            runCatching {
+                                                                kotlinx.coroutines.withTimeout(8_000L) {
+                                                                    SanyCloudStreamPluginRuntime.search(provider.name, query)
+                                                                }
+                                                            }.onFailure { error ->
+                                                                android.util.Log.w(
+                                                                    "SANY-Anime-Home",
+                                                                    "${provider.name} search '$query' failed: ${error.message}"
+                                                                )
+                                                            }.getOrDefault(emptyList())
+                                                        }
+                                                    }.awaitAll().flatten()
+                                                }.let { results -> mapItems(results, "Anime") }
+                                                    .distinctBy { it.second.title.trim().lowercase() }
                                             }
-                                            android.util.Log.i(
-                                                "SANY-Anime-Home",
-                                                "${provider.name}: homepage empty; fallback search returned ${fallback.size} titles"
-                                            )
-                                            fallback.distinctBy { it.second.title.trim().lowercase() }
+
+                                            if (providerItems.isNotEmpty()) {
+                                                val snapshot = synchronized(accumulated) {
+                                                    accumulated.addAll(providerItems)
+                                                    buildShelves(accumulated.toList())
+                                                }
+                                                // Render each extension as soon as it responds;
+                                                // do not wait for the slower provider to finish.
+                                                runOnUiThread { onLoaded(snapshot) }
+                                            } else {
+                                                android.util.Log.w(
+                                                    "SANY-Anime-Home",
+                                                    "${provider.name} returned no homepage/search items"
+                                                )
+                                            }
                                         }
-                                    }
-                                }.awaitAll()
-                            }
-                            val allResults = providerResults.flatten()
-                            // Merge identically named homepage categories across extensions.
-                            // Each entry keeps its own source provider for playback.
-                            allResults.groupBy { it.first.trim().lowercase() }
-                                .toSortedMap()
-                                .mapNotNull { (_, entries) ->
-                                    val titles = entries.map { it.second }
-                                        .distinctBy { it.title.trim().lowercase() }
-                                        .sortedBy { it.title.lowercase() }
-                                    val category = entries.firstOrNull()?.first?.trim().orEmpty()
-                                    if (titles.isEmpty()) null
-                                    else SanyProviderShelf(
-                                        "SANY Anime",
-                                        category.ifBlank { "Anime" }.uppercase(),
-                                        titles
-                                    )
+                                    }.forEach { it.join() }
                                 }
+                            }
+
+                            val finalShelves = synchronized(accumulated) {
+                                buildShelves(accumulated.toList())
+                            }
+                            if (finalShelves.isEmpty()) {
+                                android.util.Log.e(
+                                    "SANY-Anime-Home",
+                                    "No Anime shelves loaded. Registered providers=${animeProviders.size}; sync failures=${animeSyncFailures.joinToString()}"
+                                )
+                                runOnUiThread { onLoaded(emptyList()) }
+                            }
                         }
-                    }.getOrElse { error ->
-                        android.util.Log.w("SANY-Provider-Home", "Could not load provider home shelves", error)
-                        emptyList()
+                    } catch (error: Throwable) {
+                        android.util.Log.e("SANY-Anime-Home", "Could not load Anime extension homepage", error)
+                        runOnUiThread { onLoaded(emptyList()) }
                     }
-                    runOnUiThread { onLoaded(shelves) }
                 }
             }
         )
