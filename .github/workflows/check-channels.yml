@@ -3,12 +3,14 @@ name: SANY IPTV Channel Health Check
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'channel-check-report.json'
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: sany-channel-health-check
@@ -34,6 +36,19 @@ jobs:
             cat channel-check-report.md >> "$GITHUB_STEP_SUMMARY"
           else
             echo "Channel checker did not produce a report." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publish latest JSON report to main
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add channel-check-report.json
+          if git diff --cached --quiet; then
+            echo "Health report is unchanged."
+          else
+            git commit -m "chore: update channel health report [skip ci]"
+            git push origin HEAD:main
           fi
 
       - name: Upload channel health report
