@@ -2805,9 +2805,12 @@ class MainActivity : AppCompatActivity() {
                             // Do not infer provider names from their display labels: extensions may
                             // register a different MainAPI name, which previously filtered out
                             // every provider and left the entire Anime homepage blank.
+                            // The runtime provider registry is already scoped to successfully
+                            // loaded private package files. Match the two approved packages by
+                            // source file only; provider display names are extension-defined and
+                            // must never be used as a second allowlist gate.
                             val animeProviders = SanyCloudStreamPluginRuntime.providers()
                                 .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
-                                .filter { it.name in approvedProviderNames }
                                 .sortedBy { provider ->
                                     val sourceFile = runCatching {
                                         java.io.File(provider.sourcePlugin).nameWithoutExtension
