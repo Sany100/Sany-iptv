@@ -2793,18 +2793,26 @@ class MainActivity : AppCompatActivity() {
                             // Load missing packages even when only one provider was registered.
                             var animeProviders = SanyCloudStreamPluginRuntime.providers()
                                 .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
-                            val installedAnimeFiles = SanyExtensionRepositories.syncOfficialAnimePlugins(applicationContext)
-                            installedAnimeFiles.failures.forEach {
-                                android.util.Log.e("SANY-Anime-Home", "Anime extension sync: $it")
-                            }
-                            installedAnimeFiles.packages.forEach { packageFile ->
-                                val loaded = SanyCloudStreamPluginRuntime.load(applicationContext, packageFile)
-                                if (!loaded.success) {
-                                    android.util.Log.e("SANY-Anime-Home", "Extension load failed: ${packageFile.name}: ${loaded.error}")
+                            var animeSyncFailures = emptyList<String>()
+                            val registeredPackages = animeProviders.mapNotNull { provider ->
+                                runCatching { java.io.File(provider.sourcePlugin).nameWithoutExtension.lowercase() }.getOrNull()
+                            }.toSet()
+                            val requiredPackages = setOf("animedubhindi", "animesalt")
+                            if (!registeredPackages.containsAll(requiredPackages)) {
+                                val installedAnimeFiles = SanyExtensionRepositories.syncOfficialAnimePlugins(applicationContext)
+                                animeSyncFailures = installedAnimeFiles.failures
+                                installedAnimeFiles.failures.forEach {
+                                    android.util.Log.e("SANY-Anime-Home", "Anime extension sync: $it")
                                 }
+                                installedAnimeFiles.packages.forEach { packageFile ->
+                                    val loaded = SanyCloudStreamPluginRuntime.load(applicationContext, packageFile)
+                                    if (!loaded.success) {
+                                        android.util.Log.e("SANY-Anime-Home", "Extension load failed: ${packageFile.name}: ${loaded.error}")
+                                    }
+                                }
+                                animeProviders = SanyCloudStreamPluginRuntime.providers()
+                                    .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
                             }
-                            animeProviders = SanyCloudStreamPluginRuntime.providers()
-                                .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
                             android.util.Log.i(
                                 "SANY-Anime-Home",
                                 "Anime homepage providers: " +
@@ -2814,7 +2822,7 @@ class MainActivity : AppCompatActivity() {
                             if (animeProviders.isNotEmpty()) {
                                 kotlinx.coroutines.coroutineScope {
                                     animeProviders.map { provider ->
-                                        kotlinx.coroutines.launch(kotlinx.coroutines.Dispatchers.IO) {
+                                        launch(kotlinx.coroutines.Dispatchers.IO) {
                                             fun mapItems(
                                                 items: List<com.lagradost.cloudstream3.SearchResponse>,
                                                 categoryName: String
@@ -2904,7 +2912,7 @@ class MainActivity : AppCompatActivity() {
                             if (finalShelves.isEmpty()) {
                                 android.util.Log.e(
                                     "SANY-Anime-Home",
-                                    "No Anime shelves loaded. Registered providers=${animeProviders.size}; sync failures=${installedAnimeFiles.failures.joinToString()}"
+                                    "No Anime shelves loaded. Registered providers=${animeProviders.size}; sync failures=${animeSyncFailures.joinToString()}"
                                 )
                                 runOnUiThread { onLoaded(emptyList()) }
                             }
