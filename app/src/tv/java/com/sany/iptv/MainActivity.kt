@@ -6349,6 +6349,45 @@ class MainActivity : AppCompatActivity() {
     // playlist entries. Try another URL after any Media3 playback error.
     private val liveTvFallbackTriedUrls = linkedSetOf<String>()
     private var liveTvFallbackInProgress = false
+    private var liveTvFirstFrameWatchdog: Runnable? = null
+
+    private fun showChannelUnavailable() {
+        val screen = playerScreen ?: run { toast("চ্যানেলটি বন্ধ আছে"); return }
+        screen.findViewWithTag<View>("sany-channel-unavailable")?.let(screen::removeView)
+        val message = TextView(this).apply {
+            tag = "sany-channel-unavailable"
+            text = "চ্যানেলটি বন্ধ আছে\n\nএই মুহূর্তে চ্যানেলটির কোনো চালু লিংক পাওয়া যায়নি।\nঅন্য চ্যানেল নির্বাচন করুন।"
+            setTextColor(Color.WHITE)
+            textSize = 17f
+            gravity = Gravity.CENTER
+            setPadding(dp(24), dp(20), dp(24), dp(20))
+            background = GradientDrawable().apply {
+                setColor(Color.argb(230, 20, 25, 35))
+                cornerRadius = dp(16).toFloat()
+                setStroke(dp(1), Color.rgb(90, 105, 125))
+            }
+            elevation = dp(12).toFloat()
+        }
+        screen.addView(message, FrameLayout.LayoutParams(
+            (resources.displayMetrics.widthPixels * 0.82f).toInt(),
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            Gravity.CENTER
+        ))
+    }
+
+    private fun armLiveTvFirstFrameWatchdog(channel: Channel) {
+        liveTvFirstFrameWatchdog?.let(playbackRetryHandler::removeCallbacks)
+        val watchedPlayer = player
+        val watchdog = Runnable {
+            if (section != "Live TV" || currentChannel?.url != channel.url ||
+                player !== watchedPlayer || animeFirstFrameRendered
+            ) return@Runnable
+            if (tryNextLiveTvFallback()) return@Runnable
+            showChannelUnavailable()
+        }
+        liveTvFirstFrameWatchdog = watchdog
+        playbackRetryHandler.postDelayed(watchdog, 18_000L)
+    }
 
     private fun tryNextLiveTvFallback(): Boolean {
         if (section != "Live TV") return false
@@ -6410,6 +6449,8 @@ class MainActivity : AppCompatActivity() {
         if (section == "Live TV" && !liveTvFallbackInProgress) {
             liveTvFallbackTriedUrls.clear()
             liveTvFallbackTriedUrls.add(Uri.parse(channel.url).buildUpon().fragment(null).build().toString())
+            liveTvFirstFrameWatchdog?.let(playbackRetryHandler::removeCallbacks)
+            playerScreen?.findViewWithTag<View>("sany-channel-unavailable")?.let { playerScreen?.removeView(it) }
         }
         if (channel.url.isBlank()) {
             toast("এই চ্যানেলের stream link নেই")
@@ -6728,10 +6769,8 @@ class MainActivity : AppCompatActivity() {
                                 if (tryNextLiveTvFallback()) return@runOnUiThread
                                 // Once at least one backup was attempted, do not keep
                                 // retrying the final dead URL in the generic retry loop.
-                                if (liveTvFallbackTriedUrls.size > 1) {
-                                    toast("এই চ্যানেলের সব পাওয়া বিকল্প লিংক চেষ্টা করা হয়েছে।")
-                                    return@runOnUiThread
-                                }
+                                showChannelUnavailable()
+                                return@runOnUiThread
                             }
                             if ((section == "Series" || section == "Movies" || section == "Live Sports") &&
                                 tryNextAnimeFallback()
@@ -6828,6 +6867,11 @@ class MainActivity : AppCompatActivity() {
                         output: Any,
                         renderTimeMs: Long
                     ) {
+                        if (section == "Live TV") {
+                            liveTvFirstFrameWatchdog?.let(playbackRetryHandler::removeCallbacks)
+                            liveTvFirstFrameWatchdog = null
+                            liveTvFallbackTriedUrls.clear()
+                        }
                         if (section == "Live Sports") {
                             liveSportsFirstFrameWatchdog?.let(playbackRetryHandler::removeCallbacks)
                             liveSportsFirstFrameWatchdog = null
@@ -7516,6 +7560,7 @@ class MainActivity : AppCompatActivity() {
         p.playWhenReady = if (section == "Live TV") startPlayback else false
         updateAnimeFullscreenBuffering()
         p.prepare()
+        if (section == "Live TV" && startPlayback) armLiveTvFirstFrameWatchdog(channel)
         if (isAnimeEpisode && startPlayback) animeCenterPlayButton?.visibility = View.GONE
         prefs.edit().putString("last_channel", streamUrl).apply()
     }
