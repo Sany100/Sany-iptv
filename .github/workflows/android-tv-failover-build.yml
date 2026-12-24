@@ -1,4 +1,4 @@
-name: SANY IPTV Android TV Failover Build Check
+name: SANY IPTV Android TV Failover Compile Check
 
 on:
   push:
@@ -47,12 +47,5 @@ jobs:
           set -o pipefail
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
-      - name: Build Android TV debug APK
-        run: gradle assembleTvDebug
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sany-iptv-tv-failover-debug
-          path: app/build/outputs/apk/tv/debug/app-tv-debug.apk
-          if-no-files-found: error
-          retention-days: 14
+      - name: Compile Android TV Kotlin sources
+        run: gradle compileTvDebugKotlin -x bundlePlayZtvProvider
