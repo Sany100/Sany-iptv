@@ -1732,6 +1732,16 @@ class MainActivity : AppCompatActivity() {
         liveSportsCatalogueView?.let { existing ->
             (existing.parent as? ViewGroup)?.removeView(existing)
             contentArea.addView(existing, LinearLayout.LayoutParams(-1, -1))
+            // Re-entering Sports shows cached shelves immediately, then refreshes each provider.
+            SanyLiveSportsExtensionManager.installed(this).forEach { item ->
+                existing.findViewWithTag<LinearLayout>("sports-provider-card-${item.id}")?.let { card ->
+                    val providerName = SanyCloudStreamPluginRuntime.providers().firstOrNull { provider ->
+                        runCatching { java.io.File(provider.sourcePlugin).canonicalPath ==
+                            java.io.File(item.packagePath).canonicalPath }.getOrDefault(false)
+                    }?.name
+                    if (providerName != null) loadLiveSportsHome(providerName, card)
+                }
+            }
             return
         }
         contentArea.removeAllViews()
@@ -1796,6 +1806,7 @@ class MainActivity : AppCompatActivity() {
             providers.forEach { provider ->
                 val card = LinearLayout(this).apply {
                     orientation = LinearLayout.VERTICAL
+                    tag = "sports-provider-card-${provider.id}"
                     // Keep the provider panel full width; only its controls get inner spacing.
                     setPadding(0, dp(10), 0, dp(10))
                     background = glass(18)
