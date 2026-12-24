@@ -8,8 +8,10 @@ may have its URL replaced by a verified public alternative.
 """
 from __future__ import annotations
 
+import base64
 import concurrent.futures
 import datetime as dt
+import gzip
 import json
 import re
 import urllib.error
@@ -21,6 +23,7 @@ from pathlib import Path
 SOURCE_URL = "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u"
 PLAYLIST_PATH = Path("playlist.m3u")
 CUSTOM_PATH = Path("playlist.custom.m3u")
+IMPORTED_PATH = Path("playlist.imported.m3u.gz.b64")
 MANIFEST_PATH = Path("playlist.failover.json")
 TIMEOUT = 12
 MAX_BYTES = 60 * 1024 * 1024
@@ -77,6 +80,7 @@ def fetch_text(url: str) -> str:
 
 def channel_key(raw_name: str) -> str:
     name = raw_name.casefold()
+    name = re.sub(r"^\s*\[[^\]]+\]\s*", "", name)
     name = re.sub(r"^\s*\d+\s*[.)_-]\s*", "", name)
     name = re.sub(r"\b(2160p|1080p|720p|576p|uhd|fhd|hd|sd|4k)\b", " ", name)
     name = re.sub(r"\s*\(\s*\d+\s*\)", " ", name)
@@ -137,8 +141,16 @@ def parse_entries(text: str) -> list[dict]:
                     if line.strip() and not line.lstrip().startswith("#")), "")
         if not url.startswith(("http://", "https://")) or any(ch.isspace() for ch in url):
             continue
-        match = re.search(r",\s*(.*?)\s*$", extinf)
-        name = match.group(1).strip() if match else ""
+        # Split on the last comma outside quoted attributes. Logo URLs may
+        # contain commas (for example image resizing query strings).
+        quoted = False
+        separators = []
+        for index, char in enumerate(extinf):
+            if char == '"':
+                quoted = not quoted
+            elif char == ',' and not quoted:
+                separators.append(index)
+        name = extinf[separators[-1] + 1:].strip() if separators else ""
         if not name:
             match = re.search(r'tvg-name="([^"]+)"', extinf, re.I)
             name = match.group(1).strip() if match else ""
@@ -156,12 +168,16 @@ def parse_entries(text: str) -> list[dict]:
 
 
 def unique_entries(entries: list[dict]) -> list[dict]:
-    result, seen = [], set()
+    """Keep the first entry for each normalized channel name or stream URL."""
+    result, seen_names, seen_urls = [], set(), set()
     for item in entries:
         key = channel_key(item["name"])
-        if key and key not in seen:
-            seen.add(key)
-            result.append(item)
+        url_key = urllib.parse.urldefrag(item["url"])[0].rstrip("/")
+        if not key or key in seen_names or url_key in seen_urls:
+            continue
+        seen_names.add(key)
+        seen_urls.add(url_key)
+        result.append(item)
     return result
 
 
@@ -229,19 +245,36 @@ def load_source(url: str, name: str) -> tuple[list[dict], dict]:
 
 
 def main() -> None:
-    # Existing playlist is the authoritative channel inventory. Do not merge
-    # new upstream/custom entries into it: this prevents channel-count growth.
-    if PLAYLIST_PATH.exists():
-        baseline = parse_entries(PLAYLIST_PATH.read_text(encoding="utf-8-sig"))
-    else:
-        # Safe bootstrap only if the generated playlist does not exist yet.
-        primary, _ = load_source(SOURCE_URL, "Primary")
-        custom = parse_entries(CUSTOM_PATH.read_text(encoding="utf-8-sig")) if CUSTOM_PATH.exists() else []
-        baseline = unique_entries(primary + custom)
+    # Keep the current inventory, then merge refreshed upstream, imported
+    # archive, and persistent custom channels. Existing entries have priority.
+    existing = parse_entries(PLAYLIST_PATH.read_text(encoding="utf-8-sig")) if PLAYLIST_PATH.exists() else []
+    primary_result = load_source(SOURCE_URL, "Primary upstream")
+    primary = primary_result[0]
 
-    baseline = unique_entries(baseline)
+    imported = []
+    imported_report = {"name": "User uploaded playlist archive", "url": str(IMPORTED_PATH),
+                       "status": "unavailable", "entries": 0}
+    if IMPORTED_PATH.exists():
+        try:
+            packed = base64.b64decode(IMPORTED_PATH.read_text(encoding="ascii").strip(), validate=True)
+            imported_text = gzip.decompress(packed).decode("utf-8-sig", "replace")
+            imported = parse_entries(imported_text)
+            imported_report = {"name": "User uploaded playlist archive", "url": str(IMPORTED_PATH),
+                               "status": "loaded", "entries": len(imported)}
+        except Exception as exc:
+            raise SystemExit(f"Imported playlist archive could not be decoded: {exc}")
+
+    custom = parse_entries(CUSTOM_PATH.read_text(encoding="utf-8-sig")) if CUSTOM_PATH.exists() else []
+    existing_unique = unique_entries(existing)
+    after_primary = unique_entries(existing_unique + primary)
+    after_imported = unique_entries(after_primary + imported)
+    baseline = unique_entries(after_imported + custom)
+    primary_added = len(after_primary) - len(existing_unique)
+    imported_added = len(after_imported) - len(after_primary)
+    custom_added = len(baseline) - len(after_imported)
+
     if not baseline:
-        raise SystemExit("No existing channels found; refusing to publish an empty playlist.")
+        raise SystemExit("No existing or source channels found; refusing to publish an empty playlist.")
 
     expected_keys = [item["key"] for item in baseline]
     if len(expected_keys) != len(set(expected_keys)):
@@ -249,11 +282,14 @@ def main() -> None:
 
     previous_manifest = load_previous_manifest()
 
-    # Refresh all candidate feeds every run. New/changed upstream URLs are
-    # therefore discovered automatically on the next scheduled sync.
-    source_jobs = [(SOURCE_URL, "Primary upstream")]
-    source_jobs.extend((row["url"], row["name"]) for row in CANDIDATE_SOURCES)
-    source_results = [load_source(url, name) for url, name in source_jobs]
+    # Refresh public candidate feeds every run for automatic fallback recovery.
+    source_results = [
+        primary_result,
+        (imported, imported_report),
+        (custom, {"name": "Persistent custom channels", "url": str(CUSTOM_PATH),
+                  "status": "loaded" if CUSTOM_PATH.exists() else "missing", "entries": len(custom)}),
+    ]
+    source_results.extend(load_source(row["url"], row["name"]) for row in CANDIDATE_SOURCES)
     source_entries = []
     source_report = []
     for entries, report in source_results:
@@ -358,7 +394,7 @@ def main() -> None:
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "primary_source": SOURCE_URL,
         "custom_source": str(CUSTOM_PATH),
-        "channel_inventory_policy": "Existing playlist.m3u is canonical; no channel additions; no duplicate channels.",
+        "channel_inventory_policy": "Merge existing inventory, refreshed primary upstream, imported archive, and custom playlist; deduplicate by normalized channel name and stream URL.",
         "replacement_policy": "Only a currently failing channel URL may be replaced, and only by a publicly reachable candidate that passes HTTP/HLS/DASH probes. Healthy channel URLs are unchanged.",
         "candidate_sources": source_report,
         "channels": manifest_channels,
@@ -366,7 +402,10 @@ def main() -> None:
     MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     counts = {
-        "total_channels_unchanged": len(baseline),
+        "total_channels_after_merge": len(baseline),
+        "new_channels_from_primary_upstream": primary_added,
+        "new_channels_from_uploaded_archive": imported_added,
+        "new_channels_from_custom_playlist": custom_added,
         "working_original_urls": sum(ok for ok, _ in current_results),
         "failed_original_urls": sum(not ok for ok, _ in current_results),
         "failed_channels_replaced": len(replacement_by_key),
@@ -382,7 +421,7 @@ def main() -> None:
         "candidate_sources": source_report,
         "results": report_rows,
         "custom_file_overwritten": False,
-        "policy": "No new channels or duplicates. Only failed channel URLs are replaced with tested public alternatives. No login, DRM, paywall, geo-block, or HTTP 401/403/451 bypass.",
+        "policy": "Existing, primary upstream, imported archive, and custom entries are merged without duplicate names or stream URLs. Only failed URLs may be replaced with tested public alternatives. No login, DRM, paywall, geo-block, or HTTP 401/403/451 bypass.",
         "limitations": "A successful probe checks endpoint/manifest reachability, not sustained playback, audio, or regional availability.",
     }
     Path("playlist-health-report.json").write_text(
@@ -393,6 +432,9 @@ def main() -> None:
     for key, value in counts.items():
         print(f"{key}: {value}")
     print(f"Candidate sources loaded: {sum(r['status'] == 'loaded' for r in source_report)}/{len(source_report)}")
+    print(f"New channels added from primary upstream: {primary_added}")
+    print(f"New channels added from uploaded archive: {imported_added}")
+    print(f"New channels added from custom playlist: {custom_added}")
     print("playlist.custom.m3u was read only and not overwritten.")
 
     summary = __import__("os").environ.get("GITHUB_STEP_SUMMARY")
@@ -401,7 +443,9 @@ def main() -> None:
             handle.write("## SANY IPTV failed-channel URL recovery\n\n")
             for key, value in counts.items():
                 handle.write(f"- {key.replace('_', ' ').title()}: **{value}**\n")
-            handle.write("- New channels added: **No**\n")
+            handle.write(f"- New channels from main upstream: **{primary_added}**\n")
+            handle.write(f"- New channels from uploaded archive: **{imported_added}**\n")
+            handle.write(f"- New channels from custom playlist: **{custom_added}**\n")
             handle.write("- Duplicate channels: **0 required**\n")
             handle.write("- Custom playlist overwritten: **No**\n")
             handle.write("- Restricted access bypass attempted: **No**\n")
