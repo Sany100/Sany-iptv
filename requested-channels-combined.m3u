@@ -6,15 +6,11 @@ https://nkafmbewiff.gpcdn.net/tile_2/master.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="BTV National" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/btv-national-2db28e10.png",BTV National [Backup 1]
 https://owrcovcrpy.gpcdn.net/bpk-tv/1709/output/index.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="BTV World" tvg-logo="https://s3.aynaott.com/storage/b30147b97d86754e4b97fc2989628391",BTV World
-https://tvsen6.aynaott.com/opREbXLqJ2HFYPCXTJBa/index.m3u8?e=1784102575&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c85b53f4cee30af4a19d4b9ad0cd60c7
 #EXTINF:-1 group-title="Bangla" tvg-name="BTV World" tvg-logo="https://s3.aynaott.com/storage/b30147b97d86754e4b97fc2989628391",BTV World [Backup 1]
-https://tvsen6.aynascope.net/btv_world/index.m3u8?e=1768651823&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=ff142b6823aa58721a57694138e6fbe8
 #EXTINF:-1 group-title="Bangla" tvg-name="BTV World" tvg-logo="https://s3.aynaott.com/storage/b30147b97d86754e4b97fc2989628391",BTV World [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/bk/84/index.m3u8?token=a1d4232480bdea461d503397a992f095d34d9c61-a40c45072728e1b833d382a0df03dc7d-1768651674-1768648074
 #EXTINF:-1 group-title="Bangla" tvg-name="BTV World" tvg-logo="https://s3.aynaott.com/storage/b30147b97d86754e4b97fc2989628391",BTV World [Backup 3]
 http://103.230.105.252:1935/live/btv/manifest.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="BTV World" tvg-logo="https://s3.aynaott.com/storage/b30147b97d86754e4b97fc2989628391",BTV World [Backup 4]
-https://tvsen6.aynaott.com/btv_world/index.m3u8?e=1780847977&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=2f55ed72894e986d6badeee428606636
 #EXTINF:-1 group-title="Review" tvg-name="BTV Chattogram" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/btv-chattogram.png",BTV Chattogram
 https://tvsen6.aynaott.com/TjGR1cgnhxfhxfgnfgnj/index.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="BTV Sangsad" tvg-logo="https://raw.githubusercontent.com/subirkumarpaul/Logo/main/BTV%20National.png",BTV Sangsad
@@ -24,9 +20,7 @@ http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Ananda TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ananda-tv.png",Ananda TV [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHqzWPsk1L-H_lguZdSgo8LU/m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Ananda TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ananda-tv.png",Ananda TV [Backup 2]
-https://tvsen6.aynascope.net/anandatv/index.m3u8?e=1768651840&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=6ce3daee8a0f3762b1b00a927bf345c8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Ananda TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ananda-tv.png",Ananda TV [Backup 3]
-https://tvsen6.aynaott.com/anandatv/index.m3u8?e=1780847976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=5388314b7f909b84de38ff8e57ac948c
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Ananda TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ananda-tv.png",Ananda TV [Backup 4]
 https://tvs03.nurmd2006-official.workers.dev/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Review" tvg-name="Nagorik TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/nagorik-tv-90b5d16aaf.png",Nagorik TV
@@ -34,7 +28,6 @@ https://box.bbaria.net:8083/Nagorik_TV/video.m3u8
 #EXTINF:-1 group-title="Review" tvg-name="Nagorik TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/nagorik-tv-90b5d16aaf.png",Nagorik TV [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHgGF3Kt-wtQAHmegTeUK6ms/m3u8
 #EXTINF:-1 group-title="Review" tvg-name="Nagorik TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/nagorik-tv-90b5d16aaf.png",Nagorik TV [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/edge2/nagorik/index.m3u8?token=8138561070ba166a5360c8e09a12b171cdf341b1-b533c53f36e66b1db4702dd53822225c-1768651674-1768648074
 #EXTINF:-1 group-title="Review" tvg-name="Nagorik TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/nagorik-tv-90b5d16aaf.png",Nagorik TV [Backup 3]
 http://116.204.149.16/nagorik/index.m3u8
 #EXTINF:-1 group-title="Review" tvg-name="Nagorik TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/nagorik-tv-90b5d16aaf.png",Nagorik TV [Backup 4]
@@ -48,9 +41,7 @@ https://drk6xq0vhn.gpcdn.net/hls/bijoy_tv.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Bijoy TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/bijoy-tv.png",Bijoy TV [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHmUVUj-HPb9QIt88-SgQBng/m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Bijoy TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/bijoy-tv.png",Bijoy TV [Backup 2]
-https://tvsen6.aynascope.net/bijoytv/index.m3u8?e=1768651842&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=3d4c64216f5c0e379e8a2a0b1e0311bc
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Bijoy TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/bijoy-tv.png",Bijoy TV [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/ext/bijoy-tv/index.m3u8?token=4fd23bb21ccdb132377df11abb0d30ed0314373d-9f590bacc67f76714c90077d7f441b5b-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Bijoy TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/bijoy-tv.png",Bijoy TV [Backup 4]
 https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDDEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFsaWRtaW51aiPhnPTI2/bijoy00.stream/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="MyTV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/my-tv.png",MyTV
@@ -58,51 +49,36 @@ http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92
 #EXTINF:-1 group-title="Bangladesh" tvg-name="MyTV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/my-tv.png",MyTV [Backup 1]
 https://mytvbangla.com/0.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="MyTV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/my-tv.png",MyTV [Backup 2]
-https://tvsen6.aynascope.net/mytv/index.m3u8?e=1768651840&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=8291b738aa474270e1de297e85ba4fed
 #EXTINF:-1 group-title="Bangladesh" tvg-name="MyTV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/my-tv.png",MyTV [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/bk/56/index.m3u8?token=2d1d2b831622d852a2f278d0ed1fc5d714b2a57e-78687ee56108e4f30c8e05ada7d626e0-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="MyTV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/my-tv.png",MyTV [Backup 4]
-https://tvsen6.aynaott.com/mytv/index.m3u8?e=1780847976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=7882c093a10b1ba38272ade86655b5e2
 #EXTINF:-1 group-title="Bangladesh" tvg-name="SA TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sa-tv.png",SA TV
 https://nkafmbewiff.gpcdn.net/tile_3/master.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="SA TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sa-tv.png",SA TV [Backup 1]
-https://tvsen6.aynascope.net/satv/index.m3u8?e=1768651837&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=383ac8b223e44f9847bdccdf6441f4fb
 #EXTINF:-1 group-title="Bangladesh" tvg-name="SA TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sa-tv.png",SA TV [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/bk/15/index.m3u8?token=3b4b13f508bf6950aaea6adf5e8297fc9796bdef-81fa3b0457ed692c43e5a2701918d757-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="SA TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sa-tv.png",SA TV [Backup 3]
-https://tvsen6.aynaott.com/satv/index.m3u8?e=1780847976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=ba3432b71c5db84fd09e5ffc0760a227
 #EXTINF:-1 group-title="Bangladesh" tvg-name="SA TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sa-tv.png",SA TV [Backup 4]
 https://owrcovcrpy.gpcdn.net/bpk-tv/1720/output/index.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="NTV" tvg-logo="https://s3.aynaott.com/storage/1a619c9b917eb35898020cd323e415a7",NTV
-https://tvsen5.aynaott.com/JHPxHAWonztVucyc4GzF/index.m3u8?e=1784102559&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=d26add1c49d848c9199b708427134979
 #EXTINF:-1 group-title="Bangla" tvg-name="NTV" tvg-logo="https://s3.aynaott.com/storage/1a619c9b917eb35898020cd323e415a7",NTV [Backup 1]
 https://owrcovcrpy.gpcdn.net/bpk-tv/1716/output/index.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="NTV" tvg-logo="https://s3.aynaott.com/storage/1a619c9b917eb35898020cd323e415a7",NTV [Backup 2]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHqlBQNrpo5iSDC2DNEkrXGo/m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="NTV" tvg-logo="https://s3.aynaott.com/storage/1a619c9b917eb35898020cd323e415a7",NTV [Backup 3]
-https://tvsen5.aynascope.net/ntvbd/index.m3u8?e=1768651828&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=51ab43ac6b919b7be91a12c477d1c503
 #EXTINF:-1 group-title="Bangla" tvg-name="NTV" tvg-logo="https://s3.aynaott.com/storage/1a619c9b917eb35898020cd323e415a7",NTV [Backup 4]
-https://edge2.roarzone.info:8444/roarzone/bk/54/index.m3u8?token=470835bd81dab033be3525a005489126f63358f0-57db37ef91e2c9e7c09195f0830a095e-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="RTV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/rtv.png",RTV
 https://j6nfugukcl.gpcdn.net/tile_6/master.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="RTV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/rtv.png",RTV [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHppCg_WOjbZZm7X3Ra7eVIQ/m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="RTV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/rtv.png",RTV [Backup 2]
-https://tvsen5.aynascope.net/RtvHD/index.m3u8?e=1768651829&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=5add96f2ceefc04b14b29a55a9cc1395
 #EXTINF:-1 group-title="Bangladesh" tvg-name="RTV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/rtv.png",RTV [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/bk/14/index.m3u8?token=28a42318404b54091d500eae1f2ac119fddc299e-fca29660f770893e002a0e1f4413053e-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="RTV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/rtv.png",RTV [Backup 4]
-https://tvsen5.aynaott.com/RtvHD/index.m3u8?e=1780847976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=97e9b15dc791f73ec103bd942fd14682
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Asian TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/asian-tv.png",Asian TV
 https://drk6xq0vhn.gpcdn.net/hls/asian_tv.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Asian TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/asian-tv.png",Asian TV [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHuArOQlM0VI5bBTiK5Ama5Q/m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Asian TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/asian-tv.png",Asian TV [Backup 2]
-https://tvsen6.aynascope.net/asiantv/index.m3u8?e=1768651836&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=c685795d27de81cafddebe057d9fee0c
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Asian TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/asian-tv.png",Asian TV [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/edge/asian-tv/index.m3u8?token=c37d41d11d75b3b7d6f8d4d80a89716af23c0823-3b541993ec7775daf21c226873e85682-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Asian TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/asian-tv.png",Asian TV [Backup 4]
-https://tvsen6.aynaott.com/asiantv/index.m3u8?e=1780847976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=fe6945846610ccf5653e953a2da8d280
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Maasranga TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/maasranga-tv.png",Maasranga TV
 https://mtv.sunplex.live/MAASRANGA/index.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Maasranga TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/maasranga-tv.png",Maasranga TV [Backup 1]
@@ -110,7 +86,6 @@ https://owrcovcrpy.gpcdn.net/bpk-tv/1722/output/index.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Maasranga TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/maasranga-tv.png",Maasranga TV [Backup 2]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHoZHaQSVvpyEdoV6dxJeLLc/m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Maasranga TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/maasranga-tv.png",Maasranga TV [Backup 3]
-https://tvsen5.aynascope.net/maasrangatv/index.m3u8?e=1768651831&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=63b2b36fd17e91e08b47d2d156b12447
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Maasranga TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/maasranga-tv.png",Maasranga TV [Backup 4]
 http://203.18.159.115/MAASRANGAHD/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Channel i" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/channel-i.png",Channel i
@@ -118,19 +93,13 @@ https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF9
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Channel i" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/channel-i.png",Channel i [Backup 1]
 https://owrcovcrpy.gpcdn.net/bpk-tv/1723/output/index.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Channel i" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/channel-i.png",Channel i [Backup 2]
-https://tvsen6.aynascope.net/channeli/index.m3u8?e=1768651827&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=e722209a20e7cfc067233c49022ad1d7
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Channel i" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/channel-i.png",Channel i [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/bk/6/index.m3u8?token=8f61c66c1511c12f7455d29ad676db8779f632e0-bc4a854c51d29ed23b8e79c85b98122a-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Channel i" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/channel-i.png",Channel i [Backup 4]
-https://tvsen6.aynaott.com/channeli/index.m3u8?e=1780847976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=00360140d0273c2b1db7027de8cd4662
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Channel 9" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/channel-9.png",Channel 9
 https://nkafmbewiff.gpcdn.net/tile_7/1080p.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Channel 9" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/channel-9.png",Channel 9 [Backup 1]
-https://tvsen6.aynascope.net/channel9/index.m3u8?e=1768651835&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=03204c999919d6a11416e4b441feed39
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Channel 9" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/channel-9.png",Channel 9 [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/bk/4/index.m3u8?token=1954f0f039d660864988ae1fec9bd787e0af9924-235ae7348899fe25b8ad0848c2f17d58-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Channel 9" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/channel-9.png",Channel 9 [Backup 3]
-https://tvsen6.aynaott.com/channel9/index.m3u8?e=1780847976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=d15328755aee9b8cbf71984c8efd9023
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Channel 9" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/channel-9.png",Channel 9 [Backup 4]
 https://owrcovcrpy.gpcdn.net/bpk-tv/1729/output/index.m3u8
 #EXTINF:-1 group-title="Akash Go" tvg-name="Ekushey TV" tvg-logo="https://s4.gifyu.com/images/image534fa27d7683f33d.png",Ekushey TV
@@ -144,25 +113,18 @@ https://ekusheyserver.com/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8
 #EXTINF:-1 group-title="Akash Go" tvg-name="Ekushey TV" tvg-logo="https://s4.gifyu.com/images/image534fa27d7683f33d.png",Ekushey TV [Backup 4]
 https://tvsen6.aynaott.com/etv/index.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="Boishakhi TV" tvg-logo="https://s3.aynaott.com/storage/58658d4594ca1ff3c5031c9d8e3d9fc0",Boishakhi TV
-https://tvsen6.aynaott.com/1d3uG9VCgrR9DRtWZM57/index.m3u8?e=1784102570&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=04a0e9e55654c1f01a51941732d5fe10
 #EXTINF:-1 group-title="Bangla" tvg-name="Boishakhi TV" tvg-logo="https://s3.aynaott.com/storage/58658d4594ca1ff3c5031c9d8e3d9fc0",Boishakhi TV [Backup 1]
 https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="Boishakhi TV" tvg-logo="https://s3.aynaott.com/storage/58658d4594ca1ff3c5031c9d8e3d9fc0",Boishakhi TV [Backup 2]
-https://tvsen6.aynascope.net/boishakhitv/index.m3u8?e=1768651834&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=3fb18d1fd53e8f8fcc1e67ce138c1cd6
 #EXTINF:-1 group-title="Bangla" tvg-name="Boishakhi TV" tvg-logo="https://s3.aynaott.com/storage/58658d4594ca1ff3c5031c9d8e3d9fc0",Boishakhi TV [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/bk/61/index.m3u8?token=66b227f20839175d8d4665b6e3b2c29a48820257-cff8badee1a43fe7a695faf9fc854c16-1768651674-1768648074
 #EXTINF:-1 group-title="Bangla" tvg-name="Boishakhi TV" tvg-logo="https://s3.aynaott.com/storage/58658d4594ca1ff3c5031c9d8e3d9fc0",Boishakhi TV [Backup 4]
-https://tvsen6.aynaott.com/boishakhitv/index.m3u8?e=1780847976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=1560e5f30380a5777a02c21e12774fcc
 #EXTINF:-1 group-title="Bangla" tvg-name="ATN Bangla" tvg-logo="https://s3.aynaott.com/storage/eff41809fca04f7c1da5481e135d7913",ATN Bangla
-https://tvsen5.aynaott.com/atnbangla/index.m3u8?e=1784102561&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=a4c195d9bcdfa5daa8df1dfd6b28455b
 #EXTINF:-1 group-title="Bangla" tvg-name="ATN Bangla" tvg-logo="https://s3.aynaott.com/storage/eff41809fca04f7c1da5481e135d7913",ATN Bangla [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHosVoyROcnU_X7VRt1zn80g/m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="ATN Bangla" tvg-logo="https://s3.aynaott.com/storage/eff41809fca04f7c1da5481e135d7913",ATN Bangla [Backup 2]
 https://owrcovcrpy.gpcdn.net/bpk-tv/1722/output/index.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="ATN Bangla" tvg-logo="https://s3.aynaott.com/storage/eff41809fca04f7c1da5481e135d7913",ATN Bangla [Backup 3]
-https://tvsen5.aynascope.net/atnbangla/index.m3u8?e=1768651830&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=ac4e23be36bfca94db35bea199b28ad1
 #EXTINF:-1 group-title="Bangla" tvg-name="ATN Bangla" tvg-logo="https://s3.aynaott.com/storage/eff41809fca04f7c1da5481e135d7913",ATN Bangla [Backup 4]
-https://edge2.roarzone.info:8444/roarzone/bk/2/index.m3u8?token=c27c39e6e9e7f2e5fdbfcaa44043deb286c24207-3dfd09453e989b83d5c7eba7d4d0f8ab-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Desh TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/desh-tv.png",Desh TV
 http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/deshtv.stream/index.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Desh TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/desh-tv.png",Desh TV [Backup 1]
@@ -172,65 +134,46 @@ https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF9
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Desh TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/desh-tv.png",Desh TV [Backup 3]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHsDTFttilK0phEumbUS7xEY/m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Desh TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/desh-tv.png",Desh TV [Backup 4]
-https://tvsen6.aynascope.net/deshtv/index.m3u8?e=1768651834&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=ee6f7db3a2c3ef348cf84b0c8d5f5c78
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Mohona TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/mohona-tv-a1da8879e5.png",Mohona TV
 https://drk6xq0vhn.gpcdn.net/hls/mohona_tv.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Mohona TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/mohona-tv-a1da8879e5.png",Mohona TV [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHqS6462sWaOLssve0aj2xbI/m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Mohona TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/mohona-tv-a1da8879e5.png",Mohona TV [Backup 2]
-https://tvsen6.aynascope.net/mohonatv/index.m3u8?e=1768651843&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=84fc6aac70764b89e551371796e4ae5b
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Mohona TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/mohona-tv-a1da8879e5.png",Mohona TV [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/bk/50/index.m3u8?token=f87c875834aeadb0b4cd273261e1f642bd302ca3-12ffc4a923c7eb3ab17950d2c7b99b7c-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Mohona TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/mohona-tv-a1da8879e5.png",Mohona TV [Backup 4]
-https://tvsen6.aynaott.com/mohonatv/index.m3u8?e=1780847977&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=f11cb33b4a9e353af0b56d6f86758499
 #EXTINF:-1 group-title="Bangla" tvg-name="Bangla Vision" tvg-logo="https://s3.aynaott.com/storage/788ab3e49b2aa6af247722762ed6e72a",Bangla Vision
-https://tvsen5.aynaott.com/banglavision/index.m3u8?e=1784102560&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ddcd867c4b5ff4b8041ee4e513423464
 #EXTINF:-1 group-title="Bangla" tvg-name="Bangla Vision" tvg-logo="https://s3.aynaott.com/storage/788ab3e49b2aa6af247722762ed6e72a",Bangla Vision [Backup 1]
 https://owrcovcrpy.gpcdn.net/bpk-tv/1715/output/index.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="Bangla Vision" tvg-logo="https://s3.aynaott.com/storage/788ab3e49b2aa6af247722762ed6e72a",Bangla Vision [Backup 2]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHvONVYsvFHgA40KcRnmBagM/m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="Bangla Vision" tvg-logo="https://s3.aynaott.com/storage/788ab3e49b2aa6af247722762ed6e72a",Bangla Vision [Backup 3]
-https://tvsen5.aynascope.net/banglavision/index.m3u8?e=1768651828&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=444ab54c408b0d5ca4449d910f319872
 #EXTINF:-1 group-title="Bangla" tvg-name="Bangla Vision" tvg-logo="https://s3.aynaott.com/storage/788ab3e49b2aa6af247722762ed6e72a",Bangla Vision [Backup 4]
-https://tvsen5.aynaott.com/banglavision/index.m3u8?e=1780847976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=3cf6ed27602dbc1276963ddd9cee9664
 #EXTINF:-1 group-title="Bangla" tvg-name="Gazi TV" tvg-logo="https://s3.aynaott.com/storage/417a833f6d83021c99bfc3d4176610f4",Gazi TV
-https://tvsen5.aynaott.com/Ravc7gPCZpxk/index.m3u8?e=1784102565&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=36497099fc726a799b13d41016259efc
 #EXTINF:-1 group-title="Bangla" tvg-name="Gazi TV" tvg-logo="https://s3.aynaott.com/storage/417a833f6d83021c99bfc3d4176610f4",Gazi TV [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHoVx89n4Ti3rolgqaANl8Gk/m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="Gazi TV" tvg-logo="https://s3.aynaott.com/storage/417a833f6d83021c99bfc3d4176610f4",Gazi TV [Backup 2]
-https://tvsen5.aynascope.net/Ravc7gPCZpxk/index.m3u8?e=1768651833&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=485b6cb40936e0ccc1eadadeecb7e46a
 #EXTINF:-1 group-title="Bangla" tvg-name="Gazi TV" tvg-logo="https://s3.aynaott.com/storage/417a833f6d83021c99bfc3d4176610f4",Gazi TV [Backup 3]
-https://tvsen5.aynaott.com/Ravc7gPCZpxk/index.m3u8?e=1780847976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=51f066aace988ffb2f8f254486ab78e6
 #EXTINF:-1 group-title="Bangla" tvg-name="Gazi TV" tvg-logo="https://s3.aynaott.com/storage/417a833f6d83021c99bfc3d4176610f4",Gazi TV [Backup 4]
 https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/gazibdz.stream/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="Deepto TV" tvg-logo="https://s3.aynaott.com/storage/76717b7a598a30815a1bdb16ecd3af6c",Deepto TV
-https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8?e=1784102563&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=89a6bfdee0a7ecb358080b2c44f18b41
 #EXTINF:-1 group-title="Bangla" tvg-name="Deepto TV" tvg-logo="https://s3.aynaott.com/storage/76717b7a598a30815a1bdb16ecd3af6c",Deepto TV [Backup 1]
 https://byphdgllyk.gpcdn.net/hls/deeptotv/0_1/index.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="Deepto TV" tvg-logo="https://s3.aynaott.com/storage/76717b7a598a30815a1bdb16ecd3af6c",Deepto TV [Backup 2]
-https://tvsen5.aynascope.net/DeeptoTVHD/index.m3u8?e=1768651832&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=70478e40dfe2cf7f83ae5e477ad18f9a
 #EXTINF:-1 group-title="Bangla" tvg-name="Deepto TV" tvg-logo="https://s3.aynaott.com/storage/76717b7a598a30815a1bdb16ecd3af6c",Deepto TV [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/bk/8/index.m3u8?token=07e2ac7f76606ecf5e0082120628fa06405cd3c2-3992c8fb33c051888cbee7113830fefa-1768651674-1768648074
 #EXTINF:-1 group-title="Bangla" tvg-name="Deepto TV" tvg-logo="https://s3.aynaott.com/storage/76717b7a598a30815a1bdb16ecd3af6c",Deepto TV [Backup 4]
-https://tvsen5.aynaott.com/DeeptoTVHD/index.m3u8?e=1780847976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=d822968b0ea7495be1605d5d24f321a3
 #EXTINF:-1 group-title="News" tvg-name="ATN News" tvg-logo="https://s3.aynaott.com/storage/8a3c5215dc0b943dc0a80333c0ab21ce",ATN News
-https://tvsen6.aynaott.com/da6WMXAk/index.m3u8?e=1784102557&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=11c7f2ed16c910de7308032faaf7a7ec
 #EXTINF:-1 group-title="News" tvg-name="ATN News" tvg-logo="https://s3.aynaott.com/storage/8a3c5215dc0b943dc0a80333c0ab21ce",ATN News [Backup 1]
 https://owrcovcrpy.gpcdn.net/bpk-tv/1706/output/index.m3u8
 #EXTINF:-1 group-title="News" tvg-name="ATN News" tvg-logo="https://s3.aynaott.com/storage/8a3c5215dc0b943dc0a80333c0ab21ce",ATN News [Backup 2]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHnABLU4jd1kVVUuxEjgtLzU/m3u8
 #EXTINF:-1 group-title="News" tvg-name="ATN News" tvg-logo="https://s3.aynaott.com/storage/8a3c5215dc0b943dc0a80333c0ab21ce",ATN News [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/edge2/atn-news/index.m3u8?token=88a7c73259903495e93a3d7097549913bc565a61-e44f322dd15979e5d489016a08523548-1768651674-1768648074
 #EXTINF:-1 group-title="News" tvg-name="ATN News" tvg-logo="https://s3.aynaott.com/storage/8a3c5215dc0b943dc0a80333c0ab21ce",ATN News [Backup 4]
 http://203.18.159.115/ATNNEWS/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="News" tvg-name="Channel 24" tvg-logo="https://s3.aynaott.com/storage/129b0d0a02566999a0c164cd7d506e55",Channel 24
-https://tvsen6.aynaott.com/YrVDF8gu/index.m3u8?e=1784102534&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=af07191085f18faa873302c2d8cdff28
 #EXTINF:-1 group-title="News" tvg-name="Channel 24" tvg-logo="https://s3.aynaott.com/storage/129b0d0a02566999a0c164cd7d506e55",Channel 24 [Backup 1]
 https://owrcovcrpy.gpcdn.net/bpk-tv/1703/output/index.m3u8
 #EXTINF:-1 group-title="News" tvg-name="Channel 24" tvg-logo="https://s3.aynaott.com/storage/129b0d0a02566999a0c164cd7d506e55",Channel 24 [Backup 2]
-https://tvsen6.aynascope.net/channel24/index.m3u8?e=1768651850&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=95456e28b026a406245f93d4c1f7a735
 #EXTINF:-1 group-title="News" tvg-name="Channel 24" tvg-logo="https://s3.aynaott.com/storage/129b0d0a02566999a0c164cd7d506e55",Channel 24 [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/edge2/channel24/index.m3u8?token=bff4a506ded7b09450868b1b4eb6cacac36a4ae0-7f0d06f2668161fcec2b208384f79b53-1768651674-1768648074
 #EXTINF:-1 group-title="News" tvg-name="Channel 24" tvg-logo="https://s3.aynaott.com/storage/129b0d0a02566999a0c164cd7d506e55",Channel 24 [Backup 4]
 http://203.18.159.115/CHANNEL24/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Somoy TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/somoy-tv.png",Somoy TV
@@ -240,7 +183,6 @@ https://owrcovcrpy.gpcdn.net/bpk-tv/1702/output/index.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Somoy TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/somoy-tv.png",Somoy TV [Backup 2]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHt7aXnQ93sdFqUcVKMa8QJI/m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Somoy TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/somoy-tv.png",Somoy TV [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/edge2/somoy/index.m3u8?token=5302845ab986341283426deb3d468811f9e7f8d3-9df9be9a951b436d2ee20fabbad66f3a-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Somoy TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/somoy-tv.png",Somoy TV [Backup 4]
 http://203.18.159.115/SOMOYTV/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Independent TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/independent-tv.png",Independent TV
@@ -250,19 +192,14 @@ https://owrcovcrpy.gpcdn.net/bpk-tv/1704/output/index.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Independent TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/independent-tv.png",Independent TV [Backup 2]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHub--vxuEgL9iVpPdaKOL6o/m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Independent TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/independent-tv.png",Independent TV [Backup 3]
-https://tvsen6.aynascope.net/independenttv/index.m3u8?e=1768651851&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=9dc32b60615085dee204e8588852994b
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Independent TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/independent-tv.png",Independent TV [Backup 4]
-https://edge2.roarzone.info:8444/roarzone/bk/12/index.m3u8?token=28e1a342e9347f2f5efbd0d4d51ce45fb3841205-49dd1e9bd102c3a2c5814571c605ae6a-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Ekattor TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ekattor-tv.png",Ekattor TV
 https://nkafmbewiff.gpcdn.net/tile_1/master.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Ekattor TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ekattor-tv.png",Ekattor TV [Backup 1]
 https://owrcovcrpy.gpcdn.net/bpk-tv/1705/output/index.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Ekattor TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ekattor-tv.png",Ekattor TV [Backup 2]
-https://tvsen6.aynascope.net/ekattorbdtv/index.m3u8?e=1768651854&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=1d0a1ad89d4d988de9c8dabd7df94a8b
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Ekattor TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ekattor-tv.png",Ekattor TV [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/bk/11/index.m3u8?token=591d378798b0182b4ffec608de717c9c6a937018-e0176f777ad4ad7066726428a1673409-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Ekattor TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ekattor-tv.png",Ekattor TV [Backup 4]
-https://tvsen6.aynaott.com/ekattorbdtv/index.m3u8?e=1780847978&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=60e9d1ec4f405e3b6375483e42a57ceb
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Jamuna TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/jamuna-tv.png",Jamuna TV
 https://drk6xq0vhn.gpcdn.net/hls/jamuna_tv.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Jamuna TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/jamuna-tv.png",Jamuna TV [Backup 1]
@@ -270,23 +207,17 @@ https://owrcovcrpy.gpcdn.net/bpk-tv/1701/output/index.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Jamuna TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/jamuna-tv.png",Jamuna TV [Backup 2]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHpimKhR-hIb2LFRDp0WUGS0/m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Jamuna TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/jamuna-tv.png",Jamuna TV [Backup 3]
-https://tvsen6.aynascope.net/jamunatv/index.m3u8?e=1768651855&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=47f4eeac1217181e7e8ea1e28d35c1c2
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Jamuna TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/jamuna-tv.png",Jamuna TV [Backup 4]
-https://edge2.roarzone.info:8444/roarzone/edge2/jamunatv/index.m3u8?token=bb9a99367bd7da5be39246a5a4c93852990ba032-28f55463927f466c20e332c83bd68777-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="DBC News" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/dbc-news.png",DBC News
 https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/dbcnews.stream/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="DBC News" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/dbc-news.png",DBC News [Backup 1]
-https://tvsen6.aynascope.net/dbcnews/index.m3u8?e=1768651852&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=c9c211cf19e7d0d783d222ad7c7e9312
 #EXTINF:-1 group-title="Bangladesh" tvg-name="DBC News" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/dbc-news.png",DBC News [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/bk/7/index.m3u8?token=3f8a8128fa56409813177ce7306c9592b8524e18-0704293d274d3afbe8afaef852d00bb7-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="DBC News" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/dbc-news.png",DBC News [Backup 3]
-https://tvsen6.aynaott.com/dbcnews/index.m3u8?e=1780847977&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=0adac6f82f0e0b394901381aa8491736
 #EXTINF:-1 group-title="Bangladesh" tvg-name="DBC News" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/dbc-news.png",DBC News [Backup 4]
 https://owrcovcrpy.gpcdn.net/bpk-tv/1728/output/index.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="News 24" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/news-24.png",News 24
 https://amg13643-amg13643c1-amgplt0016.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg13643-amg13643c1-amgplt0016/playlist.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="News 24" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/news-24.png",News 24 [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/bk/18/index.m3u8?token=5068389ec0798e7a5895b7a21e09f21814fb7eca-0bfbff6f3a177e3838b3238973ed501d-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="News 24" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/news-24.png",News 24 [Backup 2]
 https://owrcovcrpy.gpcdn.net/bpk-tv/1708/output/index.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="News 24" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/news-24.png",News 24 [Backup 3]
@@ -296,11 +227,8 @@ https://drk6xq0vhn.gpcdn.net/hls/bangla_tv_hd.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Bangla TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/bangla-tv-9e5f3366c8.png",Bangla TV [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHgcz6c2XooioeLu_Xl1JFdk/m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Bangla TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/bangla-tv-9e5f3366c8.png",Bangla TV [Backup 2]
-https://tvsen6.aynascope.net/banglatv/index.m3u8?e=1768651838&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=d1c981ccc245800e1ddc0baacf49c0be
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Bangla TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/bangla-tv-9e5f3366c8.png",Bangla TV [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/bk/19/index.m3u8?token=f5086d5300f0e0579bc3da8e0152e42f1f1c5741-a05c229fed11e806374fd6172230c863-1768651674-1768648074
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Bangla TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/bangla-tv-9e5f3366c8.png",Bangla TV [Backup 4]
-https://tvsen6.aynaott.com/banglatv/index.m3u8?e=1780847976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=2009c629cad16e4ee621d5d71f4cf802
 #EXTINF:-1 group-title="Bangla" tvg-name="Green TV",Green TV
 https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/greentv.stream/live-orgin/greentv.stream/chunks.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="Green TV",Green TV [Backup 1]
@@ -312,9 +240,7 @@ http://190.93.224.42/GLOBAL/index.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Global TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/global-tv-1080p-5ffc043912.png",Global TV [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHu26Bt-doJO37_xokMGRnAM/m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Global TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/global-tv-1080p-5ffc043912.png",Global TV [Backup 2]
-https://tvsen6.aynascope.net/globaltvhd/index.m3u8?e=1768651841&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=21946176b82ef29085cecc084932b9ef
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Global TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/global-tv-1080p-5ffc043912.png",Global TV [Backup 3]
-https://tvsen6.aynaott.com/globaltvhd/index.m3u8?e=1780847977&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=b7e129434d3cc5809c37237707cd3312
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Global TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/global-tv-1080p-5ffc043912.png",Global TV [Backup 4]
 https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/Global-tv.stream/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Bangladesh" tvg-name="Channel S" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/channel-s-bangladesh.png",Channel S
@@ -344,19 +270,15 @@ https://tempamb.jagobd.com:444/cZMLmVyX3RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzb
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Prime TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ten-tv-prime.png",Prime TV
 https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/primetv.stream/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="Duronto TV" tvg-logo="https://s3.aynaott.com/storage/51f1530c076c027e431bf18a49613f0b",Duronto TV
-https://tvsen5.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.fmp4.m3u8?token=26849003e1fe1bed0b0c40f6d3be853eb9a2b4f7-6a6a5971089a426fc1829aad7d929e8a-1784095967-1784095067&remote=no_check_ip
 #EXTINF:-1 group-title="Bangla" tvg-name="Duronto TV" tvg-logo="https://s3.aynaott.com/storage/51f1530c076c027e431bf18a49613f0b",Duronto TV [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHhTiv1OlV1jscsCBc3HYhhU/m3u8
 #EXTINF:-1 group-title="Bangla" tvg-name="Duronto TV" tvg-logo="https://s3.aynaott.com/storage/51f1530c076c027e431bf18a49613f0b",Duronto TV [Backup 2]
-https://tvsen6.aynascope.net/durontotv-live/index.m3u8?e=1768651837&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=9565df865bcc804a38fbf8d65d45f18a
 #EXTINF:-1 group-title="Bangla" tvg-name="Duronto TV" tvg-logo="https://s3.aynaott.com/storage/51f1530c076c027e431bf18a49613f0b",Duronto TV [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/bk/10/index.m3u8?token=2f09d3b4c0774d485c7c38d22a3de54d4402dcd1-f70ac9e89e9f3a652c00a6d4e4d1c805-1768651674-1768648074
 #EXTINF:-1 group-title="Bangla" tvg-name="Duronto TV" tvg-logo="https://s3.aynaott.com/storage/51f1530c076c027e431bf18a49613f0b",Duronto TV [Backup 4]
 https://tvsen4.aynaott.com/durontotv/index.m3u8
 #EXTINF:-1 group-title="BDIX TV" tvg-name="T Sports" tvg-logo="https://ottking.top/app/uploads/tv_image/t-sports.png",T Sports
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHmgSiT8v2PQQqUTUSCWavCI/m3u8
 #EXTINF:-1 group-title="BDIX TV" tvg-name="T Sports" tvg-logo="https://ottking.top/app/uploads/tv_image/t-sports.png",T Sports [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/edge2/tsports/index.m3u8?token=c752d39a79928233d1d4835cb29b3449187bcc2f-9150e3ecee12936715053d73aa836e86-1768651674-1768648074
 #EXTINF:-1 group-title="BDIX TV" tvg-name="T Sports" tvg-logo="https://ottking.top/app/uploads/tv_image/t-sports.png",T Sports [Backup 2]
 http://198.195.239.50:8095/Tsports/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="BDIX TV" tvg-name="T Sports" tvg-logo="https://ottking.top/app/uploads/tv_image/t-sports.png",T Sports [Backup 3]
@@ -364,15 +286,11 @@ https://amitomar.bdixbd.net/hoichoi.pro1/tracks-v1/index.m3u8
 #EXTINF:-1 group-title="BDIX TV" tvg-name="T Sports" tvg-logo="https://ottking.top/app/uploads/tv_image/t-sports.png",T Sports [Backup 4]
 https://tvsen7.aynaott.com/tsports-hd/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 group-title="sports" tvg-name="Sony Ten 1" tvg-logo="http://tvassets.roarzone.info/images/20.png",Sony Ten 1
-https://edge2.roarzone.info:8444/roarzone/edge2/sony-sports-1-hd/index.m3u8?token=30ea0198db83d7dfeb7ca34378f33256a39350af-424426dee2b6d479f79833c4857d7c49-1768651674-1768648074
 #EXTINF:-1 group-title="Hindi" tvg-name="Sony Ten 2" tvg-logo="https://s3.aynaott.com/storage/8ab8956c9d9128f39ef21487a38f47a3",Sony Ten 2
 https://tvsen3.aynascope.net/HsatAP9H/index.m3u8
 #EXTINF:-1 group-title="Hindi" tvg-name="Sony Ten 2" tvg-logo="https://s3.aynaott.com/storage/8ab8956c9d9128f39ef21487a38f47a3",Sony Ten 2 [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/edge2/sony-sports-2-hd/index.m3u8?token=f14a866ce44fe2cb5527d4d076933254d4ab1241-f43fd4e2b9486d329b963cb90450714c-1768651674-1768648074
 #EXTINF:-1 group-title="sports" tvg-name="Sony Ten 3" tvg-logo="http://tvassets.roarzone.info/images/22.png",Sony Ten 3
-https://edge2.roarzone.info:8444/roarzone/edge2/sony-sports-3-hd/index.m3u8?token=5e03e1b71e7bf4643c27d2a9a437d80b5045f264-08bcd414ae932f0dbe0cac31bb6f403d-1768651674-1768648074
 #EXTINF:-1 group-title="sports" tvg-name="Sony Six" tvg-logo="http://tvassets.roarzone.info/images/24.png",Sony Six
-https://edge2.roarzone.info:8444/roarzone/edge2/sony-sports-5-hd/index.m3u8?token=90460bbdb792773c67cc6694704a123f8058e56c-4a9409dbea0df93878ff2a46b511c9e3-1768651674-1768648074
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports 1" tvg-logo="https://abusaeeidx.github.io/Tv-Channel-Logo/CricHD/runded/16-by-xfireflix.png",Star Sports 1
 https://cdn2.zohanayaan.com:1686/hls/star1in.m3u8?md5=VBSDop1BundCTMsPAXwcsA&expires=1781677215
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports 1" tvg-logo="https://abusaeeidx.github.io/Tv-Channel-Logo/CricHD/runded/16-by-xfireflix.png",Star Sports 1 [Backup 1]
@@ -380,13 +298,11 @@ http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHuVlGRAaKYcIN0heTvETivU/m3u8
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports 1" tvg-logo="https://abusaeeidx.github.io/Tv-Channel-Logo/CricHD/runded/16-by-xfireflix.png",Star Sports 1 [Backup 2]
 https://d5.merichunidya.com:1686/hls/star1in.m3u8?md5=iDXMb6pHScsfNB4zDFzegA&expires=1768653817
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports 1" tvg-logo="https://abusaeeidx.github.io/Tv-Channel-Logo/CricHD/runded/16-by-xfireflix.png",Star Sports 1 [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/edge2/star-sports-1/index.m3u8?token=8137db76a823d37480d91e7e702366d23d10d2bd-4867598babb8a49e88e89c4c2c1d258f-1768651674-1768648074
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports 1" tvg-logo="https://abusaeeidx.github.io/Tv-Channel-Logo/CricHD/runded/16-by-xfireflix.png",Star Sports 1 [Backup 4]
 http://maxotts.maxdigitaltv.com/x-media/C283/master.m3u8
 #EXTINF:-1 group-title="BDIX TV" tvg-name="Star Sports 2" tvg-logo="https://ottking.top/app/uploads/tv_image/star-sports-2.png",Star Sports 2
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHohKF4H7nKD0n_EenyefoTE/m3u8
 #EXTINF:-1 group-title="BDIX TV" tvg-name="Star Sports 2" tvg-logo="https://ottking.top/app/uploads/tv_image/star-sports-2.png",Star Sports 2 [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/edge2/star-sports-2/index.m3u8?token=3725e517ed2a56d344b561ae1f9ebe623d2bdddd-1ba668ea11185d7718a59c16914e3fd7-1768651674-1768648074
 #EXTINF:-1 group-title="BDIX TV" tvg-name="Star Sports 2" tvg-logo="https://ottking.top/app/uploads/tv_image/star-sports-2.png",Star Sports 2 [Backup 2]
 http://maxotts.maxdigitaltv.com/x-media/C250/master.m3u8
 #EXTINF:-1 group-title="BDIX TV" tvg-name="Star Sports 2" tvg-logo="https://ottking.top/app/uploads/tv_image/star-sports-2.png",Star Sports 2 [Backup 3]
@@ -406,7 +322,6 @@ http://103.157.248.140:8000/play/a00i/index.m3u8
 #EXTINF:-1 group-title="BDIX TV" tvg-name="Star Sports Select 1" tvg-logo="https://ottking.top/app/uploads/default_image/tv_thumbnail.jpg",Star Sports Select 1
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHt-6UuECPfcGIEumeifHQcY/m3u8
 #EXTINF:-1 group-title="BDIX TV" tvg-name="Star Sports Select 1" tvg-logo="https://ottking.top/app/uploads/default_image/tv_thumbnail.jpg",Star Sports Select 1 [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/edge2/star-sports-select-1/index.m3u8?token=265fe7c297b334c1cb79e62579873677ecac6faf-9dd273c5e83b9c88e4095ba910711ac6-1768651674-1768648074
 #EXTINF:-1 group-title="BDIX TV" tvg-name="Star Sports Select 1" tvg-logo="https://ottking.top/app/uploads/default_image/tv_thumbnail.jpg",Star Sports Select 1 [Backup 2]
 http://198.195.239.50:8095/StarSportsSelect1/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="BDIX TV" tvg-name="Star Sports Select 1" tvg-logo="https://ottking.top/app/uploads/default_image/tv_thumbnail.jpg",Star Sports Select 1 [Backup 3]
@@ -416,7 +331,6 @@ https://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/148801.ts
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports Select 2" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-sports-select-2.png",Star Sports Select 2 [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHtOGPe5Mw5bSND116DNfVlA/m3u8
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports Select 2" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-sports-select-2.png",Star Sports Select 2 [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/edge2/star-sports-select-2/index.m3u8?token=4ec8ec9bbcfe93d03231549a8a815389b85c65a8-6ae731bfae236ab74bbddacd2beee1d2-1768651674-1768648074
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports Select 2" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-sports-select-2.png",Star Sports Select 2 [Backup 3]
 http://198.195.239.50:8095/StarSportsSelect2/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports Select 2" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-sports-select-2.png",Star Sports Select 2 [Backup 4]
@@ -424,13 +338,11 @@ http://front-main.eagle-4k.me/play/live.php?mac=00:1A:79:BD:42:AC&stream=276735&
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports 1 HD",Star Sports 1 HD
 http://41.205.93.154/STARSPORTS1/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports 1 HD",Star Sports 1 HD [Backup 1]
-https://tvsen5.aynascope.net/c9EpzZ6fQBJ3/index.m3u8?e=1768651881&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=f886ee9d42ae7f1027ac68466d813fe0
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports 1 HD",Star Sports 1 HD [Backup 2]
 https://tvsen7.aynaott.com/sspts1/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports 1 HD",Star Sports 1 HD [Backup 3]
 http://stalker.hakunamata.workers.dev/play/1088/index.m3u8
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports 2 HD" tvg-logo="https://s3.aynaott.com/storage/daeac3b0e17bfabd911bd5dc63c69aa8",Star Sports 2 HD
-https://tvsen5.aynascope.net/cXPB2LKkErN9/index.m3u8?e=1768651909&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=270b97628bb0aaa8da303f1004df84d2
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports 2 HD" tvg-logo="https://s3.aynaott.com/storage/daeac3b0e17bfabd911bd5dc63c69aa8",Star Sports 2 HD [Backup 1]
 http://198.195.239.50:8095/bdixbd.net_t.me/tvhoichoi24/video.m3u8
 #EXTINF:-1 group-title="Sports" tvg-name="Star Sports 2 HD" tvg-logo="https://s3.aynaott.com/storage/daeac3b0e17bfabd911bd5dc63c69aa8",Star Sports 2 HD [Backup 2]
@@ -440,7 +352,6 @@ https://drk6xq0vhn.gpcdn.net/hls/ten_cricket_hd.m3u8
 #EXTINF:-1 group-title="Sports" tvg-name="Ten Cricket" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ten-cricket.png",Ten Cricket [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHoUbeEhU55kNqbS-YfGVC-I/m3u8
 #EXTINF:-1 group-title="Sports" tvg-name="Ten Cricket" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ten-cricket.png",Ten Cricket [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/toffee/ten_cricket/index.m3u8?token=a43267b51b1085d6d2c25d141c0f1b14949abc90-bd02dfd577ce6f6c89269b9362783797-1768651674-1768648074
 #EXTINF:-1 group-title="Sports" tvg-name="Ten Cricket" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ten-cricket.png",Ten Cricket [Backup 3]
 https://edge2.roarzone.net:8447/roarzone/edge3/ten_cricket/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Sports" tvg-name="Dubai Sports 3" tvg-logo="https://s8.gifyu.com/images/IPTV.png",Dubai Sports 3
@@ -462,7 +373,6 @@ http://103.161.153.165:8000/play/a02f/index.m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Zee Bangla" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-bangla.png",Zee Bangla
 http://103.16.24.4:8083/12.m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Zee Bangla" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-bangla.png",Zee Bangla [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/bk/34/index.m3u8?token=f168eb096b777af777aa5e798b2c733fb4bc61ee-44abe7ddd20996964f5057deb1417bf6-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Zee Bangla" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-bangla.png",Zee Bangla [Backup 2]
 https://tvsen6.aynaott.com/ZeeBangla/index.m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Zee Bangla" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-bangla.png",Zee Bangla [Backup 3]
@@ -472,7 +382,6 @@ https://padmaonline.duckdns.org:8088/ZeeBanglaHD/index.m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Star Jalsha" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-jalsha.png",Star Jalsha
 https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Star Jalsha" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-jalsha.png",Star Jalsha [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/bk/30/index.m3u8?token=1f51f6e72687a8022d2117252f5e277703d9b247-8bf79c0d28eac3d859cc7bb21dc08bc6-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Star Jalsha" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-jalsha.png",Star Jalsha [Backup 2]
 http://103.89.248.130:8082/Star_jalsha/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Star Jalsha" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-jalsha.png",Star Jalsha [Backup 3]
@@ -482,7 +391,6 @@ https://tyr.zibobdixserver.top/hls/StarJalshaHD.m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Colors Bangla" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/colors-bangla-hd.png",Colors Bangla
 http://premiumtvs.space:80/live/1Aoen7elp5/IgMJ60tmAa/98882.ts
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Colors Bangla" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/colors-bangla-hd.png",Colors Bangla [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/bk/66/index.m3u8?token=4464fe44f7044c9aef7a2d4e8bdcc6bd12005ce9-47b67887c4b16605015d33fc5dffd885-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Colors Bangla" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/colors-bangla-hd.png",Colors Bangla [Backup 2]
 http://103.229.254.25:7001/play/a076/index.m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Colors Bangla" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/colors-bangla-hd.png",Colors Bangla [Backup 3]
@@ -494,7 +402,6 @@ https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Sony Aath" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-aath.png",Sony Aath [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHlBxumBQDxpSbB4cjkzCNPU/m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Sony Aath" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-aath.png",Sony Aath [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/bk/33/index.m3u8?token=fa7722ce37ac42a668fb8c6e2f0b47f2f6fd730b-46b478e35f3191be8f9431f92c48930b-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Sony Aath" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-aath.png",Sony Aath [Backup 3]
 https://live20.bozztv.com/giatvplayout7/giatv-209611/index.m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Sony Aath" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-aath.png",Sony Aath [Backup 4]
@@ -516,11 +423,9 @@ https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/in
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="DD Bangla" tvg-logo="https://s3.aynaott.com/storage/e5117c508d18adf0a3f2475eb1fd5a9d",DD Bangla [Backup 4]
 http://103.175.73.12:8080/live/197/197_0.m3u8
 #EXTINF:-1 group-title="Channels" tvg-name="Rupshi Bangla" tvg-logo="https://s3.aynaott.com/storage/f4cdc5974a02f63c833146ad8856fb3b",Rupshi Bangla
-https://tvsen6.aynascope.net/RupshiBangla/index.m3u8?e=1768651935&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=05d315c31ac3719f47218854b5623268
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Zee TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/repaired-zee-tv-b659c984ad.png",Zee TV
 https://d47ddb99.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1kZV9aZWVUVkhEVUtHZXJtYW55X0hMUw/playlist.m3u8
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Zee TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/repaired-zee-tv-b659c984ad.png",Zee TV [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/bk/40/index.m3u8?token=f3b1cdffed9b29ab95bbd05ea058ad151d1de1aa-3499d2c9e23d2f7c5973f475d46fb6f2-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Zee TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/repaired-zee-tv-b659c984ad.png",Zee TV [Backup 2]
 https://cors-proxy.cooks.fyi/http://41.205.93.154/ZEE-TV/index.m3u8
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Zee TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/repaired-zee-tv-b659c984ad.png",Zee TV [Backup 3]
@@ -536,7 +441,6 @@ https://b4uplay.com/sliv/stream.m3u8?id=1000009246|referer=https://b4uplay.com/
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Colors" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/colors-3cfc323d7c.png",Colors
 https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/sg/YuppTV/ColorsAPAC.m3u8
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Colors" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/colors-3cfc323d7c.png",Colors [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/bk/68/index.m3u8?token=36d2cd5ea384989b8c1b6efd180f431f137c3853-99bd795e80ca42b8f3c7ad6762f5e3cf-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Colors" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/colors-3cfc323d7c.png",Colors [Backup 2]
 http://103.182.170.32:8888/play/a041
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Colors" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/colors-3cfc323d7c.png",Colors [Backup 3]
@@ -558,7 +462,6 @@ https://d1rc86nwwc9fag.cloudfront.net/260723/starplusuk_2500/chunks.m3u8
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Star Plus" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/repaired-star-plus-166000bdde.png",Star Plus [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHukSoMret6TRDD7kWd9vWcY/m3u8
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Star Plus" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/repaired-star-plus-166000bdde.png",Star Plus [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/bk/67/index.m3u8?token=25539b6ce2fd20a6319bef5dec68b8029031c362-8e2627806bbc40cab7d22296c9ee42da-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Star Plus" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/repaired-star-plus-166000bdde.png",Star Plus [Backup 3]
 http://198.195.239.50:8095/StarPlus/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Star Plus" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/repaired-star-plus-166000bdde.png",Star Plus [Backup 4]
@@ -590,9 +493,7 @@ https://autumn-shape-b04a.soft-disk-1347.workers.dev/?url=http://maxotts.maxdigi
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Manoranjan TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/manoranjan-tv.png",Manoranjan TV
 https://streams.tangotv.in/MANORANJANTV/ORIGIN/index.m3u8
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Manoranjan TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/manoranjan-tv.png",Manoranjan TV [Backup 1]
-https://tvsen6.aynascope.net/ManoranjanTV/index.m3u8?e=1768652019&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=0f4e674cd40d8c8e7aa128ebab0ef4fd
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Manoranjan TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/manoranjan-tv.png",Manoranjan TV [Backup 2]
-https://tvsen6.aynaott.com/ManoranjanTV/index.m3u8?e=1780847982&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=b3f7cafc2306dd60f2aeb302f68ef64c
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Star Utsav" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-utsav.png",Star Utsav
 http://163.61.226.31:9981/stream/channelid/894286890?profile=pass
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Star Utsav" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-utsav.png",Star Utsav [Backup 1]
@@ -600,9 +501,7 @@ https://yupptv.rkdyiptv.workers.dev/live/2800.m3u8
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Dangal" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/dangal.png",Dangal
 https://live-dangal.akamaized.net/liveabr/playlist.m3u8
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Dangal" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/dangal.png",Dangal [Backup 1]
-https://tvsen6.aynascope.net/Dangal/index.m3u8?e=1768652008&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=59946dea8d0fca60047a5b0f4263b5fe
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Dangal" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/dangal.png",Dangal [Backup 2]
-https://tvsen6.aynaott.com/Dangal/index.m3u8?e=1780847982&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=45c99adc58b64727d9d314eccf12b06a
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="Dangal" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/dangal.png",Dangal [Backup 3]
 http://103.175.73.12:8080/live/17/17_0.m3u8
 #EXTINF:-1 group-title="Indian Entertainment" tvg-name="DD National" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/dd-national.png",DD National
@@ -632,9 +531,7 @@ https://sm-monirul.top/toffee/play/zee_cafe_hd.m3u8
 #EXTINF:-1 group-title="Toffee" tvg-name="Zee Café" tvg-logo="https://assets-prod.services.toffeelive.com/f_webp,w_400,q_100/U3QEd5YBcqxnFHJBpYzc/posters/3442d493-0c71-44b9-b12f-8e600d5eab91.png",Zee Café [Backup 1]
 https://ottbanglaplatform.com/tv/toffee/live.php?id=zee_cafe_hd&e=.m3u8
 #EXTINF:-1 group-title="English" tvg-name="Comedy Central" tvg-logo="https://s3.aynaott.com/storage/211d55de947bdf03f5c18b7e30e0d98b",Comedy Central
-https://tvsen7.aynascope.net/comedycentral/index.m3u8?e=1768651980&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=1765d7f7b961291a9486858d9615253d
 #EXTINF:-1 group-title="English" tvg-name="Comedy Central" tvg-logo="https://s3.aynaott.com/storage/211d55de947bdf03f5c18b7e30e0d98b",Comedy Central [Backup 1]
-https://tvsen7.aynaott.com/comedycentral/index.m3u8?e=1780847981&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=f98de98d2756cddc18085a4de2da994a
 #EXTINF:-1 group-title="English" tvg-name="Comedy Central" tvg-logo="https://s3.aynaott.com/storage/211d55de947bdf03f5c18b7e30e0d98b",Comedy Central [Backup 2]
 http://181.205.205.173:8888/play/a0hh/index.m3u8
 #EXTINF:-1 group-title="English" tvg-name="Comedy Central" tvg-logo="https://s3.aynaott.com/storage/211d55de947bdf03f5c18b7e30e0d98b",Comedy Central [Backup 3]
@@ -642,7 +539,6 @@ http://domestipo1.online/live/ser682mun/5w49evr21/327804.m3u8
 #EXTINF:-1 group-title="Pakistani" tvg-name="Hum TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/hum-tv.png",Hum TV
 https://drk6xq0vhn.gpcdn.net/hls/hum_tv.m3u8
 #EXTINF:-1 group-title="Pakistani" tvg-name="Hum TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/hum-tv.png",Hum TV [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/toffee/hum_tv/index.m3u8?token=9e2a36a832fa01142099bd196a81479b6f3388cb-aace43cd0add5a779bf6518bd92de812-1768651674-1768648074
 #EXTINF:-1 group-title="Pakistani" tvg-name="Hum TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/hum-tv.png",Hum TV [Backup 2]
 https://cdn.jsdelivr.net/gh/nurmd2006/empty@main/stream/by/your-abbu/humtv.m3u8
 #EXTINF:-1 group-title="Pakistani" tvg-name="Hum TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/hum-tv.png",Hum TV [Backup 3]
@@ -650,7 +546,6 @@ https://sm-monirul.top/toffee/play/hum_tv.m3u8
 #EXTINF:-1 group-title="Pakistani" tvg-name="Hum TV" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/hum-tv.png",Hum TV [Backup 4]
 https://ml-pull-dvc-myco.io:2096/HUM_ENTERTAINMENT/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 group-title="hindi" tvg-name="Hum Sitarey" tvg-logo="http://tvassets.roarzone.info/images/humsitarey.png",Hum Sitarey
-https://edge2.roarzone.info:8444/roarzone/toffee/hum_sitaray/index.m3u8?token=350ed2b45036d2d61afb8e95163f076d840dd611-7f58897b05822abdc7a35c472d1a5350-1768651674-1768648074
 #EXTINF:-1 group-title="hindi" tvg-name="Hum Sitarey" tvg-logo="http://tvassets.roarzone.info/images/humsitarey.png",Hum Sitarey [Backup 1]
 https://sm-monirul.top/toffee/play/hum_sitaray.m3u8
 #EXTINF:-1 group-title="Pakistani" tvg-name="ARY Digital" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/international/arydigital.png",ARY Digital
@@ -666,7 +561,6 @@ https://drk6xq0vhn.gpcdn.net/hls/zee_action_y1kb7mn3xd8vr5w_720/index.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Zee Action" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-action.png",Zee Action [Backup 1]
 http://103.175.73.12:8080/live/270/270_0.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Zee Action" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-action.png",Zee Action [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/toffee/zee_action/index.m3u8?token=36c1a86eb904ff835f5bba470b4442bdd0c55bb2-a5891ba839a9caea0f1d2ae1ee3efa66-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Zee Action" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-action.png",Zee Action [Backup 3]
 https://d1g8wgjurz8via.cloudfront.net/bpk-tv/Zeeaction/default/main.mpd
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Zee Action" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-action.png",Zee Action [Backup 4]
@@ -678,7 +572,6 @@ https://j6nfugukcl.gpcdn.net/tile_5/master.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Zee Cinema" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-cinema.png",Zee Cinema [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHnsktLgHXHPzumpQ3buQ-rA/m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Zee Cinema" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-cinema.png",Zee Cinema [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/bk/76/index.m3u8?token=a4c62a81c2dbd6d694813f03bd6f310d32d0da83-460855154553ec81ae25a1d4b2bb7175-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Zee Cinema" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-cinema.png",Zee Cinema [Backup 3]
 https://ultrashort.info/weOxC6
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Zee Cinema" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-cinema.png",Zee Cinema [Backup 4]
@@ -686,7 +579,6 @@ http://103.161.153.165:8000/play/a00q/index.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Max" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-max.png",Sony Max
 https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Max" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-max.png",Sony Max [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/bk/77/index.m3u8?token=607d42ad8899bd77aff7b376b07a3c8cba0c9644-a9f61cc0f06892b95280c3ed7151633a-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Max" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-max.png",Sony Max [Backup 2]
 http://103.99.249.139/sonymax/index.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Max" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-max.png",Sony Max [Backup 3]
@@ -702,9 +594,7 @@ http://103.99.249.139/stargold/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="INDIA (New)" tvg-name="&amp;Pictures" tvg-logo="https://assets.botallen.live/images/t/zmMGXNQsCV.png",&Pictures
 https://botallen.live/t/148/master.m3u8?signature=ae39afd9fabcbc0f07272932c80de5195a785337&unique=bd8cea6d4e431b3c75b9fb7b720a87c0
 #EXTINF:-1 group-title="INDIA (New)" tvg-name="&amp;Pictures" tvg-logo="https://assets.botallen.live/images/t/zmMGXNQsCV.png",&Pictures [Backup 1]
-https://tvsen6.aynascope.net/andpictureshd/index.m3u8?e=1768652034&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=8c5f039d5a4758a24b5bf8532b8e66bc
 #EXTINF:-1 group-title="INDIA (New)" tvg-name="&amp;Pictures" tvg-logo="https://assets.botallen.live/images/t/zmMGXNQsCV.png",&Pictures [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/bk/100/index.m3u8?token=73cc4407d54148fd1fe4a56b28f0328f64758f2e-4f8a3955f1fad92e43126110dbe50113-1768651674-1768648074
 #EXTINF:-1 group-title="INDIA (New)" tvg-name="&amp;Pictures" tvg-logo="https://assets.botallen.live/images/t/zmMGXNQsCV.png",&Pictures [Backup 3]
 http://103.229.254.25:7001/play/a033/index.m3u8
 #EXTINF:-1 group-title="INDIA (New)" tvg-name="&amp;Pictures" tvg-logo="https://assets.botallen.live/images/t/zmMGXNQsCV.png",&Pictures [Backup 4]
@@ -720,13 +610,10 @@ https://owrcovcrpy.gpcdn.net/bpk-tv/1721/output/index.m3u8
 #EXTINF:-1 group-title="Bangladesh News" tvg-name="Al Jazeera English" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/8/8f/Al_Jazeera_Media_Network_Logo.svg/500px-Al_Jazeera_Media_Network_Logo.svg.png",Al Jazeera English [Backup 1]
 http://103.175.73.12:8080/live/318/318_0.m3u8
 #EXTINF:-1 group-title="News" tvg-name="NHK World" tvg-logo="https://s3.aynaott.com/storage/d969a37a7e1bbd49449ae092d34f0549",NHK World
-https://tvsen6.aynaott.com/xfJ3PuYS/index.m3u8?e=1784102545&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=dbc117649b51bf27bb2048647c01a038
 #EXTINF:-1 group-title="News" tvg-name="NHK World" tvg-logo="https://s3.aynaott.com/storage/d969a37a7e1bbd49449ae092d34f0549",NHK World [Backup 1]
 http://103.175.73.12:8080/live/417/417_0.m3u8
 #EXTINF:-1 group-title="News" tvg-name="NHK World" tvg-logo="https://s3.aynaott.com/storage/d969a37a7e1bbd49449ae092d34f0549",NHK World [Backup 2]
-https://tvsen6.aynascope.net/nhkworld/index.m3u8?e=1768651858&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=a3a8d1e0efba4ff3fb347d2d2c434f6e
 #EXTINF:-1 group-title="News" tvg-name="NHK World" tvg-logo="https://s3.aynaott.com/storage/d969a37a7e1bbd49449ae092d34f0549",NHK World [Backup 3]
-https://tvsen6.aynaott.com/nhkworld/index.m3u8?e=1780847978&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=837a84a3f420e6e3b3ff209ffdc78f93
 #EXTINF:-1 group-title="News" tvg-name="WION" tvg-logo="https://s3.aynaott.com/storage/671cfb22f8d0362ae01403b6e748f2e2",WION
 https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8
 #EXTINF:-1 group-title="News" tvg-name="WION" tvg-logo="https://s3.aynaott.com/storage/671cfb22f8d0362ae01403b6e748f2e2",WION [Backup 1]
@@ -738,11 +625,8 @@ https://dash4.antik.sk/live/test_euronews/playlist.m3u8
 #EXTINF:-1 group-title="Noticias" tvg-name="Euronews" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Euronews_2022.svg/640px-Euronews_2022.svg.png",Euronews [Backup 2]
 https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8
 #EXTINF:-1 group-title="News" tvg-name="Sky News" tvg-logo="https://s3.aynaott.com/storage/69d8281f965475f3293a3e30de8c0ccb",Sky News
-https://tvsen5.aynaott.com/skynews/index.m3u8?e=1784102543&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=adcd9273f21cb19a982ad314a5367a29
 #EXTINF:-1 group-title="News" tvg-name="Sky News" tvg-logo="https://s3.aynaott.com/storage/69d8281f965475f3293a3e30de8c0ccb",Sky News [Backup 1]
-https://tvsen5.aynascope.net/skynews/index.m3u8?e=1768651866&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=ccab243c33cd57aeb5902c400e67e786
 #EXTINF:-1 group-title="News" tvg-name="Sky News" tvg-logo="https://s3.aynaott.com/storage/69d8281f965475f3293a3e30de8c0ccb",Sky News [Backup 2]
-https://tvsen5.aynaott.com/skynews/index.m3u8?e=1780847978&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=7309da82a29d21e1b5aebb5c7aeae9ea
 #EXTINF:-1 group-title="News" tvg-name="Sky News" tvg-logo="https://s3.aynaott.com/storage/69d8281f965475f3293a3e30de8c0ccb",Sky News [Backup 3]
 https://jmp2.uk/plu-55b285cd2665de274553d66f.m3u8
 #EXTINF:-1 group-title="News" tvg-name="Sky News" tvg-logo="https://s3.aynaott.com/storage/69d8281f965475f3293a3e30de8c0ccb",Sky News [Backup 4]
@@ -754,9 +638,7 @@ https://cdn-2.pishow.tv/live/12/master.m3u8
 #EXTINF:-1 group-title="Other" tvg-name="DD News",DD News [Backup 1]
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/ceda14583477426aa162a65392d8ea07/index.m3u8
 #EXTINF:-1 group-title="News" tvg-name="Hindi Khabar" tvg-logo="https://s3.aynaott.com/storage/d3943796d7fe5962ca5385b656682b1a",Hindi Khabar
-https://tvsen7.aynascope.net/HindiKhabar/index.m3u8?e=1768651867&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=328049a8b5e5d8578b7a9eaa08947767
 #EXTINF:-1 group-title="News" tvg-name="Hindi Khabar" tvg-logo="https://s3.aynaott.com/storage/d3943796d7fe5962ca5385b656682b1a",Hindi Khabar [Backup 1]
-https://tvsen7.aynaott.com/HindiKhabar/index.m3u8?e=1780847978&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=a8444a22003b4212ac15168388ba1a1f
 #EXTINF:-1 group-title="News" tvg-name="Hindi Khabar" tvg-logo="https://s3.aynaott.com/storage/d3943796d7fe5962ca5385b656682b1a",Hindi Khabar [Backup 2]
 https://d1msejlow1t3l4.cloudfront.net/fta/hindikhabar/playlist.m3u8
 #EXTINF:-1 group-title="News" tvg-name="PTV News" tvg-logo="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgsqqBqWfzkv53zDVwn8g_grmEZn0VXhB4LNCYOCO9pdXBM1luuemUxUbedPv2-Xn0OLoW_vaZyNU0E0zA60SPcCjeAObwnuFGmLW42oyW4a0RSUTZyjUjlV9QCk4e_KJGYSloJHLUCQmp2WhqbNFTcpaSw0JKmMzftM3x_PT0t_q9Dmiz3KxCASgFZoA/s1080/1000058447.png",PTV News
@@ -830,11 +712,8 @@ https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26
 #EXTINF:-1 group-title="Indian Music" tvg-name="Zoom" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zoom-tv.png",Zoom [Backup 4]
 https://d14c63magvk61v.cloudfront.net/strm/channels/zoom/m1.m3u8
 #EXTINF:-1 group-title="Hindi" tvg-name="9X Jalwa" tvg-logo="https://s3.aynaott.com/storage/d2d8f00a60dc64dad6c0181cd86f7869",9X Jalwa
-https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8?e=1784102591&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=6ff3e5a92d4d71f3fc281780d3831c05
 #EXTINF:-1 group-title="Hindi" tvg-name="9X Jalwa" tvg-logo="https://s3.aynaott.com/storage/d2d8f00a60dc64dad6c0181cd86f7869",9X Jalwa [Backup 1]
-https://tvsen6.aynascope.net/9xjalwa/index.m3u8?e=1768652016&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=eff3f29a74eb9fca4dba8458b09a0681
 #EXTINF:-1 group-title="Hindi" tvg-name="9X Jalwa" tvg-logo="https://s3.aynaott.com/storage/d2d8f00a60dc64dad6c0181cd86f7869",9X Jalwa [Backup 2]
-https://tvsen6.aynaott.com/9xjalwa/index.m3u8?e=1780847982&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=ab62df03e9669ea9e5645528eef1e6c5
 #EXTINF:-1 group-title="Hindi" tvg-name="9X Jalwa" tvg-logo="https://s3.aynaott.com/storage/d2d8f00a60dc64dad6c0181cd86f7869",9X Jalwa [Backup 3]
 https://wiselp.wiseplayout.com/9X_Jalwa/master.m3u8
 #EXTINF:-1 group-title="Hindi" tvg-name="9X Jalwa" tvg-logo="https://s3.aynaott.com/storage/d2d8f00a60dc64dad6c0181cd86f7869",9X Jalwa [Backup 4]
@@ -846,15 +725,10 @@ http://103.175.73.12:8080/live/155/155_0.m3u8
 #EXTINF:-1 group-title="Indian Music" tvg-name="9XM" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/9xm.png",9XM [Backup 2]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHhjnZjUgg34Y2_xlUrBegDA/m3u8
 #EXTINF:-1 group-title="Indian Music" tvg-name="9XM" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/9xm.png",9XM [Backup 3]
-https://tvsen6.aynascope.net/9xm/index.m3u8?e=1768652013&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=7c1ba2612bd4708a6697706d1881bdda
 #EXTINF:-1 group-title="Indian Music" tvg-name="9XM" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/9xm.png",9XM [Backup 4]
-https://edge2.roarzone.info:8444/roarzone/bk/48/index.m3u8?token=1831efafd53c024ed4cecbde1c90209808bba366-5dce75bab78d6aaf9b166c25b8975a9b-1768651674-1768648074
 #EXTINF:-1 group-title="English" tvg-name="MTV" tvg-logo="https://s3.aynaott.com/storage/c0bfcdb40393eb5824907adaaa63a653",MTV
-https://tvsen6.aynaott.com/mtv/index.m3u8?e=1784102610&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=b99f4b905260714794250d1410a936a2
 #EXTINF:-1 group-title="English" tvg-name="MTV" tvg-logo="https://s3.aynaott.com/storage/c0bfcdb40393eb5824907adaaa63a653",MTV [Backup 1]
-https://tvsen6.aynascope.net/mtv/index.m3u8?e=1768651994&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=6b879aba85e5ea1cb965e37cd9d650c2
 #EXTINF:-1 group-title="English" tvg-name="MTV" tvg-logo="https://s3.aynaott.com/storage/c0bfcdb40393eb5824907adaaa63a653",MTV [Backup 2]
-https://tvsen6.aynaott.com/mtv/index.m3u8?e=1780847981&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=2b566b3ffcc75a95d2bca7d8404663a0
 #EXTINF:-1 group-title="English" tvg-name="MTV" tvg-logo="https://s3.aynaott.com/storage/c0bfcdb40393eb5824907adaaa63a653",MTV [Backup 3]
 http://181.205.205.173:8888/play/a0nj/index.m3u8
 #EXTINF:-1 group-title="English" tvg-name="MTV" tvg-logo="https://s3.aynaott.com/storage/c0bfcdb40393eb5824907adaaa63a653",MTV [Backup 4]
@@ -862,7 +736,6 @@ http://38.199.4.105:9999/play/a0ha/index.m3u8
 #EXTINF:-1 group-title="Indian Music" tvg-name="Zing" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zing.png",Zing
 https://drk6xq0vhn.gpcdn.net/hls/zing_r2wp8mv4kq1yt6m.m3u8
 #EXTINF:-1 group-title="Indian Music" tvg-name="Zing" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zing.png",Zing [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/toffee/Zing/index.m3u8?token=ba163799249d8b24bbb652d4fedd2ccd4f37b652-20db838b080fd7934b89a6eb32f950c1-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Music" tvg-name="Zing" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zing.png",Zing [Backup 2]
 http://poketporota.noobmaster.xyz:8080/ZING/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Indian Music" tvg-name="Zing" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zing.png",Zing [Backup 3]
@@ -884,7 +757,6 @@ http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHrIHoySdaA4LVmh65AtHFb4/m3u8
 #EXTINF:-1 group-title="Indian Music" tvg-name="B4U Music" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/b4u-music.png",B4U Music [Backup 2]
 https://cdnb4u.wiseplayout.com/B4U_Music/master.m3u8
 #EXTINF:-1 group-title="Indian Music" tvg-name="B4U Music" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/b4u-music.png",B4U Music [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/toffee/b4u_music/index.m3u8?token=50aa8f91c908f8b20b35f5152d67c59d1353c460-bfdf632c48b61c1470a916826cc6d08a-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Music" tvg-name="B4U Music" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/b4u-music.png",B4U Music [Backup 4]
 http://45.143.220.6:3333/live/premium-aostv-free/download-fdrm-aostv.asia/2762.ts
 #EXTINF:-1 group-title="Indian Music" tvg-name="Music India" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/music-india.png",Music India
@@ -898,7 +770,6 @@ https://cdn-2.pishow.tv/live/226/226_2.m3u8
 #EXTINF:-1 group-title="Indian Music" tvg-name="Music India" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/music-india.png",Music India [Backup 4]
 http://103.175.73.12:8080/live/158/158_0.m3u8
 #EXTINF:-1 group-title="music" tvg-name="Gaan Bangla" tvg-logo="http://tvassets.roarzone.info/images/58.png",Gaan Bangla
-https://edge2.roarzone.info:8444/roarzone/bk/58/index.m3u8?token=c3d4664e751dd76bdec845e7c014037029ab3a85-c8b37599fdbe17952f52b77e644b69e4-1768651674-1768648074
 #EXTINF:-1 group-title="music" tvg-name="Gaan Bangla" tvg-logo="http://tvassets.roarzone.info/images/58.png",Gaan Bangla [Backup 1]
 https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDDEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFsaWRtaW51aiPhnPTI2/gaanbangla-8-orgd.stream/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="music" tvg-name="Gaan Bangla" tvg-logo="http://tvassets.roarzone.info/images/58.png",Gaan Bangla [Backup 2]
@@ -906,13 +777,10 @@ https://tplay.live/originals/bengali-beats/index.m3u8
 #EXTINF:-1 group-title="music" tvg-name="Gaan Bangla" tvg-logo="http://tvassets.roarzone.info/images/58.png",Gaan Bangla [Backup 3]
 http://cdn01.palki.tv/live/GaanBangla-M/tracks-v1/index.fmp4.m3u8
 #EXTINF:-1 group-title="English" tvg-name="HBO" tvg-logo="https://s3.aynaott.com/storage/4a1291716680b5c095d33e106337bb04",HBO
-https://tvsen5.aynaott.com/MehaSAh6/index.m3u8?e=1784102613&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=63800af70a1a86c816985ecf6e9de82f
 #EXTINF:-1 group-title="English" tvg-name="HBO" tvg-logo="https://s3.aynaott.com/storage/4a1291716680b5c095d33e106337bb04",HBO [Backup 1]
-https://tvsen5.aynascope.net/hbo/index.m3u8?e=1768651974&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=e34e31d31c9209ca47edfcdad6c8a7fd
 #EXTINF:-1 group-title="English" tvg-name="HBO" tvg-logo="https://s3.aynaott.com/storage/4a1291716680b5c095d33e106337bb04",HBO [Backup 2]
 http://185.18.56.26:8888/hbo1/index.m3u8
 #EXTINF:-1 group-title="English" tvg-name="HBO" tvg-logo="https://s3.aynaott.com/storage/4a1291716680b5c095d33e106337bb04",HBO [Backup 3]
-https://tvsen5.aynaott.com/hbo/index.m3u8?e=1780847980&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=988795f34519a3d1206e92594c85e058
 #EXTINF:-1 group-title="English" tvg-name="HBO" tvg-logo="https://s3.aynaott.com/storage/4a1291716680b5c095d33e106337bb04",HBO [Backup 4]
 http://103.213.31.111/HBOHD/index.m3u8
 #EXTINF:-1 group-title="International" tvg-name="Star Movies" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-movies-india-hd-1080p.png",Star Movies
@@ -920,7 +788,6 @@ http://tv.cloudcdn.me:80/live.ts?channelId=198&uid=4166&deviceMac=00%3A1A%3A79%3
 #EXTINF:-1 group-title="International" tvg-name="Star Movies" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-movies-india-hd-1080p.png",Star Movies [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHjnWsvKpsBisODy08iuFWXY/m3u8
 #EXTINF:-1 group-title="International" tvg-name="Star Movies" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-movies-india-hd-1080p.png",Star Movies [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/bk/starmovies/index.m3u8?token=46afd1c5ed073b83d7a2d79c2462a6369c5d7428-3a066715e57dd0dbbf38476a77494d9b-1768651674-1768648074
 #EXTINF:-1 group-title="International" tvg-name="Star Movies" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/star-movies-india-hd-1080p.png",Star Movies [Backup 3]
 http://198.195.239.50:8095/StarMovies/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Others" tvg-name="Star Movies HD",Star Movies HD
@@ -938,13 +805,11 @@ http://203.18.159.115/MOVIESNOWHD/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Ayna OTT" tvg-name="Movies Now" tvg-logo="https://linkchur.top/amrbd/logos/ch_39.png",Movies Now [Backup 1]
 http://89.187.189.98/MOVIESNOWHD/index.m3u8
 #EXTINF:-1 group-title="Ayna OTT" tvg-name="Movies Now" tvg-logo="https://linkchur.top/amrbd/logos/ch_39.png",Movies Now [Backup 2]
-https://autumn-shape-b04a.soft-disk-1347.workers.dev/?url=http://ftpbdlive.com:8097/MOVIES-NOW/index.fmp4.m3u8?token=8291e6bc6d2a2935e204c1838f5730291810b4de-58cc706032206f29cde79dadc472229d-1775633452-1775629852
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Pix" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-pix-hd.png",Sony Pix
 https://drk6xq0vhn.gpcdn.net/hls/sony_pix_t8pz2vb6gd4ry1m.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Pix" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-pix-hd.png",Sony Pix [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHjwuBMIFWW6UPPi31RYslUQ/m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Pix" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-pix-hd.png",Sony Pix [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/bk/41/index.m3u8?token=724d0e6a61f6b09c8965475f2be75520431eee90-601a12165bdb8c58992e29303d592f4c-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Pix" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-pix-hd.png",Sony Pix [Backup 3]
 http://195.181.169.162/SONY_PIX_HD/index.m3u8?token=test
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Pix" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-pix-hd.png",Sony Pix [Backup 4]
@@ -962,15 +827,12 @@ https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_cinema_e7kn3tv8qp5lx2z.m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Zee Bangla Cinema" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-bangla-cinema.png",Zee Bangla Cinema [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHkcIplnxIsmhoOTHWsKCAU8/m3u8
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Zee Bangla Cinema" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-bangla-cinema.png",Zee Bangla Cinema [Backup 2]
-https://tvsen6.aynascope.net/ZeeBanglaCinema/index.m3u8?e=1768652040&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=469ac907ca19483c29c6d4313d54cf60
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Zee Bangla Cinema" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-bangla-cinema.png",Zee Bangla Cinema [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/bk/29/index.m3u8?token=4e6389f4159881577958a552be74216aa432c72b-fec95b311705292b5af5425da8641731-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Bangla" tvg-name="Zee Bangla Cinema" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zee-bangla-cinema.png",Zee Bangla Cinema [Backup 4]
 http://203.18.159.115/ZEEBANGLACINEMA/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="B4U Movies" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/b4u-movies.png",B4U Movies
 https://cdn.pishow.tv/ott/live/419/master.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="B4U Movies" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/b4u-movies.png",B4U Movies [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/toffee/b4u_movies/index.m3u8?token=385c4c51463c5a2058ba9f92923d9c7f6a8660e2-e15377720d9aa53783b6a650731121d0-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Movies" tvg-name="B4U Movies" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/b4u-movies.png",B4U Movies [Backup 2]
 https://cdnb4u.wiseplayout.com/B4U_Movies/HD1080/HD1080.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="B4U Movies" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/b4u-movies.png",B4U Movies [Backup 3]
@@ -984,7 +846,6 @@ http://144.217.70.181:9587/hin2/UTVACTION/tracks-v1a1/mono.m3u8?token=test
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Max 2" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-max-2.png",Sony Max 2
 https://drk6xq0vhn.gpcdn.net/hls/sony_max_2_h2gn8bv4sk6tp9m.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Max 2" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-max-2.png",Sony Max 2 [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/toffee/sonymax_2/index.m3u8?token=093fcda650fdf39c8417f8fc0de2575ddf00f8ba-e7872189ad8b0aaa9d0fdcebe9e3c587-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Max 2" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-max-2.png",Sony Max 2 [Backup 2]
 https://ottbanglaplatform.com/tv/toffee/live.php?id=sonymax_2&e=.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Sony Max 2" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-max-2.png",Sony Max 2 [Backup 3]
@@ -994,7 +855,6 @@ https://edge2.roarzone.net:8447/roarzone/edge3/sonymax_2/index.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Set Max" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-max.png",Set Max
 https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Set Max" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-max.png",Set Max [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/bk/77/index.m3u8?token=607d42ad8899bd77aff7b376b07a3c8cba0c9644-a9f61cc0f06892b95280c3ed7151633a-1768651674-1768648074
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Set Max" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-max.png",Set Max [Backup 2]
 http://103.99.249.139/sonymax/index.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Set Max" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-max.png",Set Max [Backup 3]
@@ -1014,7 +874,6 @@ http://198.195.239.50:8095/JalshaMovies/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Manoranjan Movies" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/manoranjan-movies-576p-96091e62b1.png",Manoranjan Movies
 https://mumt04.tangotv.in/m18aqlK4MANORANJANMOVIES/index.m3u8
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Manoranjan Movies" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/manoranjan-movies-576p-96091e62b1.png",Manoranjan Movies [Backup 1]
-https://tvsen6.aynascope.net/ManoranjanMovies/index.m3u8?e=1768652014&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=1068056da3fdc367669e78d8289d0f19
 #EXTINF:-1 group-title="Indian Movies" tvg-name="Manoranjan Movies" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/manoranjan-movies-576p-96091e62b1.png",Manoranjan Movies [Backup 2]
 http://103.175.73.12:8080/live/23/23_0.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Cartoon Network",Cartoon Network
@@ -1022,47 +881,35 @@ https://live20.bozztv.com/giatvplayout7/giatv-209624/index.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Cartoon Network",Cartoon Network [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHkWY1O6rYFwtTdRdWLwLvQc/m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Cartoon Network",Cartoon Network [Backup 2]
-https://tvsen5.aynascope.net/cartoonnetwork/index.m3u8?e=1768652043&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=6c0dc29a30b9297f7ad40d9fd933d235
 #EXTINF:-1 group-title="Kids" tvg-name="Cartoon Network",Cartoon Network [Backup 3]
-https://edge2.roarzone.info:8444/roarzone/bk/79/index.m3u8?token=f1c8878366b7b5608b1121afb3f064f9c4f5dfa6-95ed919046d26230acbe3f341bc61a02-1768651674-1768648074
 #EXTINF:-1 group-title="Kids" tvg-name="Cartoon Network",Cartoon Network [Backup 4]
-https://tvsen5.aynaott.com/cartoonnetwork/index.m3u8?e=1780847982&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=e9c8d0adbbd783fc1ba975b678413049
 #EXTINF:-1 group-title="Kids" tvg-name="Pogo" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/pogo-576p.png",Pogo
 https://drk6xq0vhn.gpcdn.net/hls/pogo_sd.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Pogo" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/pogo-576p.png",Pogo [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHtHGuLvTv8KlIVpseilLGRI/m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Pogo" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/pogo-576p.png",Pogo [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/toffee/pogo_sd/index.m3u8?token=c2fce882655c5ab249db0b0effd097bd7d6c3a1d-368685422445195489d2a7864edc63b8-1768651674-1768648074
 #EXTINF:-1 group-title="Kids" tvg-name="Pogo" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/pogo-576p.png",Pogo [Backup 3]
 http://203.18.159.115/POGO/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Pogo" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/pogo-576p.png",Pogo [Backup 4]
 https://cdn.jsdelivr.net/gh/nurmd2006/empty@main/portal-torongoplus/tv.mp4
 #EXTINF:-1 group-title="Kids" tvg-name="Nickelodeon" tvg-logo="https://s3.aynaott.com/storage/bb2375af2d1ff8666f2c24fbcec3c541",Nickelodeon
-https://tvsen7.aynaott.com/nicklodean/index.m3u8?e=1784102584&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=81eb7a6fadc0212e5a961b40ee037c49
 #EXTINF:-1 group-title="Kids" tvg-name="Nickelodeon" tvg-logo="https://s3.aynaott.com/storage/bb2375af2d1ff8666f2c24fbcec3c541",Nickelodeon [Backup 1]
-https://tvsen7.aynascope.net/nicklodean/index.m3u8?e=1768652055&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=e121fed1186e4978c5923c58c5929656
 #EXTINF:-1 group-title="Kids" tvg-name="Nickelodeon" tvg-logo="https://s3.aynaott.com/storage/bb2375af2d1ff8666f2c24fbcec3c541",Nickelodeon [Backup 2]
-https://tvsen7.aynaott.com/nicklodean/index.m3u8?e=1780847982&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=8a90c680f4eaa579dd000f6a979aaf1d
 #EXTINF:-1 group-title="Kids" tvg-name="Nickelodeon" tvg-logo="https://s3.aynaott.com/storage/bb2375af2d1ff8666f2c24fbcec3c541",Nickelodeon [Backup 3]
 http://38.250.127.17:9800/play/a0bw/index.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Nickelodeon" tvg-logo="https://s3.aynaott.com/storage/bb2375af2d1ff8666f2c24fbcec3c541",Nickelodeon [Backup 4]
 http://181.205.205.173:8888/play/a0kh/index.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Nick Jr." tvg-logo="https://s3.aynaott.com/storage/921409bfe77e2e3d32492116bc22fa3e",Nick Jr.
-https://tvsen5.aynaott.com/nickjr/index.m3u8?e=1784102581&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1a9cf0bc5e79f08de29d345545216d31
 #EXTINF:-1 group-title="Kids" tvg-name="Nick Jr." tvg-logo="https://s3.aynaott.com/storage/921409bfe77e2e3d32492116bc22fa3e",Nick Jr. [Backup 1]
-https://tvsen5.aynascope.net/nickjr/index.m3u8?e=1768652045&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=5eca149be68fc0fe556d6a4097784648
 #EXTINF:-1 group-title="Kids" tvg-name="Nick Jr." tvg-logo="https://s3.aynaott.com/storage/921409bfe77e2e3d32492116bc22fa3e",Nick Jr. [Backup 2]
 http://203.18.159.115/NICKJR/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Nick Jr." tvg-logo="https://s3.aynaott.com/storage/921409bfe77e2e3d32492116bc22fa3e",Nick Jr. [Backup 3]
-https://tvsen5.aynaott.com/nickjr/index.m3u8?e=1780847982&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=e035e918749373f13f6862c0dbdaa863
 #EXTINF:-1 group-title="Kids" tvg-name="Nick Jr." tvg-logo="https://s3.aynaott.com/storage/921409bfe77e2e3d32492116bc22fa3e",Nick Jr. [Backup 4]
 http://181.13.252.102:8000/play/a06u/index.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Disney Channel" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/disney-channel-india.png",Disney Channel
 http://212.5.144.156:8080/disney/index.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Disney Channel" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/disney-channel-india.png",Disney Channel [Backup 1]
-https://tvsen7.aynascope.net/disney/index.m3u8?e=1768652053&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=09bf3d8cf578cfc672a2c8418e636cf7
 #EXTINF:-1 group-title="Kids" tvg-name="Disney Channel" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/disney-channel-india.png",Disney Channel [Backup 2]
-https://tvsen7.aynaott.com/disney/index.m3u8?e=1780847982&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=55dd48449a0f32655a5501f36a973e51
 #EXTINF:-1 group-title="Kids" tvg-name="Disney Channel" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/disney-channel-india.png",Disney Channel [Backup 3]
 http://190.60.32.178:8178/play/a0iw/index.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Disney Channel" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/disney-channel-india.png",Disney Channel [Backup 4]
@@ -1070,19 +917,15 @@ http://38.199.5.160:8000/play/a0bn/index.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Disney XD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/disney-xd.png",Disney XD
 http://185.227.34.179:8080/disney-xd/index.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Disney XD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/disney-xd.png",Disney XD [Backup 1]
-https://tvsen5.aynascope.net/disneyxd/index.m3u8?e=1768652053&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=03cce023d325521edc040c7124556fc6
 #EXTINF:-1 group-title="Kids" tvg-name="Disney XD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/disney-xd.png",Disney XD [Backup 2]
-https://tvsen5.aynaott.com/disneyxd/index.m3u8?e=1780847982&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=c41eb312fc7ec33898a0ad53c1ab37c7
 #EXTINF:-1 group-title="Kids" tvg-name="Disney XD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/disney-xd.png",Disney XD [Backup 3]
 https://tvsen5.aynaott.com/disneyxd/index.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Disney XD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/disney-xd.png",Disney XD [Backup 4]
-https://tvsen5.aynaott.com/disneyxd/index.m3u8?e=1784102583&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ef40738201244a8d2cd440ce648b5fc6
 #EXTINF:-1 group-title="Infantiles" tvg-name="BabyTV" tvg-logo="https://www.babytv.com/app/uploads/2019/07/logo-baby-tv-2019-main-logo.png",BabyTV
 http://181.78.101.241:25461/live/carlosmadrid.best/CMadrid25$/151.ts
 #EXTINF:-1 group-title="Kids" tvg-name="Discovery Kids" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/discovery-kids-latin-america-387f33e092.png",Discovery Kids
 https://drk6xq0vhn.gpcdn.net/hls/discovery_kids.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Discovery Kids" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/discovery-kids-latin-america-387f33e092.png",Discovery Kids [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/toffee/discovery_kids/index.m3u8?token=95569eb9d70f4e1593dd56a0f45746242649a773-0fe2ec6a0119ea236711466d7ba0d6dd-1768651674-1768648074
 #EXTINF:-1 group-title="Kids" tvg-name="Discovery Kids" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/discovery-kids-latin-america-387f33e092.png",Discovery Kids [Backup 2]
 https://cdn.jsdelivr.net/gh/nurmd2006/empty@main/portal-torongoplus/tv.mp4
 #EXTINF:-1 group-title="Kids" tvg-name="Discovery Kids" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/discovery-kids-latin-america-387f33e092.png",Discovery Kids [Backup 3]
@@ -1100,7 +943,6 @@ https://drk6xq0vhn.gpcdn.net/hls/sony_yay_d8vp2xm7qc1nw5z.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Sony YAY" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-yay.png",Sony YAY [Backup 1]
 http://103.112.62.111:80/play/n5so6d1haGfCinuCaFUXHs9yzkwC67MIp0F7xtfFTaw/m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Sony YAY" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-yay.png",Sony YAY [Backup 2]
-https://edge2.roarzone.info:8444/roarzone/toffee/sonyyay/index.m3u8?token=79a9b323a0c3a825ed86baeb81b6b22025fa0308-34653a65d3f96caf59d2529cc4976a0e-1768651674-1768648074
 #EXTINF:-1 group-title="Kids" tvg-name="Sony YAY" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-yay.png",Sony YAY [Backup 3]
 http://203.18.159.115/SONYYAY/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Kids" tvg-name="Sony YAY" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-yay.png",Sony YAY [Backup 4]
@@ -1108,9 +950,7 @@ https://cdn.jsdelivr.net/gh/nurmd2006/empty@main/portal-torongoplus/tv.mp4
 #EXTINF:-1 group-title="Cultura y Entretenimiento" tvg-name="Discovery Channel" tvg-logo="https://cdn.mitvstatic.com/channels/cl_discovery_m.png",Discovery Channel
 http://live.btv.mx:2424/stream/278620/smAVz_uhytj5REM-4pYNZbkrcB2
 #EXTINF:-1 group-title="Channels" tvg-name="Discovery HD" tvg-logo="https://s3.aynaott.com/storage/99526d9269f86250d6bb6cb625cd8275",Discovery HD
-https://tvsen6.aynascope.net/discovery_hd/index.m3u8?e=1768651953&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=e5b9202164027a87ccdecd25806f13b8
 #EXTINF:-1 group-title="Channels" tvg-name="Discovery HD" tvg-logo="https://s3.aynaott.com/storage/99526d9269f86250d6bb6cb625cd8275",Discovery HD [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/bk/83/index.m3u8?token=b44529b9e6bf4878c813365b0538c96eb7b5e3e2-7236da7b007584ed9f994a30c3eb1416-1768651674-1768648074
 #EXTINF:-1 group-title="Channels" tvg-name="Discovery HD" tvg-logo="https://s3.aynaott.com/storage/99526d9269f86250d6bb6cb625cd8275",Discovery HD [Backup 2]
 https://cdn.jsdelivr.net/gh/nurmd2006/empty@main/stream/by/your-abbu/nurmd2006/offline-channels/discoveryhd.m3u8
 #EXTINF:-1 group-title="Channels" tvg-name="Discovery HD" tvg-logo="https://s3.aynaott.com/storage/99526d9269f86250d6bb6cb625cd8275",Discovery HD [Backup 3]
@@ -1118,9 +958,7 @@ http://198.195.239.50:8095/Discovery/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Channels" tvg-name="Discovery HD" tvg-logo="https://s3.aynaott.com/storage/99526d9269f86250d6bb6cb625cd8275",Discovery HD [Backup 4]
 https://sm-monirul.top/toffee/play/discovery_hd.m3u8
 #EXTINF:-1 group-title="English" tvg-name="Discovery Turbo" tvg-logo="https://s3.aynaott.com/storage/d3f1746d033e2c46deca83fd5e54b08b",Discovery Turbo
-https://tvsen6.aynascope.net/discovery_turbo/index.m3u8?e=1768651976&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=3d78783aeb5dd964cee4044f6056a017
 #EXTINF:-1 group-title="English" tvg-name="Discovery Turbo" tvg-logo="https://s3.aynaott.com/storage/d3f1746d033e2c46deca83fd5e54b08b",Discovery Turbo [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/toffee/discovery_turbo/index.m3u8?token=b5a009e37c9c7806a82cd2c7379cc47a59fb8433-63c06fdc2a6569d86a33ba85cb430a63-1768651674-1768648074
 #EXTINF:-1 group-title="English" tvg-name="Discovery Turbo" tvg-logo="https://s3.aynaott.com/storage/d3f1746d033e2c46deca83fd5e54b08b",Discovery Turbo [Backup 2]
 https://sm-monirul.top/toffee/play/discovery_turbo.m3u8
 #EXTINF:-1 group-title="English" tvg-name="Discovery Turbo" tvg-logo="https://s3.aynaott.com/storage/d3f1746d033e2c46deca83fd5e54b08b",Discovery Turbo [Backup 3]
@@ -1142,7 +980,6 @@ https://sc.id-tv.kz/NatGeoWildHD_34_35.m3u8?Live-TV™
 #EXTINF:-1 group-title="Documentaries" tvg-name="Animal Planet" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/animal-planet.png",Animal Planet
 https://vodzong.mjunoon.tv:8087/streamtest/Animal-Planet-158-3/playlist.m3u8
 #EXTINF:-1 group-title="Documentaries" tvg-name="Animal Planet" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/animal-planet.png",Animal Planet [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/toffee/animal_planet_hd/index.m3u8?token=f9213aadb869e63c4d068d663011b97ff9101b12-f2c91cf03e5b18fc6a38ace534a96e80-1768651674-1768648074
 #EXTINF:-1 group-title="Documentaries" tvg-name="Animal Planet" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/animal-planet.png",Animal Planet [Backup 2]
 https://stream.ottplus.bd/live/animal_planet_hd_abr/index.m3u8
 #EXTINF:-1 group-title="Documentaries" tvg-name="Animal Planet" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/animal-planet.png",Animal Planet [Backup 3]
@@ -1150,7 +987,6 @@ https://tiger-hub.vercel.app@vodzong.mjunoon.tv:8087/streamtest/Animal-Planet-15
 #EXTINF:-1 group-title="Documentaries" tvg-name="Animal Planet" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/animal-planet.png",Animal Planet [Backup 4]
 http://38.250.127.17:9800/play/a09t/index.m3u8
 #EXTINF:-1 group-title="English" tvg-name="Animal Planet HD" tvg-logo="https://s3.aynaott.com/storage/18d95033c5d53fc3b159141a842fdeac",Animal Planet HD
-https://tvsen6.aynascope.net/animal_planet_hd/index.m3u8?e=1768651979&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=feaa44bf82002082a66dcfdb291e6847
 #EXTINF:-1 group-title="English" tvg-name="Animal Planet HD" tvg-logo="https://s3.aynaott.com/storage/18d95033c5d53fc3b159141a842fdeac",Animal Planet HD [Backup 1]
 http://103.175.242.10:8080/animalplanet/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="English" tvg-name="Animal Planet HD" tvg-logo="https://s3.aynaott.com/storage/18d95033c5d53fc3b159141a842fdeac",Animal Planet HD [Backup 2]
@@ -1170,11 +1006,9 @@ https://ottbanglaplatform.com/tv/toffee/live.php?id=tlc_sd&e=.m3u8
 #EXTINF:-1 group-title="Documentaries" tvg-name="TLC" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/tlc.png",TLC [Backup 4]
 http://217.26.190.76:8888/play/a07r/index.m3u8
 #EXTINF:-1 group-title="English" tvg-name="TLC HD" tvg-logo="https://s3.aynaott.com/storage/ba3c9fa1144bc65322f8ae3a1bb69cc9",TLC HD
-https://tvsen6.aynascope.net/tlc_hd/index.m3u8?e=1768651989&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=246d4dd1c0ee05f75560ff2cbca12804
 #EXTINF:-1 group-title="English" tvg-name="TLC HD" tvg-logo="https://s3.aynaott.com/storage/ba3c9fa1144bc65322f8ae3a1bb69cc9",TLC HD [Backup 1]
 http://203.18.159.115/TLCHD/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="English" tvg-name="TLC HD" tvg-logo="https://s3.aynaott.com/storage/ba3c9fa1144bc65322f8ae3a1bb69cc9",TLC HD [Backup 2]
-https://tvsen6.aynaott.com/tlc_hd/index.m3u8?e=1780847981&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=77ca583ff18b7dc6b63cd52f1e5e6849
 #EXTINF:-1 group-title="English" tvg-name="TLC HD" tvg-logo="https://s3.aynaott.com/storage/ba3c9fa1144bc65322f8ae3a1bb69cc9",TLC HD [Backup 3]
 https://sm-monirul.top/toffee/play/tlc_hd.m3u8
 #EXTINF:-1 group-title="English" tvg-name="TLC HD" tvg-logo="https://s3.aynaott.com/storage/ba3c9fa1144bc65322f8ae3a1bb69cc9",TLC HD [Backup 4]
@@ -1198,7 +1032,6 @@ https://autumn-shape-b04a.soft-disk-1347.workers.dev/?url=http://maxotts.maxdigi
 #EXTINF:-1 group-title="Religious" tvg-name="Peace TV",Peace TV
 http://82.114.67.178:8081/hls/PeaceTV.m3u8
 #EXTINF:-1 group-title="Religious" tvg-name="Peace TV",Peace TV [Backup 1]
-https://tvsen5.aynascope.net/peacetv/index.m3u8?e=1768651944&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=362b47e3ad24df57f13f54df6a53962b
 #EXTINF:-1 group-title="Religious" tvg-name="Peace TV",Peace TV [Backup 2]
 https://cdn01.medialive.one:2096/PEACETVENGLISHFHD/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 group-title="Religious" tvg-name="Peace TV Bangla" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/peace-tv-bangla.png",Peace TV Bangla
@@ -1250,7 +1083,6 @@ https://travelxp-travelxp-1-eu.rakuten.wurl.tv/3000.m3u8
 #EXTINF:-1 group-title="Other" tvg-name="Hum Masala",Hum Masala
 https://j6nfugukcl.gpcdn.net/tile_1/master.m3u8#skym3u.dev
 #EXTINF:-1 group-title="Other" tvg-name="Hum Masala",Hum Masala [Backup 1]
-https://edge2.roarzone.info:8444/roarzone/toffee/hum_masala/index.m3u8?token=133f5bf5b4f761880fb5b5e44bc8b3172057fcaf-eb3999dd377b19469478766c66a1e398-1768651674-1768648074
 #EXTINF:-1 group-title="Other" tvg-name="Hum Masala",Hum Masala [Backup 2]
 https://sm-monirul.top/toffee/play/hum_masala.m3u8
 #EXTINF:-1 group-title="Other" tvg-name="Hum Masala",Hum Masala [Backup 3]
