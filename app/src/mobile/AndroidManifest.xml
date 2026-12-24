@@ -5,4 +5,11 @@
         android:name="android.hardware.touchscreen"
         android:required="true"
         tools:replace="android:required" />
+    <application>
+        <activity android:name=".MainActivity">
+            <intent-filter>
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" tools:node="remove" />
+            </intent-filter>
+        </activity>
+    </application>
 </manifest>
