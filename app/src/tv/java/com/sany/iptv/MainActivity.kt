@@ -1833,27 +1833,18 @@ class MainActivity : AppCompatActivity() {
                 elevation = 0f
             }
             providerCard.addView(text("PlayZTVProvider", 18, white, true))
-            providerCard.addView(text(
-                when {
-                    liveSportsProviderSyncRunning -> "PlayZTVProvider is installing/restoring…"
-                    !liveSportsProviderLastError.isNullOrBlank() -> "Provider load failed: ${liveSportsProviderLastError}"
-                    builtIn != null -> "Installed • Version ${builtIn.version} • Provider is not registered yet"
-                    else -> "Built-in Live Sports provider • Waiting to install…"
-                },
-                12, muted
-            ).apply { setPadding(0, dp(5), 0, dp(10)) })
-            providerCard.addView(actionButton("RETRY / REPAIR PLAYZTV") {
-                syncLiveSportsProviderInBackground(forceRetry = true)
-            }, LinearLayout.LayoutParams(-1, dp(44)))
+            providerCard.addView(ProgressBar(this).apply {
+                isIndeterminate = true
+                indeterminateTintList = android.content.res.ColorStateList.valueOf(accent)
+            }, LinearLayout.LayoutParams(dp(36), dp(36)).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                topMargin = dp(8)
+            })
             page.addView(providerCard, LinearLayout.LayoutParams(-1, -2).apply {
                 topMargin = dp(12)
                 leftMargin = dp(12)
                 rightMargin = dp(12)
             })
-            page.addView(text(
-                "Provider প্রস্তুত হলে এর Live Sports categories এখানে স্বয়ংক্রিয়ভাবে দেখাবে।",
-                12, muted
-            ).apply { setPadding(dp(12), dp(10), dp(12), dp(8)) })
         } else {
             providers.forEach { provider ->
                 val card = LinearLayout(this).apply {
@@ -2576,7 +2567,7 @@ class MainActivity : AppCompatActivity() {
             renderDevelopmentSection()
             return
         }
-        if (!movieProviderSyncStarted) {
+        if (isLowRamTvDevice && !movieProviderSyncStarted) {
             movieProviderSyncStarted = true
             thread(name = "SANY-Movie-Provider-AutoSync") {
                 val sync = runCatching {
