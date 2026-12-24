@@ -65,10 +65,10 @@ def fetch_text(url: str) -> str:
 
 def channel_key(raw_name: str) -> str:
     name = raw_name.casefold()
-    name = re.sub(r"^\\s*\\d+\\s*[.)_-]\\s*", "", name)
-    name = re.sub(r"\\b(2160p|1080p|720p|576p|uhd|fhd|hd|sd|4k)\\b", " ", name)
-    name = re.sub(r"\\s*\\(\\s*\\d+\\s*\\)", " ", name)
-    name = re.sub(r"\\([^)]*\\)", " ", name)
+    name = re.sub(r"^\s*\d+\s*[.)_-]\s*", "", name)
+    name = re.sub(r"\b(2160p|1080p|720p|576p|uhd|fhd|hd|sd|4k)\b", " ", name)
+    name = re.sub(r"\s*\(\s*\d+\s*\)", " ", name)
+    name = re.sub(r"\([^)]*\)", " ", name)
     compact = re.sub(r"[^a-z0-9]+", "", name)
     return compact or raw_name.casefold()
 
@@ -87,7 +87,7 @@ def parse_entries(text: str) -> list[dict]:
                     if line.strip() and not line.lstrip().startswith("#")), "")
         if not url.startswith(("http://", "https://")) or any(ch.isspace() for ch in url):
             continue
-        match = re.search(r",\\s*(.*?)\\s*$", extinf)
+        match = re.search(r",\s*(.*?)\s*$", extinf)
         name = match.group(1).strip() if match else ""
         if not name:
             match = re.search(r'tvg-name="([^"]+)"', extinf, re.I)
@@ -130,7 +130,7 @@ def probe_url(url: str, depth: int = 0) -> tuple[bool, str]:
             final_url = response.geturl()
         if code not in (200, 206) or not sample:
             return False, f"HTTP {code} / empty response"
-        body = sample.lstrip(b"\\xef\\xbb\\xbf \\t\\r\\n")
+        body = sample.lstrip(b"\xef\xbb\xbf \t\r\n")
         path = urllib.parse.urlparse(final_url).path.lower()
         if "text/html" in content_type or body.lower().startswith((b"<!doctype html", b"<html")):
             return False, "HTML page, not a stream"
@@ -268,7 +268,7 @@ def main() -> None:
         current_url = item["url"]
         replacement = verified[item["key"]][0] if (not working and verified[item["key"]]) else None
         final_url = replacement["url"] if replacement else current_url
-        output_blocks.append(item["extinf"] + "\\n" + final_url)
+        output_blocks.append(item["extinf"] + "\n" + final_url)
 
         urls = [final_url]
         if replacement:
@@ -291,7 +291,7 @@ def main() -> None:
             "replacement_verified": bool(replacement),
         })
 
-    output = "#EXTM3U\\n\\n" + "\\n\\n".join(output_blocks) + "\\n"
+    output = "#EXTM3U\n\n" + "\n\n".join(output_blocks) + "\n"
     temp_path = PLAYLIST_PATH.with_suffix(".m3u.tmp")
     temp_path.write_text(output, encoding="utf-8")
     if temp_path.stat().st_size < 100:
@@ -316,7 +316,7 @@ def main() -> None:
         "candidate_sources": source_report,
         "channels": manifest_channels,
     }
-    MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     counts = {
         "total_channels_unchanged": len(baseline),
@@ -339,7 +339,7 @@ def main() -> None:
         "limitations": "A successful probe checks endpoint/manifest reachability, not sustained playback, audio, or regional availability.",
     }
     Path("playlist-health-report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
     print("SANY IPTV failed-channel URL recovery complete.")
@@ -351,14 +351,14 @@ def main() -> None:
     summary = __import__("os").environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as handle:
-            handle.write("## SANY IPTV failed-channel URL recovery\\n\\n")
+            handle.write("## SANY IPTV failed-channel URL recovery\n\n")
             for key, value in counts.items():
-                handle.write(f"- {key.replace('_', ' ').title()}: **{value}**\\n")
-            handle.write("- New channels added: **No**\\n")
-            handle.write("- Duplicate channels: **0 required**\\n")
-            handle.write("- Custom playlist overwritten: **No**\\n")
-            handle.write("- Restricted access bypass attempted: **No**\\n")
-            handle.write("- Playback guarantee: **No; endpoint/manifest probe only**\\n")
+                handle.write(f"- {key.replace('_', ' ').title()}: **{value}**\n")
+            handle.write("- New channels added: **No**\n")
+            handle.write("- Duplicate channels: **0 required**\n")
+            handle.write("- Custom playlist overwritten: **No**\n")
+            handle.write("- Restricted access bypass attempted: **No**\n")
+            handle.write("- Playback guarantee: **No; endpoint/manifest probe only**\n")
 
 
 if __name__ == "__main__":
