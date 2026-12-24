@@ -14,6 +14,8 @@ import java.util.Locale
 class SanyApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        // Check GitHub Releases periodically, including while the app is not open.
+        runCatching { SanyInAppUpdater.scheduleBackgroundChecks(this) }
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             try {
