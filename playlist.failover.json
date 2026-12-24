@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at_utc": "2026-12-24T10:26:58.977545+00:00",
+  "generated_at_utc": "2026-12-24T10:32:19.845864+00:00",
   "primary_source": "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u",
   "custom_source": "playlist.custom.m3u",
   "candidate_sources": [
@@ -1045,6 +1045,7 @@
       "name": "Channel I",
       "group": "Bangla",
       "urls": [
+        "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channeli-8-org.stream/tracks-v1a1/mono.m3u8",
         "https://nkafmbewiff.gpcdn.net/tile_5/master.m3u8",
         "https://tvsen3.b-cdn.net/qUud8Nxs/index.m3u8",
         "https://tvsen6.aynaott.com/FNHpYvGZ7FkCE10PwTHm/index.m3u8?e=1784102558&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1b6ef0107d8addd36bcab3ca1175877a"
@@ -1057,6 +1058,7 @@
       "urls": [
         "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/chsukoff.stream/playlist.m3u8",
         "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/channels.stream/live-orgin/channels.stream/playlist.m3u8",
+        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channels.stream/index.m3u8",
         "https://drk6xq0vhn.gpcdn.net/hls/channel_s_hd_720/index.m3u8"
       ]
     },
@@ -1191,8 +1193,9 @@
       "name": "Colors Rishtey",
       "group": "Other",
       "urls": [
-        "http://163.61.226.31:9981/stream/channelid/297962113?profile=pass",
-        "https://manatv.akamaized.net/090823/smil:ristheyamerica.smil/playlist.m3u8#skym3u.dev"
+        "https://manatv.akamaized.net/090823/smil:ristheyamerica.smil/playlist.m3u8#skym3u.dev",
+        "https://manatv.akamaized.net/090823/smil:ristheyamerica.smil/playlist.m3u8",
+        "http://163.61.226.31:9981/stream/channelid/297962113?profile=pass"
       ]
     },
     {
@@ -1304,7 +1307,6 @@
       "name": "DBC News",
       "group": "News",
       "urls": [
-        "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/dbcnews.stream/tracks-v1a1/mono.m3u8",
         "https://tvsen6.aynaott.com/pF66Tkz0qFwP2aMMqHyt/index.m3u8?e=1784102535&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=d1848b7fd84cef719a89b61f0f5704ee"
       ]
     },
@@ -1628,7 +1630,6 @@
       "name": "Desh TV",
       "group": "Bangla",
       "urls": [
-        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/deshtv.stream/index.m3u8",
         "https://tvsen6.aynaott.com/ryFkXfd1a4CQ7mMdc820/index.m3u8?e=1784102570&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=78b23c868a34420397be9c985d04db9b"
       ]
     },
@@ -1929,7 +1930,6 @@
       "group": "Akash Go",
       "urls": [
         "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8",
-        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekusheytv-8-org.stream/index.m3u8",
         "https://ekusheyserver.com/etvlivesn.m3u8"
       ]
     },
@@ -2316,10 +2316,10 @@
       "name": "Goldmines",
       "group": "Hindi",
       "urls": [
-        "https://tvsen6.aynaott.com/hKrngve2/index.m3u8?e=1784102592&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c2995b4981869497cd8659e3a739f2d1",
         "https://streams.tangotv.in/GOLDMINES/ORIGIN/index.m3u8",
         "https://cdn.pishow.tv/ott/live/1459/master.m3u8",
-        "https://mumt04.tangotv.in/m18aqlK4GOLDMINES/index.m3u8"
+        "https://mumt04.tangotv.in/m18aqlK4GOLDMINES/index.m3u8",
+        "https://tvsen6.aynaott.com/hKrngve2/index.m3u8?e=1784102592&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c2995b4981869497cd8659e3a739f2d1"
       ]
     },
     {
@@ -2768,8 +2768,8 @@
       "name": "iON TV UK",
       "group": "Other",
       "urls": [
-        "https://app.ncare.live/live-orgin/iontvuk.stream/playlist.m3u8",
-        "https://app.ncare.live/live-orgin/iontvuk.stream/playlist.m3u8#skym3u.dev"
+        "https://app.ncare.live/live-orgin/iontvuk.stream/playlist.m3u8#skym3u.dev",
+        "https://app.ncare.live/live-orgin/iontvuk.stream/playlist.m3u8"
       ]
     },
     {
@@ -2805,8 +2805,7 @@
       "group": "BANGLADESH",
       "urls": [
         "https://app.ncare.live/live-orgin/jagonews24.stream/playlist.m3u8#skym3u.dev",
-        "https://app.ncare.live/live-orgin/jagonews24.stream/playlist.m3u8",
-        "https://iptvlive.ahmed-bd-org.workers.dev/jago-news-24-1/index.m3u8"
+        "https://app.ncare.live/live-orgin/jagonews24.stream/playlist.m3u8"
       ]
     },
     {
@@ -3211,7 +3210,8 @@
       "name": "MBC 4",
       "group": "Other",
       "urls": [
-        "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8#skym3u.dev"
+        "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8#skym3u.dev",
+        "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8"
       ]
     },
     {
@@ -3237,8 +3237,8 @@
       "name": "MBC+ Drama",
       "group": "Other",
       "urls": [
-        "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8",
-        "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8#skym3u.dev"
+        "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8#skym3u.dev",
+        "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8"
       ]
     },
     {
@@ -3556,6 +3556,7 @@
       "name": "MY TV",
       "group": "Bangla",
       "urls": [
+        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/mytv-up-off.stream/index.m3u8",
         "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/mytv-up-off.stream/live-orgin/mytv-up-off.stream/playlist.m3u8",
         "https://mytvbangla.com/0.m3u8"
       ]
@@ -3862,8 +3863,8 @@
       "name": "NTV Europe",
       "group": "Other",
       "urls": [
-        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8#skym3u.dev",
-        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8"
+        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8",
+        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8#skym3u.dev"
       ]
     },
     {
@@ -4643,7 +4644,6 @@
       "urls": [
         "http://catchup.videoline.ru/shanson/index.m3u8#skym3u.dev",
         "https://streaming.thestream.cyou/live/7009.m3u8",
-        "http://hls-shansontv.cdnvideo.ru/shansontv/shansontv-sd.smil/playlist.m3u8",
         "http://catchup.videoline.ru/shanson/index.m3u8"
       ]
     },
@@ -5146,9 +5146,9 @@
       "name": "Tara TV",
       "group": "Other",
       "urls": [
-        "https://legitpro.co.in/taratv/taratv/tracks-v1a1/mono.m3u8#skym3u.dev",
         "https://legitpro.co.in/taratv/taratv/tracks-v1a1/mono.m3u8",
-        "https://stream.ottlive.co.in/taratv/index.m3u8"
+        "https://stream.ottlive.co.in/taratv/index.m3u8",
+        "https://legitpro.co.in/taratv/taratv/tracks-v1a1/mono.m3u8#skym3u.dev"
       ]
     },
     {
@@ -5454,8 +5454,8 @@
       "name": "TVC Arabic Kids",
       "group": "Other",
       "urls": [
-        "https://tvsen6.aynaott.com/TVCArabicKids/index.m3u8#skym3u.dev",
-        "https://tvsen6.aynaott.com/TVCArabicKids/index.m3u8"
+        "https://tvsen6.aynaott.com/TVCArabicKids/index.m3u8",
+        "https://tvsen6.aynaott.com/TVCArabicKids/index.m3u8#skym3u.dev"
       ]
     },
     {
