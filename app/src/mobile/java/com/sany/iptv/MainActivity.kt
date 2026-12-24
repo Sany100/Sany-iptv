@@ -2477,6 +2477,47 @@ class MainActivity : AppCompatActivity() {
             renderDevelopmentSection()
             return
         }
+        if (!movieProviderSyncStarted) {
+            movieProviderSyncStarted = true
+            thread(name = "SANY-Movie-Provider-AutoSync") {
+                val sync = runCatching {
+                    SanyMovieExtensionManager.removeVegaMovies(applicationContext)
+                    SanyMovieExtensionManager.syncBuiltInMultiMovies(applicationContext)
+                }
+                val builtIn = sync.getOrNull()
+                val restored = runCatching {
+                    SanyMovieExtensionManager.loadInstalled(
+                        applicationContext,
+                        if (builtIn?.success == true) setOf("multimovies") else emptySet()
+                    )
+                }.getOrElse { error ->
+                    android.util.Log.e("SANY-MOVIE", "Installed provider restore failed", error)
+                    emptyList()
+                }
+                val available = builtIn?.success == true || restored.any { it.success } ||
+                    SanyCloudStreamPluginRuntime.providers().any { provider ->
+                        provider.name.contains("multimovies", true)
+                    }
+                if (!available) {
+                    movieProviderSyncStarted = false
+                    android.util.Log.w("SANY-MOVIE", "MultiMovies sync will retry on the next Movies visit",
+                        sync.exceptionOrNull())
+                    runOnUiThread {
+                        if (!isFinishing && !isDestroyed && section == "Movies") {
+                            moviesNativeView = null
+                        }
+                    }
+                } else {
+                    runOnUiThread {
+                        if (!isFinishing && !isDestroyed && section == "Movies") {
+                            contentArea.removeAllViews()
+                            moviesNativeView = null
+                            renderNativeMovies(false)
+                        }
+                    }
+                }
+            }
+        }
         moviesNativeView?.let { existing ->
             (existing.parent as? ViewGroup)?.removeView(existing)
             contentArea.addView(existing, LinearLayout.LayoutParams(-1, -1))
