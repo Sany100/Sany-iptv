@@ -116,7 +116,7 @@ class MainActivity : AppCompatActivity() {
             "orange" -> Color.rgb(255, 145, 55)
             else -> Color.rgb(0, 190, 150)
         }
-    private val muted get() = if (isLight) Color.rgb(90, 101, 118) else Color.rgb(148, 160, 180)
+    private val muted get() = if (isLight) Color.rgb(90, 101, 118) else Color.rgb(198, 210, 228)
     private val white get() = if (isLight) Color.rgb(20, 27, 38) else Color.WHITE
     private val prefs by lazy { getSharedPreferences("sany_iptv", MODE_PRIVATE) }
     // TV playback defaults to unrestricted adaptive quality on every Android version.
