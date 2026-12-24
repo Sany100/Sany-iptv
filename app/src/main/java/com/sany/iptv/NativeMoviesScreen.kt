@@ -272,7 +272,7 @@ class NativeMoviesScreen(
             val items = JSONArray()
             cards.values.forEach { card ->
                 val source = sourceItems.firstOrNull {
-                    it.second.name == card.title && it.second.posterUrl.orEmpty() == card.poster
+                    it.third == category && it.second.name == card.title && it.second.posterUrl.orEmpty() == card.poster
                 } ?: return@forEach
                 items.put(JSONObject()
                     .put("provider", source.first)
