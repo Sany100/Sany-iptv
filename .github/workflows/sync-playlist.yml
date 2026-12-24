@@ -43,7 +43,7 @@ jobs:
           import re
           text = Path("playlist.m3u").read_text(encoding="utf-8", errors="replace")
           entries = re.findall(r"(?m)^#EXTINF", text)
-          urls = re.findall(r"(?m)^https?://\\S+", text)
+          urls = re.findall(r"(?m)^https?://\S+", text)
           if not entries or len(entries) != len(urls):
               raise SystemExit(f"Playlist validation failed: {len(entries)} entries, {len(urls)} URLs")
           print(f"Validated {len(entries)} channel entries.")
