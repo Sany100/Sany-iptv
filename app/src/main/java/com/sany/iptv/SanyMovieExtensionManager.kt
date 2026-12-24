@@ -160,18 +160,17 @@ object SanyMovieExtensionManager {
     }
 
     /**
-     * Sync the two approved Movie providers from their live repository indexes.
+     * Sync every valid provider listed in the trusted SANY Movie catalogue.
      * The APK is not involved: package version + SHA-256 are checked at runtime.
      * A failed repository/provider is isolated so an available provider still loads.
      */
     @Synchronized
     fun syncBuiltInMovieProviders(context: Context): List<SanyCloudStreamPluginRuntime.LoadResult> {
-        val approvedIds = setOf("multimovies", "indstream")
         val entries = runCatching { catalogue(context) }.onFailure {
             android.util.Log.e("SANY-MOVIE", "Movie provider catalogue refresh failed", it)
         }.getOrElse { return emptyList() }
         val results = mutableListOf<SanyCloudStreamPluginRuntime.LoadResult>()
-        entries.filter { it.id.lowercase() in approvedIds }.forEach { extension ->
+        entries.forEach { extension ->
             runCatching {
                 require(extension.version.isNotBlank() && isHttps(extension.packageUrl)) {
                     "Invalid Movie extension version or package URL: ${extension.id}"
@@ -201,10 +200,6 @@ object SanyMovieExtensionManager {
             }.onFailure {
                 android.util.Log.e("SANY-MOVIE", "Movie provider sync failed: ${extension.name}", it)
             }
-        }
-        val foundIds = entries.map { it.id.lowercase() }.toSet()
-        (approvedIds - foundIds).forEach {
-            android.util.Log.w("SANY-MOVIE", "Approved Movie provider missing from current repository index: $it")
         }
         return results
     }
