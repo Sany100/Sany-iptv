@@ -1887,11 +1887,21 @@ class MainActivity : AppCompatActivity() {
                         .apply { setPadding(dp(8), 0, dp(8), dp(8)) })
                 } else {
                     val screenWidthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
-                    val cardWidth = ((screenWidthDp - 36f) / 2f).toInt().coerceAtLeast(132)
-                    val bannerHeight = (cardWidth * 0.58f).toInt().coerceIn(100, 164)
-                    items.chunked(2).forEach { rowItems ->
-                        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false; clipToPadding = false }
-                        rowItems.forEach { item ->
+                    // Smartphone Sports categories use one horizontal banner carousel per shelf.
+                    val cardWidth = (screenWidthDp * 0.72f).toInt().coerceIn(220, 300)
+                    val bannerHeight = (cardWidth * 0.58f).toInt().coerceIn(124, 174)
+                    val horizontalScroll = FastSportsHorizontalScrollView(this).apply {
+                        isHorizontalScrollBarEnabled = false
+                        overScrollMode = View.OVER_SCROLL_NEVER
+                        clipToPadding = false
+                        setPadding(dp(4), 0, dp(12), 0)
+                    }
+                    val row = LinearLayout(this).apply {
+                        orientation = LinearLayout.HORIZONTAL
+                        clipChildren = false
+                        clipToPadding = false
+                    }
+                    items.forEach { item ->
                             val isNowPlaying =
                                 prefs.getString("sany_last_played_section", "") == "Live Sports" &&
                                 prefs.getString("sany_last_played_provider", "").equals(providerName, true) &&
@@ -1947,13 +1957,12 @@ class MainActivity : AppCompatActivity() {
                             if (isNowPlaying) card.addView(text("▶ PLAYING", 9, Color.WHITE, true).apply {
                                 setPadding(dp(6), dp(4), dp(6), dp(4)); background = rounded(0xFF0875F5.toInt(), 14)
                             }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(5), dp(5), 0, 0) })
-                            row.addView(card, LinearLayout.LayoutParams(0, dp(bannerHeight), 1f).apply {
-                                marginStart = dp(4); marginEnd = dp(4); bottomMargin = dp(8)
+                            row.addView(card, LinearLayout.LayoutParams(dp(cardWidth), dp(bannerHeight)).apply {
+                                marginStart = dp(4); marginEnd = dp(8); bottomMargin = dp(8)
                             })
-                        }
-                        if (rowItems.size == 1) row.addView(View(this), LinearLayout.LayoutParams(0, dp(bannerHeight), 1f))
-                        results.addView(row, LinearLayout.LayoutParams(-1, -2))
                     }
+                    horizontalScroll.addView(row, HorizontalScrollView.LayoutParams(-2, -2))
+                    results.addView(horizontalScroll, LinearLayout.LayoutParams(-1, -2))
                 }
             }
         }
