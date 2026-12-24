@@ -3673,7 +3673,7 @@ class MainActivity : AppCompatActivity() {
                 else -> !isMovie(channel) && !isSeries(channel)
             }
             if (eligibleForAll) allCount++
-            val group = if (isSportsChannel(channel)) "Sports" else normalizeLiveTvCategory(channel.group)
+            val group = liveTvCategory(channel)
             if (group.isNotBlank() && !groupCounts.containsKey(group)) {
                 groupCounts[group] = 0
             }
@@ -4097,7 +4097,7 @@ class MainActivity : AppCompatActivity() {
                 selectedGroup == "All" -> true
                 section == "Series" && selectedGroup == "Anime" -> isAnime(c)
                 section == "Movies" && selectedGroup in movieCategories -> matchesMovieCategory(c, selectedGroup)
-                section == "Live TV" && selectedGroup.equals("Sports", true) -> isSportsChannel(c)
+                section == "Live TV" -> liveTvCategory(c).equals(selectedGroup, true)
                 else -> normalizeLiveTvCategory(c.group).equals(selectedGroup, true)
             }
             typeMatch && groupMatch &&
@@ -4154,6 +4154,41 @@ class MainActivity : AppCompatActivity() {
             "hockey", "boxing", "wimbledon", "euro cup", "world cup"
         )
         return keywords.any(metadata::contains)
+    }
+
+    // Derive Live TV categories from both playlist group metadata and channel names.
+    // Many IPTV sources use blank, generic, or inconsistent group-title values.
+    private fun liveTvCategory(channel: Channel): String {
+        if (isSportsChannel(channel)) return "Sports"
+        val group = channel.group.trim()
+        val metadata = "${channel.group} ${channel.name}".lowercase()
+        fun hasAny(vararg terms: String) = terms.any { metadata.contains(it) }
+        return when {
+            hasAny("indian bangla", "india bangla", "bangla india", "zee bangla", "star jalsha",
+                "colors bangla", "sun bangla", "akash aath", "aakash aath", "ruposhi bangla",
+                "abp ananda", "kolkata", "west bengal") -> "Indian Bangla"
+            hasAny("bangla", "bengali", "bangladesh", "bd tv", "btv", "channel i", "ntv bangla",
+                "atn bangla", "boishakhi", "nagorik", "maasranga", "bijoy tv", "mytv",
+                "satv", "somoy", "jamuna tv", "ekushey", "desh tv", "gazi tv", "ananda tv") -> "Bangla"
+            hasAny("hindi", "zee tv", "sony sab", "sony pal", "star plus", "colors tv",
+                "&tv", "and tv", "dd national", "dangal", "rishtey") -> "Hindi"
+            hasAny("english", "international") || group.equals("English", true) -> "English"
+            hasAny("news", "cnn", "bbc news", "al jazeera", "reuters", "ndtv", "india today",
+                "republic", "times now", "news18", "wion", "sky news") -> "News"
+            hasAny("movie", "cinema", "film", "star gold", "zee cinema", "sony max", "hbo",
+                "hollywood", "colors cineplex", "movies now", "&pictures") -> "Movies"
+            hasAny("music", "mtv", "vh1", "9xm", "zoom tv", "mastiii", "b4u music") -> "Music"
+            hasAny("kids", "cartoon", "nickelodeon", "nick jr", "pogo", "discovery kids",
+                "hungama", "disney junior", "cartoon network", "baby tv") -> "Kids"
+            hasAny("documentary", "nat geo", "national geographic", "discovery channel",
+                "animal planet", "history tv", "history channel", "wild") -> "Documentary"
+            hasAny("education", "educational", "knowledge", "learning", "university") -> "Education"
+            hasAny("religious", "religion", "islamic", "quran", "madani", "peace tv",
+                "church", "gospel", "hindu", "temple") -> "Religious"
+            hasAny("entertainment", "lifestyle", "comedy", "drama", "serial", "colors",
+                "star world", "zee cafe", "sony entertainment", "sab tv") -> "Entertainment"
+            else -> normalizeLiveTvCategory(group)
+        }
     }
 
     private fun normalizeLiveTvCategory(group: String): String {
