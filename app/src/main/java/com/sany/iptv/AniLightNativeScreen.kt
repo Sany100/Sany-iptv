@@ -301,14 +301,13 @@ class AniLightNativeScreen(
                 contentHost.removeAllViews()
                 addAnimeHomeHeader()
                 if (providerShelves.isEmpty()) {
-                    contentHost.addView(label(
-                        "নতুন Anime Extension পাওয়া যায়নি। Internet connection ও Extension sync পরীক্ষা করো।",
-                        14, muted, false
-                    ).apply {
+                    contentHost.addView(android.widget.ProgressBar(context).apply {
+                        isIndeterminate = true
+                        indeterminateTintList = android.content.res.ColorStateList.valueOf(accent)
+                    }, LinearLayout.LayoutParams(dp(36), dp(36)).apply {
                         gravity = Gravity.CENTER
-                        setPadding(dp(18), dp(28), dp(18), dp(28))
+                        topMargin = dp(28)
                     })
-                    contentHost.addView(button("RETRY") { home() })
                 } else {
                     cachedProviderShelves = providerShelves.filter { it.items.isNotEmpty() }
                     homeCategoryPage = 1
