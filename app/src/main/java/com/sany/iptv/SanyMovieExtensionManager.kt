@@ -64,7 +64,7 @@ object SanyMovieExtensionManager {
     @Synchronized
     fun repositories(context: Context): List<Repository> {
         val store = prefs(context)
-        val array = JSONArray(store.getString(KEY_REPOSITORIES, "[]") ?: "[]")
+        var array = JSONArray(store.getString(KEY_REPOSITORIES, "[]") ?: "[]")
         // SANY's own catalogue is authoritative for built-in Movie providers.
         // Remove the legacy Indflix repository from existing installs as well.
         val defaultRepositories = listOf(
