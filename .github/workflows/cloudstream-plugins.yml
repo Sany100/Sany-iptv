@@ -3,7 +3,8 @@ name: Build Six-Provider CloudStream Anime Plugins
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 4 * * *"
+    # Poll upstream provider source repositories twice per hour and publish fresh packages.
+    - cron: "*/30 * * * *"
   push:
     branches:
       - main
