@@ -2934,10 +2934,11 @@ class MainActivity : AppCompatActivity() {
                             // cased or branded MainAPI name). These are the only Anime packages
                             // loaded by the curated Anime sync path, so select by actual
                             // CloudStream media capabilities rather than brittle name equality.
-                            // Inspect every installed extension. Some mixed-content providers
-                            // expose Anime entries even when their declared supportedTypes are broad.
-                            // The strict per-result type filter below decides what may enter Anime.
+                            // Restrict Anime to the two approved Anime extension packages only.
+                            // Movie and Live Sports packages share the runtime but are never Anime sources.
                             var animeProviders = SanyCloudStreamPluginRuntime.providers()
+                                    .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
+                                .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
                             // Recover if the user opens Anime before the startup sync has
                             // registered the curated extensions, or if Android cleared process state.
                             if (animeProviders.isEmpty()) {
