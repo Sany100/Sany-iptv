@@ -2498,55 +2498,23 @@ class MainActivity : AppCompatActivity() {
             else movieStreamingSourceRequests.add(source)
         }
         if (movieStreamingPlaybackStarted) {
-            // Keep later-arriving links available to the existing playback fallback queue.
-            animeFallbackRequests = movieStreamingSourceRequests.toList()
-            playerSidePlaybackOptions = animeFallbackRequests.toList()
+            val updated = preferredAutoPlaybackSources(movieStreamingSourceRequests)
+            animeFallbackRequests = updated
+            playerSidePlaybackOptions = updated
             renderMinimizedPlayerChannels()
             return
         }
-        if (movieStreamingPickerDismissed || movieStreamingSourceRequests.isEmpty()) return
-
-        val labels = movieStreamingSourceRequests.mapIndexed { index, request ->
-            val provider = request.provider.ifBlank { "Source ${index + 1}" }
-            val quality = request.quality?.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()
-            val type = request.streamMimeType?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
-                ?.let { " • ${it.uppercase()}" }.orEmpty()
-            "$provider$quality$type"
+        if (!finished) return
+        val ordered = preferredAutoPlaybackSources(movieStreamingSourceRequests)
+        if (ordered.isEmpty()) {
+            toast("এই Movie/Episode-এর কোনো playable source পাওয়া যায়নি")
+            return
         }
-        var adapter = movieStreamingSourceAdapter
-        if (adapter == null) {
-            adapter = android.widget.ArrayAdapter(
-                this,
-                android.R.layout.simple_list_item_1,
-                mutableListOf<String>()
-            )
-            movieStreamingSourceAdapter = adapter
-            val created = AlertDialog.Builder(this)
-                .setTitle(if (finished) title else "$title • আরও source খোঁজা হচ্ছে…")
-                .setAdapter(adapter) { _, selectedIndex ->
-                    val available = movieStreamingSourceRequests.toList()
-                    movieStreamingPlaybackStarted = true
-                    movieStreamingSourceDialog = null
-                    startAnimeSourceFallback(available, selectedIndex)
-                }
-                .setNegativeButton("বন্ধ", null)
-                .create()
-            movieStreamingSourceDialog = created
-            created.setOnDismissListener {
-                if (movieStreamingSourceDialog === created) {
-                    movieStreamingSourceDialog = null
-                    movieStreamingSourceAdapter = null
-                    movieStreamingPickerDismissed = true
-                }
-            }
-            created.show()
-        }
-        adapter.clear()
-        adapter.addAll(labels)
-        adapter.notifyDataSetChanged()
-        movieStreamingSourceDialog?.setTitle(
-            if (finished) title else "$title • আরও source খোঁজা হচ্ছে…"
-        )
+        movieStreamingPlaybackStarted = true
+        movieStreamingSourceDialog?.dismiss()
+        movieStreamingSourceDialog = null
+        movieStreamingSourceAdapter = null
+        startAnimeSourceFallback(ordered, 0)
     }
 
     private fun renderNativeMovies(showSeries: Boolean) {
@@ -2703,78 +2671,44 @@ class MainActivity : AppCompatActivity() {
             else animeStreamingSourceRequests.add(source)
         }
         if (animeStreamingPlaybackStarted) {
-            animeFallbackRequests = animeStreamingSourceRequests.toList()
+            animeFallbackRequests = preferredAutoPlaybackSources(animeStreamingSourceRequests)
             return
         }
-        if (animeStreamingPickerDismissed || animeStreamingSourceRequests.isEmpty()) return
-        val labels = animeStreamingSourceRequests.mapIndexed { index, request ->
-            val provider = request.provider.ifBlank { "Source ${index + 1}" }
-            val quality = request.quality?.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()
-            val type = request.streamMimeType?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
-                ?.let { " • ${it.uppercase()}" }.orEmpty()
-            "$provider$quality$type"
+        if (!finished) return
+        val ordered = preferredAutoPlaybackSources(animeStreamingSourceRequests)
+        if (ordered.isEmpty()) {
+            toast("এই Episode-এর কোনো playable source পাওয়া যায়নি")
+            return
         }
-        var adapter = animeStreamingSourceAdapter
-        if (adapter == null) {
-            adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_list_item_1, mutableListOf<String>())
-            animeStreamingSourceAdapter = adapter
-            val created = AlertDialog.Builder(this)
-                .setTitle(if (finished) title else "$title • আরও source খোঁজা হচ্ছে…")
-                .setAdapter(adapter) { _, selectedIndex ->
-                    val available = animeStreamingSourceRequests.toList()
-                    animeStreamingPlaybackStarted = true
-                    animeSourcePickerDialog = null
-                    animeStreamingSourceAdapter = null
-                    startAnimeSourceFallback(available, selectedIndex)
-                }
-                .setNegativeButton("বন্ধ", null)
-                .create()
-            animeSourcePickerDialog = created
-            created.setOnDismissListener {
-                if (animeSourcePickerDialog === created) {
-                    animeSourcePickerDialog = null
-                    animeStreamingSourceAdapter = null
-                    animeStreamingPickerDismissed = true
-                }
-            }
-            created.show()
-        }
-        adapter.clear()
-        adapter.addAll(labels)
-        adapter.notifyDataSetChanged()
-        animeSourcePickerDialog?.setTitle(if (finished) title else "$title • আরও source খোঁজা হচ্ছে…")
+        animeStreamingPlaybackStarted = true
+        animeSourcePickerDialog?.dismiss()
+        animeSourcePickerDialog = null
+        animeStreamingSourceAdapter = null
+        startAnimeSourceFallback(ordered, 0)
     }
 
     private fun showAnimeSourcePicker(title: String, requests: List<SanyPlaybackRequest>) {
-        if (requests.isEmpty() || isFinishing || isDestroyed || animeSourcePickerDialog?.isShowing == true) return
-        val ordered = requests.distinctBy { it.url }.filter { it.url.isNotBlank() }
-        if (ordered.isEmpty()) {
-            toast("কোনো valid video source পাওয়া যায়নি")
+        val ordered = preferredAutoPlaybackSources(requests)
+        if (ordered.isEmpty() || isFinishing || isDestroyed) {
+            if (ordered.isEmpty()) toast("কোনো valid video source পাওয়া যায়নি")
             return
         }
+        startAnimeSourceFallback(ordered, 0)
+    }
 
-        // Let the user choose a source before playback in both Movies and Anime.
-        val labels = ordered.mapIndexed { index, request ->
-            val provider = request.provider.ifBlank { "Source ${index + 1}" }
-            val quality = request.quality?.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()
-            val type = request.streamMimeType?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
-                ?.let { " • ${it.uppercase()}" }.orEmpty()
-            "$provider$quality$type"
-        }.toTypedArray()
-
-        animeSourcePickerDialog = AlertDialog.Builder(this)
-            .setTitle(title)
-            .setItems(labels) { _, selectedIndex ->
-                startAnimeSourceFallback(ordered, selectedIndex)
-            }
-            .setNegativeButton("বন্ধ", null)
-            .create()
-            .also { dialog ->
-                dialog.setOnDismissListener {
-                    if (animeSourcePickerDialog === dialog) animeSourcePickerDialog = null
+    /** Hindi audio is preferred, English is second; otherwise keep extractor arrival order. */
+    private fun preferredAutoPlaybackSources(requests: List<SanyPlaybackRequest>): List<SanyPlaybackRequest> {
+        val unique = requests.filter { it.url.isNotBlank() }.distinctBy { it.url }
+        return unique.withIndex().sortedWith(
+            compareBy<IndexedValue<SanyPlaybackRequest>> { indexed ->
+                val hint = "${indexed.value.provider} ${indexed.value.quality.orEmpty()}".lowercase()
+                when {
+                    Regex("(^|[^a-z])(hindi|hin|hi|dub)([^a-z]|$)").containsMatchIn(hint) -> 0
+                    Regex("(^|[^a-z])(english|eng|en)([^a-z]|$)").containsMatchIn(hint) -> 1
+                    else -> 2
                 }
-                dialog.show()
-            }
+            }.thenBy { it.index }
+        ).map { it.value }
     }
 
     private fun playSanyPlaybackRequest(request: SanyPlaybackRequest, preserveFallbackQueue: Boolean = false) {
@@ -6713,8 +6647,8 @@ class MainActivity : AppCompatActivity() {
                 if (section == "Series" || section == "Movies") {
                     selector.setParameters(
                         selector.buildUponParameters()
-                            .setPreferredAudioLanguages("bn", "ben", "hi", "hin", "en", "eng")
-                            // Audio preference: Bengali, then Hindi, then English. Subtitles remain off by default.
+                            .setPreferredAudioLanguages("hi", "hin", "en", "eng")
+                            // Audio preference: Hindi, then English. Subtitles remain off by default.
                             .setMaxVideoSize(1920, 1080)
                             .setMaxVideoBitrate(if (section == "Movies") 12_000_000 else Int.MAX_VALUE)
                     )
