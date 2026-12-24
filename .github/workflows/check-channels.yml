@@ -42,14 +42,26 @@ jobs:
         if: success()
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add channel-check-report.json
-          if git diff --cached --quiet; then
-            echo "Health report is unchanged."
-          else
+          git config user.email "41898282+users.noreply.github.com"
+          cp channel-check-report.json "$RUNNER_TEMP/channel-check-report.json"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp "$RUNNER_TEMP/channel-check-report.json" channel-check-report.json
+            git add channel-check-report.json
+            if git diff --cached --quiet; then
+              echo "Health report is unchanged."
+              exit 0
+            fi
             git commit -m "chore: update channel health report [skip ci]"
-            git push origin HEAD:main
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Main advanced during report publication; retrying ($attempt/5)."
+            sleep 2
+          done
+          echo "Could not publish the health report after five attempts."
+          exit 1
 
       - name: Upload channel health report
         if: always() && hashFiles('channel-check-report.json') != ''
