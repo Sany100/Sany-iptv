@@ -556,10 +556,7 @@ class MainActivity : AppCompatActivity() {
                     if (removed > 0) android.util.Log.i("SANY-MOVIE", "Removed $removed retired VegaMovies extension(s)")
                     val synced = SanyMovieExtensionManager.syncBuiltInMovieProviders(applicationContext)
                     synced.forEach { android.util.Log.i("SANY-MOVIE", "Movie provider auto-updated and loaded: ${it.pluginName}") }
-                    val restored = SanyMovieExtensionManager.loadInstalled(
-                        applicationContext,
-                        setOf("multimovies", "indstream")
-                    )
+                    val restored = SanyMovieExtensionManager.loadInstalled(applicationContext)
                     restored.forEach { result ->
                         if (result.success) android.util.Log.i("SANY-MOVIE", "Movie extension ready: ${result.pluginName}")
                         else android.util.Log.e("SANY-MOVIE", "Movie extension restore failed: ${result.error}")
