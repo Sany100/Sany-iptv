@@ -208,7 +208,6 @@ object SanyExtensionRepositories {
     @Synchronized
     fun syncOfficialAnimePlugins(context: Context): CloudStreamAutoSyncReport {
         val indexUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/plugins.json"
-        val curatedNames = linkedSetOf("Animedubhindi", "Animesalt")
         val legacyAnimeNames = setOf("AniLight", "AniChan", "Anidap", "AniSuge", "Miruro", "AniKotoAnime")
         val packages = mutableListOf<File>()
         val failures = mutableListOf<String>()
@@ -221,6 +220,9 @@ object SanyExtensionRepositories {
                     types.optString(i).equals("Anime", true) || types.optString(i).equals("AnimeMovie", true) || types.optString(i).equals("OVA", true)
                 }
             }.map { it.optString("internalName") }.filter { it.matches(Regex("[A-Za-z0-9_.-]{1,100}")) }.toSet()
+            // The SANY builds/plugins.json index is the curated allowlist. New
+            // approved entries published there are picked up automatically.
+            val curatedNames = animeNames
             ((animeNames + legacyAnimeNames) - curatedNames).forEach { oldName ->
                 if (!removeInstalledPackage(context, "$oldName.cs3")) failures += "$oldName: could not remove legacy Anime package"
             }
