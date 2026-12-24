@@ -428,6 +428,44 @@ class NativeMoviesScreen(
         homeJobs.add(job)
     }
 
+    /** Add curated popular shelves before provider-native Movie homepage shelves. */
+    private fun withPopularMovieCategories(
+        shelves: List<Map.Entry<String, LinkedHashMap<String, MovieShelfCard>>>
+    ): List<Map.Entry<String, LinkedHashMap<String, MovieShelfCard>>> {
+        val allCards = shelves.flatMap { (category, cards) ->
+            cards.values.map { card -> Triple(category, card.title, card) }
+        }.distinctBy { it.third.title.lowercase().replace(Regex("[^\\p{L}\\p{N}]"), "") }
+        val definitions = listOf(
+            "Global Drama Movie" to { category: String, title: String ->
+                val value = "$category $title".lowercase()
+                value.contains("drama") && !listOf("series", "season", "episode", "tv show").any(value::contains)
+            },
+            "Drama Series" to { category: String, title: String ->
+                val value = "$category $title".lowercase()
+                value.contains("drama") && listOf("series", "season", "episode", "tv show", "drama").any(value::contains)
+            },
+            "Popular Series" to { category: String, title: String ->
+                val value = "$category $title".lowercase()
+                listOf("series", "season", "episode", "tv show", "popular series").any(value::contains)
+            },
+            "K-Drama" to { category: String, title: String ->
+                val value = "$category $title".lowercase()
+                listOf("k-drama", "kdrama", "korean").any(value::contains)
+            }
+        )
+        val curated = definitions.mapNotNull { (name, matches) ->
+            val cards = LinkedHashMap<String, MovieShelfCard>()
+            allCards.filter { (category, title, _) -> matches(category, title) }
+                .forEach { (_, _, card) ->
+                    val key = card.title.lowercase().replace(Regex("[^\\p{L}\\p{N}]"), "")
+                    if (key.isNotBlank() && !cards.containsKey(key)) cards[key] = card
+                }
+            if (cards.isEmpty()) null else java.util.AbstractMap.SimpleEntry(name, cards)
+        }
+        val curatedNames = curated.map { it.key }.toSet()
+        return curated + shelves.filterNot { it.key in curatedNames }
+    }
+
     /** Compact landscape category banners stay at the top of the Movie homepage. */
     private fun addMovieCategoryBanners(
         host: LinearLayout,
@@ -500,12 +538,13 @@ class NativeMoviesScreen(
         requestedPage: Int
     ) {
         if (host.parent == null) return
+        val homepageShelves = withPopularMovieCategories(shelves)
         val pageSize = 6
-        val pageCount = ((shelves.size + pageSize - 1) / pageSize).coerceAtLeast(1)
+        val pageCount = ((homepageShelves.size + pageSize - 1) / pageSize).coerceAtLeast(1)
         val page = requestedPage.coerceIn(1, pageCount)
         host.removeAllViews()
-        addMovieCategoryBanners(host, shelves)
-        shelves.drop((page - 1) * pageSize).take(pageSize).forEach { (category, cards) ->
+        addMovieCategoryBanners(host, homepageShelves)
+        homepageShelves.drop((page - 1) * pageSize).take(pageSize).forEach { (category, cards) ->
             addMovieShelf(category, cards.values.toList(), host)
         }
         if (pageCount > 1) {
