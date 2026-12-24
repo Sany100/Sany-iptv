@@ -247,17 +247,18 @@ class NativeMoviesScreen(
                                 } else {
                                     // Providers without mainPage shelves still get a catalogue landing page.
                                     val queries = listOf("latest movies", "popular movies", "Hindi movies", "English movies", "Bengali movies", "Tamil movies")
-                                    val results = kotlinx.coroutines.coroutineScope {
-                                        queries.map { query ->
-                                            async(Dispatchers.IO) {
-                                                runCatching {
-                                                    kotlinx.coroutines.withTimeout(8_000L) {
-                                                        SanyCloudStreamPluginRuntime.search(providerName, query)
-                                                    }
-                                                }.getOrDefault(emptyList())
-                                            }
-                                        }.awaitAll()
-                                    }.flatten().distinctBy { it.url.trim().lowercase() }
+                                    val results: List<com.lagradost.cloudstream3.SearchResponse> =
+                                        kotlinx.coroutines.coroutineScope {
+                                            queries.map { query ->
+                                                async(Dispatchers.IO) {
+                                                    runCatching {
+                                                        kotlinx.coroutines.withTimeout(8_000L) {
+                                                            SanyCloudStreamPluginRuntime.search(providerName, query)
+                                                        }
+                                                    }.getOrDefault(emptyList<com.lagradost.cloudstream3.SearchResponse>())
+                                                }
+                                            }.map { it.await() }.flatten()
+                                        }.distinctBy { it.url.trim().lowercase() }
                                     providerName to if (results.isEmpty()) emptyList() else listOf("Discover Movies" to results)
                                 }
                             }
