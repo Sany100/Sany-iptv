@@ -563,7 +563,8 @@ class AniLightNativeScreen(
         val screenWidthDp = context.resources.displayMetrics.widthPixels /
             context.resources.displayMetrics.density
         val sidePadding = 0
-        val cardWidth = ((screenWidthDp - 12f) / 2f).toInt().coerceAtLeast(140)
+        // Three Anime banners are visible across each homepage shelf.
+        val cardWidth = ((screenWidthDp - 24f) / 3f).toInt().coerceAtLeast(96)
         val posterHeight = (cardWidth * 1.42f).toInt()
         val scroller = FastAnimeHorizontalScrollView(context).apply {
             isHorizontalScrollBarEnabled = false
@@ -777,7 +778,8 @@ class AniLightNativeScreen(
         val rail = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
         scroller.addView(rail)
         val screenWidthDp = context.resources.displayMetrics.widthPixels / context.resources.displayMetrics.density
-        val cardWidth = ((screenWidthDp - 12f) / 2f).toInt()
+        // Keep the legacy Anime homepage shelves consistent with the three-banner layout.
+        val cardWidth = ((screenWidthDp - 24f) / 3f).toInt().coerceAtLeast(96)
         val posterHeight = (cardWidth * 1.45f).toInt()
         cards.forEach { item ->
             val cover = item.optJSONObject("coverImage")
