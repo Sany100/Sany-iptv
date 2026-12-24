@@ -3,7 +3,7 @@
 Generated: 2026-12-24
 Requested unique channel names: 281
 Channels with at least one remaining candidate URL found: 173
-Channels with no candidate URL found in the initial source scan: 104
+Channels with no remaining candidate URL after expired-link filtering: 108
 
 IMPORTANT: This is a candidate-link collection, not a guarantee that every stream plays in Bangladesh or remains online. Expired timestamped URLs were removed where identifiable. The remaining URLs still require real playback validation in your network and may be geo/ISP restricted. Only the India active playlist source describes its entries as HLS-checked; other sources may contain expired, geo-restricted, ISP/BDIX-only, or unauthorized streams. Premium/pay-TV channels are not guaranteed.
 
