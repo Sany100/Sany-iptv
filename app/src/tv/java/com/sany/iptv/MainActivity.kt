@@ -6334,7 +6334,12 @@ class MainActivity : AppCompatActivity() {
     private fun tryNextLiveTvFallback(): Boolean {
         if (section != "Live TV") return false
         val failed = currentChannel ?: return false
-        if (liveTvFallbackTriedUrls.isEmpty()) liveTvFallbackTriedUrls.add(failed.url)
+        if (liveTvFallbackTriedUrls.isEmpty()) {
+            liveTvFallbackTriedUrls.add(Uri.parse(failed.url).buildUpon().fragment(null).build().toString())
+        }
+        val alreadyTried = liveTvFallbackTriedUrls.mapTo(HashSet()) { triedUrl ->
+            Uri.parse(triedUrl).buildUpon().fragment(null).build().toString()
+        }
         // Limit attempts to four URLs per user-selected channel to avoid long waits.
         if (liveTvFallbackTriedUrls.size >= 4) return false
 
@@ -6350,9 +6355,13 @@ class MainActivity : AppCompatActivity() {
             }
             .map { it.url }
             .toList()
-        val alternativeUrl = (manifestCandidates + playlistCandidates).firstOrNull { candidateUrl ->
-            (candidateUrl.startsWith("https://", true) || candidateUrl.startsWith("http://", true)) &&
-                candidateUrl !in liveTvFallbackTriedUrls
+        val alternativeUrl = (manifestCandidates + playlistCandidates).firstNotNullOfOrNull { candidateUrl ->
+            if (!candidateUrl.startsWith("https://", true) && !candidateUrl.startsWith("http://", true)) {
+                null
+            } else {
+                val normalizedUrl = Uri.parse(candidateUrl).buildUpon().fragment(null).build().toString()
+                normalizedUrl.takeIf { it !in alreadyTried }
+            }
         } ?: return false
 
         liveTvFallbackTriedUrls.add(alternativeUrl)
@@ -6381,7 +6390,7 @@ class MainActivity : AppCompatActivity() {
         if (section != "Live TV" && section != "Live Sports" && section != "Movies" && section != "Series") return
         if (section == "Live TV" && !liveTvFallbackInProgress) {
             liveTvFallbackTriedUrls.clear()
-            liveTvFallbackTriedUrls.add(channel.url)
+            liveTvFallbackTriedUrls.add(Uri.parse(channel.url).buildUpon().fragment(null).build().toString())
         }
         if (channel.url.isBlank()) {
             toast("এই চ্যানেলের stream link নেই")
