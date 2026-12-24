@@ -502,7 +502,7 @@ class MainActivity : AppCompatActivity() {
         // Returning from background/PiP must not replay a stream or show the startup animation.
         val returningFromBackground = prefs.getBoolean("resume_without_splash", false)
         prefs.edit().putBoolean("resume_without_splash", false).remove("resume_stream").apply()
-        workingChannelUrls = prefs.getStringSet("github_working_channel_urls", emptySet())?.toSet() ?: emptySet()
+        workingChannelUrls = prefs.getStringSet("github_working_channel_urls", mutableSetOf<String>())?.toSet() ?: emptySet()
         val cachedPlaylist = savedPlaylist?.let { playlistCacheFile(it) }
         if (cachedPlaylist?.exists() == true) {
             try { channels = M3uParser.parse(cachedPlaylist.readText()).filter { it.url in workingChannelUrls } }
