@@ -1723,6 +1723,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun renderLiveSportsExtensions() {
+        // Refresh the pinned provider catalogue/package when the user returns to Sports.
+        // The five-minute guard prevents a render-after-sync loop and repeated downloads.
+        val providerRefreshAge = System.currentTimeMillis() - liveSportsProviderLastAttemptAt
+        if (!liveSportsProviderSyncRunning && providerRefreshAge >= 5 * 60_000L) {
+            syncLiveSportsProviderInBackground(forceRetry = true)
+        }
         liveSportsCatalogueView?.let { existing ->
             (existing.parent as? ViewGroup)?.removeView(existing)
             contentArea.addView(existing, LinearLayout.LayoutParams(-1, -1))
