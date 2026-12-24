@@ -47,7 +47,7 @@ def parse_entries(text: str) -> list[dict]:
         extinf = block_lines[0]
         url = next((line.strip() for line in block_lines[1:]
                     if line.strip() and not line.lstrip().startswith("#")), "")
-        if not url.startswith(("http://", "https://")):
+        if not url.startswith(("http://", "https://")) or any(ch.isspace() for ch in url):
             continue
         match = re.search(r",\s*(.*?)\s*$", extinf)
         name = match.group(1).strip() if match else ""
