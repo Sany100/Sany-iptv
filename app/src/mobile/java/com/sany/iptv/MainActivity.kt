@@ -1901,9 +1901,10 @@ class MainActivity : AppCompatActivity() {
                         .apply { setPadding(dp(8), 0, dp(8), dp(8)) })
                 } else {
                     val screenWidthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
-                    // Smartphone Sports categories use one horizontal banner carousel per shelf.
-                    val cardWidth = (screenWidthDp * 0.88f).toInt().coerceAtLeast(220)
-                    val bannerHeight = (cardWidth * 0.56f).toInt().coerceAtLeast(124)
+                    // Show two compact banners side-by-side in each Live Sports shelf.
+                    // Keep the horizontal carousel for additional events beyond the first pair.
+                    val cardWidth = (screenWidthDp * 0.44f).toInt().coerceAtLeast(150)
+                    val bannerHeight = (cardWidth * 0.62f).toInt().coerceAtLeast(96)
                     val horizontalScroll = FastSportsHorizontalScrollView(this).apply {
                         isHorizontalScrollBarEnabled = false
                         overScrollMode = View.OVER_SCROLL_NEVER
