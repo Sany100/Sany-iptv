@@ -356,7 +356,7 @@ class NativeMoviesScreen(
                         providerNames.map { providerName ->
                             async(Dispatchers.IO) {
                                 val homepage = runCatching {
-                                    SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = true)
+                                    SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = false)
                                 }.getOrDefault(emptyList())
                                 if (homepage.isNotEmpty()) {
                                     providerName to homepage.map { shelf -> shelf.name to shelf.list }
@@ -423,6 +423,71 @@ class NativeMoviesScreen(
         homeJobs.add(job)
     }
 
+    /** Compact landscape category banners stay at the top of the Movie homepage. */
+    private fun addMovieCategoryBanners(
+        host: LinearLayout,
+        shelves: List<Map.Entry<String, LinkedHashMap<String, MovieShelfCard>>>
+    ) {
+        val categories = shelves.filter { it.value.isNotEmpty() }
+        if (categories.isEmpty()) return
+        host.addView(label("BROWSE CATEGORIES", 16, fg, true), LinearLayout.LayoutParams(-1, -2).apply {
+            topMargin = dp(2)
+            bottomMargin = dp(10)
+            leftMargin = dp(4)
+        })
+        val scroller = FastMovieHorizontalScrollView(context).apply {
+            isHorizontalScrollBarEnabled = false
+            isNestedScrollingEnabled = false
+            overScrollMode = View.OVER_SCROLL_NEVER
+        }
+        val rail = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
+        scroller.addView(rail)
+        val screenWidthDp = context.resources.displayMetrics.widthPixels /
+            context.resources.displayMetrics.density
+        val bannerWidth = (screenWidthDp * 0.42f).toInt().coerceIn(148, 240)
+        val bannerHeight = (bannerWidth * 0.58f).toInt().coerceIn(86, 132)
+        categories.forEach { (category, cards) ->
+            val first = cards.values.firstOrNull() ?: return@forEach
+            val banner = FrameLayout(context).apply {
+                isFocusable = true
+                applyTvFocusStyle(this)
+                background = SanyLiquidGlass.background(context, 12, light, accent)
+                clipToOutline = true
+                setOnClickListener { openMovieShelfPage(category, cards.values.toList()) }
+            }
+            val poster = ImageView(context).apply {
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                setBackgroundColor(card)
+                contentDescription = "$category movie category"
+            }
+            banner.addView(poster, FrameLayout.LayoutParams(-1, -1))
+            if (first.poster.startsWith("http")) loadPoster(first.poster, poster)
+            val caption = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.BOTTOM
+                setPadding(dp(9), dp(18), dp(9), dp(8))
+                background = GradientDrawable(
+                    GradientDrawable.Orientation.TOP_BOTTOM,
+                    intArrayOf(0x00101010, 0xDD080B12.toInt())
+                )
+            }
+            caption.addView(label(category, 13, Color.WHITE, true).apply {
+                maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
+            })
+            caption.addView(label("${cards.size} MOVIES", 9, 0xFFE1E7F0.toInt(), false).apply {
+                setPadding(0, dp(3), 0, 0)
+            })
+            banner.addView(caption, FrameLayout.LayoutParams(-1, dp(54), Gravity.BOTTOM))
+            rail.addView(banner, LinearLayout.LayoutParams(dp(bannerWidth), dp(bannerHeight)).apply {
+                rightMargin = dp(8)
+            })
+        }
+        host.addView(scroller, LinearLayout.LayoutParams(-1, dp(bannerHeight)).apply {
+            bottomMargin = dp(14)
+        })
+    }
+
     /** Show six Movie categories at a time, with numbered navigation below. */
     private fun renderMovieCategoryPage(
         host: LinearLayout,
@@ -434,6 +499,7 @@ class NativeMoviesScreen(
         val pageCount = ((shelves.size + pageSize - 1) / pageSize).coerceAtLeast(1)
         val page = requestedPage.coerceIn(1, pageCount)
         host.removeAllViews()
+        addMovieCategoryBanners(host, shelves)
         shelves.drop((page - 1) * pageSize).take(pageSize).forEach { (category, cards) ->
             addMovieShelf(category, cards.values.toList(), host)
         }
