@@ -1942,73 +1942,87 @@ class MainActivity : AppCompatActivity() {
                         .apply { setPadding(dp(8), 0, dp(8), dp(8)) })
                 } else {
                     val screenWidthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
-                    val cardWidth = ((screenWidthDp - 36f) / 2f).toInt().coerceAtLeast(132)
-                    val bannerHeight = (cardWidth * 0.58f).toInt().coerceIn(100, 164)
-                    items.chunked(2).forEach { rowItems ->
-                        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false; clipToPadding = false }
-                        rowItems.forEach { item ->
-                            val isNowPlaying =
-                                prefs.getString("sany_last_played_section", "") == "Live Sports" &&
-                                prefs.getString("sany_last_played_provider", "").equals(providerName, true) &&
-                                (prefs.getString("sany_last_played_item_url", "") == item.url ||
-                                    prefs.getString("sany_last_played_title", "").equals(item.title, true))
-                            val card = FrameLayout(this).apply {
-                                background = GradientDrawable().apply {
-                                    setColor(if (isNowPlaying) 0xFF123E70.toInt() else if (isLight) Color.WHITE else 0xFF202D43.toInt())
-                                    cornerRadius = dp(8).toFloat()
-                                    if (isNowPlaying) setStroke(dp(3), 0xFF35B8FF.toInt())
-                                }
-                                clipToOutline = true
-                                isClickable = true
-                                isFocusable = true
-                                setOnClickListener { playLiveSportsItem(providerName, item.title, item.url) }
-                            }
-                            val image = ImageView(this).apply {
-                                scaleType = ImageView.ScaleType.CENTER_CROP
-                                contentDescription = "live-sports-banner"
-                                setBackgroundColor(if (isLight) Color.WHITE else 0xFF202D43.toInt())
-                            }
-                            val placeholder = TextView(this).apply {
-                                text = "▶  LIVE SPORTS"
-                                textSize = 11f
-                                gravity = Gravity.CENTER
-                                setTextColor(white)
-                                setBackgroundColor(if (isLight) Color.WHITE else 0xFF202D43.toInt())
-                            }
-                            card.addView(image, FrameLayout.LayoutParams(-1, -1))
-                            card.addView(placeholder, FrameLayout.LayoutParams(-1, -1))
-                            item.posterUrl.takeIf { it.startsWith("http") }?.let { loadCachedChannelLogo(image, placeholder, it) }
-                            val titleOverlay = TextView(this).apply {
-                                text = item.title.replace(Regex("^(🔴|🔜|✅)\\s*"), "")
-                                textSize = 11f
-                                maxLines = 2
-                                ellipsize = android.text.TextUtils.TruncateAt.END
-                                gravity = Gravity.BOTTOM or Gravity.START
-                                setTextColor(Color.WHITE)
-                                setPadding(dp(7), dp(18), dp(7), dp(6))
-                                background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x00000000, 0xD9000000.toInt()))
-                            }
-                            card.addView(titleOverlay, FrameLayout.LayoutParams(-1, dp(42), Gravity.BOTTOM))
-                            val status = liveSportsEventStatus(item.title, item.url)
-                            val statusColor = when (status) {
-                                "LIVE NOW" -> 0xFFD92332.toInt()
-                                "UPCOMING" -> 0xFF0875F5.toInt()
-                                "ENDED" -> 0xFF596579.toInt()
-                                else -> 0xFF45566F.toInt()
-                            }
-                            card.addView(text(status, 9, Color.WHITE, true).apply {
-                                setPadding(dp(6), dp(4), dp(6), dp(4)); background = rounded(statusColor, 14)
-                            }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(5), dp(5), 0) })
-                            if (isNowPlaying) card.addView(text("▶ PLAYING", 9, Color.WHITE, true).apply {
-                                setPadding(dp(6), dp(4), dp(6), dp(4)); background = rounded(0xFF0875F5.toInt(), 14)
-                            }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(5), dp(5), 0, 0) })
-                            row.addView(card, LinearLayout.LayoutParams(0, dp(bannerHeight), 1f).apply {
-                                marginStart = dp(4); marginEnd = dp(4); bottomMargin = dp(8)
-                            })
-                        }
-                        if (rowItems.size == 1) row.addView(View(this), LinearLayout.LayoutParams(0, dp(bannerHeight), 1f))
-                        results.addView(row, LinearLayout.LayoutParams(-1, -2))
+                    val cardWidth = ((screenWidthDp - 48f) * 0.62f).toInt().coerceIn(190, 320)
+                    val bannerHeight = (cardWidth * 0.56f).toInt().coerceIn(112, 180)
+                    // Each provider category is its own horizontal carousel. TV remote
+                    // Left/Right moves through banners without pushing them into a tall grid.
+                    val shelfScroll = FastSportsHorizontalScrollView(this).apply {
+                        isHorizontalScrollBarEnabled = false
+                        isFillViewport = false
+                        overScrollMode = View.OVER_SCROLL_NEVER
+                        isNestedScrollingEnabled = false
+                        descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
+                        clipChildren = false
+                        clipToPadding = false
                     }
+                    val row = LinearLayout(this).apply {
+                        orientation = LinearLayout.HORIZONTAL
+                        setPadding(dp(8), 0, dp(8), dp(8))
+                        clipChildren = false
+                        clipToPadding = false
+                    }
+                    items.forEach { item ->
+                        val isNowPlaying =
+                            prefs.getString("sany_last_played_section", "") == "Live Sports" &&
+                            prefs.getString("sany_last_played_provider", "").equals(providerName, true) &&
+                            (prefs.getString("sany_last_played_item_url", "") == item.url ||
+                                prefs.getString("sany_last_played_title", "").equals(item.title, true))
+                        val card = FrameLayout(this).apply {
+                            background = GradientDrawable().apply {
+                                setColor(if (isNowPlaying) 0xFF123E70.toInt() else if (isLight) Color.WHITE else 0xFF202D43.toInt())
+                                cornerRadius = dp(8).toFloat()
+                                if (isNowPlaying) setStroke(dp(3), 0xFF35B8FF.toInt())
+                            }
+                            clipToOutline = true
+                            isClickable = true
+                            isFocusable = true
+                            setOnClickListener { playLiveSportsItem(providerName, item.title, item.url) }
+                        }
+                        val image = ImageView(this).apply {
+                            scaleType = ImageView.ScaleType.CENTER_CROP
+                            contentDescription = "live-sports-banner"
+                            setBackgroundColor(if (isLight) Color.WHITE else 0xFF202D43.toInt())
+                        }
+                        val placeholder = TextView(this).apply {
+                            text = "▶  LIVE SPORTS"
+                            textSize = 11f
+                            gravity = Gravity.CENTER
+                            setTextColor(white)
+                            setBackgroundColor(if (isLight) Color.WHITE else 0xFF202D43.toInt())
+                        }
+                        card.addView(image, FrameLayout.LayoutParams(-1, -1))
+                        card.addView(placeholder, FrameLayout.LayoutParams(-1, -1))
+                        item.posterUrl.takeIf { it.startsWith("http") }?.let { loadCachedChannelLogo(image, placeholder, it) }
+                        val titleOverlay = TextView(this).apply {
+                            text = item.title.replace(Regex("^(🔴|🔜|✅)\\s*"), "")
+                            textSize = 11f
+                            maxLines = 2
+                            ellipsize = android.text.TextUtils.TruncateAt.END
+                            gravity = Gravity.BOTTOM or Gravity.START
+                            setTextColor(Color.WHITE)
+                            setPadding(dp(7), dp(18), dp(7), dp(6))
+                            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x00000000, 0xD9000000.toInt()))
+                        }
+                        card.addView(titleOverlay, FrameLayout.LayoutParams(-1, dp(42), Gravity.BOTTOM))
+                        val status = liveSportsEventStatus(item.title, item.url)
+                        val statusColor = when (status) {
+                            "LIVE NOW" -> 0xFFD92332.toInt()
+                            "UPCOMING" -> 0xFF0875F5.toInt()
+                            "ENDED" -> 0xFF596579.toInt()
+                            else -> 0xFF45566F.toInt()
+                        }
+                        card.addView(text(status, 9, Color.WHITE, true).apply {
+                            setPadding(dp(6), dp(4), dp(6), dp(4)); background = rounded(statusColor, 14)
+                        }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(5), dp(5), 0) })
+                        if (isNowPlaying) card.addView(text("▶ PLAYING", 9, Color.WHITE, true).apply {
+                            setPadding(dp(6), dp(4), dp(6), dp(4)); background = rounded(0xFF0875F5.toInt(), 14)
+                        }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(5), dp(5), 0, 0) })
+                        row.addView(card, LinearLayout.LayoutParams(dp(cardWidth), dp(bannerHeight)).apply {
+                            marginEnd = dp(10)
+                        })
+                    }
+                    shelfScroll.addView(row, HorizontalScrollView.LayoutParams(-2, -2))
+                    results.addView(shelfScroll, LinearLayout.LayoutParams(-1, -2))
                 }
             }
         }
@@ -3899,7 +3913,7 @@ class MainActivity : AppCompatActivity() {
             if (renderToken != channelRenderGeneration || (isTvDevice && section != "Live TV")) return
             // Keep each UI-thread slice short so scrolling and remote focus remain responsive
             // on low-memory Android TV hardware.
-            val batchEnd = minOf(renderIndex + if (isTvDevice) 16 else channelsToRender.size, channelsToRender.size)
+            val batchEnd = minOf(renderIndex + if (isTvDevice) 8 else channelsToRender.size, channelsToRender.size)
             for (index in renderIndex until batchEnd) {
                 val channel = channelsToRender[index]
                 val row = LinearLayout(this).apply {
@@ -3955,10 +3969,6 @@ class MainActivity : AppCompatActivity() {
             details.addView(text(channel.group.ifBlank { "Other" }, 11, muted).apply { setPadding(0, dp(4), 0, 0) })
             // Keep the TV row hierarchy shallow: one compact brand label avoids
             // allocating an extra nested LinearLayout and indicator TextView per channel.
-            details.addView(text("SANY IPTV", 8, accent, true).apply {
-                letterSpacing = 0.08f
-                setPadding(0, dp(4), 0, 0)
-            })
             row.addView(details, LinearLayout.LayoutParams(0, -2, 1f))
             if (isPlayingChannel) {
                 val nowPlayingBadge = TextView(this).apply {
