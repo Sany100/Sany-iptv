@@ -5724,7 +5724,11 @@ class MainActivity : AppCompatActivity() {
                     thread(name = "SANY-Failover-Manifest-Refresh") {
                         val refreshed = fetchLiveTvFailoverManifest()
                         if (refreshed.isNotEmpty()) {
-                            runOnUiThread { liveTvFailoverUrlsByKey = refreshed }
+                            runOnUiThread {
+                                if (prefs.getString("playlist_url", permanentPlaylistUrl) == permanentPlaylistUrl) {
+                                    liveTvFailoverUrlsByKey = refreshed
+                                }
+                            }
                         }
                     }
                 }
