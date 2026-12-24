@@ -1,98 +1,44 @@
 [
   {
-    "name": "AniLight",
-    "internalName": "AniLight",
-    "version": 2,
+    "name": "Animedubhindi",
+    "internalName": "Animedubhindi",
+    "version": 13,
     "apiVersion": 1,
     "status": 1,
-    "description": "AniLight CloudStream Anime provider",
-    "authors": [],
-    "language": "en",
-    "tvTypes": [
-      "Anime"
+    "description": "Anime in Multi Lang",
+    "authors": [
+      "Phisher98"
     ],
-    "fileSize": 76187,
-    "fileHash": "sha256-674652df06743f351923a955a4126084956665300ce1883f7aa4fc9e70bf68c3",
-    "url": "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/AniLight.cs3"
+    "language": "hi",
+    "tvTypes": [
+      "AnimeMovie",
+      "Anime",
+      "Cartoon"
+    ],
+    "fileSize": 239288,
+    "fileHash": "sha256-da353886b0fc842c37ab2f4c92895863f15325d1a723f0cd71bc236d24cba9a6",
+    "url": "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/Animedubhindi.cs3",
+    "sourceUrl": "https://github.com/phisher98/cloudstream-extensions-phisher"
   },
   {
-    "name": "AniChan",
-    "internalName": "AniChan",
-    "version": 14,
+    "name": "Animesalt",
+    "internalName": "Animesalt",
+    "version": 19,
     "apiVersion": 1,
     "status": 1,
-    "description": "AniChan CloudStream Anime provider",
-    "authors": [],
-    "language": "en",
-    "tvTypes": [
-      "Anime"
+    "description": "Anime/Cartoon in Hindi",
+    "authors": [
+      "Phisher98"
     ],
-    "fileSize": 76385,
-    "fileHash": "sha256-a03b56eb66ed3f7f72a631af0ade3fcc3e7866db61698f928d468f7b446e6bcd",
-    "url": "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/AniChan.cs3"
-  },
-  {
-    "name": "Anidap",
-    "internalName": "Anidap",
-    "version": 17,
-    "apiVersion": 1,
-    "status": 1,
-    "description": "Anidap CloudStream Anime provider",
-    "authors": [],
-    "language": "en",
+    "language": "hi",
     "tvTypes": [
-      "Anime"
+      "AnimeMovie",
+      "Anime",
+      "Cartoon"
     ],
-    "fileSize": 80170,
-    "fileHash": "sha256-9af0be32db33c9e501b28148aaa4110436807243a9ef6af6746242fddcf40d21",
-    "url": "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/Anidap.cs3"
-  },
-  {
-    "name": "AniSuge",
-    "internalName": "AniSuge",
-    "version": 6,
-    "apiVersion": 1,
-    "status": 1,
-    "description": "AniSuge CloudStream Anime provider",
-    "authors": [],
-    "language": "en",
-    "tvTypes": [
-      "Anime"
-    ],
-    "fileSize": 70745,
-    "fileHash": "sha256-6e23d3e6426036fe4c483f99056b26352bdf6b4a57d50d8d0fe2f0111eee3bba",
-    "url": "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/AniSuge.cs3"
-  },
-  {
-    "name": "Miruro",
-    "internalName": "Miruro",
-    "version": 7,
-    "apiVersion": 1,
-    "status": 1,
-    "description": "Miruro CloudStream Anime provider",
-    "authors": [],
-    "language": "en",
-    "tvTypes": [
-      "Anime"
-    ],
-    "fileSize": 92678,
-    "fileHash": "sha256-26690d31b8cedfdfd424642dde2a9077aad02fac2f3bd1081c7a0dc78ebca2cb",
-    "url": "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/Miruro.cs3"
-  },
-  {
-    "name": "AniKotoAnime",
-    "internalName": "AniKotoAnime",
-    "version": 17,
-    "apiVersion": 1,
-    "status": 1,
-    "description": "AniKotoAnime CloudStream Anime provider",
-    "authors": [],
-    "language": "en",
-    "tvTypes": [
-      "Anime"
-    ],
-    "fileSize": 56950,
-    "fileHash": "sha256-8d7a7d218f1461d7af58778fab634c18168bb9a1a5c3298d43cffd2d9161bb5d",
-    "url": "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/AniKotoAnime.cs3"
+    "fileSize": 209259,
+    "fileHash": "sha256-476e5fa32d12a10b8d621844188b9cabc03c3513a6ca4dbb967ff4d17a3258ad",
+    "url": "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/Animesalt.cs3",
+    "sourceUrl": "https://github.com/phisher98/cloudstream-extensions-phisher"
   }
 ]
