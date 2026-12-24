@@ -34,7 +34,7 @@ object SanyLiveSportsExtensionManager {
     private const val KEY_INSTALLED = "installed"
     private const val KEY_SELECTED = "selected_live_sports_extension_ids"
     private const val KEY_DEFAULT_REPOSITORY_SEEDED = "default_repository_seeded"
-    private const val DEFAULT_LIVE_SPORTS_REPOSITORY = "https://raw.githubusercontent.com/Sany100/SANY-iptv/migration/cloudstream-runtime-toolchain/live_sports-extensions/index.json"
+    private const val DEFAULT_LIVE_SPORTS_REPOSITORY = "https://raw.githubusercontent.com/Sany100/Sany-iptv/main/live_sports-extensions/index.json"
     private const val SANY_LIVE_SPORTS_CATALOGUE = "https://raw.githubusercontent.com/Sany100/Sany-iptv/migration/cloudstream-runtime-toolchain/live_sports-extensions/index.json"
     private const val CONNECT_TIMEOUT_MS = 12_000
     private const val READ_TIMEOUT_MS = 25_000
@@ -157,71 +157,34 @@ object SanyLiveSportsExtensionManager {
      */
     @Synchronized
     fun syncBuiltInPlayZTV(context: Context): SanyCloudStreamPluginRuntime.LoadResult {
-        // Prefer the package and metadata bundled in the APK immediately. This
-        // avoids a catalogue network wait on fresh installs; older APKs without
-        // the asset retain the online catalogue fallback.
-        val hasBundledProvider = runCatching {
-            context.assets.open("live_sports/PlayZTVProvider.cs3").use { }
-            true
-        }.getOrDefault(false)
-        val extension = if (hasBundledProvider) {
-            Extension(
-                id = "playztvprovider",
-                name = "PlayZTVProvider",
-                version = "49",
-                description = "Watch Live TV channels & sports via PlayZTV",
-                packageUrl = "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/PlayZTVProvider.cs3",
-                sha256 = "8541a6dbf0c8fdd6dbf698548e85a856cdd11be27d99db0ee3a1ccda5f4226b5",
-                repositoryUrl = SANY_LIVE_SPORTS_CATALOGUE
-            )
-        } else {
-            val root = JSONObject(downloadText(SANY_LIVE_SPORTS_CATALOGUE, MAX_INDEX_BYTES))
-            require(root.optInt("schema") == 1) { "Unsupported SANY Live Sports catalogue schema" }
-            val entries = root.optJSONArray("extensions") ?: JSONArray()
-            val item = (0 until entries.length())
-                .mapNotNull { entries.optJSONObject(it) }
-                .firstOrNull { it.optString("id").equals("playztvprovider", true) }
-                ?: error("PlayZTVProvider is missing from the SANY Live Sports catalogue")
-            Extension(
-                id = item.optString("id").trim(),
-                name = item.optString("name").trim(),
-                version = item.optString("version").trim(),
-                description = item.optString("description"),
-                packageUrl = item.optString("packageUrl").trim(),
-                sha256 = item.optString("sha256").trim().lowercase(),
-                repositoryUrl = SANY_LIVE_SPORTS_CATALOGUE
-            )
-        }
-        require(extension.id == "playztvprovider" && extension.name.equals("PlayZTVProvider", true)) {
-            "Unexpected built-in Live Sports provider identity"
-        }
-        require(extension.version.isNotBlank() && isHttps(extension.packageUrl)) {
-            "Invalid built-in PlayZTVProvider version or package URL"
-        }
-        require(extension.sha256.matches(Regex("[a-f0-9]{64}"))) {
-            "Invalid built-in PlayZTVProvider SHA-256"
-        }
-
+        // Always use the live SANY index; APK-bundled packages can become stale.
+        val root = JSONObject(downloadText(SANY_LIVE_SPORTS_CATALOGUE, MAX_INDEX_BYTES))
+        require(root.optInt("schema") == 1) { "Unsupported SANY Live Sports catalogue schema" }
+        val entries = root.optJSONArray("extensions") ?: JSONArray()
+        val item = (0 until entries.length()).mapNotNull { entries.optJSONObject(it) }
+            .firstOrNull { it.optString("id").equals("playztvprovider", true) }
+            ?: error("PlayZTVProvider is missing from the SANY Live Sports catalogue")
+        val extension = Extension(
+            id = item.optString("id").trim(),
+            name = item.optString("name").trim(),
+            version = item.optString("version").trim(),
+            description = item.optString("description"),
+            packageUrl = item.optString("packageUrl").trim(),
+            sha256 = item.optString("sha256").trim().lowercase(),
+            repositoryUrl = SANY_LIVE_SPORTS_CATALOGUE
+        )
+        require(extension.id == "playztvprovider" && extension.name.equals("PlayZTVProvider", true)) { "Unexpected built-in Live Sports provider identity" }
+        require(extension.version.isNotBlank() && isHttps(extension.packageUrl)) { "Invalid built-in PlayZTVProvider version or package URL" }
+        require(extension.sha256.matches(Regex("[a-f0-9]{64}"))) { "Invalid built-in PlayZTVProvider SHA-256" }
         val current = installed(context).firstOrNull { it.id == extension.id }
         val currentFile = current?.let { File(it.packagePath).canonicalFile }
-        val isCurrent = current != null &&
-            current.version == extension.version &&
-            current.sha256.equals(extension.sha256, true) &&
-            currentFile != null &&
-            currentFile.isFile &&
+        val isCurrent = current != null && current.version == extension.version &&
+            current.sha256.equals(extension.sha256, true) && currentFile != null && currentFile.isFile &&
             runCatching { sha256(currentFile) == extension.sha256 }.getOrDefault(false)
-
-        val loaded = if (isCurrent) {
-            SanyCloudStreamPluginRuntime.load(context, currentFile!!)
-        } else {
-            installOrUpdate(context, extension)
-        }
-        if (loaded.success) {
-            setSelectedIds(context, selectedIds(context) + extension.id)
-        }
+        val loaded = if (isCurrent) SanyCloudStreamPluginRuntime.load(context, currentFile!!) else installOrUpdate(context, extension)
+        if (loaded.success) setSelectedIds(context, selectedIds(context) + extension.id)
         return loaded
     }
-
     /** Reloads previously installed Live Sports packages after an app restart. */
     fun loadInstalled(
         context: Context,
@@ -343,26 +306,8 @@ object SanyLiveSportsExtensionManager {
         if (temporary.exists()) temporary.delete()
 
         try {
-            val bundledPackage = if (extension.id.equals("playztvprovider", true)) {
-                runCatching { context.assets.open("live_sports/PlayZTVProvider.cs3") }.getOrNull()
-            } else null
-            if (bundledPackage != null) {
-                bundledPackage.use { input ->
-                    temporary.outputStream().buffered().use { output ->
-                        val buffer = ByteArray(16 * 1024)
-                        var total = 0L
-                        while (true) {
-                            val count = input.read(buffer)
-                            if (count < 0) break
-                            total += count
-                            require(total <= MAX_PACKAGE_BYTES) { "Bundled Live Sports package is too large" }
-                            output.write(buffer, 0, count)
-                        }
-                    }
-                }
-            } else {
-                downloadToFile(extension.packageUrl, temporary, MAX_PACKAGE_BYTES)
-            }
+            // Always download the package matching the latest catalogue checksum.
+            downloadToFile(extension.packageUrl, temporary, MAX_PACKAGE_BYTES)
             val actualHash = sha256(temporary)
             require(actualHash == extension.sha256) { "Live Sports extension checksum mismatch" }
             val old = installed(context).firstOrNull { it.id == extension.id }
