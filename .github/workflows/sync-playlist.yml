@@ -62,13 +62,13 @@ jobs:
           import re
           import unicodedata
 
-          # Source order is intentional: manual custom entries first, then the
-          # primary BDIX source, followed by additional public GitHub sources.
+          # Prefer maintained public sources; custom entries are appended
+          # last so unique manual channels remain while duplicate names use source links.
           sources = [
-              ("custom", "playlist.custom.m3u"),
               ("mrgify", "playlist.mrgify.m3u"),
               ("saeid", "playlist.saeid.m3u"),
               ("shamim", "playlist.shamim.m3u"),
+              ("custom", "playlist.custom.m3u"),
           ]
 
           def parse(path, source):
@@ -103,17 +103,13 @@ jobs:
               return entries
 
           def key_for(entry):
-              # Prefer stable EPG IDs. Otherwise normalize display names and
-              # strip numbering / common resolution labels without collapsing
-              # genuinely different channel numbers (e.g. Sports 1 vs Sports 2).
-              if entry["tvg_id"]:
-                  return "id:" + entry["tvg_id"]
+              # Deduplicate by normalized display name even when EPG IDs differ.
               name = unicodedata.normalize("NFKD", entry["name"]).encode("ascii", "ignore").decode().lower()
-              name = re.sub(r"^\s*\d+\s*[.)_-]\s*", "", name)
-              name = re.sub(r"\b(2160p|1080p|720p|576p|uhd|fhd|hd|sd|4k)\b", " ", name)
-              name = re.sub(r"\([^)]*\)", " ", name)
+              name = re.sub(r"^\\s*\\d+\\s*[.)_-]\\s*", "", name)
+              name = re.sub(r"\\b(2160p|1080p|720p|576p|uhd|fhd|hd|sd|4k)\\b", " ", name)
+              name = re.sub(r"\\([^)]*\\)", " ", name)
               name = re.sub(r"[^a-z0-9]+", "", name)
-              return "name:" + name
+              return "name:" + name if name else "id:" + entry["tvg_id"]
 
           all_entries = []
           source_counts = {}
