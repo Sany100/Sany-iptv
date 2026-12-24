@@ -472,10 +472,7 @@ class MainActivity : AppCompatActivity() {
                 movieProviderSync.forEach { result ->
                     android.util.Log.i("SANY-MOVIE", "Movie provider auto-updated and loaded: ${result.pluginName}")
                 }
-                SanyMovieExtensionManager.loadInstalled(
-                    applicationContext,
-                    setOf("multimovies", "indstream")
-                ).forEach { result ->
+                SanyMovieExtensionManager.loadInstalled(applicationContext).forEach { result ->
                     if (result.success) {
                         android.util.Log.i("SANY-MOVIE", "Movie extension restored: ${result.pluginName}")
                     } else {
