@@ -141,7 +141,7 @@ class MainActivity : AppCompatActivity() {
     private var checkerListAdapter: android.widget.BaseAdapter? = null
     private val checkerUiHandler = Handler(Looper.getMainLooper())
     private val checkerUiRefreshQueued = java.util.concurrent.atomic.AtomicBoolean(false)
-    private val permanentPlaylistUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/migration/cloudstream-runtime-toolchain/playlist.m3u"
+    private val permanentPlaylistUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/main/playlist.m3u"
     private val playlistUrls = mutableListOf<String>()
     private var selectedGroup = "All"
     private var liveTvSelectedGroup = "Select category"
@@ -184,6 +184,8 @@ class MainActivity : AppCompatActivity() {
     private var animeExternalPageActive = false
     private var animeExternalPageReturnToProvider = false
     private var currentChannel: Channel? = null
+    // Backup URLs are loaded from the companion manifest for the built-in playlist.
+    private var liveTvFailoverUrlsByKey: Map<String, List<String>> = emptyMap()
     private var playbackReturnScrollY = 0
     // Scroll position to restore after Android recreates the Activity (for example, fullscreen rotation).
     private var pendingListScrollRestoreY = 0
@@ -499,6 +501,9 @@ class MainActivity : AppCompatActivity() {
         val cachedPlaylist = savedPlaylist?.let { playlistCacheFile(it) }
         if (cachedPlaylist?.exists() == true) {
             try { channels = M3uParser.parse(cachedPlaylist.readText()) } catch (_: Exception) { channels = emptyList() }
+        }
+        if (savedPlaylist == permanentPlaylistUrl) {
+            liveTvFailoverUrlsByKey = readCachedLiveTvFailoverManifest()
         }
         // Android 15 (targetSdk 35) draws edge-to-edge by default. Keep the app
         // inside the safe system-bar area where possible and paint all exposed
@@ -5618,6 +5623,51 @@ class MainActivity : AppCompatActivity() {
         throw lastError ?: java.io.IOException("All playlist sources failed")
     }
 
+    private fun readCachedLiveTvFailoverManifest(): Map<String, List<String>> {
+        val cache = java.io.File(filesDir, "playlist.failover.json")
+        return try {
+            if (cache.isFile) TvPlaylistFailover.parse(cache.readText(Charsets.UTF_8)) else emptyMap()
+        } catch (error: Exception) {
+            android.util.Log.w("SANY-FAILOVER", "Cached backup manifest could not be read", error)
+            emptyMap()
+        }
+    }
+
+    // The companion manifest is small and contains alternate URLs for each
+    // channel. Fetch it off the UI thread together with the built-in playlist.
+    private fun fetchLiveTvFailoverManifest(): Map<String, List<String>> {
+        val cache = java.io.File(filesDir, "playlist.failover.json")
+        val candidates = listOf(
+            "https://raw.githubusercontent.com/Sany100/Sany-iptv/main/playlist.failover.json",
+            "https://cdn.jsdelivr.net/gh/Sany100/Sany-iptv@main/playlist.failover.json"
+        )
+        for (candidate in candidates) {
+            var connection: HttpURLConnection? = null
+            try {
+                connection = URL(candidate).openConnection() as HttpURLConnection
+                connection.connectTimeout = 4000
+                connection.readTimeout = 7000
+                connection.instanceFollowRedirects = true
+                connection.useCaches = false
+                connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) SANY-IPTV-TV/1.0")
+                val code = connection.responseCode
+                if (code !in 200..299) throw java.io.IOException("HTTP $code")
+                val body = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                val parsed = TvPlaylistFailover.parse(body)
+                if (parsed.isNotEmpty()) {
+                    runCatching { cache.writeText(body, Charsets.UTF_8) }
+                    android.util.Log.i("SANY-FAILOVER", "Loaded backup URLs for ${parsed.size} channels")
+                    return parsed
+                }
+            } catch (error: Exception) {
+                android.util.Log.w("SANY-FAILOVER", "Backup manifest route failed: $candidate", error)
+            } finally {
+                connection?.disconnect()
+            }
+        }
+        return readCachedLiveTvFailoverManifest()
+    }
+
     private fun loadFromUrl(url: String, showStatus: Boolean = true) {
         if (url.isBlank()) { showPlaylistDialog(); return }
         if (showStatus) toast("Loading playlist…")
@@ -5633,6 +5683,7 @@ class MainActivity : AppCompatActivity() {
                     cached.readText()
                 }
                 val parsed = M3uParser.parse(content)
+                val failoverMap = if (url == permanentPlaylistUrl) fetchLiveTvFailoverManifest() else emptyMap()
                 val detectedEpgUrl = extractEpgUrl(content)
                 if (parsed.isNotEmpty() && !usedCache) {
                     try { playlistCacheFile(url).writeText(content) } catch (_: Exception) { }
@@ -5645,6 +5696,9 @@ class MainActivity : AppCompatActivity() {
                         val needsLiveTvRender = playlistChanged || section != "Live TV" ||
                             selectedGroup != "Select category" || searchQuery.isNotEmpty()
                         channels = parsed
+                        liveTvFailoverUrlsByKey = if (url == permanentPlaylistUrl) {
+                            failoverMap.ifEmpty { readCachedLiveTvFailoverManifest() }
+                        } else emptyMap()
                         // Keep the last known stream-health results so verified channels
                         // remain visible immediately while this launch's refresh runs.
                         val currentUrls = parsed.mapTo(HashSet()) { it.url }
@@ -6281,19 +6335,31 @@ class MainActivity : AppCompatActivity() {
         if (section != "Live TV") return false
         val failed = currentChannel ?: return false
         if (liveTvFallbackTriedUrls.isEmpty()) liveTvFallbackTriedUrls.add(failed.url)
+        // Limit attempts to four URLs per user-selected channel to avoid long waits.
         if (liveTvFallbackTriedUrls.size >= 4) return false
+
+        val key = TvPlaylistFailover.channelKey(failed.name)
+        val manifestCandidates = liveTvFailoverUrlsByKey[key].orEmpty()
         val normalizedName = failed.name.trim().replace(Regex("\\s+"), " ").lowercase()
         val normalizedGroup = failed.group.trim().lowercase()
-        val alternative = channels.firstOrNull { candidate ->
-            candidate.url.isNotBlank() && candidate.url !in liveTvFallbackTriedUrls &&
-                candidate.name.trim().replace(Regex("\\s+"), " ").lowercase() == normalizedName &&
-                candidate.group.trim().lowercase() == normalizedGroup
+        val playlistCandidates = channels.asSequence()
+            .filter { candidate ->
+                candidate.url.isNotBlank() &&
+                    candidate.name.trim().replace(Regex("\\s+"), " ").lowercase() == normalizedName &&
+                    candidate.group.trim().lowercase() == normalizedGroup
+            }
+            .map { it.url }
+            .toList()
+        val alternativeUrl = (manifestCandidates + playlistCandidates).firstOrNull { candidateUrl ->
+            (candidateUrl.startsWith("https://", true) || candidateUrl.startsWith("http://", true)) &&
+                candidateUrl !in liveTvFallbackTriedUrls
         } ?: return false
-        liveTvFallbackTriedUrls.add(alternative.url)
+
+        liveTvFallbackTriedUrls.add(alternativeUrl)
         liveTvFallbackInProgress = true
-        toast("এই চ্যানেলের বিকল্প stream চেষ্টা হচ্ছে…")
+        toast("এই চ্যানেলের বিকল্প stream চেষ্টা হচ্ছে… (${liveTvFallbackTriedUrls.size}/4)")
         return try {
-            play(alternative)
+            play(failed.copy(url = alternativeUrl))
             true
         } finally {
             liveTvFallbackInProgress = false
@@ -6630,10 +6696,14 @@ class MainActivity : AppCompatActivity() {
                         }
                         runOnUiThread {
                             if (section == "Series") showAnimePlaybackLoading("", false)
-                            if (section == "Live TV" && (httpStatus == 404 || httpStatus == 410) &&
-                                tryNextLiveTvFallback()
-                            ) {
-                                return@runOnUiThread
+                            if (section == "Live TV") {
+                                if (tryNextLiveTvFallback()) return@runOnUiThread
+                                // Once at least one backup was attempted, do not keep
+                                // retrying the final dead URL in the generic retry loop.
+                                if (liveTvFallbackTriedUrls.size > 1) {
+                                    toast("এই চ্যানেলের সব পাওয়া বিকল্প লিংক চেষ্টা করা হয়েছে।")
+                                    return@runOnUiThread
+                                }
                             }
                             if ((section == "Series" || section == "Movies" || section == "Live Sports") &&
                                 tryNextAnimeFallback()
@@ -7919,6 +7989,7 @@ class MainActivity : AppCompatActivity() {
                         val detectedEpgUrl = extractEpgUrl(raw)
                         runOnUiThread {
                             if (parsed.isEmpty()) toast("No channels found in file") else {
+                                liveTvFailoverUrlsByKey = emptyMap()
                                 channels = parsed; selectedGroup = "All"; searchQuery = ""
                                 streamChecks.clear()
                                 if (!detectedEpgUrl.isNullOrBlank()) {
