@@ -12,6 +12,8 @@ import android.text.InputType
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.Gravity
+import android.view.KeyEvent
+import android.view.inputmethod.EditorInfo
 import android.view.View
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -149,7 +151,33 @@ class NativeMoviesScreen(
                 setStroke(dp(1), 0x88FFFFFF.toInt())
             }
         }
-        searchBanner.addView(searchField, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(12) })
+        applyTvFocusStyle(searchField)
+        searchField.imeOptions = EditorInfo.IME_ACTION_SEARCH
+        val searchRow = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        searchRow.addView(searchField, LinearLayout.LayoutParams(0, dp(48), 1f))
+        searchRow.addView(button("SEARCH") {
+            val query = searchField.text?.toString().orEmpty().trim()
+            if (query.isBlank()) {
+                searchField.error = "মুভির নাম লিখুন"
+                searchField.requestFocus()
+            } else {
+                searchField.error = null
+                scheduleMovieSearch(query, immediate = true)
+            }
+        }, LinearLayout.LayoutParams(dp(92), dp(48)).apply { leftMargin = dp(8) })
+        searchField.setOnEditorActionListener { _, actionId, event ->
+            val enterPressed = event?.keyCode == KeyEvent.KEYCODE_ENTER &&
+                event.action == KeyEvent.ACTION_DOWN
+            if (actionId == EditorInfo.IME_ACTION_SEARCH || enterPressed) {
+                val query = searchField.text?.toString().orEmpty().trim()
+                if (query.isNotBlank()) scheduleMovieSearch(query, immediate = true)
+                true
+            } else false
+        }
+        searchBanner.addView(searchRow, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(12) })
         body.addView(searchBanner, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(14) })
         val liveResults = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         searchResultsHost = liveResults
@@ -433,10 +461,15 @@ class NativeMoviesScreen(
     }
 
     /** Debounced live search across every selected Movie provider. */
-    private fun scheduleMovieSearch(rawQuery: String) {
+    private fun scheduleMovieSearch(rawQuery: String, immediate: Boolean = false) {
         searchHandler.removeCallbacksAndMessages("movie-search")
         val query = rawQuery.trim()
         val host = searchResultsHost ?: return
+        if (activeMovieProviders.isEmpty()) {
+            host.removeAllViews()
+            host.addView(label("কোনো active Movie provider পাওয়া যায়নি। EXTENSIONS থেকে provider নির্বাচন করুন।", 13, muted, false))
+            return
+        }
         searchGeneration += 1
         val generation = searchGeneration
         movieSearchJob?.cancel()
@@ -487,7 +520,7 @@ class NativeMoviesScreen(
                 }
             }
         }
-        searchHandler.postAtTime(searchTask, "movie-search", android.os.SystemClock.uptimeMillis() + 450L)
+        searchHandler.postAtTime(searchTask, "movie-search", android.os.SystemClock.uptimeMillis() + if (immediate) 0L else 450L)
     }
 
     /** Anime-style category rail: three large posters visible, swipe sideways for the rest. */
