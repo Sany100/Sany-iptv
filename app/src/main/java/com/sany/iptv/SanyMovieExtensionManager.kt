@@ -170,7 +170,7 @@ object SanyMovieExtensionManager {
             android.util.Log.e("SANY-MOVIE", "Movie provider catalogue refresh failed", it)
         }.getOrElse { return emptyList() }
         val results = mutableListOf<SanyCloudStreamPluginRuntime.LoadResult>()
-        entries.forEach { extension ->
+        entries.filter { it.repositoryUrl.equals(SANY_MOVIE_CATALOGUE, true) }.forEach { extension ->
             runCatching {
                 require(extension.version.isNotBlank() && isHttps(extension.packageUrl)) {
                     "Invalid Movie extension version or package URL: ${extension.id}"
