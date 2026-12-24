@@ -230,7 +230,10 @@ object SanyExtensionRepositories {
                 (0 until types.length()).any { i ->
                     types.optString(i).equals("Anime", true) || types.optString(i).equals("AnimeMovie", true) || types.optString(i).equals("OVA", true)
                 }
-            }.map { it.optString("internalName") }.filter { it.matches(Regex("[A-Za-z0-9_.-]{1,100}")) }.toSet()
+            }.map { it.optString("internalName") }
+                .filter { it.matches(Regex("[A-Za-z0-9_.-]{1,100}")) }
+                .filter { it.lowercase() in OFFICIAL_ANIME_PACKAGE_NAMES }
+                .toSet()
             // The SANY builds/plugins.json index is the curated allowlist. New
             // approved entries published there are picked up automatically.
             val curatedNames = animeNames
