@@ -48,8 +48,8 @@ jobs:
           test -s playlist.custom.m3u
           grep -q '^#EXTM3U' playlist.custom.m3u
           grep -q '^#EXTINF' playlist.custom.m3u
-          if ! compgen -G 'playlist.*.m3u' | grep -q .; then
-            echo "No downloaded playlist source is available; refusing to overwrite the last good playlist."
+          if [ ! -s playlist.mrgify.m3u ] && [ ! -s playlist.saeid.m3u ] && [ ! -s playlist.shamim.m3u ]; then
+            echo "No external playlist source is available; refusing to overwrite the last good playlist."
             exit 1
           fi
 
