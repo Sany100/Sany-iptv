@@ -35,7 +35,7 @@ object SanyMovieExtensionManager {
     private const val KEY_SELECTED = "selected_movie_extension_ids"
     private const val KEY_DEFAULT_REPOSITORY_SEEDED = "default_repository_seeded"
     private const val DEFAULT_MOVIE_REPOSITORY = "https://raw.githubusercontent.com/dipender98/Indflix/builds/repo.json"
-    private const val SANY_MOVIE_CATALOGUE = "https://raw.githubusercontent.com/Sany100/Sany-iptv/migration/cloudstream-runtime-toolchain/movie-extensions/index.json"
+    private const val SANY_MOVIE_CATALOGUE = "https://raw.githubusercontent.com/Sany100/Sany-iptv/main/movie-extensions/index.json"
     private const val CONNECT_TIMEOUT_MS = 12_000
     private const val READ_TIMEOUT_MS = 25_000
     private const val MAX_INDEX_BYTES = 2 * 1024 * 1024
@@ -319,6 +319,11 @@ object SanyMovieExtensionManager {
         var normalized = if (trimmed.startsWith("cloudstreamrepo://", true)) {
             "https://" + trimmed.substringAfter("://")
         } else trimmed
+        normalized = normalized.replace(
+            "raw.githubusercontent.com/Sany100/Sany-iptv/migration/cloudstream-runtime-toolchain/movie-extensions/index.json",
+            "raw.githubusercontent.com/Sany100/Sany-iptv/main/movie-extensions/index.json",
+            ignoreCase = true
+        )
 
         // Correct the exact previously reported Indflix typo (lowercase L instead of I).
         normalized = normalized.replace(
