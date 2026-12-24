@@ -94,6 +94,11 @@ jobs:
                       jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8)
                   }
               }
+              // CloudStream's compile stubs do not expose coroutines transitively.
+              // MultiMovies uses coroutine scopes, async/await and timeout helpers.
+              dependencies {
+                  add("implementation", "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+              }
           }
           KOTLIN
 
