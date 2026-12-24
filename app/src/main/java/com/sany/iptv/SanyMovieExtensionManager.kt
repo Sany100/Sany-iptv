@@ -101,6 +101,7 @@ object SanyMovieExtensionManager {
                 item.optString("name", url).takeIf { it.isNotBlank() } ?: url
             )
         }.distinctBy { it.url.lowercase() }
+            .sortedBy { it.url.equals(SANY_MOVIE_CATALOGUE, true) }
 
         // Repair the known Indflix URL typo from older/manual entries and persist
         // the canonical repository URL so it does not keep failing on every open.
