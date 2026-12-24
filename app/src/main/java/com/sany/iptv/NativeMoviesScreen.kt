@@ -50,6 +50,7 @@ class NativeMoviesScreen(
     }
     private data class Movie(val title: String, val url: String, val category: String, val poster: String)
     private data class MovieShelfCard(val title: String, val poster: String, val onClick: () -> Unit)
+    private data class CachedMovieItem(val provider: String, val title: String, val url: String, val poster: String)
     private val useTvFocus = context.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
     private val prefs = context.getSharedPreferences("sany_iptv", Context.MODE_PRIVATE)
     // Daylight uses the same clean white canvas as Anime Series; dark mode is unchanged.
@@ -229,10 +230,83 @@ class NativeMoviesScreen(
         }
     }
 
-    /** Merge selected providers into category shelves and remove duplicate titles. */
+    private fun readCachedMovieShelves(): List<Map.Entry<String, LinkedHashMap<String, MovieShelfCard>>> {
+        val file = java.io.File(context.filesDir, "movie_provider_home_cache_v1.json")
+        if (!file.isFile || file.length() !in 1..(8L * 1024L * 1024L)) return emptyList()
+        return runCatching {
+            val root = JSONObject(file.readText())
+            if (root.optInt("schema") != 1) return@runCatching emptyList()
+            val categories = root.optJSONArray("categories") ?: JSONArray()
+            val result = LinkedHashMap<String, LinkedHashMap<String, MovieShelfCard>>()
+            for (i in 0 until categories.length()) {
+                val categoryObject = categories.optJSONObject(i) ?: continue
+                val category = categoryObject.optString("name").trim()
+                if (category.isBlank()) continue
+                val items = categoryObject.optJSONArray("items") ?: continue
+                val bucket = result.getOrPut(category) { LinkedHashMap() }
+                for (j in 0 until items.length()) {
+                    val item = items.optJSONObject(j) ?: continue
+                    val provider = item.optString("provider").trim()
+                    val title = item.optString("title").trim()
+                    val url = item.optString("url").trim()
+                    val poster = item.optString("poster")
+                    if (provider.isBlank() || title.isBlank() || url.isBlank()) continue
+                    val key = title.lowercase().replace(Regex("[^\\p{L}\\p{N}]"), "")
+                    if (key.isBlank() || bucket.containsKey(key)) continue
+                    bucket[key] = MovieShelfCard(title, poster) {
+                        onOpenExtensionTitle(provider, url, title)
+                    }
+                }
+            }
+            result.entries.filter { it.value.isNotEmpty() }
+        }.getOrDefault(emptyList())
+    }
+
+    private fun saveCachedMovieShelves(
+        shelves: List<Map.Entry<String, LinkedHashMap<String, MovieShelfCard>>>,
+        sourceItems: List<Triple<String, com.lagradost.cloudstream3.SearchResponse, String>>
+    ) {
+        val root = JSONObject().put("schema", 1).put("savedAt", System.currentTimeMillis())
+        val categories = JSONArray()
+        shelves.forEach { (category, cards) ->
+            val items = JSONArray()
+            cards.values.forEach { card ->
+                val source = sourceItems.firstOrNull {
+                    it.second.name == card.title && it.second.posterUrl.orEmpty() == card.poster
+                } ?: return@forEach
+                items.put(JSONObject()
+                    .put("provider", source.first)
+                    .put("title", source.second.name)
+                    .put("url", source.second.url)
+                    .put("poster", source.second.posterUrl.orEmpty()))
+            }
+            if (items.length() > 0) categories.put(JSONObject().put("name", category).put("items", items))
+        }
+        root.put("categories", categories)
+        val file = java.io.File(context.filesDir, "movie_provider_home_cache_v1.json")
+        val temporary = java.io.File(context.filesDir, "movie_provider_home_cache_v1.json.tmp")
+        runCatching {
+            temporary.writeText(root.toString())
+            if (!temporary.renameTo(file)) {
+                temporary.copyTo(file, overwrite = true)
+                temporary.delete()
+            }
+        }.onFailure {
+            android.util.Log.w("SANY-MOVIE", "Could not save Movie homepage cache", it)
+            temporary.delete()
+        }
+    }
+
+    /** Render saved Movie shelves immediately, then refresh both providers in the background. */
     private fun loadMergedExtensionHome(providerNames: List<String>, host: LinearLayout) {
         host.removeAllViews()
-        host.addView(label("Loading movie categories…", 13, muted, false))
+        val cachedShelves = readCachedMovieShelves()
+        if (cachedShelves.isNotEmpty()) {
+            renderMovieCategoryPage(host, cachedShelves, 1)
+            host.addView(label("আপডেট করা হচ্ছে…", 10, muted, false), 0)
+        } else {
+            host.addView(label("Loading movie categories…", 13, muted, false))
+        }
         val job = homeScope.launch {
             val result = runCatching {
                 kotlinx.coroutines.withTimeout(45_000L) {
@@ -240,12 +314,11 @@ class NativeMoviesScreen(
                         providerNames.map { providerName ->
                             async(Dispatchers.IO) {
                                 val homepage = runCatching {
-                                    SanyCloudStreamPluginRuntime.homePage(providerName, 1)
+                                    SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = true)
                                 }.getOrDefault(emptyList())
                                 if (homepage.isNotEmpty()) {
                                     providerName to homepage.map { shelf -> shelf.name to shelf.list }
                                 } else {
-                                    // Providers without mainPage shelves still get a catalogue landing page.
                                     val queries = listOf("latest movies", "popular movies", "Hindi movies", "English movies", "Bengali movies", "Tamil movies")
                                     val results: List<com.lagradost.cloudstream3.SearchResponse> =
                                         kotlinx.coroutines.coroutineScope {
@@ -268,9 +341,9 @@ class NativeMoviesScreen(
             }
             mainHandler.post {
                 if (host.parent == null) return@post
-                host.removeAllViews()
                 result.onSuccess { providerShelves ->
                     val categoryItems = LinkedHashMap<String, LinkedHashMap<String, MovieShelfCard>>()
+                    val sourceItems = mutableListOf<Triple<String, com.lagradost.cloudstream3.SearchResponse, String>>()
                     providerShelves.forEach { (providerName, shelves) ->
                         shelves.forEach shelfLoop@{ (shelfName, items) ->
                             val category = shelfName.trim().ifBlank { "Movies" }
@@ -284,19 +357,24 @@ class NativeMoviesScreen(
                                 bucket[key] = MovieShelfCard(title, item.posterUrl.orEmpty()) {
                                     onOpenExtensionTitle(providerName, url, title)
                                 }
+                                sourceItems += Triple(providerName, item, category)
                             }
                         }
                     }
                     val mergedShelves = categoryItems.entries.sortedBy { it.key.lowercase() }
                         .filter { it.value.isNotEmpty() }
                     if (mergedShelves.isEmpty()) {
-                        host.addView(label("Movie catalogue is updating automatically…", 13, muted, false))
+                        if (cachedShelves.isEmpty()) host.addView(label("Movie catalogue is updating automatically…", 13, muted, false))
                     } else {
+                        saveCachedMovieShelves(mergedShelves, sourceItems)
                         renderMovieCategoryPage(host, mergedShelves, 1)
                     }
                 }.onFailure { error ->
-                    android.util.Log.w("SANY-MOVIE", "Movie homepage load deferred: ${error.message}", error)
-                    host.addView(label("Movie catalogue is updating automatically…", 13, muted, false))
+                    android.util.Log.w("SANY-MOVIE", "Movie homepage refresh failed; keeping cached shelves: ${error.message}", error)
+                    if (cachedShelves.isEmpty()) {
+                        host.removeAllViews()
+                        host.addView(label("Movie catalogue is updating automatically…", 13, muted, false))
+                    }
                 }
             }
         }
