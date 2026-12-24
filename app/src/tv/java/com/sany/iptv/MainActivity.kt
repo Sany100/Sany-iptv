@@ -2901,7 +2901,7 @@ class MainActivity : AppCompatActivity() {
                             val fallbackQueries = listOf("anime", "popular anime", "latest anime", "hindi dubbed anime", "anime series", "one piece", "naruto", "demon slayer", "jujutsu kaisen")
                             val providerResults = kotlinx.coroutines.coroutineScope {
                                 animeProviders.map { provider ->
-                                    async(kotlinx.coroutines.Dispatchers.IO) {
+                                    this.async(kotlinx.coroutines.Dispatchers.IO) {
                                         fun mapItems(
                                             items: List<com.lagradost.cloudstream3.SearchResponse>,
                                             categoryName: String,
