@@ -85,6 +85,16 @@ jobs:
                   }
               }
           }
+
+          // The plugin template targets Kotlin 11 while Android Java tasks use 1.8.
+          // Keep the provider bytecode compatible with the Java compile target.
+          subprojects {
+              tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+                  compilerOptions {
+                      jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8)
+                  }
+              }
+          }
           KOTLIN
 
       - name: Build and verify MultiMovies package
