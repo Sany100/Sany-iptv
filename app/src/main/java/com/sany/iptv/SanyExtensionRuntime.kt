@@ -131,9 +131,10 @@ object SanyExtensionRepositories {
     // leak into Anime search, shelves, or provider selection.
     private val OFFICIAL_ANIME_PACKAGE_NAMES = setOf("animedubhindi", "animesalt")
 
-    fun isOfficialAnimeProvider(sourcePlugin: String): Boolean {
-        val packageName = runCatching { File(sourcePlugin).nameWithoutExtension.lowercase() }
-            .getOrDefault("")
+    fun isOfficialAnimeProvider(sourcePlugin: String?): Boolean {
+        val packageName = sourcePlugin
+            ?.let { runCatching { File(it).nameWithoutExtension.lowercase() }.getOrDefault("") }
+            .orEmpty()
         return packageName in OFFICIAL_ANIME_PACKAGE_NAMES
     }
 
