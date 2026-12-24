@@ -33,6 +33,14 @@ HEADERS = {
 }
 CANDIDATE_SOURCES = [
     {
+        "name": "iptv-org Bangladesh country playlist",
+        "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u",
+    },
+    {
+        "name": "iptv-org India country playlist",
+        "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u",
+    },
+    {
         "name": "BDIX-IPTV Master",
         "url": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/IPTV-Playlist.m3u",
     },
