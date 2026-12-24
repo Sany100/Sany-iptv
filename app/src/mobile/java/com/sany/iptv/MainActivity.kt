@@ -2800,6 +2800,7 @@ class MainActivity : AppCompatActivity() {
                             installedAnimeFiles.failures.forEach {
                                 android.util.Log.e("SANY-Anime-Home", "Anime extension sync: $it")
                             }
+                            val approvedProviderNames = linkedSetOf<String>()
                             installedAnimeFiles.packages.forEach { packageFile ->
                                 // A package can be replaced on disk while its old classloader is
                                 // still registered. Unload that exact provider before loading the
@@ -2809,18 +2810,23 @@ class MainActivity : AppCompatActivity() {
                                 if (!loaded.success) {
                                     android.util.Log.e("SANY-Anime-Home", "Extension load failed: ${packageFile.name}: ${loaded.error}")
                                 } else {
+                                    approvedProviderNames.addAll(loaded.providerNames)
                                     android.util.Log.i("SANY-Anime-Home", "Extension ready: ${packageFile.name}: ${loaded.providerNames.joinToString()}")
                                 }
                             }
+                            // Use the provider names actually returned by the two signed packages.
+                            // Do not infer provider names from their display labels: extensions may
+                            // register a different MainAPI name, which previously filtered out
+                            // every provider and left the entire Anime homepage blank.
                             val animeProviders = SanyCloudStreamPluginRuntime.providers()
                                 .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
-                                .filter { provider ->
-                                    provider.name.contains("Animedubhindi", ignoreCase = true) ||
-                                        provider.name.contains("AnimeDubHindi", ignoreCase = true) ||
-                                        provider.name.contains("Animesalt", ignoreCase = true)
-                                }
+                                .filter { it.name in approvedProviderNames }
                                 .sortedBy { provider ->
-                                    if (provider.name.contains("Animedubhindi", ignoreCase = true) ||
+                                    val sourceFile = runCatching {
+                                        java.io.File(provider.sourcePlugin).nameWithoutExtension
+                                    }.getOrDefault("")
+                                    if (sourceFile.contains("Animedubhindi", ignoreCase = true) ||
+                                        provider.name.contains("Animedubhindi", ignoreCase = true) ||
                                         provider.name.contains("AnimeDubHindi", ignoreCase = true)) 0 else 1
                                 }
                             android.util.Log.i(
