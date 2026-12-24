@@ -221,7 +221,7 @@ def classify_channel_group(name: str, current_group: str = "") -> str:
 def set_group_title(extinf: str, group: str) -> str:
     if re.search(r'group-title="[^"]*"', extinf, re.I):
         return re.sub(r'group-title="[^"]*"', f'group-title="{group}"', extinf, count=1, flags=re.I)
-    return re.sub(r"^#EXTINF:([^,]*),", rf'#EXTINF:\\1 group-title="{group}",', extinf, count=1)
+    return re.sub(r"^#EXTINF:([^,]*),", rf'#EXTINF:\1 group-title="{group}",', extinf, count=1)
 
 
 def unique_entries(entries: list[dict]) -> list[dict]:
@@ -337,7 +337,12 @@ def main() -> None:
     if len(expected_keys) != len(set(expected_keys)):
         raise SystemExit("Duplicate channel keys detected; refusing to publish.")
 
-    # Normalize categories for the complete merged inventory on every sync.\n    for item in baseline:\n        item["group"] = classify_channel_group(item["name"], item["group"])\n        item["extinf"] = set_group_title(item["extinf"], item["group"])\n\n    previous_manifest = load_previous_manifest()
+    # Normalize categories for the complete merged inventory on every sync.
+    for item in baseline:
+        item["group"] = classify_channel_group(item["name"], item["group"])
+        item["extinf"] = set_group_title(item["extinf"], item["group"])
+
+    previous_manifest = load_previous_manifest()
 
     # Refresh public candidate feeds every run for automatic fallback recovery.
     source_results = [
