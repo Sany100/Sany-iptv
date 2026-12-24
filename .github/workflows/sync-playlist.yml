@@ -2,6 +2,7 @@ name: Sync SANY IPTV Playlist
 
 on:
   schedule:
+    # 09:15 Bangladesh time (UTC+6)
     - cron: "15 3 * * *"
   workflow_dispatch:
 
@@ -15,156 +16,57 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: main
 
-      - name: Download available public playlist sources
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Discover, test, recover and merge channels
+        run: python3 scripts/auto_playlist_recovery.py
+
+      - name: Validate generated playlist
         shell: bash
         run: |
           set -euo pipefail
-          download() {
-            name="$1"
-            url="$2"
-            if curl --location --fail --silent --show-error --retry 2 --retry-delay 3 --connect-timeout 15 --max-time 180 "$url" -o "playlist.${name}.m3u"; then
-              if grep -q '^#EXTM3U' "playlist.${name}.m3u" && grep -q '^#EXTINF' "playlist.${name}.m3u"; then
-                echo "Loaded source: $name"
-              else
-                echo "Ignoring invalid M3U source: $name"
-                rm -f "playlist.${name}.m3u"
-              fi
-            else
-              echo "Source temporarily unavailable: $name"
-              rm -f "playlist.${name}.m3u"
-            fi
-          }
-
-          download mrgify "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u"
-          download saeid "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/IPTV-Playlist.m3u"
-          download shamim "https://raw.githubusercontent.com/ShamimGraphics/IPTV/master/BDIX-IPTV.m3u8"
-
-          test -s playlist.custom.m3u
-          grep -q '^#EXTM3U' playlist.custom.m3u
-          grep -q '^#EXTINF' playlist.custom.m3u
-          if [ ! -s playlist.mrgify.m3u ] && [ ! -s playlist.saeid.m3u ] && [ ! -s playlist.shamim.m3u ]; then
-            echo "No external playlist source is available; refusing to overwrite the last good playlist."
-            exit 1
-          fi
-
-      - name: Merge sources and remove duplicate channel names
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          import unicodedata
-
-          # Prefer maintained public sources; custom entries are appended
-          # last so unique manual channels remain while duplicate names use source links.
-          sources = [
-              ("mrgify", "playlist.mrgify.m3u"),
-              ("saeid", "playlist.saeid.m3u"),
-              ("shamim", "playlist.shamim.m3u"),
-              ("custom", "playlist.custom.m3u"),
-          ]
-
-          def parse(path, source):
-              lines = Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
-              starts = [i for i, line in enumerate(lines) if line.startswith("#EXTINF")]
-              entries = []
-              for pos, start in enumerate(starts):
-                  end = starts[pos + 1] if pos + 1 < len(starts) else len(lines)
-                  block_lines = lines[start:end]
-                  extinf = block_lines[0]
-                  url = next((line.strip() for line in block_lines[1:]
-                              if line.strip() and not line.lstrip().startswith("#")), "")
-                  if not url or not re.match(r"^https?://", url, re.I):
-                      continue
-                  name_match = re.search(r",\s*(.*?)\s*$", extinf)
-                  name = name_match.group(1).strip() if name_match else ""
-                  if not name:
-                      name_match = re.search(r'tvg-name="([^"]+)"', extinf, re.I)
-                      name = name_match.group(1).strip() if name_match else ""
-                  if not name:
-                      continue
-                  group_match = re.search(r'group-title="([^"]*)"', extinf, re.I)
-                  tvg_id = re.search(r'tvg-id="([^"]*)"', extinf, re.I)
-                  entries.append({
-                      "block": "\n".join(block_lines).strip(),
-                      "name": name,
-                      "group": group_match.group(1).strip() if group_match else "Other",
-                      "tvg_id": tvg_id.group(1).strip().lower() if tvg_id else "",
-                      "url": url,
-                      "source": source,
-                  })
-              return entries
-
-          def key_for(entry):
-              # Deduplicate by normalized display name even when EPG IDs differ.
-              name = unicodedata.normalize("NFKD", entry["name"]).encode("ascii", "ignore").decode().lower()
-              name = re.sub(r"^\s*\d+\s*[.)_-]\s*", "", name)
-              name = re.sub(r"\b(2160p|1080p|720p|576p|uhd|fhd|hd|sd|4k)\b", " ", name)
-              name = re.sub(r"\([^)]*\)", " ", name)
-              name = re.sub(r"[^a-z0-9]+", "", name)
-              return "name:" + name if name else "id:" + entry["tvg_id"]
-
-          all_entries = []
-          source_counts = {}
-          for source, path in sources:
-              if Path(path).is_file():
-                  found = parse(path, source)
-                  source_counts[source] = len(found)
-                  all_entries.extend(found)
-
-          # Keep first occurrence according to source priority. A single M3U
-          # item per normalized channel avoids duplicate tiles in the app.
-          chosen = {}
-          for entry in all_entries:
-              key = key_for(entry)
-              if key == "name:":
-                  continue
-              if key not in chosen:
-                  chosen[key] = entry
-
-          # Use the MRGify header for stable playlist metadata.
-          header = "#EXTM3U"
-          if Path("playlist.mrgify.m3u").is_file():
-              lines = Path("playlist.mrgify.m3u").read_text(encoding="utf-8", errors="replace").splitlines()
-              if lines and lines[0].startswith("#EXTM3U"):
-                  header = lines[0]
-
-          ordered = list(chosen.values())
-          if not ordered:
-              raise SystemExit("No valid channels after parsing; keeping previous playlist unchanged.")
-
-          output = header + "\n\n" + "\n\n".join(e["block"] for e in ordered) + "\n"
-          Path("playlist.m3u").write_text(output, encoding="utf-8")
-
-          print("Source channel counts:")
-          for source, count in source_counts.items():
-              print(f"  {source}: {count}")
-          print(f"Unique channels published: {len(ordered)}")
-          print("Duplicates removed by normalized channel name.")
-          print("Note: GitHub-hosted CI cannot reliably test ISP/region-restricted BDIX streams.")
-          PY
-
           test -s playlist.m3u
           grep -q '^#EXTM3U' playlist.m3u
           grep -q '^#EXTINF' playlist.m3u
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          text = Path("playlist.m3u").read_text(encoding="utf-8", errors="replace")
+          entries = re.findall(r"(?m)^#EXTINF", text)
+          urls = re.findall(r"(?m)^https?://\\S+", text)
+          if not entries or len(entries) != len(urls):
+              raise SystemExit(f"Playlist validation failed: {len(entries)} entries, {len(urls)} URLs")
+          print(f"Validated {len(entries)} channel entries.")
+          PY
 
-      - name: Commit only when changed
+      - name: Commit playlist only when changed
         shell: bash
         run: |
           set -euo pipefail
           git add playlist.m3u
           if git diff --cached --quiet -- playlist.m3u; then
             echo "Playlist is unchanged; no commit needed."
-            exit 0
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: daily IPTV channel health sync and recovery"
+            git push
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: sync multiple IPTV sources and deduplicate channels"
-          git push
+
+      - name: Upload daily health report
+        uses: actions/upload-artifact@v4
+        with:
+          name: sany-iptv-playlist-health-report
+          path: playlist-health-report.json
+          if-no-files-found: error
+          retention-days: 30
