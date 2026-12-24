@@ -1,0 +1,95 @@
+name: TEMP Requested Channels Link Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/temp-requested-channels-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check-requested-playlist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check requested combined playlist URLs
+        run: |
+          python - <<'PY'
+          import concurrent.futures, csv, urllib.parse, urllib.request
+          from pathlib import Path
+
+          path = Path("requested-channels-combined.m3u")
+          lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+          entries = []
+          i = 0
+          while i < len(lines):
+              line = lines[i].strip()
+              if line.startswith("#EXTINF"):
+                  name = line.rsplit(",", 1)[-1].strip()
+                  j = i + 1
+                  while j < len(lines) and (not lines[j].strip() or lines[j].lstrip().startswith("#")):
+                      j += 1
+                  url = lines[j].strip() if j < len(lines) else ""
+                  if url.startswith(("http://", "https://")):
+                      entries.append((name, url))
+                  i = j
+              i += 1
+
+          def check(item):
+              name, url = item
+              clean = urllib.parse.urldefrag(url)[0]
+              headers = {"User-Agent": "Mozilla/5.0 SANY-IPTV-Temporary-Link-Check/1.0", "Accept": "*/*"}
+              try:
+                  req = urllib.request.Request(clean, headers=headers)
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      status = response.status
+                      ctype = response.headers.get("Content-Type", "")
+                      body = response.read(128000)
+                  if not 200 <= status < 300:
+                      return name, url, status, "HTTP_FAIL"
+                  if ".m3u8" in clean.lower() or "mpegurl" in ctype.lower():
+                      text = body.decode("utf-8", "ignore")
+                      if "#EXTM3U" not in text:
+                          return name, url, status, "INVALID_HLS"
+                      segment = next((x.strip() for x in text.splitlines() if x.strip() and not x.strip().startswith("#")), "")
+                      if segment:
+                          segment_url = urllib.parse.urljoin(clean, segment)
+                          segment_req = urllib.request.Request(segment_url, headers=headers)
+                          with urllib.request.urlopen(segment_req, timeout=12) as sr:
+                              sr.read(2048)
+                              if not 200 <= sr.status < 300:
+                                  return name, url, status, "SEGMENT_FAIL"
+                  return name, url, status, "HTTP_OK"
+              except urllib.error.HTTPError as e:
+                  return name, url, e.code, "HTTP_FAIL"
+              except Exception as e:
+                  return name, url, 0, type(e).__name__.upper()
+
+          import urllib.error
+          with concurrent.futures.ThreadPoolExecutor(max_workers=30) as pool:
+              results = list(pool.map(check, entries))
+
+          with open("requested-channels-health.csv", "w", newline="", encoding="utf-8") as f:
+              writer = csv.writer(f)
+              writer.writerow(["channel", "url", "http_status", "result"])
+              writer.writerows(results)
+
+          from collections import Counter
+          counts = Counter(row[3] for row in results)
+          print(f"TOTAL_URLS={len(results)}")
+          print(f"HTTP_OK={counts['HTTP_OK']}")
+          print(f"FAILED={len(results)-counts['HTTP_OK']}")
+          for label, count in sorted(counts.items()):
+              print(f"{label}={count}")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: requested-channels-health-report
+          path: requested-channels-health.csv
+          retention-days: 7
