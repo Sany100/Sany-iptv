@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at_utc": "2026-12-24T10:45:54.776628+00:00",
+  "generated_at_utc": "2026-12-24T11:01:00.833373+00:00",
   "primary_source": "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u",
   "custom_source": "playlist.custom.m3u",
   "channel_inventory_policy": "Existing playlist.m3u is canonical; no channel additions; no duplicate channels.",
@@ -23,6 +23,12 @@
       "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u",
       "status": "loaded",
       "entries": 1825
+    },
+    {
+      "name": "stazeng public Bangladesh IPTV playlist",
+      "url": "https://raw.githubusercontent.com/stazeng/iptv-channels/master/streams/bd.m3u",
+      "status": "loaded",
+      "entries": 38
     },
     {
       "name": "BDIX-IPTV Master",
@@ -487,8 +493,7 @@
       "name": "ANB News",
       "group": "News",
       "urls": [
-        "https://stream.ottlive.co.in/anb/index.m3u8",
-        "https://tvsen6.aynaott.com/H5aeGVSj/index.m3u8?e=1784102558&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=d854e648379933601524b35077263247"
+        "https://stream.ottlive.co.in/anb/index.m3u8"
       ]
     },
     {
@@ -864,6 +869,7 @@
       "name": "BTV CTG",
       "group": "Bangla",
       "urls": [
+        "https://tvsen6.aynaott.com/TjGR1cgnhxfhxfgnfgnj/index.m3u8",
         "https://tvsen6.aynaott.com/TjGR1GcxKetHNVcMVxbq/index.m3u8?e=1784102576&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=901c0ca2f1ba54041a543dce43641c12"
       ]
     },
@@ -1688,8 +1694,7 @@
       "name": "Ekhon TV",
       "group": "Bangla",
       "urls": [
-        "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/tracks-v1a1/mono.m3u8",
-        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/index.m3u8"
+        "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/tracks-v1a1/mono.m3u8"
       ]
     },
     {
@@ -1697,6 +1702,7 @@
       "name": "Ekushe ETV",
       "group": "Bangladesh",
       "urls": [
+        "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8",
         "https://tvsen6.aynaott.com/y4mEVZNAbeNWTbd6Z2Pw/index.m3u8"
       ]
     },
@@ -1969,6 +1975,7 @@
       "name": "G Series Drama",
       "group": "Other",
       "urls": [
+        "https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8",
         "https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8#skym3u.dev"
       ]
     },
@@ -1977,8 +1984,7 @@
       "name": "G TV",
       "group": "Other",
       "urls": [
-        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8",
-        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/gazibdz.stream/tracks-v1a1/mono.m3u8#skym3u.dev"
+        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8"
       ]
     },
     {
@@ -2202,6 +2208,7 @@
       "name": "HISTORY TV",
       "group": "Other",
       "urls": [
+        "http://88.212.15.50/live/test_history/playlist.m3u8",
         "https://tvsen3.aynaott.com/np3JstRE/index.m3u8#skym3u.dev"
       ]
     },
@@ -2546,8 +2553,7 @@
       "name": "Kairali Arabia",
       "group": "Other",
       "urls": [
-        "https://samitaorigin.tangotv.in/KAIRALIARABIA/SAMITAORIGIN/index.m3u8",
-        "https://mumt03.tangotv.in/Dsly5z3HKAIRALIARABIA/index.m3u8#skym3u.dev"
+        "https://samitaorigin.tangotv.in/KAIRALIARABIA/SAMITAORIGIN/index.m3u8"
       ]
     },
     {
@@ -2699,6 +2705,7 @@
       "name": "MAASRANGA HD",
       "group": "Bangla",
       "urls": [
+        "https://mtv.sunplex.live/MAASRANGA/index.m3u8",
         "http://mtv.sunplex.live/MAASRANGA-TV/index.m3u8"
       ]
     },
@@ -3243,8 +3250,7 @@
       "name": "News 1 India",
       "group": "News",
       "urls": [
-        "https://fta.ektv.in/live/102/102_0.m3u8",
-        "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8?e=1784102555&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=48799eef4dce6bc5c63337d0e5a2312c"
+        "https://fta.ektv.in/live/102/102_0.m3u8"
       ]
     },
     {
@@ -3268,6 +3274,7 @@
       "name": "News 24 BD",
       "group": "News",
       "urls": [
+        "https://stream.ottlive.co.in/news24/index.m3u8",
         "https://tvsen6.aynaott.com/cdgr3tw6WoG7JyRnLbi0/index.m3u8?e=1784102534&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ff40b53535a0e90b724ac25ff41c590c"
       ]
     },
@@ -3324,6 +3331,7 @@
       "name": "NHK World",
       "group": "News",
       "urls": [
+        "https://cdn.pishow.tv/ott/live/455/master.m3u8",
         "https://tvsen6.aynaott.com/xfJ3PuYS/index.m3u8?e=1784102545&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=dbc117649b51bf27bb2048647c01a038"
       ]
     },
@@ -3732,8 +3740,7 @@
       "name": "R Plus",
       "group": "Indian Bangla",
       "urls": [
-        "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5dcc9dc-3a33-4b19-a361-5a5b3aa022f7/index.m3u8",
-        "https://thelegitpro.in/pntv/rplusnews24x7/index.m3u8"
+        "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5dcc9dc-3a33-4b19-a361-5a5b3aa022f7/index.m3u8"
       ]
     },
     {
@@ -3861,6 +3868,7 @@
       "name": "Republic TV Bharat",
       "group": "News",
       "urls": [
+        "https://cdn.pishow.tv/ott/live/1053/master.m3u8",
         "https://tvsen6.aynaott.com/faGd3tuq/index.m3u8?e=1784102553&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=8133079644fb0609090a409e519aaa73"
       ]
     },
@@ -4029,6 +4037,7 @@
       "name": "Sangeet Bangla",
       "group": "Music",
       "urls": [
+        "https://fta.ektv.in/live/379/master.m3u8",
         "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8?e=1784102630&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=36c90e8e5a1cee8374378d93fb7c4971"
       ]
     },
@@ -4517,8 +4526,7 @@
       "name": "Tara TV",
       "group": "Other",
       "urls": [
-        "https://stream.ottlive.co.in/taratv/index.m3u8",
-        "https://legitpro.co.in/taratv/taratv/tracks-v1a1/mono.m3u8#skym3u.dev"
+        "https://stream.ottlive.co.in/taratv/index.m3u8"
       ]
     },
     {
