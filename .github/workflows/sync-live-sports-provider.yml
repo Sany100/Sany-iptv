@@ -1,0 +1,83 @@
+name: Sync PlayZTVProvider from upstream
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 4 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-live-sports-provider.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sany-playztv-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Update verified PlayZTV catalogue metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, urllib.request
+
+          upstream_index = "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/plugins.json"
+          request = urllib.request.Request(upstream_index, headers={"Cache-Control": "no-cache", "User-Agent": "SANY-IPTV-provider-sync"})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              plugins = json.load(response)
+
+          provider = next((item for item in plugins if item.get("internalName") == "PlayZTVProvider"), None)
+          if not provider or int(provider.get("status", 1)) == 0:
+              raise SystemExit("PlayZTVProvider is missing or disabled upstream")
+          package_url = provider.get("url", "")
+          if not package_url.startswith("https://"):
+              raise SystemExit("Upstream package URL is not HTTPS")
+          request = urllib.request.Request(package_url, headers={"User-Agent": "SANY-IPTV-provider-sync"})
+          with urllib.request.urlopen(request, timeout=60) as response:
+              package = response.read(80 * 1024 * 1024 + 1)
+          if not package or len(package) > 80 * 1024 * 1024:
+              raise SystemExit("Upstream PlayZTV package size is invalid")
+          digest = hashlib.sha256(package).hexdigest()
+          expected = str(provider.get("fileHash", "")).removeprefix("sha256-").lower()
+          if expected != digest:
+              raise SystemExit("Upstream PlayZTV package checksum does not match its index")
+          expected_size = provider.get("fileSize")
+          if expected_size is not None and int(expected_size) != len(package):
+              raise SystemExit("Upstream PlayZTV package size does not match its index")
+
+          index_path = pathlib.Path("live_sports-extensions/index.json")
+          index = json.loads(index_path.read_text())
+          target = next((item for item in index.get("extensions", []) if item.get("id") == "playztvprovider"), None)
+          if target is None:
+              raise SystemExit("SANY PlayZTV catalogue entry is missing")
+          target["name"] = provider.get("name", "PlayZTVProvider")
+          target["version"] = str(provider["version"])
+          target["description"] = provider.get("description", "Watch Live TV channels & sports via PlayZTV")
+          target["packageUrl"] = package_url
+          target["sha256"] = digest
+          index_path.write_text(json.dumps(index, indent=2) + "\n")
+          print(f"Verified upstream PlayZTVProvider v{provider['version']} ({len(package)} bytes, sha256={digest})")
+          PY
+
+      - name: Commit catalogue only when upstream changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live_sports-extensions/index.json
+          if git diff --cached --quiet; then
+            echo "PlayZTV catalogue is already current."
+          else
+            git commit -m "chore: sync latest PlayZTVProvider upstream metadata"
+            git push origin HEAD:main
+          fi
