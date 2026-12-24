@@ -221,7 +221,8 @@ class AniLightNativeScreen(
     fun create(): View {
         body = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(0, 0, 0, dp(24))
+            // Keep TV spacing untouched; smartphone Anime uses the same inset glass canvas as the app.
+            setPadding(if (useTvFocus) 0 else dp(12), 0, if (useTvFocus) 0 else dp(12), dp(24))
             clipChildren = false
             clipToPadding = false
             setBackgroundColor(bg)
@@ -280,7 +281,8 @@ class AniLightNativeScreen(
 
         contentHost = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(0), dp(10), dp(0), dp(24))
+            setPadding(if (useTvFocus) 0 else dp(2), dp(10),
+                if (useTvFocus) 0 else dp(2), dp(24))
             clipChildren = false
             clipToPadding = false
         }
@@ -402,7 +404,11 @@ class AniLightNativeScreen(
     private fun addAnimeHomeHeader() {
         val homeHeader = row().apply {
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(12), dp(5), dp(12), dp(8))
+            setPadding(dp(12), dp(9), dp(12), dp(10))
+        }
+        if (!useTvFocus) {
+            homeHeader.background = SanyLiquidGlass.background(context, 18, light, accent)
+            SanyLiquidGlass.elevate(homeHeader, context, 5f)
         }
         homeHeader.addView(label("ANIME SERIES", 16, fg, true),
             LinearLayout.LayoutParams(0, -2, 1f))
@@ -630,7 +636,8 @@ class AniLightNativeScreen(
         // screen width with no side gutters or rounded black corners.
         val hero = FrameLayout(context).apply {
             setBackgroundColor(surface)
-            clipToOutline = false
+            background = if (useTvFocus) null else SanyLiquidGlass.background(context, 18, light, accent)
+            clipToOutline = !useTvFocus
             isFocusable = true
                 applyTvFocusStyle(this)
             setOnClickListener { openAnime(item) }
@@ -640,6 +647,7 @@ class AniLightNativeScreen(
             setBackgroundColor(surface)
         }
         hero.addView(image, FrameLayout.LayoutParams(-1, -1))
+        if (!useTvFocus) image.clipToOutline = true
         if (banner.startsWith("http")) loadImage(banner, image)
         hero.addView(View(context).apply {
             background = GradientDrawable(
