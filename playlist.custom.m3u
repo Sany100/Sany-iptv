@@ -1,0 +1,1250 @@
+#EXTM3U
+
+# SANY IPTV CUSTOM CHANNELS
+# This file is preserved by the automatic sync workflow. Add your own #EXTINF + stream URL entries here.
+
+#EXTINF:-1 tvg-id="" tvg-logo="https://www.jagobd.com/wp-content/uploads/2024/08/jagonews.jpg" group-title="BANGLADESH",Jago News 24
+https://app.ncare.live/live-orgin/jagonews24.stream/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" tvg-logo="https://www.metvbd.com/media/common/logo-fb.png" group-title="BANGLADESH",ME TV
+https://iptvbd.live/metv1080/1080.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-logo="https://otapp.store/uploads/tv_image/sm/nagorik-tv.png" group-title="BANGLADESH",Nagorik TV
+https://box.bbaria.net/Nagorik_TV/tracks-v1a1/mono.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzayWMQexbfPV-jTx3ZNoq-XOmlHKSX1SCjg&s" group-title="BANGLADESH",Probashi TV
+http://158.69.24.53:8080/probashi_tv/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/3w6F5VZ5/20240822-231514.png" group-title="INDIAN BANGLA",Colors Bangla
+https://catchup.yuppcdn.net/amazonv2/36/preview/colorsbanglahd/master/chunklist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-name="BTV Chattogram" group-title="Bangladesh",BTV Chattogram
+https://tvsen6.aynaott.com/TjGR1GcxKetHNVcMVxbq/index.m3u8
+
+#EXTINF:-1 tvg-name="Ekushe ETV" group-title="Bangladesh",Ekushe ETV
+https://tvsen6.aynaott.com/y4mEVZNAbeNWTbd6Z2Pw/index.m3u8
+
+#EXTINF:-1 tvg-name="Sananda TV" group-title="Indian Bangla",Sananda TV
+http://27.124.71.27/Zee_Bangla/tracks-v1a1/mono.m3u8
+
+#EXTINF:-1 tvg-name="Willow Extra" group-title="Sports",Willow Extra
+http://27.124.71.27/Willow_Extra/index.m3u8
+
+#EXTINF:-1 group-title="[LIVE] BDIX ♛" tvg-logo="https://assets-prod.services.toffeelive.com/f_png,w_300,q_85/Mi1QqZgBNnOkwJLWxggo/posters/e3e13bc6-fdf6-4709-9ad4-0ee6d827d638.png",[BD] EPL channel 2
+https://mprod-cdn.toffeelive.com/live/match-2/index.m3u8
+#EXTVLCOPT:http-user-agent=Toffee (Linux;Android 14)
+
+#EXTINF:-1 group-title="[LIVE] BDIX ♛" tvg-logo="https://assets-prod.services.toffeelive.com/f_png,w_300,q_85/Pi1TqZgBNnOkwJLWVggf/posters/93032338-80f8-4e0e-9593-50ee399cf77f.png",[BD] EPL channel 3
+https://mprod-cdn.toffeelive.com/live/match-3/index.m3u8
+#EXTVLCOPT:http-user-agent=Toffee (Linux;Android 14)
+
+#EXTINF:-1 group-title="[LIVE] BDIX ♛" tvg-logo="https://assets-prod.services.toffeelive.com/f_png,w_300,q_85/OyEz-ZgBEef-9-uVnhcx/posters/d2a15a9f-9a6d-44a3-a882-0823abd6891e.png",[BD] EPL Channel 4
+https://mprod-cdn.toffeelive.com/live/match-4/index.m3u8
+#EXTVLCOPT:http-user-agent=Toffee (Linux;Android 14)
+
+#EXTINF:-1 group-title="[LIVE] BDIX ♛" tvg-logo="https://assets-prod.services.toffeelive.com/f_png,w_300,q_85/6CHi_5gBEef-9-uV-Bx_/posters/f1988eb6-7e5b-4cd8-8182-3e92e4bf2530.png",[BD] EPL Channel 5
+https://mprod-cdn.toffeelive.com/live/match-5/index.m3u8
+#EXTVLCOPT:http-user-agent=Toffee (Linux;Android 14)
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000031210/1797487576683200_AWCU19_18Dec_SF_India_vs_Bangladesh_live_landscape_thumb.jpg" group-title="Live Event", India vs Bangladesh - Semi-Final - 18 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2094590/criclive1812/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797626876~acl=/*~id=26258354884142676636025977564454~hmac=791dad97daef36c5a5136e449ebbc082ef47d400560a4b347776690816457d32
+
+#EXTINF:-1 tvg-name="M3U World 4K (1080p)" group-title="Unknown",M3U World 4K (1080p)
+https://m3uworld4k.paid4k.workers.dev/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030995/1796994575913298_AWCU19_15Dec_India_vs_Thailand_live_landscape_thumb.jpg" group-title="Live Event", India vs Thailand - 15 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2120303/criclive1512/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797364470~acl=/*~id=85520445750679241658984562034235~hmac=ca21083b2d60e1e6be47e87ad5b892a259e2102ac5b4bc6c02cf0bb5843d18ad
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030990/1796992736941902_AWCU19_14Dec_Bangladesh_vs_Nepal_live_landscape_thumb.jpg" group-title="Live Event", Bangladesh vs Nepal - 14 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2120306/criclive1412/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797288108~acl=/*~id=84934653901679120471122830019557~hmac=a783cb774e0dd1b50fa06a89910f8ff38cc0d73d71ad05cdea51f2433b1b562f
+
+#EXTINF:-1 tvg-name="Shemaroo Bollywood" group-title="India",Shemaroo Bollywood
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00864-shemarooenterta-shemabollywood-ono/playlist.m3u8
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030976/1796986346126592_AWCU19_13Dec_Indonesia_vs_Thailand_live_landscape_thumb.jpg" group-title="Live Event", Indonesia vs Thailand - 13 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2094589/criclive1312/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797190616~acl=/*~id=00211845968973614848839683123301~hmac=695193aeb471df9b42c086a4d2fc202961eb26f1dea78b8a0769833728694ba8
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030438/1796117693695905_DP-World_27_AfrAsia-Bank-Mauritius-Open_Day4_landscape_thumb.jpg" group-title="Live Event", AfrAsia Bank Mauritius Open - Day 4 - 13 Dec 2026 [ENG] - DP World Tour
+https://sonyeventsglobal.akamaized.net/hls/live/2120301/Golf_Afr1312/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797190616~acl=/*~id=00211845968973614848839683123301~hmac=695193aeb471df9b42c086a4d2fc202961eb26f1dea78b8a0769833728694ba8
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030824/1796797074812479_NZ-W_vs_BAN-W_2nd-T20I_live_landscape_thumb.jpg" group-title="Live Event", 2nd T20I - 12 Dec 2026 [ENG] - Bangladesh Women's Tour of New Zealand 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2120301/criclive1112/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797088788~acl=/*~id=06059826640371361497375359111024~hmac=19da7cf834e63e7e8c7ed780f100ccf12b6278777e946e671fe876665fdbd519
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030964/1796979105992401_AWCU19_11Dec_India_vs_Indonesia_live_landscape_thumb.jpg" group-title="Live Event", India vs Indonesia - 11 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2120299/Criclive1112/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797026922~acl=/*~id=61730657520269899344850832217450~hmac=c9a699a30ead238ffa2f161496c13f924bec64a0ed93900aec3a2fb28d5f795b
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030438/1796117675123904_DP-World_27_AfrAsia-Bank-Mauritius-Open_Day2_landscape_thumb.jpg" group-title="Live Event", AfrAsia Bank Mauritius Open - Day 2 - 11 Dec 2026 [ENG] - DP World Tour
+https://sonyeventsglobal.akamaized.net/hls/live/2094587/Golf_Afr1112/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797026922~acl=/*~id=61730657520269899344850832217450~hmac=c9a699a30ead238ffa2f161496c13f924bec64a0ed93900aec3a2fb28d5f795b
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030824/1796796222472479_NZ-W_vs_BAN-W_1st-T20I_live_landscape_thumb.jpg" group-title="Live Event", 1st T20I - 10 Dec 2026 [ENG] - Bangladesh Women's Tour of New Zealand 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2120308/criclive1012/ENG/std_lrh-800300010.m3u8?hdnea=exp=1796919598~acl=/*~id=21010368507324694636627264663596~hmac=ea00e0665c7222bf5f2f4bf3868f113f14164dab3afc811e778b22bce1df0e75
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030308/1795972173061842_ISL_Mohun_Bagan_SG_vs_Bengaluru_FC_live_landscape_thumb.jpg" group-title="Live Event", Mohun Bagan Super Giant vs Bengaluru FC - 9 Dec 2026 [ENG] - MG Indian Super League 2026-27
+https://sonyeventsglobal.akamaized.net/hls/live/2022320/Footlive0912/ENG/std_lrh-800300010.m3u8?hdnea=exp=1796865605~acl=/*~id=02304945348452418628990551793640~hmac=e3cff874c58df23ad27a2b0e8a2b0c8a140a7265bbfc259a573ef3044a89b10e
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030308/1795972173061842_ISL_Mohun_Bagan_SG_vs_Bengaluru_FC_live_landscape_thumb.jpg" group-title="Live Event", Mohun Bagan Super Giant vs Bengaluru FC - 9 Dec 2026 [HIN] - MG Indian Super League 2026-27
+https://sonyeventsglobal.akamaized.net/hls/live/2037139/Footlive0912/HIN/std_lrh-800300010.m3u8?hdnea=exp=1796865605~acl=/*~id=02304945348452418628990551793640~hmac=e3cff874c58df23ad27a2b0e8a2b0c8a140a7265bbfc259a573ef3044a89b10e
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030308/1795972173061842_ISL_Mohun_Bagan_SG_vs_Bengaluru_FC_live_landscape_thumb.jpg" group-title="Live Event", Mohun Bagan Super Giant vs Bengaluru FC - 9 Dec 2026 [BEN] - MG Indian Super League 2026-27
+https://sonyeventsglobal.akamaized.net/hls/live/2022322/Footlive0912/BEN/std_lrh-800300010.m3u8?hdnea=exp=1796865605~acl=/*~id=02304945348452418628990551793640~hmac=e3cff874c58df23ad27a2b0e8a2b0c8a140a7265bbfc259a573ef3044a89b10e
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030324/179592917489271_ISL26_OdishaFC_vs_FC_Goa_live_landscape_thumb.jpg" group-title="Live Event", Odisha FC vs FC Goa - 9 Dec 2026 [ENG] - MG Indian Super League 2026-27
+https://sonyeventsglobal.akamaized.net/hls/live/2018458/Footlive0912/ENG/std_lrh-800300010.m3u8?hdnea=exp=1796865605~acl=/*~id=02304945348452418628990551793640~hmac=e3cff874c58df23ad27a2b0e8a2b0c8a140a7265bbfc259a573ef3044a89b10e
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030324/179592917489271_ISL26_OdishaFC_vs_FC_Goa_live_landscape_thumb.jpg" group-title="Live Event", Odisha FC vs FC Goa - 9 Dec 2026 [HIN] - MG Indian Super League 2026-27
+https://sonyeventsglobal.akamaized.net/hls/live/2022316/Footlive0912/HIN/std_lrh-800300010.m3u8?hdnea=exp=1796865605~acl=/*~id=02304945348452418628990551793640~hmac=e3cff874c58df23ad27a2b0e8a2b0c8a140a7265bbfc259a573ef3044a89b10e
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030327/1796014647537384_UYL26_MD6_Arsenal_vs_Real_Madrid_landscape_thumb.jpg" group-title="Live Event", Arsenal vs Real Madrid - 9 Dec 2026 [ENG] - UEFA Youth League 2026-27
+https://sonyeventsglobal.akamaized.net/hls/live/2022317/Footlive0912/ENG/std_lrh-800300010.m3u8?hdnea=exp=1796865605~acl=/*~id=02304945348452418628990551793640~hmac=e3cff874c58df23ad27a2b0e8a2b0c8a140a7265bbfc259a573ef3044a89b10e
+
+#EXTINF:-1 tvg-name="NTV (720p)" group-title="Unknown",NTV (720p)
+https://tvsen5.aynaott.com/xV4jEKf3D9zc/index.m3u8
+
+#EXTINF:-1 tvg-name="Nexus TV (576p)" group-title="Unknown",Nexus TV (576p)
+https://tvsen6.aynaott.com/Epm7WrFa/index.m3u8
+
+#EXTINF:-1 tvg-name="Maasranga TV (720p)" group-title="Unknown",Maasranga TV (720p)
+https://tvsen5.aynaott.com/maasrangatv/index.m3u8
+
+#EXTINF:-1 tvg-name="RTV (720p)" group-title="Unknown",RTV (720p)
+https://tvsen5.aynaott.com/RtvHD/index.m3u8
+
+#EXTINF:-1 tvg-name="Duronto TV (720p)" group-title="Unknown",Duronto TV (720p)
+https://tvsen6.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030432/179611720506595_DP-World_27_Nedbank-Golf-Challenge_Day3_landscape_thumb.jpg" group-title="Live Event", Nedbank Golf Challenge - Day 3 - 5 Dec 2026 [ENG] - DP World Tour
+https://sonyeventsglobal.akamaized.net/hls/live/2120305/Golf_Ned0512/ENG/std_lrh-800300010.m3u8?hdnea=exp=1796504579~acl=/*~id=91822758076709724244352497578384~hmac=3eb241f4a055f55f1faa34b12a6df464b4f517e125dc7f6368806ab210710419
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029913/1795525630587512_NZ_vs_IND_2nd_Test_Day3_landscape_thumb.jpg" group-title="Live Event", 2nd Test - Day 3 - 29 Nov 2026 [ENG] - India Tour of New Zealand 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119931/cricodi_2811/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795966537~acl=/*~id=55812634324766153415466356664366~hmac=aec0c9c1b1b0ec6efed8be2cd1e1d08165fb2b4234951d1004a7bf7ac2941c58
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029913/1795525630587512_NZ_vs_IND_2nd_Test_Day3_landscape_thumb.jpg" group-title="Live Event", 2nd Test - Day 3 - 29 Nov 2026 [HIN] - India Tour of New Zealand 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119921/cricodi_2811/HIN/std_lrh-800300010.m3u8?hdnea=exp=1795966537~acl=/*~id=55812634324766153415466356664366~hmac=aec0c9c1b1b0ec6efed8be2cd1e1d08165fb2b4234951d1004a7bf7ac2941c58
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029913/1795525630587512_NZ_vs_IND_2nd_Test_Day3_landscape_thumb.jpg" group-title="Live Event", 2nd Test - Day 3 - 29 Nov 2026 [TAM] - India Tour of New Zealand 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119951/cricodi_2811/TAM/std_lrh-800300010.m3u8?hdnea=exp=1795966537~acl=/*~id=55812634324766153415466356664366~hmac=aec0c9c1b1b0ec6efed8be2cd1e1d08165fb2b4234951d1004a7bf7ac2941c58
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029913/1795525630587512_NZ_vs_IND_2nd_Test_Day3_landscape_thumb.jpg" group-title="Live Event", 2nd Test - Day 3 - 29 Nov 2026 [TEL] - India Tour of New Zealand 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119941/cricodi_2811/TEL/std_lrh-800300010.m3u8?hdnea=exp=1795966537~acl=/*~id=55812634324766153415466356664366~hmac=aec0c9c1b1b0ec6efed8be2cd1e1d08165fb2b4234951d1004a7bf7ac2941c58
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029913/1795525630587512_NZ_vs_IND_2nd_Test_Day3_landscape_thumb.jpg" group-title="Live Event", 2nd Test - Day 3 - 29 Nov 2026 [KAN] - India Tour of New Zealand 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119782/cricodi_2811/KAN/std_lrh-800300010.m3u8?hdnea=exp=1795966537~acl=/*~id=55812634324766153415466356664366~hmac=aec0c9c1b1b0ec6efed8be2cd1e1d08165fb2b4234951d1004a7bf7ac2941c58
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029986/1795622273055554_DP_World_Tour_BMW_PGA_day4_landscape_thumb.jpg" group-title="Live Event", BMW Australian PGA Championship - Day 4 - 29 Nov 2026 [ENG] - DP World Tour
+https://sonyeventsglobal.akamaized.net/hls/live/2120304/Golf_BMW2811/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795966537~acl=/*~id=55812634324766153415466356664366~hmac=aec0c9c1b1b0ec6efed8be2cd1e1d08165fb2b4234951d1004a7bf7ac2941c58
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030044/1795694818521427_AO_wildcard_playoffs_2027_Womens_and_Mens_Singles_Final_landscape_thumb.jpg" group-title="Live Event", Men's & Women's Singles - Final - 28 Nov 2026 [ENG] - AO Asia Pacific Wildcard Playoffs 2027
+https://sonyeventsglobal.akamaized.net/hls/live/2120299/Tennis_A2811/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795900438~acl=/*~id=55846910246190900376569639004300~hmac=eecc81fffe58ee157a98edea2a1b1202abac59ccc4565fc39bc78b5c3cb3e6c5
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000030044/1795694828696427_AO_wildcard_playoffs_2027_Womens_and_Mens_Doubles_Final_landscape_thumb.jpg" group-title="Live Event", Men's & Women's Doubles - Final - 27 Nov 2026 [ENG] - AO Asia Pacific Wildcard Playoffs 2027
+https://sonyeventsglobal.akamaized.net/hls/live/2118867/Tennis_A2711/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795809380~acl=/*~id=41604033981698629000367464642702~hmac=51037a8ce0d0fa3fe379a2cfb5aed901fceadf6bd0399ba01ed2904a5b10333d
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029712/1795394747843314_ACRS_India_A_vs_UAE_live_landscape_thumb.jpg" group-title="Live Event", India A vs UAE - 24 Nov 2026 [ENG] - ACC Men's Asia Cup Rising Stars 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119931/cricodi_2411/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795561045~acl=/*~id=40299324667696236618405203464960~hmac=4397bd197787cea5a690ecf53e6c3ed4799bc4d1df4029d9c6fef9c19af7d35d
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029712/1795394747843314_ACRS_India_A_vs_UAE_live_landscape_thumb.jpg" group-title="Live Event", India A vs UAE - 24 Nov 2026 [HIN] - ACC Men's Asia Cup Rising Stars 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119921/cricodi_2411/HIN/std_lrh-800300010.m3u8?hdnea=exp=1795561045~acl=/*~id=40299324667696236618405203464960~hmac=4397bd197787cea5a690ecf53e6c3ed4799bc4d1df4029d9c6fef9c19af7d35d
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029712/1795394747843314_ACRS_India_A_vs_UAE_live_landscape_thumb.jpg" group-title="Live Event", India A vs UAE - 24 Nov 2026 [TAM] - ACC Men's Asia Cup Rising Stars 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119951/cricodi_2411/TAM/std_lrh-800300010.m3u8?hdnea=exp=1795561045~acl=/*~id=40299324667696236618405203464960~hmac=4397bd197787cea5a690ecf53e6c3ed4799bc4d1df4029d9c6fef9c19af7d35d
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029712/1795394747843314_ACRS_India_A_vs_UAE_live_landscape_thumb.jpg" group-title="Live Event", India A vs UAE - 24 Nov 2026 [TEL] - ACC Men's Asia Cup Rising Stars 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119941/cricodi_2411/TEL/std_lrh-800300010.m3u8?hdnea=exp=1795561045~acl=/*~id=40299324667696236618405203464960~hmac=4397bd197787cea5a690ecf53e6c3ed4799bc4d1df4029d9c6fef9c19af7d35d
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029712/1795394747843314_ACRS_India_A_vs_UAE_live_landscape_thumb.jpg" group-title="Live Event", India A vs UAE - 24 Nov 2026 [KAN] - ACC Men's Asia Cup Rising Stars 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119782/cricodi_2411/KAN/std_lrh-800300010.m3u8?hdnea=exp=1795561045~acl=/*~id=40299324667696236618405203464960~hmac=4397bd197787cea5a690ecf53e6c3ed4799bc4d1df4029d9c6fef9c19af7d35d
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029724/1795410670843751_ACRS26_PAK_A_vs_NEPAL_live_landscape_thumb.jpg" group-title="Live Event", Pakistan A vs Nepal - 24 Nov 2026 [ENG] - ACC Men's Asia Cup Rising Stars 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2120299/Criclive2411/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795561045~acl=/*~id=40299324667696236618405203464960~hmac=4397bd197787cea5a690ecf53e6c3ed4799bc4d1df4029d9c6fef9c19af7d35d
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029396/1795086798991996_NZvsIND_1st_Test_Day5_landscape_thumb.jpg" group-title="Live Event", 1st Test - Day 5 - 23 Nov 2026 [ENG] - India Tour of New Zealand 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119931/cricodi_2211/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795448834~acl=/*~id=68148242552453844437950791560023~hmac=49a0fdd3a5a2593c27581462b0c95246a60961d3a42be2e9453ad82769d8f079
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029396/1795086798991996_NZvsIND_1st_Test_Day5_landscape_thumb.jpg" group-title="Live Event", 1st Test - Day 5 - 23 Nov 2026 [HIN] - India Tour of New Zealand 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119921/cricodi_2211/HIN/std_lrh-800300010.m3u8?hdnea=exp=1795448834~acl=/*~id=68148242552453844437950791560023~hmac=49a0fdd3a5a2593c27581462b0c95246a60961d3a42be2e9453ad82769d8f079
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029396/1795086798991996_NZvsIND_1st_Test_Day5_landscape_thumb.jpg" group-title="Live Event", 1st Test - Day 5 - 23 Nov 2026 [TAM] - India Tour of New Zealand 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119951/cricodi_2211/TAM/std_lrh-800300010.m3u8?hdnea=exp=1795448834~acl=/*~id=68148242552453844437950791560023~hmac=49a0fdd3a5a2593c27581462b0c95246a60961d3a42be2e9453ad82769d8f079
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029396/1795086798991996_NZvsIND_1st_Test_Day5_landscape_thumb.jpg" group-title="Live Event", 1st Test - Day 5 - 23 Nov 2026 [TEL] - India Tour of New Zealand 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119941/cricodi_2211/TEL/std_lrh-800300010.m3u8?hdnea=exp=1795448834~acl=/*~id=68148242552453844437950791560023~hmac=49a0fdd3a5a2593c27581462b0c95246a60961d3a42be2e9453ad82769d8f079
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029396/1795086798991996_NZvsIND_1st_Test_Day5_landscape_thumb.jpg" group-title="Live Event", 1st Test - Day 5 - 23 Nov 2026 [KAN] - India Tour of New Zealand 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119782/cricodi_2211/KAN/std_lrh-800300010.m3u8?hdnea=exp=1795448834~acl=/*~id=68148242552453844437950791560023~hmac=49a0fdd3a5a2593c27581462b0c95246a60961d3a42be2e9453ad82769d8f079
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029507/179518385665422_AsiaCup_RisingStar_IND_vs_PAK_Live_landscape_thumb.jpg" group-title="Live Event", India A vs Pakistan Shaheens - 22 Nov 2026 [ENG] - ACC Men's Asia Cup Rising Stars 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119931/cricodi_2211/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795384925~acl=/*~id=65612509238218936105721553315154~hmac=c990048fdd1092a694a9106de7728d70716d5676f1911000464e0778e45e5243
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029507/179518385665422_AsiaCup_RisingStar_IND_vs_PAK_Live_landscape_thumb.jpg" group-title="Live Event", India A vs Pakistan Shaheens - 22 Nov 2026 [HIN] - ACC Men's Asia Cup Rising Stars 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119921/cricodi_2211/HIN/std_lrh-800300010.m3u8?hdnea=exp=1795384925~acl=/*~id=65612509238218936105721553315154~hmac=c990048fdd1092a694a9106de7728d70716d5676f1911000464e0778e45e5243
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029507/179518385665422_AsiaCup_RisingStar_IND_vs_PAK_Live_landscape_thumb.jpg" group-title="Live Event", India A vs Pakistan Shaheens - 22 Nov 2026 [TAM] - ACC Men's Asia Cup Rising Stars 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119951/cricodi_2211/TAM/std_lrh-800300010.m3u8?hdnea=exp=1795384925~acl=/*~id=65612509238218936105721553315154~hmac=c990048fdd1092a694a9106de7728d70716d5676f1911000464e0778e45e5243
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029507/179518385665422_AsiaCup_RisingStar_IND_vs_PAK_Live_landscape_thumb.jpg" group-title="Live Event", India A vs Pakistan Shaheens - 22 Nov 2026 [TEL] - ACC Men's Asia Cup Rising Stars 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119941/cricodi_2211/TEL/std_lrh-800300010.m3u8?hdnea=exp=1795384925~acl=/*~id=65612509238218936105721553315154~hmac=c990048fdd1092a694a9106de7728d70716d5676f1911000464e0778e45e5243
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029507/179518385665422_AsiaCup_RisingStar_IND_vs_PAK_Live_landscape_thumb.jpg" group-title="Live Event", India A vs Pakistan Shaheens - 22 Nov 2026 [KAN] - ACC Men's Asia Cup Rising Stars 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2119782/cricodi_2211/KAN/std_lrh-800300010.m3u8?hdnea=exp=1795384925~acl=/*~id=65612509238218936105721553315154~hmac=c990048fdd1092a694a9106de7728d70716d5676f1911000464e0778e45e5243
+
+#EXTINF:-1 tvg-logo="https://origin-staticv2.sonyliv.com/videoasset_images/manage_file/1000029496/1795182383971360_AsiaCup_RisingStar_UAE_vs_NEPAL_Live_landscape_thumb.jpg" group-title="Live Event", UAE vs Nepal - 22 Nov 2026 [ENG] - ACC Men's Asia Cup Rising Stars 2026
+https://sonyeventsglobal.akamaized.net/hls/live/2018457/criclive2211/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795384925~acl=/*~id=65612509238218936105721553315154~hmac=c990048fdd1092a694a9106de7728d70716d5676f1911000464e0778e45e5243
+
+#EXTINF:-1 tvg-id="" group-title="Other",Enter TV
+https://live1.entertv.com.bd/entertv/tracks-v1a1/mono.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",G Series Drama
+https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Matribhumi TV
+http://live.playmax.live/matribhumi/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Movie Bangla
+http://alvetv.com/moviebanglatv/8080/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",News 21
+http://103.190.133.68:1935/news21live/live/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",News 24
+https://tvsen6.aynaott.com/cdgr3tw6WoG7JyRnLbi0/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",NRB TV
+https://app.ncare.live/live-orgin/nrb-eu.stream/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",NTV Europe
+https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Rajdhani TV
+http://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",TBN24
+http://cdn01.palki.tv/live/TBN24-M/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Time Television
+https://app.ncare.live/live-orgin/timetvusa.stream/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Aakaash Aath
+https://tvsen5.aynaott.com/Wm9Lv2RjZGT6/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Amar Bangla
+https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/amarbanglatv.stream/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Amar Bangla Digital
+http://115.187.41.216:8080/hls/amardigital/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Bangla Jago TV
+http://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",BHI Channel
+https://server.livelegitpro.in/bhichannel/bhichannel/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Dhoom Music Bangla
+https://mumt06.tangotv.in/qYyB8fXVDHOOMMUSIC/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Jalsha Bangla BD
+https://dish.porosh.com.bd/hls/jalshabangla.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Jalsha Movies
+https://box.bbaria.net:8083/Jalsha_Movie/tracks-v1a1/mono.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Jhankar TV
+https://dbcanada.sonarbanglatv.com/jhankartv/jtv/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",JTV Bangla
+http://103.67.97.45:81/0.ts#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Jtv Classic
+http://103.67.97.46/0.ts#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Khushboo Bangla
+https://mumt01.tangotv.in/O5aw8Zn3KHUSHBOOTVBANGLA/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Mon Bangla
+http://115.187.41.216:8080/hls/montvbangla/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Ruposhi Bangla
+https://mumt05.tangotv.in/87NeALx2RUPASIBANGLA/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",SNB Cinema
+http://103.182.83.246/hls/snbcinema.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Star Jalsha
+https://catchup.yuppcdn.net/amazonv2/36/preview/starjalsha/master/chunklist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Tara TV
+https://legitpro.co.in/taratv/taratv/tracks-v1a1/mono.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",U Bangla
+https://stream.ottlive.co.in/ubangla/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Colors Cineplex [UK]
+https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/chunklist_b1928000.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Colors Cineplex Bollywood
+http://live.balajibroadband.com:3500/live/1763.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Colors Cineplex Superhits
+http://live.balajibroadband.com:3500/live/1450.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Ekamra Cinema
+https://live.ekamraott.com/cynema/cynema/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Epic Bhojpuri
+https://mumt01.tangotv.in/O5aw8Zn3EPICBHOJPURI/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Epic Bhojpuri Digital
+https://cc-8hy4a26pz2uos.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8hy4a26pz2uos/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Goldmines 2
+https://mumt03.tangotv.in/Dsly5z3HGOLDMINES2/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Goldmines Action
+https://mumt03.tangotv.in/Dsly5z3HGOLDMINESACTION/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",K Cine
+https://w2.manasat.com/kcine/smil:kcine.smil/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Kairali We
+https://streams.tangotv.in/WETV/ORIGIN/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Manoranjan Movies
+https://mumt04.tangotv.in/m18aqlK4MANORANJANMOVIES/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MBC Bollywood
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MH One Dil Se
+https://streams.tangotv.in/MHONEDILSE/ORIGIN/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MH One Movies
+https://mumt03.tangotv.in/Dsly5z3HMHONEMOVIE/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",NH BollyFlix
+https://cc-r5hupcym5oehh.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-r5hupcym5oehh/SBUM/RunnTV/BollyFlix_IN/BollyFlix_IN.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Pitaara TV
+https://d2lk5u59tns74c.cloudfront.net/out/v1/500a6b45f5ae41dda445d912b59eaa09/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Pocket Films
+https://vglivessai.akamaized.net/sg/v1/manifest/611d79b11b77e2f571934fd80ca1413453772ac7/b8ada260-bb81-472b-b7c1-3a79213a84b8/e02a0ce5-6c42-4cca-bb53-e5cfecff74a9/0.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Public Movies
+https://mumt04.tangotv.in/m18aqlK4PUBLICMOVIES/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Roja Movies
+https://stream.rojatv.cloud/rojatv/rojatv/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Shubh Cinema TV
+https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",South Station
+https://cc-yw7ztecy8do3q.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-yw7ztecy8do3q/SS_IN.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Star Maa Movies
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/chunklist_b2628000.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",7S Music
+https://mumt03.tangotv.in/Dsly5z3H7SMUSIC/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",9X Jhakaas
+https://wiselp.wiseplayout.com/9X_Jhakaas/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",9XM
+https://cc-706183qeo55ez.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-706183qeo55ez/DIYC/PMSL/9X/9XMusic_IN/9XMusic_IN.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Andy Haryana
+https://mumt03.tangotv.in/Dsly5z3HANDYHARYANA/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",B4U Music
+https://streams.tangotv.in/B4UMUSIC/ORIGIN/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Balle Balle
+https://mcncdndigital.com/balleballetv/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",E24
+https://amg13643-amg13643c2-amgplt0016.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg13643-amg13643c2-amgplt0016/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Ekamra Musiq
+https://live.ekamraott.com/musiq/musiq/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Epic Music
+https://mumt04.tangotv.in/m18aqlK4EPICMUSIC/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",ETV Music
+https://cc-szivnms4rlah6.akamaized.net/WWBI/Amagi/ETV_Music_IN/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Insync
+https://mumt04.tangotv.in/m18aqlK4INSYNC/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Kappa TV (Music)
+https://mumt03.tangotv.in/Dsly5z3HKAPPATV/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Mastiii
+https://mumbai-edge.smartplaytv.in/MastiMusic/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",NH BollyRaga
+https://cc-up9j649x4thrj.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-up9j649x4thrj/SBUM/RunnTV/BollyRaga_IN/BollyRaga_IN.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Only Music
+https://mumbai-edge.smartplaytv.in/OnlyMusic/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",PTC Music
+https://d2lk5u59tns74c.cloudfront.net/out/v1/f913cf893c594f73b114216e74a2efbc/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Public Music
+https://mumt04.tangotv.in/m18aqlK4PUBLICMUSIC/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Punjabi Hits
+https://stream.ottlive.co.in/punjabihits/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Raj Music Telugu
+https://mumt07.tangotv.in/zHjX9OFlRAJMUSIXTELUGU/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Raj Musix Kannada
+https://mumt01.tangotv.in/O5aw8Zn3RAJMUSIXKANDA/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Ramdhenu
+https://mumt01.tangotv.in/O5aw8Zn3RAMDHENU/mpegts#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Rang Rangoli
+https://live.ekamraott.com/rr/rr/video.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Saga Music
+https://amg01412-xiaomiasia-sagamusic-xiaomi-h54ye.amagi.tv/playlist/amg01412-xiaomiasia-sagamusic-xiaomi/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Saga Music Haryanvi
+https://amg01412-xiaomiasia-sagamusicharyanvi-xiaomi-0v34j.amagi.tv/playlist/amg01412-xiaomiasia-sagamusicharyanvi-xiaomi/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Sana Plus
+https://mumbai-edge.smartplaytv.in/SanaPlusHD/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Sangeet Bhojpuri
+https://mumt01.tangotv.in/O5aw8Zn3SANGEETBHOJPURI/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Tabbar Hits
+https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e11b0319-52e8-4190-ab03-3931cc68eac9/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Ultimate TV
+https://stream.ottlive.co.in/utvtamil/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",YRF Music
+https://amg01412-xiaomiasia-yrfmusic-xiaomi-1rmk2.amagi.tv/playlist/amg01412-xiaomiasia-yrfmusic-xiaomi/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-logo="https://otapp.store/uploads/tv_image/sm/zoom.png",Zoom
+https://d2esfk1pb9cdob.cloudfront.net/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Aaj Tak
+https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" tvg-logo="https://yt3.googleusercontent.com/-LKDkXmG8y-gkKDzES5aUI8SYFtDXR8F7351cCACb8OP0ap9MkI5moxwFLoAWNRjVEXKJmH3pQ=s72-c-k-c0x00ffffff-no-rj" group-title="",Aap Ki Adalat
+https://amg01550-indiatv-indiatv-aapkiadalat-mi-xiaomi-n5tuk.amagi.tv/ts-ap-s1-n1/playlist/amg01550-indiatv-indiatv-aapkiadalat-mi-xiaomi/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Amrita TV
+https://ddash74r36xqp.cloudfront.net/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Anand TV
+https://live.legitpro.co.in/anandtv/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Asianet
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Baiscope TV
+https://live.ekamraott.com/baiscope/baiscope/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",C Malayalam TV
+https://2-fss-2.streamhoster.com/pl_120/206508-3261972-1/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Colors Kannada
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorskannadahd1.smil/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Colors Marathi
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorsmarathihd.smil/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Colors MENA
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorsme.smil/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Colors Rishtey
+https://manatv.akamaized.net/090823/smil:ristheyamerica.smil/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Colors Tamil
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorstamilhd11.smil/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Arun Prabha
+https://d2lk5u59tns74c.cloudfront.net/out/v1/308556d9fd1246adb479ef012a39bbfe/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Assam
+https://d2lk5u59tns74c.cloudfront.net/out/v1/d380bf5c167b4319a46cdd8204bc26b2/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/d/db/DD_Bharati_english.png" group-title="",DD Bharati
+https://d2lk5u59tns74c.cloudfront.net/out/v1/67cec794d8b14f9ba21f73924ac65797/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Chandana
+https://d2lk5u59tns74c.cloudfront.net/out/v1/0c980455d2fb4b69bcc6235745ee6039/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Girnar
+https://d2lk5u59tns74c.cloudfront.net/out/v1/558fdb9aebb54bb5bbbf0ced03686148/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Goa
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/e5b9db1cc184406bb97159da2f120f91/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Haryana
+https://d2lk5u59tns74c.cloudfront.net/out/v1/950fc69666474351bde0a32b9600c804/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Himachal Pradesh
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/afd2e335b0ba40eb9bdf1096118c6ede/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD India
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/ceda14583477426aa162a65392d8ea07/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Jharkhand
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/e8c3741f8c154d3185831f4e31777fb2/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Kashir
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/8a59a828e80c49d0958925950cec0204/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Madhya Pradesh
+https://mumbai-edge.smartplaytv.in/ddmadhyapradesh/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Malayalam
+https://d2lk5u59tns74c.cloudfront.net/out/v1/c313674ffced4c9a90f1bba436df2b9b/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Manipur
+https://d2lk5u59tns74c.cloudfront.net/out/v1/8b75afc6576f450e8f554b6c877681d2/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Meghalaya
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f81bc8d13dd49b484da35988abb8729/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Mizoram
+https://d2lk5u59tns74c.cloudfront.net/out/v1/eea48c6b61074052a2fa8532ff795ff1/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Nagaland
+https://d2lk5u59tns74c.cloudfront.net/out/v1/29c92e0bef954a6d9b0908d1be29c1f0/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD National
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/40492a64c1db4a1385ba1a397d357d3a/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Odia
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/ef4ea632b77a480ebd77106968aa99a9/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Punjabi
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/da821c24a59d4e57960497aeaca8fb33/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Sahyadri
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/66dcc3ebe182447ba42837e746cf0c7c/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Saptagiri
+https://d2lk5u59tns74c.cloudfront.net/out/v1/26e915d6d12b4a06822c5e33c088ed56/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Tamil
+https://d2lk5u59tns74c.cloudfront.net/out/v1/abf46b14847e45499f4a47f3a9afe93d/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Tripura
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/52b998e9510d41c29ad2ceca8ea3d849/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Urdu
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/9b91e9007e754db39a8b32c6bfc5b24a/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Desi Channel
+https://livestream.unlimitedcdn.com/agm-dc/desi-channel/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Ekamra Bharat Odia
+https://live.ekamraott.com/bharat/bharat/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Ekamra Manoranjan
+https://live.ekamraott.com/manoranjan/manoranjan/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Epic Bharat
+https://mumt06.tangotv.in/qYyB8fXVEPICTV/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",ETV Comedy
+https://cc-wie8j8y69d2uy.akamaized.net/WWBI/Amagi/ETV_Comedy_IN/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",ETV Josh
+https://cc-uyh1ow5zouoio.akamaized.net/WWBI/Amagi/ETV_Josh_IN/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Fakt Marathi
+https://mumt07.tangotv.in/zHjX9OFlFAKTMARATHI/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Flowers US
+https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/flowers_nim_https/050522/flowers/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Global Punjab
+https://server.livelegitpro.in/globalpunjab/globalpunjab/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",GNT
+https://tezlive-amd.akamaized.net/hls/live/2016145/gnt/gntlive/live_720p/chunks.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Kairali Arabia
+https://mumt03.tangotv.in/Dsly5z3HKAIRALIARABIA/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Kairali TV
+https://streams.tangotv.in/KAIRALI/ORIGIN/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Kalaignar Murasu
+https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/murasu_nim_https/050522/murasu/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Kalika TV
+http://server.applelive.in/kalikatv/kalikatv.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Kerala Vision
+https://mumt03.tangotv.in/Dsly5z3HKERALAVISION/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Mahaa Max
+https://mumbai-edge.smartplaytv.in/MahaMax/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Mazhavil Manorama
+https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/mazhavilmanorama_nim_https/050522/mazhavilmanorama/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Mei Alai TV
+https://meialai.iptelevishion.com/meialai/2/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MH One Prime
+https://streams.tangotv.in/MHONE/ORIGIN/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MK Six
+https://mumt06.tangotv.in/qYyB8fXVMKSIX/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",NKR TV Kannada
+https://stream.ottlive.co.in/nkrtv/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",One Paschima
+https://live.ekamraott.com/onepaschima/onepaschima/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Pear TV
+https://mumt01.tangotv.in/O5aw8Zn3PEARTV/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",PTC Punjabi
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/3e22a9c278db4e3eb779afd42e41b0a6/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",PTC Punjabi Gold
+https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/6e14bac6d0384e129521a4d005188bfb/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Pulari TV
+https://mumbai-edge.smartplaytv.in/PulariTV/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Punjabi Shorts
+https://vglivessai.akamaized.net/ptnr-yupptv/title-Punjabi_Shorts/in/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/27c3fd7a-b01f-4b00-ac03-557ac77acd47/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Puthuyugam TV
+https://mumt04.tangotv.in/m18aqlK4PUTHUYUGAMTV/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Q TV
+https://mumt05.tangotv.in/87NeALx2THEQ/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Roja TV
+https://live.rojatv.cloud/rojatv/rojatv/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",SADA TV
+http://cdn12.henico.net:8080/live/sadatv/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Sana TV
+https://vglivessai.akamaized.net/us/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/b6d9e864-ec16-410a-804d-ccf8f720bfaa/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Siri Kannada
+https://mumt03.tangotv.in/Dsly5z3HSIRIKANNADA/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Siri Kannada All Time
+https://mumt07.tangotv.in/zHjX9OFlSIRIKANNADAALLTIME/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Sony PAL
+http://live.balajibroadband.com:3500/live/474.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Star Maa
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/chunklist_b2628000.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Star Pravah
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/chunklist_b1928000.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Star Vijay
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starvijayuk.smil/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Studio Yuva
+https://mumt01.tangotv.in/O5aw8Zn3STUDIOYUVA/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Subin TV
+https://stream.galaxyott.live/live/subintv/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Swantham
+http://cloud.logichost.in:1935/SWANTHAM/live/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Tamilan TV
+https://mumt04.tangotv.in/m18aqlK4TAMILANTELEVISION/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Thanthi One
+https://mumt07.tangotv.in/zHjX9OFlTHANTHIONE/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Vanitha TV
+https://mumt01.tangotv.in/O5aw8Zn3VANITHA/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Vasanth TV
+https://mumt04.tangotv.in/m18aqlK4VASANTHTV/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Vendhar TV
+https://mumt04.tangotv.in/m18aqlK4VENDHARTV/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Vissa TV
+https://mumt07.tangotv.in/zHjX9OFlVISSATV/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Zee Tamil
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:zeetamil1.smil/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",aur LIFE
+http://124.109.47.101/hls/stream1.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Falak TV
+https://falak.rst.ae/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",HUM Masala
+https://j6nfugukcl.gpcdn.net/tile_1/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",HUM Sitaray
+https://j6nfugukcl.gpcdn.net/tile_2/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",See TV
+https://vodzong.mjunoon.tv:8087/streamtest/SeeTV-156/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Waseb TV
+https://vodzong.mjunoon.tv:8087/streamtest/WASEB-130/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",1Mus
+http://hz1.teleport.cc/HLS/HD.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",24 Hour Free Movies
+https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Afrobeats
+https://stream.ecable.tv/afrobeats/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",AMC Triller
+https://436f59579436473e8168284cac5d725f.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Plex_RushByAMC/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",America's Got Talent
+https://d2mexh8isep4mf.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wp08v1ibrni4i/AmericasGotTalent_GB.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",American Idol
+https://d2yn8dyffvmgy.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-2mt12zhezzrsh/AmericanIdol_GB.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",AMG TV Classic
+https://2-fss-2.streamhoster.com/pl_138/201660-1270634-1/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Arabica TV
+http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Arirang
+https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/chunklist_b3256000_sleng.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",AXN Black Poland
+http://185.227.34.179:8080/axn-black/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Baraza Music TV
+https://eco.streams.ovh:8081/barazatv/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Circle
+https://circle-roku.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",CMC TV
+https://stream.cmctv.hr:49998/cmc/live.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Dance TV
+https://m1b2.worldcast.tv/dancetelevisionone/2/dancetelevisionone.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Digital Fashion
+http://115.187.41.216:8080/hls/digitalfashion/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Fashion One
+https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e2ee690051.smil/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Fashion TV
+https://ftv1.b-cdn.net/bfdbb576-83f7-11f0-9f89-0200170e3e04_1000028043_HLS/manifest.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Fox News
+https://tvsen6.aynaott.com/foxnews/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Gravitas Movies
+https://d6dg3ebeih71x.cloudfront.net/Gravitas_Movies.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",GREAT! movies
+https://amg01753-narrativeentert-greatmovies-samsunguk-7z6eh.amagi.tv/playlist/amg01753-narrativeentert-greatmovies-samsunguk/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",GREAT! romance
+https://amg01753-narrativeentert-greatchristmas-samsunguk-8atls.amagi.tv/playlist/amg01753-narrativeentert-greatchristmas-samsunguk/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Groove
+http://web.onair-radio.eu:1935/groovytv/groovytv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Icon Film Channel
+https://09e3020901654256a51f2f2e9213765a.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/LG-gb_IconFilmChannelClassics/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",iON TV UK
+https://app.ncare.live/live-orgin/iontvuk.stream/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Mad
+http://web.onair-radio.eu:1935/Alpha-Host/Alpha-Host/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MBC 1
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MBC 4
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MBC Drama USA
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama-usa/ea2f5db904aff224b7066e59c7f585a2/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MBC+ Drama
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Movie Dome Family
+https://amg00771-kochfilmsgerman-moviedomefamily-tcl-tpicw.amagi.tv/playlist/amg00771-kochfilmsgerman-moviedomefamily-tcl/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Movies Thriller
+https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MovieSphere AU
+https://amg00353-lionsgatefilmsi-moviesphereaus-samsungau-7qzhf.amagi.tv/playlist/amg00353-lionsgatefilmsi-moviesphereaus-samsungau/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MovieSphere Gold
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionmystery-tablo/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MSNBC
+https://tvsen6.aynaott.com/msnbc/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Music Channel
+http://media.boni-records.com/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",My Cinema
+https://mytime-tcl.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",My Cinema Europe
+https://op-group1-densxvisionhd-1.dens.tv/h/h18/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Mytime Movie
+https://mytimeuk-rakuten-samsung.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MyTime Movie Network
+https://appletree-mytime-samsungbrazil.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MyTime Movie Network BR
+https://appletree-mytime-samsungbrazil.amagi.tv/playlist360p.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MyTime Movie Network East
+https://appletree-mytimeau-samsung.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",NOW Rock
+https://lightning-now90s-samsungnz.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Popflix
+https://2e90a1efd576492a8eaf4364feedf8d5.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/LG-gb_Popflix/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",PowerTürk TV
+https://live.artidijitalmedya.com/artidijital_powerturktv/powerturktv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Qello Concerts by Stingray
+https://lotus.stingray.com/manifest/qello-qello001-montreal/samsungtvplus/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Rakuten TV Family Movies UK
+https://e3207568b726401995c25670faaf32e4.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6203/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Saudi TV
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-saudi-tv/2ad66056b51fd8c1b624854623112e43/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Shanson TV
+http://catchup.videoline.ru/shanson/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Sony One Favoris
+https://49d735318d6b4c30a24a7997ea594e1b.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-820-FR-SONYONEFAVORIS-LG_FR/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Sony One Hits Action
+https://5098a8b860504a3690fd2e7c0a18d68f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-817-FR-SONYONEHITSACTION-LG_FR/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Sony One Hits Comedie
+https://7aa9671895264ec9a384dfed1b992171.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-818-FR-SONYONEHITSCOMDIE-LG_FR/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Sony One: The Blacklist (FR)
+https://06cb85ad6ccb4a6b97f561e62d16ad3f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-822-FR-SONYONETHEBLACKLIST-LG_FR/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Sparkle Movies
+https://61fc4f1a40a342daa23f92141853b7b4.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/Samsung-gb_SparkleMovies/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Stingray DJAZZ
+https://lotus.stingray.com/manifest/djazz-djaads-montreal/samsungtvplus/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Stingray Rock Alternative
+https://lotus.stingray.com/manifest/ose-102ads-montreal/samsungtvplus/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Stingray Stream 101
+https://lotus.stingray.com/manifest/ose-101ads-montreal/samsungtvplus/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Stingray Stream 137
+https://lotus.stingray.com/manifest/ose-137ads-montreal/samsungtvplus/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Stingray Today's KPOP
+https://lotus.stingray.com/manifest/ose-317ads-montreal/samsungtvplus/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Stingray Today's Latin Pop
+https://lotus.stingray.com/manifest/ose-190ads-montreal/samsungtvplus/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Teleritmo
+http://mdstrm.com/live-stream-playlist/57b4dc126338448314449d0c.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",The Walking Dead Universe
+https://amc-twdfanexperience-1-us.xumo.wurl.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Tipping Point
+https://d3qecywadovut1.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mzbml32mpwf83/TippingPointPoweredbyBanijay_GB.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",TLC
+https://tvsen3.aynaott.com/EJagkNL2/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Totalmusic
+https://cdn.global.elektamedia.com/live/c7eds/Totalmusic/SA_LIVE_hls_enc/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Totalmusic Concerts
+https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Totalmusic Dance
+https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Dance/SA_LIVE_hls_enc/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Trace Latina
+https://amg01131-tracetv-tracelatina-klowdtv-v10em.amagi.tv/playlist/amg01131-tracetv-tracelatina-klowdtv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Tunes 6
+https://stream.d6-pro.com/tunes6music/live/video.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Vevo Hip Hop & R&B
+https://d7i20u8nlyf1b.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lymqk2na77cwn/VevoHipHopRB_GB.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Vevo Pop
+https://d2n3779oy6efpi.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5rxuagztow0k3/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",XITE
+https://xite-rakuten.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",XITE Hits
+https://d726x48n2pd5h.cloudfront.net/XITE_Hits.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",XITE Hits UK
+https://amg01243-xitenetworksint-hitsuk-samsunguk-mvovq.amagi.tv/playlist/amg01243-xitenetworksint-hitsuk-samsunguk/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Young Bollywood
+https://amg00143-younghollywoodl-younghollywood-xiaomi-8k5gd.amagi.tv/playlist/amg00143-younghollywoodl-younghollywood-xiaomi/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",60 Days In
+https://d2b8jic9gadlvy.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-kvf8znfz3byu4/v1/aenetworks_60daysin_1/samsungheadend_us/latest/main/hls/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Alone
+https://d3181anftsyl2u.cloudfront.net/v1/aenetworks_alone_1/samsungheadend_us/latest/main/hls/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Autentic Adventure Earth
+https://a57e9c69976649b582a8d7604c00e69a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AdventureEarth/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Autentic History
+https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",BBC Earth
+https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",CGTN Documentary
+https://english-livebkali.cgtn.com/live/doccgtn_1.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Choppertown
+https://7d8dc76d676946ec8d372d4ed7b22333.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-11-CHOPPERTOWN-SPORTSTRIBAL/mt/sportstribaltv/11/hls/master/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Crime & Justice
+https://d1vsdt3c2xcxl2.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-h309rib7av3rk/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Deadly Women
+https://d1mgh147xpmgs8.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-c1w8i9yzp8w93/DeadlyWomen_GB.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Discovery Science
+https://tvsen3.aynaott.com/Zht5VqBb/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Discovery Turbo
+https://tvsen3.aynaott.com/9tYGMmMS/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DocuBay TV
+https://cc-mgr91yrk4pehy.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mgr91yrk4pehy/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Documentary+ USA
+https://ef79b15c8c7c46c7a9de9d33001dbd07.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-859-DOCUMENTARYPLUS-DOCUMENTARYPLUS/mt/documentaryplus/859/hls/master/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Epic Crimes
+https://cc-wsuyg2uxeak04.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wsuyg2uxeak04/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Food Food
+https://tvsen3.aynaott.com/s2FwmdbM/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Get factual
+https://d1nhni5l2n8hjt.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rzh07me7cf8x7/gf.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Highway Thru Hell
+https://duplpbng64yvf.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-zep04k6ngk3x6/HighwayThruHell.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",History & Warfare Now
+https://d1nzda2a2b3swt.cloudfront.net/History_Warfare_Now.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",History Hit
+https://ldsaaaaaa-timeline-samsung-uk-azlgu.amagi.tv/ts-eu-w1-n2/playlist/ldsAAAAAA-timeline-samsung-uk/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",HISTORY TV
+https://tvsen3.aynaott.com/np3JstRE/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",History TV18
+https://n18syndication.akamaized.net/bpk-tv/History_HD_NW18_MOB/output01/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",House of Crime
+https://cc-y2z89muounal4.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-y2z89muounal4/IQJW/WBD/HouseOfCrime_IN/HouseOfCrime_IN.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",InFast
+https://amg00861-terninternation-lifestyle-samsungau-kdlyy.amagi.tv/playlist/amg00861-terninternation-lifestyle-samsungau/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Inside Crime
+https://aenetworks-insidecrime-rakuten.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",InWild
+https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/ts-eu-w1-n2/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",InWonder
+https://amg00861-terninternation-inwonder-samsungau-1k63k.amagi.tv/playlist/amg00861-terninternation-inwonder-samsungau/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Knowledge Network
+https://d1wal6k3d7ssin.cloudfront.net/out/v1/ea91db0906c847a4931b46a9ec36e77b/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Love Nature
+http://27.124.71.27/Love_Nature/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Mayday: Air Disaster
+https://d1vx4007e1im6x.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-dky7xycz2xs4b/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Mysteries Xplored
+https://dwqz6akge0ila.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lw48tj5rg6t4f/v1/aenetworks_mysteriesxplored_1/samsungheadend_us/latest/main/hls/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Mystery TV
+https://aenetworks-mysterytv-rakuten.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Mythbusters
+https://d1cgf0ptrv4t22.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-xvoparaodgcw9/Mythbusters_GB.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Nature Time
+https://bamusa-naturetime-emea-eng-rakuten.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Outdoor Channel
+https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00718-outdoorchannela-outdoortvnz-samsungnz/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",OuterSphere
+https://d3o593mz1glx8d.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-1ca6ra6358f5t/OuterSphere_US.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",PBS Arts
+https://d3v8uchko88gmi.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-9435fptcvdedz/PBSART_GB.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Real Wild
+https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realwild-tcl/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Robot Wars by Mech+
+https://0a644b20819046a0935afa1cf6debf23.mediatailor.us-east-1.amazonaws.com/v1/master/0fb304b2320b25f067414d481a779b77db81760d/Samsung-gb_MechPlus/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",RT Documentary
+http://rt-esp.rttv.com/live/rtesp/playlist_800Kb.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Safari TV
+https://mumt04.tangotv.in/m18aqlK4SAFARITV/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Stingray Naturescape
+https://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Stingray The Spa
+https://lotus.stingray.com/manifest/ose-122ads-montreal/samsungtvplus/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Survivor
+http://amg00627-banijaygroup-surviour-uk-samsunguk-uyz22.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijaygroup-survivor-samsunguk/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Unidentified
+https://d3ify425qsio2d.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/Unidentified-prod/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",WaterBear
+https://amg01415-waterbearnetwor-waterbear-samsunguk-1h0y8.amagi.tv/ts-eu-w1-n2/playlist/amg01415-waterbearnetwor-waterbear-samsunguk/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Wheel World
+https://cc-ii7599ywyixac.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ii7599ywyixac/IQJW/WBD/WheelWorld_IN/WheelWorld_IN.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Wild Flix Hindi
+https://cc-qgrxgp51645lw.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-qgrxgp51645lw/IQJW/WBD/WildFlix_IN/WildFlix_IN.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Wild Planet
+https://d1h8whhtg5u7om.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-3u3ceovu5thv6/WildPlanet_GB.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",WildEarth
+https://wildearth-plex.amagi.tv/masterR1080p.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Witness to Justice
+https://dxwldsv8fdzik.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-l2dz2a7mdvmzc/v1/aenetworks_witnesstojustice_1/samsungheadend_us/latest/main/hls/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",XXTreme Jobs Hindi
+https://cc-zko1curyce7jh.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-zko1curyce7jh/IQJW/WBD/XXtremeJobs_IN/XXtremeJobs_IN.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",ADN TV+
+https://d3b73b34o7cvkq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-gz2sgqzp076kf/adn.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Disney Channel India
+http://181.119.215.61:8000/play/a0g1/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Duck TV
+https://d6lk10bkdgfae.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n0stmvwxmsf5c/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Epic Kids Digital
+https://cc-t8lqe1o99pszu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-t8lqe1o99pszu/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Jungle Book
+https://cc-4bhi5osabejc9.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-4bhi5osabejc9/junglebook.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Kartoon Channel!
+https://d2z0ysa6dgxhlc.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ajxyy4yaic6nq/kchan.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Lego Channel
+https://dltiqboxjw21d.cloudfront.net/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",MINI
+https://vodzong.mjunoon.tv:8087/streamtest/disckids-157-1/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",POP
+https://amg01753-narrativeentert-popkids-samsunguk-yjjil.amagi.tv/ts-eu-w1-n2/playlist/amg01753-narrativeentert-popkids-samsunguk/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Powerkids Kartoon Channel
+https://cc-j2qrmdlg5y7lg.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j2qrmdlg5y7lg/powerkids.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",RetroCrush
+https://linear-899.frequency.stream/dist/cineverse/899/hls/master/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Smurf TV
+https://d144py1prrd7ns.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-affg2ev32s0dq/smrfe.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Strawberry Shortcake
+https://d10c3fwb9yju0h.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-r5zgefp9c8p0b/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Teletubbies
+https://dv8lsrd8fecw9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-dkls74gdpo7r0/master.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Tiny Pop
+https://amg01753-narrativeentert-tinypop-samsunguk-hvvb7.amagi.tv/ts-eu-w1-n2/playlist/amg01753-narrativeentert-tinypop-samsunguk/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Tooku
+http://live-saha.cdnvideo.ru/saha/tooky/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Toon Goggles
+https://d1eg24xrsfr6kv.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-b4b1bzxkt1uzo-prod/tg/tg/tg.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Toon Goggles Junior
+https://d3i6upqaqzosi1.cloudfront.net/tg/jr_us/tg_jr_us.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",TVC Arabic Kids
+https://tvsen6.aynaott.com/TVCArabicKids/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Zoo Moo
+https://zoomoo-samsungau.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Al Qamar
+https://streamer3.premio.link/alqamar/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Al Quran Al Kareem TV
+https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Al-Zahra TV Turkic
+https://live.al-zahratv.com/live/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",ARY Q TV
+https://aryqtvm.aryzap.com/v1/0183ea2a0eec0b8ed5941a38bc76/0183ea2a4e470b8ed5aa4d793457/ARYQTVH264_1080p.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Dua Channel
+https://newyork.zeuscdn724.com/H9/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Iqra Bangla
+https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/iqrabanglatvoffice.stream/live-orgin/iqrabanglatvoffice.stream/chunks.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Makkah Live
+http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/makkah.stream/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Medina Live
+https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",ZB Bhakti
+https://server.zillarbarta.com/zbbhakti/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",FITE 24/7
+https://d3d85c7qkywguj.cloudfront.net/scheduler/scheduleMaster/263.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Fox Sports 1
+http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Mundial
+https://s2.bufaloweb.com/bufalo9/tracks-v4a1/mono.ts.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",NHL Network
+https://nhl-firetv.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",PGA Tour
+https://d11k1mnrgfposz.cloudfront.net/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Star Sports 2
+https://tvsen7.aynaott.com/ssport2hd/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Willow
+https://tvsen5.aynaott.com/willowhd/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",8XM
+https://vodzong.mjunoon.tv:8087/streamtest/8XM-131/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",AMC
+https://5def33c73f084e11a19ca77697d6b413.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Plex_AMCPresents/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" tvg-logo="https://i.postimg.cc/43NXkFx5/20240823_023458.png" group-title="DOCUMENTARY",Animal Planet
+http://27.124.71.27/Animal_Planet/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",B4U Kadak
+https://streams.tangotv.in/B4UKADAK/ORIGIN/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" tvg-logo="https://otapp.store/uploads/tv_image/sm/b4u-movies.png" group-title="HINDI",B4U Movies
+https://streams.tangotv.in/B4UMOVIES/ORIGIN/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Bahrain Sports 2
+https://tvsen6.aynaott.com/BahrainSports2/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Channel 1
+http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel1bd.stream/tracks-v1a1/mono.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",DD Rajasthan
+https://d2lk5u59tns74c.cloudfront.net/out/v1/5b6bbbf682b741ecbe279f75a4a9a3e6/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Discover Pakistan
+https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/discoverpakistan.stream/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",G TV
+http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/gazibdz.stream/tracks-v1a1/mono.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Madhimugam TV
+https://mumt01.tangotv.in/O5aw8Zn3MATHIMUGAMTV/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Manoranjan Prime
+https://mumt06.tangotv.in/qYyB8fXVMANORANJANPRIME/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Retro Music TV
+http://stream.mediawork.cz/retrotv//retrotvHQ1/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Sananda
+http://115.187.41.216:8080/hls/sanandatv/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Shemaroo Josh
+https://mumt04.tangotv.in/m18aqlK4SHEMAROOJOSH/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Somoy TV
+https://tvsen5.aynaott.com/somoytv/tracks-v1a1/mono.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Sony Entertainment TV
+http://38.96.178.205/SONYHD/index.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Trace UK
+https://d2l4tng0wskzvn.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-i4w0aagbo260c/Trace_GB.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Trace Urban
+https://lightning-traceurban-samsungau.amagi.tv/playlist.m3u8#skym3u.dev
+
+#EXTINF:-1 tvg-id="" group-title="Other",Zee Bangla
+https://tvsen6.aynaott.com/ZeeBangla/index.m3u8#skym3u.dev
