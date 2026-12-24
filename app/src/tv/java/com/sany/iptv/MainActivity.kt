@@ -2576,27 +2576,43 @@ class MainActivity : AppCompatActivity() {
             renderDevelopmentSection()
             return
         }
-        if (isLowRamTvDevice && !movieProviderSyncStarted) {
+        if (!movieProviderSyncStarted) {
             movieProviderSyncStarted = true
-            thread(name = "SANY-Movie-Provider-LazySync") {
-                val result = runCatching {
+            thread(name = "SANY-Movie-Provider-AutoSync") {
+                val sync = runCatching {
                     SanyMovieExtensionManager.removeVegaMovies(applicationContext)
                     SanyMovieExtensionManager.syncBuiltInMultiMovies(applicationContext)
                 }
-                val loaded = result.getOrNull()
-                if (loaded?.success == true) {
-                    runCatching {
-                        SanyMovieExtensionManager.loadInstalled(applicationContext, setOf("multimovies"))
-                    }.onFailure { android.util.Log.e("SANY-MOVIE", "Lazy provider restore failed", it) }
-                } else {
-                    movieProviderSyncStarted = false
-                    android.util.Log.e("SANY-MOVIE", "Lazy MultiMovies sync failed: ${loaded?.error ?: result.exceptionOrNull()?.message}")
+                val builtIn = sync.getOrNull()
+                val restored = runCatching {
+                    SanyMovieExtensionManager.loadInstalled(
+                        applicationContext,
+                        if (builtIn?.success == true) setOf("multimovies") else emptySet()
+                    )
+                }.getOrElse { error ->
+                    android.util.Log.e("SANY-MOVIE", "Installed provider restore failed", error)
+                    emptyList()
                 }
-                if (loaded?.success == true) runOnUiThread {
-                    if (!isFinishing && !isDestroyed && section == "Movies") {
-                        contentArea.removeAllViews()
-                        moviesNativeView = null
-                        renderNativeMovies(false)
+                val available = builtIn?.success == true || restored.any { it.success } ||
+                    SanyCloudStreamPluginRuntime.providers().any { provider ->
+                        provider.name.contains("multimovies", true)
+                    }
+                if (!available) {
+                    movieProviderSyncStarted = false
+                    android.util.Log.w("SANY-MOVIE", "MultiMovies sync will retry on the next Movies visit",
+                        sync.exceptionOrNull())
+                    runOnUiThread {
+                        if (!isFinishing && !isDestroyed && section == "Movies") {
+                            moviesNativeView = null
+                        }
+                    }
+                } else {
+                    runOnUiThread {
+                        if (!isFinishing && !isDestroyed && section == "Movies") {
+                            contentArea.removeAllViews()
+                            moviesNativeView = null
+                            renderNativeMovies(false)
+                        }
                     }
                 }
             }
