@@ -554,12 +554,11 @@ class MainActivity : AppCompatActivity() {
                 try {
                     val removed = SanyMovieExtensionManager.removeVegaMovies(applicationContext)
                     if (removed > 0) android.util.Log.i("SANY-MOVIE", "Removed $removed retired VegaMovies extension(s)")
-                    val synced = runCatching {
-                        SanyMovieExtensionManager.syncBuiltInMultiMovies(applicationContext)
-                    }.onFailure { android.util.Log.e("SANY-MOVIE", "Built-in MultiMovies auto-sync failed", it) }.getOrNull()
+                    val synced = SanyMovieExtensionManager.syncBuiltInMovieProviders(applicationContext)
+                    synced.forEach { android.util.Log.i("SANY-MOVIE", "Movie provider auto-updated and loaded: ${it.pluginName}") }
                     val restored = SanyMovieExtensionManager.loadInstalled(
                         applicationContext,
-                        if (synced?.success == true) setOf("multimovies") else emptySet()
+                        setOf("multimovies", "indstream")
                     )
                     restored.forEach { result ->
                         if (result.success) android.util.Log.i("SANY-MOVIE", "Movie extension ready: ${result.pluginName}")
@@ -2572,25 +2571,25 @@ class MainActivity : AppCompatActivity() {
             thread(name = "SANY-Movie-Provider-AutoSync") {
                 val sync = runCatching {
                     SanyMovieExtensionManager.removeVegaMovies(applicationContext)
-                    SanyMovieExtensionManager.syncBuiltInMultiMovies(applicationContext)
+                    SanyMovieExtensionManager.syncBuiltInMovieProviders(applicationContext)
                 }
-                val builtIn = sync.getOrNull()
+                val syncedProviders = sync.getOrNull().orEmpty()
                 val restored = runCatching {
                     SanyMovieExtensionManager.loadInstalled(
                         applicationContext,
-                        if (builtIn?.success == true) setOf("multimovies") else emptySet()
+                        setOf("multimovies", "indstream")
                     )
                 }.getOrElse { error ->
                     android.util.Log.e("SANY-MOVIE", "Installed provider restore failed", error)
                     emptyList()
                 }
-                val available = builtIn?.success == true || restored.any { it.success } ||
+                val available = syncedProviders.any { it.success } || restored.any { it.success } ||
                     SanyCloudStreamPluginRuntime.providers().any { provider ->
-                        provider.name.contains("multimovies", true)
+                        provider.name.contains("multimovies", true) || provider.name.contains("indstream", true)
                     }
                 if (!available) {
                     movieProviderSyncStarted = false
-                    android.util.Log.w("SANY-MOVIE", "MultiMovies sync will retry on the next Movies visit",
+                    android.util.Log.w("SANY-MOVIE", "Movie provider sync will retry on the next Movies visit",
                         sync.exceptionOrNull())
                     runOnUiThread {
                         if (!isFinishing && !isDestroyed && section == "Movies") {
