@@ -8,6 +8,7 @@ on:
     paths:
       - ".github/workflows/cloudstream-plugins.yml"
       - "app/src/main/java/com/sany/iptv/SanyExtensionRuntime.kt"
+      - "anime-extensions/approved.json"
   schedule:
     - cron: "*/30 * * * *"
 
@@ -28,17 +29,20 @@ jobs:
           ref: main
           path: source
 
-      - name: Fetch and verify only the two approved Hindi Anime providers
+      - name: Fetch and verify SANY-approved Hindi Anime providers
         shell: bash
         run: |
           set -euo pipefail
           curl -fsSL https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/builds/plugins.json -o /tmp/anime-upstream.json
           mkdir -p "$RUNNER_TEMP/anime-output"
-          python3 - "$RUNNER_TEMP/anime-output" <<'PY'
+          python3 - "$RUNNER_TEMP/anime-output" source/anime-extensions/approved.json <<'PY'
           import hashlib, json, pathlib, re, sys, urllib.request
           out = pathlib.Path(sys.argv[1])
+          approved = json.loads(pathlib.Path(sys.argv[2]).read_text()).get("approved", [])
+          wanted = set(approved)
+          if not wanted or any(not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", name) for name in wanted):
+              raise SystemExit("Anime approved.json must contain valid provider internalName values")
           entries = json.loads(pathlib.Path("/tmp/anime-upstream.json").read_text())
-          wanted = {"Animedubhindi", "Animesalt"}
           selected = {}
           for item in entries:
               name = item.get("internalName", "")
@@ -47,7 +51,7 @@ jobs:
                       raise SystemExit(f"Duplicate active upstream entry: {name}")
                   selected[name] = item
           if set(selected) != wanted:
-              raise SystemExit(f"Expected exactly {sorted(wanted)}, found {sorted(selected)}")
+              raise SystemExit(f"Approved Anime providers missing or inactive: {sorted(wanted - set(selected))}")
           published = []
           for name in sorted(wanted):
               item = selected[name]
@@ -94,7 +98,7 @@ jobs:
           (out / "plugins.json").write_text(json.dumps(published, ensure_ascii=False, indent=2) + "\n")
           PY
 
-      - name: Publish the two Anime packages and SANY index
+      - name: Publish approved Anime packages and SANY index
         uses: actions/checkout@v4
         with:
           ref: builds
@@ -105,8 +109,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cp "$RUNNER_TEMP/anime-output/Animedubhindi.cs3" publish/Animedubhindi.cs3
-          cp "$RUNNER_TEMP/anime-output/Animesalt.cs3" publish/Animesalt.cs3
+          cp "$RUNNER_TEMP/anime-output/"*.cs3 publish/
           cp "$RUNNER_TEMP/anime-output/plugins.json" publish/plugins.json
           cd publish
           rm -f AniLight.cs3 AniChan.cs3 Anidap.cs3 AniSuge.cs3 Miruro.cs3 AniKotoAnime.cs3
@@ -114,7 +117,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "*.cs3" plugins.json
           if ! git diff --cached --quiet; then
-            git commit -m "Publish only Animedubhindi and Animesalt Anime providers"
+            git commit -m "Publish approved Anime providers from SANY catalogue"
             git pull --rebase origin builds
             git push origin HEAD:builds
           else
