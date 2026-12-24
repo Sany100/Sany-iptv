@@ -207,85 +207,64 @@ object SanyExtensionRepositories {
      */
     @Synchronized
     fun syncOfficialAnimePlugins(context: Context): CloudStreamAutoSyncReport {
-        // Anime Series now uses only the curated Bangla/Hindi provider set below.
-        // Remove legacy Anime packages shipped by the old SANY builds index, but
-        // leave Movie/TV packages and unrelated user-installed extensions untouched.
-        val legacyIndexUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/plugins.json"
-        val curatedNames = setOf("Animedubhindi", "Animesalt", "Cinefreak")
+        val indexUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/plugins.json"
+        val curatedNames = linkedSetOf("AniLight", "AniChan", "Anidap", "AniSuge", "Miruro", "AniKotoAnime")
         val packages = mutableListOf<File>()
         val failures = mutableListOf<String>()
-        val legacyAnimeNames = runCatching {
-            val index = JSONArray(readHttps(context, legacyIndexUrl, MAX_JSON_BYTES))
-            (0 until index.length()).mapNotNull { index.optJSONObject(it) }
-                .filter { item ->
-                    val types = item.optJSONArray("tvTypes")
-                    types != null && (0 until types.length()).any { i ->
-                        types.optString(i).equals("Anime", true) ||
-                            types.optString(i).equals("AnimeMovie", true) ||
-                            types.optString(i).equals("OVA", true)
-                    }
-                }
-                .map { it.optString("internalName") }
-                .filter { it.matches(Regex("[A-Za-z0-9_.-]{1,100}")) }
-                .toSet()
-        }.getOrElse { error ->
-            failures += "Legacy Anime cleanup index: ${error.message ?: error.javaClass.simpleName}"
-            emptySet()
-        }
-        (legacyAnimeNames - curatedNames).forEach { oldName ->
-            if (!removeInstalledPackage(context, "$oldName.cs3")) {
-                failures += "$oldName: could not remove legacy Anime package"
-            }
-        }
-
-        val phisherRepo = "https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/refs/heads/builds/repo.json"
-        add(context, phisherRepo)
         try {
-            val curatedPlugins = fetchCatalog(context)
-                .flatMap { (repoName, plugins) -> plugins.map { repoName to it } }
-                .filter { (_, plugin) ->
-                    plugin.internalName in curatedNames &&
-                        plugin.status != 0 &&
-                        plugin.apiVersion <= SUPPORTED_PLUGIN_API &&
-                        plugin.tvTypes.any {
-                            it.equals("Anime", true) ||
-                                it.equals("AnimeMovie", true) ||
-                                it.equals("OVA", true)
-                        } &&
-                        !plugin.fileHash.isNullOrBlank()
+            val index = JSONArray(readHttps(context, indexUrl, MAX_JSON_BYTES))
+            val entries = (0 until index.length()).mapNotNull { index.optJSONObject(it) }
+            val animeNames = entries.filter { item ->
+                val types = item.optJSONArray("tvTypes") ?: JSONArray()
+                (0 until types.length()).any { i ->
+                    types.optString(i).equals("Anime", true) || types.optString(i).equals("AnimeMovie", true) || types.optString(i).equals("OVA", true)
                 }
-                .distinctBy { it.second.internalName }
-            for ((repoName, plugin) in curatedPlugins) {
+            }.map { it.optString("internalName") }.filter { it.matches(Regex("[A-Za-z0-9_.-]{1,100}")) }.toSet()
+            (animeNames - curatedNames).forEach { oldName ->
+                if (!removeInstalledPackage(context, "$oldName.cs3")) failures += "$oldName: could not remove legacy Anime package"
+            }
+            val curatedPlugins = entries.filter { item ->
+                item.optString("internalName") in curatedNames && item.optInt("status", 1) != 0 &&
+                    item.optInt("apiVersion", 1) <= SUPPORTED_PLUGIN_API &&
+                    item.optJSONArray("tvTypes")?.let { types ->
+                        (0 until types.length()).any { i ->
+                            types.optString(i).equals("Anime", true) || types.optString(i).equals("AnimeMovie", true) || types.optString(i).equals("OVA", true)
+                        }
+                    } == true
+            }.distinctBy { it.optString("internalName") }
+            for (item in curatedPlugins) {
+                val name = item.optString("name").ifBlank { item.optString("internalName") }
+                val internalName = item.optString("internalName")
                 try {
-                    val expectedLanguage = when (plugin.internalName) {
-                        "Cinefreak" -> "bn"
-                        else -> "hi"
-                    }
-                    require(plugin.language.equals(expectedLanguage, ignoreCase = true)) {
-                        "${plugin.internalName}: repository language metadata is not $expectedLanguage"
-                    }
-                    val expectedDigest = plugin.fileHash!!.removePrefix("sha256-").lowercase()
-                    val existing = installedPackages(context).firstOrNull { it.name == "${plugin.internalName}.cs3" }
-                    val installed = if (existing != null &&
-                        sha256(existing).equals(expectedDigest, ignoreCase = true) &&
-                        validatePackage(existing).version == plugin.version
-                    ) existing else downloadAndValidate(context, plugin).file
+                    val url = item.optString("url").trim()
+                    val hash = item.optString("fileHash").trim()
+                    require(url.startsWith("https://")) { "$internalName: invalid package URL" }
+                    require(hash.removePrefix("sha256-").matches(Regex("[a-fA-F0-9]{64}"))) { "$internalName: missing or invalid SHA-256" }
+                    val authors = item.optJSONArray("authors")
+                    val types = item.optJSONArray("tvTypes") ?: JSONArray()
+                    val plugin = CloudStreamPluginInfo(
+                        name = name, internalName = internalName, version = item.optInt("version", 0),
+                        apiVersion = item.optInt("apiVersion", 1), status = item.optInt("status", 1),
+                        description = item.optString("description"),
+                        authors = authors?.let { a -> (0 until a.length()).joinToString(", ") { a.optString(it) } } ?: item.optString("authors"),
+                        language = item.optString("language"),
+                        tvTypes = (0 until types.length()).map { types.optString(it) },
+                        fileSize = if (item.has("fileSize") && !item.isNull("fileSize")) item.optLong("fileSize") else null,
+                        fileHash = hash, downloadUrl = url
+                    )
+                    val existing = installedPackages(context).firstOrNull { it.name == "$internalName.cs3" }
+                    val expectedDigest = hash.removePrefix("sha256-").lowercase()
+                    val installed = if (existing != null && sha256(existing).equals(expectedDigest, true) && validatePackage(existing).version == plugin.version)
+                        existing else downloadAndValidate(context, plugin).file
                     packages += installed
-                    Log.i("SANY-AnimeRepo", "Verified ${plugin.internalName} from $repoName")
-                } catch (error: Throwable) {
-                    failures += "${plugin.internalName}: ${error.message ?: error.javaClass.simpleName}"
-                }
+                    Log.i("SANY-AnimeRepo", "Verified $internalName v${plugin.version} from SANY builds index")
+                } catch (error: Throwable) { failures += "$internalName: ${error.message ?: error.javaClass.simpleName}" }
             }
-            val foundNames = curatedPlugins.map { it.second.internalName }.toSet()
-            (curatedNames - foundNames).forEach { missing ->
-                failures += "$missing: not present in the current curated repository catalogue"
-            }
-        } catch (error: Throwable) {
-            failures += "Phisher Anime repository: ${error.message ?: error.javaClass.simpleName}"
-        }
+            val foundNames = curatedPlugins.map { it.optString("internalName") }.toSet()
+            (curatedNames - foundNames).forEach { failures += "$it: not present in SANY builds/plugins.json" }
+        } catch (error: Throwable) { failures += "SANY Anime index: ${error.message ?: error.javaClass.simpleName}" }
         return CloudStreamAutoSyncReport(packages.distinctBy { it.name }, failures)
     }
-
     @Synchronized
     fun syncOfficialAniLight(context: Context): File {
         val report = syncOfficialAnimePlugins(context)
