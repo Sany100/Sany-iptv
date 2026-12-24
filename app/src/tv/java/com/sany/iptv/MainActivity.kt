@@ -4901,7 +4901,6 @@ class MainActivity : AppCompatActivity() {
         })
         box.addView(text("PLAYER & PLAYLIST", 11, accent, true).apply { setPadding(0, dp(22), 0, dp(12)) })
         settingsCard(box, "Playlist manager", "Save multiple M3U links and switch between them") { showPlaylistDialog() }
-        settingsCard(box, "Playlist Checker", "Test channel links and report Working, Offline, Restricted or Error") { checkPlaylistStreams() }
         // Floating window / PiP is disabled in the Android TV flavor.
         prefs.edit().putBoolean("floating_window_enabled", false).apply()
         settingsCard(box, "Reload playlist", "Fetch the saved playlist again") {
@@ -5771,9 +5770,9 @@ class MainActivity : AppCompatActivity() {
                             if (prefs.getBoolean("auto_add_epg", true)) updateEpgData(detectedEpgUrl, false)
                         }
                         if (needsLiveTvRender) renderHome()
-                        startPlaylistCheck(false)
-                        toast(if (usedCache) "Offline mode: loaded ${channels.size} saved items"
-                            else "Loaded ${channels.size} items — checking streams")
+                        toast(if (channels.isEmpty()) "GitHub রিপোর্টে বর্তমানে কোনো Working channel নেই"
+                            else if (usedCache) "Offline mode: loaded ${channels.size} saved Working channels"
+                            else "Loaded ${channels.size} Working channels")
                     }
                 }
                 if (parsed.isNotEmpty() && url == permanentPlaylistUrl) {
@@ -6126,7 +6125,6 @@ class MainActivity : AppCompatActivity() {
                 updateLiveTvProgress()
                 checkerUiRefreshQueued.set(false)
                 checkerUiHandler.removeCallbacksAndMessages(null)
-                scheduleOfflineChannelRecheck()
 
                 // Once checking finishes, automatically switch to Live TV and
                 // refresh the complete screen/navigation so every checked channel
