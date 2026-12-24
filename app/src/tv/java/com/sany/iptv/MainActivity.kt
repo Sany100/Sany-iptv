@@ -2021,7 +2021,7 @@ class MainActivity : AppCompatActivity() {
                             marginEnd = dp(10)
                         })
                     }
-                    shelfScroll.addView(row, HorizontalScrollView.LayoutParams(-2, -2))
+                    shelfScroll.addView(row, FrameLayout.LayoutParams(-2, -2))
                     results.addView(shelfScroll, LinearLayout.LayoutParams(-1, -2))
                 }
             }
