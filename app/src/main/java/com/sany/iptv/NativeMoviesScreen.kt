@@ -442,7 +442,7 @@ class NativeMoviesScreen(
             },
             "Drama Series" to { category: String, title: String ->
                 val value = "$category $title".lowercase()
-                value.contains("drama") && listOf("series", "season", "episode", "tv show", "drama").any(value::contains)
+                value.contains("drama") && listOf("series", "season", "episode", "tv show", "serial").any(value::contains)
             },
             "Popular Series" to { category: String, title: String ->
                 val value = "$category $title".lowercase()
