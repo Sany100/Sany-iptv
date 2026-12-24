@@ -636,7 +636,7 @@ class AniLightNativeScreen(
         // screen width with no side gutters or rounded black corners.
         val hero = FrameLayout(context).apply {
             setBackgroundColor(surface)
-            background = if (useTvFocus) null else SanyLiquidGlass.background(context, 18, light, accent)
+            if (!useTvFocus) background = SanyLiquidGlass.background(context, 18, light, accent)
             clipToOutline = !useTvFocus
             isFocusable = true
                 applyTvFocusStyle(this)
