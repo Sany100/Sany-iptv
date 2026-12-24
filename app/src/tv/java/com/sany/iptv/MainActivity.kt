@@ -147,6 +147,7 @@ class MainActivity : AppCompatActivity() {
     private var liveTvSelectedGroup = "Select category"
     private var section = "Live TV"
     private var searchQuery = ""
+    private var liveTvSearchDebounce: Runnable? = null
     private var liveTvSearchQuery = ""
     private var player: ExoPlayer? = null
     // App-wide default audio gain for every Media3 playback category.
@@ -3701,9 +3702,19 @@ class MainActivity : AppCompatActivity() {
                 addTextChangedListener(SimpleTextWatcher { value ->
                     searchQuery = value.trim()
                     liveTvSearchQuery = searchQuery
-                    prefs.edit().putString("live_tv_search", liveTvSearchQuery).apply()
-                    displayedLimit = initialDisplayedLimit
-                    renderChannelRows(listContainer)
+                    liveTvSearchDebounce?.let { listContainer.removeCallbacks(it) }
+                    val pendingQuery = searchQuery
+                    val refresh = Runnable {
+                        if (!isFinishing && !isDestroyed && section == "Live TV" &&
+                            ::listContainer.isInitialized && ::countLabel.isInitialized
+                        ) {
+                            prefs.edit().putString("live_tv_search", pendingQuery).apply()
+                            displayedLimit = initialDisplayedLimit
+                            renderChannelRows(listContainer)
+                        }
+                    }
+                    liveTvSearchDebounce = refresh
+                    listContainer.postDelayed(refresh, 160L)
                 })
             }
             back.addView(categorySearch, LinearLayout.LayoutParams(dp(118), dp(32)))
@@ -3918,9 +3929,9 @@ class MainActivity : AppCompatActivity() {
         var renderIndex = 0
         fun renderNextChannelBatch() {
             if (renderToken != channelRenderGeneration || (isTvDevice && section != "Live TV")) return
-            // Larger batches reduce the time before the full TV channel list is ready.
-            // The batch remains bounded so low-memory TV devices keep scrolling responsive.
-            val batchEnd = minOf(renderIndex + if (isTvDevice) 48 else channelsToRender.size, channelsToRender.size)
+            // Keep each UI-thread slice short so scrolling and remote focus remain responsive
+            // on low-memory Android TV hardware.
+            val batchEnd = minOf(renderIndex + if (isTvDevice) 16 else channelsToRender.size, channelsToRender.size)
             for (index in renderIndex until batchEnd) {
                 val channel = channelsToRender[index]
                 val row = LinearLayout(this).apply {
@@ -4029,7 +4040,7 @@ class MainActivity : AppCompatActivity() {
             }
             renderIndex = batchEnd
             if (isTvDevice && renderIndex < channelsToRender.size) {
-                container.post {
+                container.postOnAnimation {
                     if (renderToken == channelRenderGeneration && container.parent != null && section == "Live TV") {
                         renderNextChannelBatch()
                     }
@@ -4161,6 +4172,7 @@ class MainActivity : AppCompatActivity() {
                 status != "Offline" && status != "Restricted" && status != "Error"
             }
         } else if (section == "Live TV" || section == "Live Sports") liveTvVisibleCandidates() else channels
+        val q = searchQuery.trim().lowercase(java.util.Locale.ROOT)
         return liveCandidates.filter { c ->
             val typeMatch = when (section) {
                 "Movies" -> isMovie(c) || (selectedGroup != "All" && matchesMovieCategory(c, selectedGroup))
@@ -4176,9 +4188,9 @@ class MainActivity : AppCompatActivity() {
                 section == "Live TV" && selectedGroup.equals("Sports", true) -> isSportsChannel(c)
                 else -> normalizeLiveTvCategory(c.group).equals(selectedGroup, true)
             }
-            val q = searchQuery.trim().lowercase()
             typeMatch && groupMatch &&
-                (q.isBlank() || c.name.lowercase().contains(q) || c.group.lowercase().contains(q))
+                (q.isBlank() || c.name.lowercase(java.util.Locale.ROOT).contains(q) ||
+                    c.group.lowercase(java.util.Locale.ROOT).contains(q))
         }
     }
 
