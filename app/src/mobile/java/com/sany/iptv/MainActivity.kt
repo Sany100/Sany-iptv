@@ -1774,19 +1774,6 @@ class MainActivity : AppCompatActivity() {
             clipToPadding = false
             setBackgroundColor(bg)
         }
-        val sportsHero = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(15), dp(16), dp(15))
-            background = glass(20)
-            elevation = dp(6).toFloat()
-        }
-        sportsHero.addView(text("LIVE SPORTS", 22, white, true))
-        sportsHero.addView(text("Watch live events from your installed sports providers", 11, muted)
-            .apply { setPadding(0, dp(4), 0, 0) })
-        page.addView(sportsHero, LinearLayout.LayoutParams(-1, -2).apply {
-            leftMargin = dp(12); rightMargin = dp(12); bottomMargin = dp(12)
-        })
-
         val installed = SanyLiveSportsExtensionManager.installed(this)
         // The curated package is the source of truth. Do not hide its provider just
         // because an extension build omits or mislabels TvType.Live in its metadata.
