@@ -6,7 +6,7 @@ import java.util.Locale
 
 /**
  * Smartphone and Android-TV parser for the daily SANY backup-stream manifest.
- * Kept in the tv source set so the phone application is not changed.
+ * Used by the smartphone flavor; TV has its equivalent parser.
  */
 internal object MobilePlaylistFailover {
     fun channelKey(rawName: String): String {
