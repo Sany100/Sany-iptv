@@ -98,6 +98,8 @@ jobs:
               // MultiMovies uses coroutine scopes, async/await and timeout helpers.
               dependencies {
                   add("implementation", "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+                  // CloudStream's current stubs expose JSpecify nullability annotations.
+                  add("compileOnly", "org.jspecify:jspecify:1.0.0")
               }
           }
           KOTLIN
