@@ -424,17 +424,72 @@ class AniLightNativeScreen(
         contentHost.addView(homeHeader, bottom(5))
     }
 
+    /** Read Anime/Animation categories exposed by the Movie provider homepage. */
+    private fun readMovieAnimeShelves(): List<SanyProviderShelf> = runCatching {
+        val file = File(context.filesDir, "movie_provider_home_cache_v1.json")
+        if (!file.isFile || file.length() !in 1..(8L * 1024L * 1024L)) return@runCatching emptyList()
+        val root = JSONObject(file.readText(Charsets.UTF_8))
+        if (root.optInt("schema") != 1) return@runCatching emptyList()
+        val categories = root.optJSONArray("categories") ?: return@runCatching emptyList()
+        buildList {
+            for (i in 0 until categories.length()) {
+                val category = categories.optJSONObject(i) ?: continue
+                val name = category.optString("name").trim()
+                val normalized = name.lowercase()
+                if (name.isBlank() || !listOf("anime", "animation", "donghua", "cartoon").any(normalized::contains)) continue
+                val entries = category.optJSONArray("items") ?: continue
+                val items = buildList {
+                    for (j in 0 until entries.length()) {
+                        val item = entries.optJSONObject(j) ?: continue
+                        val title = item.optString("title").trim()
+                        val url = item.optString("url").trim()
+                        if (title.isBlank() || url.isBlank()) continue
+                        add(SanyProviderItem(
+                            title = title,
+                            url = url,
+                            posterUrl = item.optString("poster"),
+                            sourceProvider = item.optString("provider").ifBlank { "MultiMovies" }
+                        ))
+                    }
+                }.distinctBy { it.url }
+                if (items.isNotEmpty()) add(SanyProviderShelf(
+                    providerName = "Movie Extensions",
+                    shelfName = name,
+                    items = items
+                ))
+            }
+        }
+    }.onFailure {
+        android.util.Log.w("SANY-ANIME", "Could not read Movie Anime categories", it)
+    }.getOrDefault(emptyList())
+
+    private fun mergedAnimeHomeShelves(): List<SanyProviderShelf> {
+        val result = cachedProviderShelves.toMutableList()
+        readMovieAnimeShelves().forEach { movieShelf ->
+            val index = result.indexOfFirst { it.shelfName.equals(movieShelf.shelfName, true) }
+            if (index < 0) {
+                result.add(movieShelf)
+            } else {
+                val existing = result[index]
+                val combined = (existing.items + movieShelf.items).distinctBy {
+                    it.url.ifBlank { it.title.lowercase().replace(Regex("[^\\p{L}\\p{N}]"), "") }
+                }
+                result[index] = existing.copy(items = combined)
+            }
+        }
+        return result
+    }
+
     /** Show exactly six Anime categories per numbered homepage page. */
     private fun renderHomeCategoryPage() {
         if (!isHomePage || !::contentHost.isInitialized) return
-        // Page rendering can be called after the async loader has already cleared the host.
-        // removeViews(1, 0) is still invalid on Android when childCount is 0 or 1.
         contentHost.removeAllViews()
         addAnimeHomeHeader()
-        val pageCount = ((cachedProviderShelves.size + homeCategoriesPerPage - 1) / homeCategoriesPerPage).coerceAtLeast(1)
+        val visibleShelves = mergedAnimeHomeShelves()
+        val pageCount = ((visibleShelves.size + homeCategoriesPerPage - 1) / homeCategoriesPerPage).coerceAtLeast(1)
         homeCategoryPage = homeCategoryPage.coerceIn(1, pageCount)
         val from = (homeCategoryPage - 1) * homeCategoriesPerPage
-        cachedProviderShelves.drop(from).take(homeCategoriesPerPage).forEach { shelf ->
+        visibleShelves.drop(from).take(homeCategoriesPerPage).forEach { shelf ->
             addProviderShelf(shelf)
         }
         if (pageCount > 1) {
