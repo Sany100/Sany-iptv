@@ -43,6 +43,7 @@ jobs:
           test -s playlist.m3u
           grep -q '^#EXTM3U' playlist.m3u
           grep -q '^#EXTINF' playlist.m3u
+          test -s playlist.failover.json
           python3 - <<'PY'
           from pathlib import Path
           import re
@@ -58,9 +59,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add playlist.m3u
-          if git diff --cached --quiet -- playlist.m3u; then
-            echo "Playlist is unchanged; no commit needed."
+          git add playlist.m3u playlist.failover.json
+          if git diff --cached --quiet -- playlist.m3u playlist.failover.json; then
+            echo "Playlist and failover manifest are unchanged; no commit needed."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
