@@ -2,10 +2,10 @@
 
 Generated: 2026-12-24
 Requested unique channel names: 281
-Channels with at least one candidate URL found: 177
+Channels with at least one candidate URL found: 177 (before expired-link filtering)
 Channels with no candidate URL found: 104
 
-IMPORTANT: This is a candidate-link collection, not a guarantee that every stream plays in Bangladesh or remains online. Only the India active playlist source describes its entries as HLS-checked; other sources may contain expired, geo-restricted, ISP/BDIX-only, or unauthorized streams. Premium/pay-TV channels are not guaranteed.
+IMPORTANT: This is a candidate-link collection, not a guarantee that every stream plays in Bangladesh or remains online. Expired timestamped URLs were removed where identifiable. The remaining URLs still require real playback validation in your network and may be geo/ISP restricted. Only the India active playlist source describes its entries as HLS-checked; other sources may contain expired, geo-restricted, ISP/BDIX-only, or unauthorized streams. Premium/pay-TV channels are not guaranteed.
 
 ## Channels with candidate URLs
 - BTV National: 2 URL(s) — SANY main playlist; Bangladesh public collection
@@ -291,3 +291,7 @@ IMPORTANT: This is a candidate-link collection, not a guarantee that every strea
 - Kuwait TV
 - Abu Dhabi TV
 - CCTV News
+
+
+## Expired links removed
+168 URL(s) with identifiable expired timestamps were removed from the M3U. Remaining entries: 460.
