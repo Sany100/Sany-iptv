@@ -1,0 +1,293 @@
+# SANY IPTV — Requested Channel Link Report
+
+Generated: 2026-12-24
+Requested unique channel names: 281
+Channels with at least one candidate URL found: 177
+Channels with no candidate URL found: 104
+
+IMPORTANT: This is a candidate-link collection, not a guarantee that every stream plays in Bangladesh or remains online. Only the India active playlist source describes its entries as HLS-checked; other sources may contain expired, geo-restricted, ISP/BDIX-only, or unauthorized streams. Premium/pay-TV channels are not guaranteed.
+
+## Channels with candidate URLs
+- BTV National: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- BTV World: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- BTV Chattogram: 1 URL(s) — SANY main playlist
+- BTV Sangsad: 1 URL(s) — Bangladesh public collection
+- Ananda TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Nagorik TV: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Ruposhi Bangla: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- Bijoy TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- MyTV: 5 URL(s) — SANY main playlist; Bangladesh public collection; India active HLS-checked playlist; Bangladesh playlist
+- SA TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- NTV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- RTV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- Asian TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- Maasranga TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- Channel i: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- Channel 9: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Ekushey TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist
+- Boishakhi TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; India active HLS-checked playlist; Bangla playlist; Bangladesh playlist
+- ATN Bangla: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- Desh TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Mohona TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Bangla Vision: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- Gazi TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- Deepto TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- ATN News: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Channel 24: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- Somoy TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist
+- Independent TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist
+- Ekattor TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Jamuna TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- DBC News: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- News 24: 4 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist
+- Bangla TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- Green TV: 3 URL(s) — Bangladesh public collection; Bangla playlist
+- Global TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Channel S: 5 URL(s) — SANY main playlist; Bangladesh public collection; India active HLS-checked playlist; Bangladesh playlist
+- SRK TV: 3 URL(s) — Bangladesh public collection
+- Rajdhani TV: 4 URL(s) — Bangladesh public collection; Bangla playlist
+- Prime TV: 1 URL(s) — SANY main playlist
+- Duronto TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- T Sports: 5 URL(s) — Bangladesh public collection
+- Sony Ten 1: 1 URL(s) — Bangladesh public collection
+- Sony Ten 2: 2 URL(s) — Bangladesh public collection
+- Sony Ten 3: 1 URL(s) — Bangladesh public collection
+- Sony Six: 1 URL(s) — Bangladesh public collection
+- Star Sports 1: 5 URL(s) — Bangladesh public collection
+- Star Sports 2: 5 URL(s) — Bangladesh public collection
+- Star Sports 3: 5 URL(s) — Bangladesh public collection
+- Star Sports Select 1: 4 URL(s) — Bangladesh public collection
+- Star Sports Select 2: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Star Sports 1 HD: 4 URL(s) — Bangladesh public collection
+- Star Sports 2 HD: 3 URL(s) — Bangladesh public collection
+- Ten Cricket: 4 URL(s) — SANY main playlist; Bangladesh public collection
+- Dubai Sports 3: 3 URL(s) — SANY main playlist; Bangladesh public collection
+- Live Sports: 5 URL(s) — Bangladesh public collection
+- Zee Bangla: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist
+- Star Jalsha: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- Colors Bangla: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Sony Aath: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist
+- Aakash Aath: 3 URL(s) — Bangladesh public collection
+- DD Bangla: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Rupshi Bangla: 1 URL(s) — Bangladesh public collection
+- Zee TV: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist
+- Sony Entertainment Television: 1 URL(s) — Bangladesh public collection
+- Sony HD: 2 URL(s) — Bangladesh public collection
+- Colors: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Colors HD: 5 URL(s) — Bangladesh public collection; India geo-dependent playlist
+- Star Plus: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Star Bharat: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- Sony SAB: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- &TV: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Manoranjan TV: 3 URL(s) — SANY main playlist; Bangladesh public collection
+- Star Utsav: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- Dangal: 4 URL(s) — SANY main playlist; Bangladesh public collection
+- DD National: 1 URL(s) — SANY main playlist; Bangladesh public collection
+- DD India: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- Zee Salam: 1 URL(s) — SANY main playlist
+- PTV Home: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- Care World: 1 URL(s) — SANY main playlist
+- AXN: 4 URL(s) — SANY main playlist; Bangladesh public collection
+- Zee Café: 2 URL(s) — Bangladesh public collection
+- Comedy Central: 4 URL(s) — Bangladesh public collection
+- Hum TV: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Hum Sitarey: 2 URL(s) — Bangladesh public collection
+- ARY Digital: 1 URL(s) — SANY main playlist
+- Zee News: 2 URL(s) — Bangladesh public collection
+- Anmol TV: 1 URL(s) — SANY main playlist; Bangladesh public collection
+- Zee Action: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Zee Classic: 1 URL(s) — SANY main playlist
+- Zee Cinema: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Sony Max: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Star Gold: 3 URL(s) — Bangladesh public collection
+- &Pictures: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- BBC World News: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- CNN International: 1 URL(s) — SANY main playlist
+- Al Jazeera English: 2 URL(s) — Bangladesh public collection
+- NHK World: 4 URL(s) — SANY main playlist; Bangladesh public collection
+- WION: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- Euronews: 3 URL(s) — Bangladesh public collection; India active HLS-checked playlist
+- Sky News: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- NDTV 24x7: 1 URL(s) — Bangladesh public collection
+- DD News: 2 URL(s) — Bangladesh public collection
+- Hindi Khabar: 3 URL(s) — Bangladesh public collection
+- PTV News: 1 URL(s) — Bangladesh public collection
+- Geo News: 2 URL(s) — Bangladesh public collection
+- France 24: 4 URL(s) — Bangladesh public collection
+- Oman TV: 1 URL(s) — Bangladesh public collection
+- CGTN: 5 URL(s) — SANY main playlist; Bangladesh public collection; India active HLS-checked playlist; Bangla playlist
+- TRT World: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- Star News: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Show Box: 3 URL(s) — Bangladesh public collection
+- Sangeet Bangla: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist; Bangladesh playlist
+- E24: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- Zoom: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist
+- 9X Jalwa: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- 9XM: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist
+- MTV: 5 URL(s) — SANY main playlist; Bangladesh public collection; India active HLS-checked playlist; Bangladesh playlist
+- Zing: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Mastiii: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- JOO Music: 1 URL(s) — SANY main playlist; Bangladesh public collection
+- WOW Music: 1 URL(s) — SANY main playlist
+- B4U Music: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Music India: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist
+- Gaan Bangla: 4 URL(s) — Bangladesh public collection; Bangla playlist
+- HBO: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Star Movies: 4 URL(s) — SANY main playlist; Bangladesh public collection
+- Star Movies HD: 5 URL(s) — Bangladesh public collection
+- Movies Now: 3 URL(s) — Bangladesh public collection
+- Sony Pix: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Sony Pix HD: 4 URL(s) — Bangladesh public collection
+- Zee Bangla Cinema: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist
+- B4U Movies: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- UTV Action: 2 URL(s) — SANY main playlist; Bangla playlist
+- Sony Max 2: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Set Max: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- WB: 1 URL(s) — SANY main playlist
+- Lotus Macau: 2 URL(s) — Bangladesh public collection; Bangla playlist
+- Jalsha Movies: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- Manoranjan Movies: 3 URL(s) — SANY main playlist; Bangladesh public collection
+- Cartoon Network: 5 URL(s) — Bangladesh public collection; Bangladesh playlist
+- Pogo: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Nickelodeon: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Nick Jr.: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Disney Channel: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- Disney XD: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangladesh playlist
+- BabyTV: 1 URL(s) — Bangladesh public collection
+- Discovery Kids: 5 URL(s) — SANY main playlist; Bangladesh public collection; Bangla playlist
+- Boomerang: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- BBC CBeebies: 1 URL(s) — Bangladesh public collection
+- Sony YAY: 5 URL(s) — SANY main playlist; Bangladesh public collection; India geo-dependent playlist
+- Discovery Channel: 1 URL(s) — Bangladesh public collection
+- Discovery HD: 5 URL(s) — Bangladesh public collection
+- Discovery Turbo: 4 URL(s) — Bangladesh public collection
+- Discovery Investigation: 1 URL(s) — SANY main playlist
+- National Geographic: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- Nat Geo Wild: 3 URL(s) — Bangladesh public collection
+- Nat Geo Wild HD: 1 URL(s) — SANY main playlist
+- Animal Planet: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Animal Planet HD: 5 URL(s) — Bangladesh public collection; Bangladesh playlist
+- TLC: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- TLC HD: 5 URL(s) — Bangladesh public collection
+- BBC Earth: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- History TV18: 3 URL(s) — SANY main playlist; Bangladesh public collection
+- Peace TV: 3 URL(s) — SANY main playlist; Bangladesh public collection
+- Peace TV Bangla: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- ARY QTV: 2 URL(s) — SANY main playlist; Bangladesh public collection
+- Al Quran: 1 URL(s) — Bangladesh public collection
+- Saudi Sunnah: 1 URL(s) — SANY main playlist
+- Islamic TV: 5 URL(s) — SANY main playlist; Bangladesh public collection
+- Huda TV: 1 URL(s) — SANY main playlist
+- KBS World: 1 URL(s) — Bangladesh public collection
+- Arirang: 1 URL(s) — SANY main playlist
+- TV5 Monde: 1 URL(s) — SANY main playlist
+- Rai Italia: 1 URL(s) — Bangladesh public collection
+- Travel XP: 4 URL(s) — SANY main playlist; Bangladesh public collection
+- Hum Masala: 4 URL(s) — SANY main playlist; Bangladesh public collection
+- Saudi TV: 1 URL(s) — SANY main playlist
+
+## No candidate URL found
+- Sony ESPN
+- Star Sports 4
+- Star Sports Select HD 1
+- Star Sports Select HD 2
+- Eurosport
+- Ten Golf
+- CNBC Golf
+- Sony Ten 1 HD
+- Sony Ten 2 HD
+- Hi Dosti
+- Bindass
+- Dhamal TV
+- Dabang
+- Dillagi
+- Starmax
+- Kushboo TV
+- Geo Tez
+- PTV Global
+- AXN HD
+- Star World
+- NHK Premium
+- Maiboli
+- ARY Zindagi
+- ARY Family
+- Star Utsab
+- Life OK
+- Zee Studio
+- Zee Premiere
+- Zee Smile
+- Al Jazeera Arabic
+- DW TV
+- DW TV Asia
+- Bloomberg TV India
+- CNBC
+- Channel News Asia
+- PTV World
+- Al Arabiya
+- ABC Australia
+- Aaj Tak
+- News 24 India
+- APN News
+- I Witness
+- ARY News Asia
+- France 24 Français
+- CCTV 4
+- RT Russia
+- RTR Planeta
+- BTV International
+- MTV Music
+- Bangla Talkies
+- Tara Musik
+- Dhoom
+- Music Fatafati
+- Sony Mix
+- ARY Music
+- Z ETC Bollywood
+- Nat Geo Music
+- C Music
+- 9XO
+- VH1
+- Channel V China
+- 9X Jakkas
+- HBO HD
+- UTV Movies
+- Movies OK
+- Set Max HD
+- Set Max 2
+- Fox Action Movies
+- Movie House
+- House Full Action
+- WOW Cinema
+- BFlix Movies
+- Disney Junior
+- Disney HD
+- Sonic
+- Tunami
+- Kids Zone
+- Discovery Science HD
+- Nat Geo People
+- BBC Lifestyle
+- History 2 HD
+- NGC
+- NGC HD
+- Fox Life
+- Sony BBC Earth
+- Iqra TV
+- TV5 Monde Asia
+- TV5 Monde Europe
+- TVE International
+- RTPI
+- YTN World
+- Channel One Russia
+- Russia Today
+- E Asia Pacific
+- Living Foodz
+- Food TV
+- Zaiqa
+- Fox Traveller
+- Sun TV
+- Rupavahini
+- Qatar TV
+- Kuwait TV
+- Abu Dhabi TV
+- CCTV News
