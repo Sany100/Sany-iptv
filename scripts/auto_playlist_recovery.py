@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Refresh only broken SANY IPTV channel URLs from public playlist sources.
+"""Preserve the SANY IPTV channel inventory and refresh verified stream URLs.
 
-The existing playlist.m3u is the canonical channel inventory. This job never
-adds channels, never duplicates channels, and never overwrites playlist.custom.m3u.
-Only a channel whose current URL fails the public reachability/HLS/DASH probe
-may have its URL replaced by a verified public alternative.
+The existing playlist.m3u is the canonical channel inventory. This job merges
+upstream, imported, and custom entries without dropping existing channels or
+overwriting playlist.custom.m3u. A changed URL from the primary upstream may
+replace a healthy URL only after the new URL passes public playback-manifest
+probes. Failed URLs may use any verified public alternative.
 """
 from __future__ import annotations
 
@@ -309,24 +310,27 @@ def main() -> None:
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
         current_results = list(pool.map(lambda item: probe_url(item["url"]), baseline))
 
-    # Only failed channels are eligible for URL replacement. Candidate URLs
-    # from current public sources and prior verified fallbacks are re-tested.
+    # Re-test changed primary-upstream URLs even when the current URL works.
+    # For a healthy channel, only the primary upstream can trigger a refresh;
+    # if its new URL fails validation, retain the current working URL.
+    # For a failed channel, consider all public sources and prior verified fallbacks.
     candidate_jobs = []
     for item, (working, detail) in zip(baseline, current_results):
-        if working:
-            continue
         candidates = []
         for match_key in channel_match_keys(item["name"]):
             for candidate in candidate_index.get(match_key, []):
-                if candidate["url"] != item["url"] and all(x["url"] != candidate["url"] for x in candidates):
+                if candidate["url"] == item["url"]:
+                    continue
+                if working and candidate["source"] != "Primary upstream":
+                    continue
+                if all(x["url"] != candidate["url"] for x in candidates):
                     candidates.append(candidate)
-        old = previous_manifest.get(item["key"], {})
-        for url in old.get("urls", []):
-            if url != item["url"] and all(x["url"] != url for x in candidates):
-                candidates.append({"url": url, "source": "Previously verified fallback"})
-        # Test multiple distinct URL paths even when a provider reuses one
-        # CDN host; same-channel feeds sometimes publish working and stale
-        # paths on that host. URLs are deduplicated above and each is probed.
+        if not working:
+            old = previous_manifest.get(item["key"], {})
+            for url in old.get("urls", []):
+                if url != item["url"] and all(x["url"] != url for x in candidates):
+                    candidates.append({"url": url, "source": "Previously verified fallback"})
+        # Preserve source order (primary upstream first) and test distinct URLs.
         selected = candidates[:MAX_CANDIDATES_PER_CHANNEL]
         candidate_jobs.extend((item["key"], candidate) for candidate in selected)
 
@@ -341,15 +345,15 @@ def main() -> None:
             if result["working"]:
                 verified[key].append(result)
 
-    # Deterministic order: retain candidate source order; select first verified
-    # alternative. No URL change is made to channels that passed their probe.
+    # Deterministic order: prefer the first verified candidate. For healthy
+    # channels this list contains only a changed primary-upstream URL.
     replacement_by_key = {}
     report_rows = []
     manifest_channels = []
     output_blocks = []
     for item, (working, detail) in zip(baseline, current_results):
         current_url = item["url"]
-        replacement = verified[item["key"]][0] if (not working and verified[item["key"]]) else None
+        replacement = verified[item["key"]][0] if verified[item["key"]] else None
         final_url = replacement["url"] if replacement else current_url
         output_blocks.append(item["extinf"] + "\n" + final_url)
 
@@ -372,6 +376,11 @@ def main() -> None:
             "replacement_url": final_url if replacement else None,
             "replacement_source": replacement["source"] if replacement else None,
             "replacement_verified": bool(replacement),
+            "url_update_reason": (
+                "verified primary upstream URL refresh" if replacement and working
+                else "verified public fallback for failed URL" if replacement
+                else None
+            ),
         })
 
     output = "#EXTM3U\n\n" + "\n\n".join(output_blocks) + "\n"
@@ -395,7 +404,7 @@ def main() -> None:
         "primary_source": SOURCE_URL,
         "custom_source": str(CUSTOM_PATH),
         "channel_inventory_policy": "Merge existing inventory, refreshed primary upstream, imported archive, and custom playlist; deduplicate by normalized channel name and stream URL.",
-        "replacement_policy": "Only a currently failing channel URL may be replaced, and only by a publicly reachable candidate that passes HTTP/HLS/DASH probes. Healthy channel URLs are unchanged.",
+        "replacement_policy": "A changed URL from the primary upstream may refresh a healthy channel only after HTTP/HLS/DASH validation; if validation fails, keep the current working URL. Failed URLs may use any verified public alternative.",
         "candidate_sources": source_report,
         "channels": manifest_channels,
     }
@@ -408,7 +417,14 @@ def main() -> None:
         "new_channels_from_custom_playlist": custom_added,
         "working_original_urls": sum(ok for ok, _ in current_results),
         "failed_original_urls": sum(not ok for ok, _ in current_results),
-        "failed_channels_replaced": len(replacement_by_key),
+        "failed_channels_replaced": sum(
+            not current_results[i][0] and baseline[i]["key"] in replacement_by_key
+            for i in range(len(baseline))
+        ),
+        "working_channels_url_refreshed": sum(
+            current_results[i][0] and baseline[i]["key"] in replacement_by_key
+            for i in range(len(baseline))
+        ),
         "failed_channels_without_public_alternative": sum(
             not current_results[i][0] and baseline[i]["key"] not in replacement_by_key
             for i in range(len(baseline))
@@ -421,7 +437,7 @@ def main() -> None:
         "candidate_sources": source_report,
         "results": report_rows,
         "custom_file_overwritten": False,
-        "policy": "Existing, primary upstream, imported archive, and custom entries are merged without duplicate names or stream URLs. Only failed URLs may be replaced with tested public alternatives. No login, DRM, paywall, geo-block, or HTTP 401/403/451 bypass.",
+        "policy": "Existing, primary upstream, imported archive, and custom entries are merged without duplicate names or stream URLs. Changed primary-upstream URLs refresh healthy channels only after validation; failed URLs use tested public alternatives. No login, DRM, paywall, geo-block, or HTTP 401/403/451 bypass.",
         "limitations": "A successful probe checks endpoint/manifest reachability, not sustained playback, audio, or regional availability.",
     }
     Path("playlist-health-report.json").write_text(
