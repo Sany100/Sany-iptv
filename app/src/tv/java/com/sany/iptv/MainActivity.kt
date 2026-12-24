@@ -1859,9 +1859,13 @@ class MainActivity : AppCompatActivity() {
             })
         } else {
             providers.forEach { provider ->
+                val providerExtensionId = installed.firstOrNull { item ->
+                    runCatching { java.io.File(item.packagePath).canonicalPath ==
+                        java.io.File(provider.sourcePlugin).canonicalPath }.getOrDefault(false)
+                }?.id ?: provider.name.lowercase()
                 val card = LinearLayout(this).apply {
                     orientation = LinearLayout.VERTICAL
-                    tag = "sports-provider-card-${provider.id}"
+                    tag = "sports-provider-card-${providerExtensionId}"
                     // Keep the provider panel full width; only its controls get inner spacing.
                     setPadding(0, dp(10), 0, dp(10))
                     setBackgroundColor(if (isLight) Color.WHITE else 0xFF101820.toInt())
