@@ -2831,7 +2831,6 @@ class MainActivity : AppCompatActivity() {
                             // Movie and Live Sports packages share the runtime but are never Anime sources.
                             var animeProviders = SanyCloudStreamPluginRuntime.providers()
                                     .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
-                                .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
                             // Recover if the user opens Anime before the startup sync has
                             // registered the curated extensions, or if Android cleared process state.
                             if (animeProviders.isEmpty()) {
