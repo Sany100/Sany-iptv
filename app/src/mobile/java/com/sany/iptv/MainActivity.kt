@@ -5603,7 +5603,9 @@ class MainActivity : AppCompatActivity() {
                         val needsLiveTvRender = playlistChanged || section != "Live TV" ||
                             selectedGroup != "Select category" || searchQuery.isNotEmpty()
                         channels = parsed
-                        liveTvFailoverUrlsByKey = if (url == permanentPlaylistUrl) failoverMap else emptyMap()
+                        liveTvFailoverUrlsByKey = if (url == permanentPlaylistUrl) {
+                            failoverMap.ifEmpty { readCachedLiveTvFailoverManifest() }
+                        } else emptyMap()
                         // Keep the last known stream-health results so verified channels
                         // remain visible immediately while this launch's refresh runs.
                         val currentUrls = parsed.mapTo(HashSet()) { it.url }
