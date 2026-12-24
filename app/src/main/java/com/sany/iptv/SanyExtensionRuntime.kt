@@ -201,14 +201,14 @@ object SanyExtensionRepositories {
      * or user-supplied repository is required for the built-in AniLight provider.
      */
     /**
-     * Synchronizes the built-in Anime provider set from SANY's pinned builds index.
-     * Only explicitly allowlisted providers and SANY-owned package URLs are accepted.
+     * Synchronizes the two approved Hindi Anime providers from the Phisher98 CloudStream index.
+     * Only Animedubhindi and Animesalt are accepted; package URLs and SHA-256 values come from the upstream provider index.
      * Each package must carry a SHA-256 hash and is independently validated.
      */
     @Synchronized
     fun syncOfficialAnimePlugins(context: Context): CloudStreamAutoSyncReport {
-        val indexUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/plugins.json"
-        val curatedNames = linkedSetOf("AniLight", "AniChan", "Anidap", "AniSuge", "Miruro", "AniKotoAnime")
+        val indexUrl = "https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/builds/plugins.json"
+        val curatedNames = linkedSetOf("Animedubhindi", "Animesalt")
         val packages = mutableListOf<File>()
         val failures = mutableListOf<String>()
         try {
