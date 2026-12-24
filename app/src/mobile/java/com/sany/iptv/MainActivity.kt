@@ -1961,7 +1961,7 @@ class MainActivity : AppCompatActivity() {
                                 marginStart = dp(4); marginEnd = dp(8); bottomMargin = dp(8)
                             })
                     }
-                    horizontalScroll.addView(row, HorizontalScrollView.LayoutParams(-2, -2))
+                    horizontalScroll.addView(row, FrameLayout.LayoutParams(-2, -2))
                     results.addView(horizontalScroll, LinearLayout.LayoutParams(-1, -2))
                 }
             }
