@@ -2798,6 +2798,7 @@ class MainActivity : AppCompatActivity() {
                                     android.util.Log.e("SANY-Anime-Home", "Retry sync: $it")
                                 }
                                 animeProviders = SanyCloudStreamPluginRuntime.providers()
+                                    .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
                             }
                             android.util.Log.i(
                                 "SANY-Anime-Home",
@@ -2807,7 +2808,7 @@ class MainActivity : AppCompatActivity() {
                             // Load every provider independently. A provider without a
                             // homepage must not prevent the other providers or the fallback
                             // search catalogue from appearing.
-                            val fallbackQueries = listOf("anime", "popular anime", "one piece", "naruto", "demon slayer", "jujutsu kaisen")
+                            val fallbackQueries = listOf("anime", "popular anime", "latest anime", "hindi dubbed anime", "anime series", "one piece", "naruto", "demon slayer", "jujutsu kaisen")
                             val providerResults = kotlinx.coroutines.coroutineScope {
                                 animeProviders.map { provider ->
                                     async(kotlinx.coroutines.Dispatchers.IO) {
