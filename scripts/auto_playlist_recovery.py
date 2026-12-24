@@ -25,7 +25,7 @@ MANIFEST_PATH = Path("playlist.failover.json")
 TIMEOUT = 12
 MAX_BYTES = 60 * 1024 * 1024
 WORKERS = 28
-MAX_CANDIDATES_PER_CHANNEL = 12
+MAX_CANDIDATES_PER_CHANNEL = 30
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; SANY-IPTV-Public-Fallback/4.0)",
     "Accept": "*/*",
@@ -107,6 +107,7 @@ CHANNEL_ALIAS_GROUPS = (
     ("amctv", "amc tv"),
     ("cnbctv", "cnbc tv"),
     ("foxnews", "fox news"),
+    ("msnbc", "msnbc news"),
     ("fox5", "fox 5"),
     ("geoe nt", "geo ent", "geo entertainment"),
     ("republictvbharat", "republic tv bharat", "republic bharat"),
@@ -287,16 +288,10 @@ def main() -> None:
         for url in old.get("urls", []):
             if url != item["url"] and all(x["url"] != url for x in candidates):
                 candidates.append({"url": url, "source": "Previously verified fallback"})
-        # Prefer source diversity; avoid a pile of mirrors on the same host.
-        selected, hosts = [], set()
-        for candidate in candidates:
-            host = urllib.parse.urlparse(candidate["url"]).netloc.casefold()
-            if not host or host in hosts:
-                continue
-            hosts.add(host)
-            selected.append(candidate)
-            if len(selected) >= MAX_CANDIDATES_PER_CHANNEL:
-                break
+        # Test multiple distinct URL paths even when a provider reuses one
+        # CDN host; same-channel feeds sometimes publish working and stale
+        # paths on that host. URLs are deduplicated above and each is probed.
+        selected = candidates[:MAX_CANDIDATES_PER_CHANNEL]
         candidate_jobs.extend((item["key"], candidate) for candidate in selected)
 
     def check_candidate(job):
