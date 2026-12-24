@@ -1788,7 +1788,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
         contentArea.removeAllViews()
-        val scroll = FastSportsFastSportsScrollView(this).apply {
+        val scroll = FastSportsScrollView(this).apply {
             isFillViewport = true
             isNestedScrollingEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
@@ -2018,7 +2018,7 @@ class MainActivity : AppCompatActivity() {
                                     clipChildren = false
                                     clipToPadding = false
                                 }
-                                val categoryScroller = android.widget.HorizontalFastSportsScrollView(this).apply {
+                                val categoryScroller = FastSportsHorizontalScrollView(this).apply {
                                     isHorizontalScrollBarEnabled = false
                                     isFillViewport = false
                                     overScrollMode = View.OVER_SCROLL_NEVER
@@ -6184,7 +6184,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val filters = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val filterScroll = HorizontalFastSportsScrollView(this).apply {
+        val filterScroll = FastSportsHorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
             isFillViewport = false
             setBackgroundColor(bg)
