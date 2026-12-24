@@ -41,6 +41,10 @@ CANDIDATE_SOURCES = [
         "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u",
     },
     {
+        "name": "stazeng public Bangladesh IPTV playlist",
+        "url": "https://raw.githubusercontent.com/stazeng/iptv-channels/master/streams/bd.m3u",
+    },
+    {
         "name": "BDIX-IPTV Master",
         "url": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/IPTV-Playlist.m3u",
     },
@@ -79,6 +83,43 @@ def channel_key(raw_name: str) -> str:
     name = re.sub(r"\([^)]*\)", " ", name)
     compact = re.sub(r"[^a-z0-9]+", "", name)
     return compact or raw_name.casefold()
+
+# Explicit aliases cover common broadcaster spellings/abbreviations only.
+# Matching aliases never creates a channel; it only lets the recovery job
+# consider an alternative URL for the same existing inventory entry.
+CHANNEL_ALIAS_GROUPS = (
+    ("btvctg", "btvchattogram", "btvchittagong"),
+    ("ekusheetv", "ekushe etv", "ekushey tv", "ekushey etv"),
+    ("maasranga", "maasranga tv", "maasranga hd"),
+    ("news24bd", "news24", "news24 tv", "news 24"),
+    ("nhkworld", "nhk world", "nhk world japan"),
+    ("foxbusiness", "fox business"),
+    ("cp24", "cp 24"),
+    ("pix11", "pix 11"),
+    ("historytv", "history tv", "history"),
+    ("willowtv", "willow tv", "willow"),
+    ("atnnews", "atn news"),
+    ("banglavision", "bangla vision"),
+    ("boishakhitv", "boishakhi tv"),
+    ("nagoriktv", "nagorik tv"),
+    ("metv", "me tv"),
+    ("jalshamovies", "jalsha movies"),
+    ("amctv", "amc tv"),
+    ("cnbctv", "cnbc tv"),
+    ("foxnews", "fox news"),
+    ("fox5", "fox 5"),
+    ("geoe nt", "geo ent", "geo entertainment"),
+    ("republictvbharat", "republic tv bharat", "republic bharat"),
+    ("starsports2", "star sports 2", "star sports 2 hd"),
+)
+
+def channel_match_keys(raw_name: str) -> set[str]:
+    key = channel_key(raw_name)
+    for group in CHANNEL_ALIAS_GROUPS:
+        normalized = {channel_key(alias) for alias in group}
+        if key in normalized:
+            return normalized
+    return {key}
 
 
 def parse_entries(text: str) -> list[dict]:
@@ -220,10 +261,12 @@ def main() -> None:
 
     candidate_index = defaultdict(list)
     for item in source_entries:
-        candidate_index[item["key"]].append({
+        candidate = {
             "url": item["url"],
             "source": next((r["name"] for e, r in source_results if item in e), "Public playlist"),
-        })
+        }
+        for match_key in channel_match_keys(item["name"]):
+            candidate_index[match_key].append(candidate)
 
     current_results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
@@ -236,9 +279,10 @@ def main() -> None:
         if working:
             continue
         candidates = []
-        for candidate in candidate_index.get(item["key"], []):
-            if candidate["url"] != item["url"] and all(x["url"] != candidate["url"] for x in candidates):
-                candidates.append(candidate)
+        for match_key in channel_match_keys(item["name"]):
+            for candidate in candidate_index.get(match_key, []):
+                if candidate["url"] != item["url"] and all(x["url"] != candidate["url"] for x in candidates):
+                    candidates.append(candidate)
         old = previous_manifest.get(item["key"], {})
         for url in old.get("urls", []):
             if url != item["url"] and all(x["url"] != url for x in candidates):
