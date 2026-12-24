@@ -61,12 +61,13 @@ jobs:
           index_path = pathlib.Path("source/movie-extensions/index.json")
           root = json.loads(index_path.read_text())
           root["schema"] = 1
+          previous = next((x for x in root.get("extensions", []) if x.get("id") == "indstream"), {})
           extensions = [x for x in root.get("extensions", []) if x.get("id") != "indstream"]
           extensions.append({
               "id": "indstream",
               "name": item.get("name", "IndStream"),
               "version": str(version),
-              "description": item.get("description", "IndStream Movie provider"),
+              "description": previous.get("description") or item.get("description", "IndStream Movie provider"),
               "packageUrl": "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/IndStream.cs3",
               "sha256": actual,
               "sourceUrl": "https://github.com/dipender98/Indflix"
@@ -86,6 +87,7 @@ jobs:
           git add movie-extensions/index.json
           if ! git diff --cached --quiet; then
             git commit -m "Sync IndStream metadata into SANY Movie catalogue"
+            git pull --rebase origin main
             git push origin HEAD:main
           else
             echo "SANY Movie catalogue is already current"
