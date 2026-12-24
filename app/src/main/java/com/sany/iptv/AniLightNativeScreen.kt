@@ -331,7 +331,7 @@ class AniLightNativeScreen(
     }
 
     private fun providerShelvesCacheFile(): File =
-        File(context.filesDir, "anime_provider_home_cache_v1.json")
+        File(context.filesDir, "anime_provider_home_cache_v2.json")
 
     private fun readPersistentProviderShelves(): List<SanyProviderShelf> {
         return runCatching {
