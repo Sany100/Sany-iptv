@@ -1915,7 +1915,7 @@ class MainActivity : AppCompatActivity() {
                 } else {
                     val screenWidthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
                     // Smartphone Sports categories use one horizontal banner carousel per shelf.
-                    val cardWidth = (screenWidthDp - 16f).toInt().coerceAtLeast(220)
+                    val cardWidth = (screenWidthDp * 0.88f).toInt().coerceAtLeast(220)
                     val bannerHeight = (cardWidth * 0.56f).toInt().coerceAtLeast(124)
                     val horizontalScroll = FastSportsHorizontalScrollView(this).apply {
                         isHorizontalScrollBarEnabled = false
