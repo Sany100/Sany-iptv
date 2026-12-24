@@ -1850,189 +1850,166 @@ class MainActivity : AppCompatActivity() {
             tag = "sports-results-$providerName"
         }
         host.addView(results, LinearLayout.LayoutParams(-1, -2))
-        val declaredCategories = if (providerName.equals("PlayZTVProvider", true)) {
-            SanyCloudStreamPluginRuntime.providers()
-                .firstOrNull { it.name.equals(providerName, true) }
-                ?.mainPage.orEmpty().map { it.name }.filter { it.isNotBlank() }.distinct()
-        } else emptyList()
-        if (declaredCategories.isNotEmpty()) {
-            declaredCategories.forEach { category ->
-                results.addView(text("$category  •  লোড হচ্ছে…", 16, white, true)
-                    .apply { setPadding(dp(8), dp(14), dp(8), dp(7)) })
+
+        fun renderShelves(shelves: List<SanyLiveSportsShelf>, fromCache: Boolean) {
+            if (isFinishing || isDestroyed || section != "Live Sports") return
+            results.removeAllViews()
+            if (fromCache) results.addView(text("সর্বশেষ সংরক্ষিত Sports হোমপেজ • নতুন ডেটা আপডেট হচ্ছে", 11, muted)
+                .apply { setPadding(dp(8), dp(4), dp(8), dp(4)) })
+            shelves.forEach { shelf ->
+                val items = shelf.items.distinctBy { it.url.trim().lowercase() }
+                    .filter { it.title.isNotBlank() && it.url.isNotBlank() }
+                results.addView(text("${shelf.name}  •  ${items.size}", 16, white, true)
+                    .apply { setPadding(dp(8), dp(14), dp(8), dp(7)) }, LinearLayout.LayoutParams(-1, -2))
+                if (items.isEmpty()) {
+                    results.addView(text("এই ক্যাটাগরিতে এখন কোনো ইভেন্ট নেই", 12, muted)
+                        .apply { setPadding(dp(8), 0, dp(8), dp(8)) })
+                } else {
+                    val screenWidthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
+                    val cardWidth = ((screenWidthDp - 36f) / 2f).toInt().coerceAtLeast(132)
+                    val bannerHeight = (cardWidth * 0.58f).toInt().coerceIn(100, 164)
+                    items.chunked(2).forEach { rowItems ->
+                        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false; clipToPadding = false }
+                        rowItems.forEach { item ->
+                            val isNowPlaying =
+                                prefs.getString("sany_last_played_section", "") == "Live Sports" &&
+                                prefs.getString("sany_last_played_provider", "").equals(providerName, true) &&
+                                (prefs.getString("sany_last_played_item_url", "") == item.url ||
+                                    prefs.getString("sany_last_played_title", "").equals(item.title, true))
+                            val card = FrameLayout(this).apply {
+                                background = GradientDrawable().apply {
+                                    setColor(if (isNowPlaying) 0xFF123E70.toInt() else if (isLight) Color.WHITE else 0xFF202D43.toInt())
+                                    cornerRadius = dp(8).toFloat()
+                                    if (isNowPlaying) setStroke(dp(3), 0xFF35B8FF.toInt())
+                                }
+                                clipToOutline = true
+                                isClickable = true
+                                isFocusable = true
+                                setOnClickListener { playLiveSportsItem(providerName, item.title, item.url) }
+                            }
+                            val image = ImageView(this).apply {
+                                scaleType = ImageView.ScaleType.CENTER_CROP
+                                contentDescription = "live-sports-banner"
+                                setBackgroundColor(if (isLight) Color.WHITE else 0xFF202D43.toInt())
+                            }
+                            val placeholder = TextView(this).apply {
+                                text = "▶  LIVE SPORTS"
+                                textSize = 11f
+                                gravity = Gravity.CENTER
+                                setTextColor(white)
+                                setBackgroundColor(if (isLight) Color.WHITE else 0xFF202D43.toInt())
+                            }
+                            card.addView(image, FrameLayout.LayoutParams(-1, -1))
+                            card.addView(placeholder, FrameLayout.LayoutParams(-1, -1))
+                            item.posterUrl.takeIf { it.startsWith("http") }?.let { loadCachedChannelLogo(image, placeholder, it) }
+                            val titleOverlay = TextView(this).apply {
+                                text = item.title.replace(Regex("^(🔴|🔜|✅)\\s*"), "")
+                                textSize = 11f
+                                maxLines = 2
+                                ellipsize = android.text.TextUtils.TruncateAt.END
+                                gravity = Gravity.BOTTOM or Gravity.START
+                                setTextColor(Color.WHITE)
+                                setPadding(dp(7), dp(18), dp(7), dp(6))
+                                background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x00000000, 0xD9000000.toInt()))
+                            }
+                            card.addView(titleOverlay, FrameLayout.LayoutParams(-1, dp(42), Gravity.BOTTOM))
+                            val status = liveSportsEventStatus(item.title, item.url)
+                            val statusColor = when (status) {
+                                "LIVE NOW" -> 0xFFD92332.toInt()
+                                "UPCOMING" -> 0xFF0875F5.toInt()
+                                "ENDED" -> 0xFF596579.toInt()
+                                else -> 0xFF45566F.toInt()
+                            }
+                            card.addView(text(status, 9, Color.WHITE, true).apply {
+                                setPadding(dp(6), dp(4), dp(6), dp(4)); background = rounded(statusColor, 14)
+                            }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(5), dp(5), 0) })
+                            if (isNowPlaying) card.addView(text("▶ PLAYING", 9, Color.WHITE, true).apply {
+                                setPadding(dp(6), dp(4), dp(6), dp(4)); background = rounded(0xFF0875F5.toInt(), 14)
+                            }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(5), dp(5), 0, 0) })
+                            row.addView(card, LinearLayout.LayoutParams(0, dp(bannerHeight), 1f).apply {
+                                marginStart = dp(4); marginEnd = dp(4); bottomMargin = dp(8)
+                            })
+                        }
+                        if (rowItems.size == 1) row.addView(View(this), LinearLayout.LayoutParams(0, dp(bannerHeight), 1f))
+                        results.addView(row, LinearLayout.LayoutParams(-1, -2))
+                    }
+                }
             }
-        } else {
-            results.addView(text("Sports হোমপেজ লোড হচ্ছে…", 13, muted)
-                .apply { setPadding(dp(8), dp(12), dp(8), dp(8)) })
         }
+
+        val cached = SanyLiveSportsHomeCache.read(filesDir, providerName)
+        if (cached.isNotEmpty()) renderShelves(cached, true)
+        else results.addView(text("Sports হোমপেজ লোড হচ্ছে…", 13, muted).apply { setPadding(dp(8), dp(12), dp(8), dp(8)) })
+
         thread(name = "SANY-LiveSports-Home") {
             val outcome = runCatching {
                 kotlinx.coroutines.runBlocking {
-                    val provider = SanyCloudStreamPluginRuntime.providers()
-                        .firstOrNull { it.name.equals(providerName, true) }
+                    val provider = SanyCloudStreamPluginRuntime.providers().firstOrNull { it.name.equals(providerName, true) }
                         ?: error("Provider is not loaded: $providerName")
-                    val realShelves = if (provider.hasMainPage && provider.mainPage.isNotEmpty()) {
+                    val homepage = if (provider.hasMainPage && provider.mainPage.isNotEmpty()) {
                         runCatching {
                             kotlinx.coroutines.withTimeout(45_000L) {
                                 if (providerName.equals("PlayZTVProvider", true)) {
-                                    // Keep every provider-declared category visible, even when
-                                    // its event list is temporarily empty or slow to respond.
-                                    SanyCloudStreamPluginRuntime.homePageSections(
-                                        providerName, 1, shelfTimeoutMs = 20_000L
-                                    )
+                                    SanyCloudStreamPluginRuntime.homePageSections(providerName, 1, shelfTimeoutMs = 20_000L)
                                 } else {
-                                    SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = true)
-                                        .map { shelf -> shelf.name to shelf.list }
+                                    SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = true).map { it.name to it.list }
                                 }
                             }
-                        }.onFailure { error ->
-                            android.util.Log.w("SANY-LIVE-SPORTS", "$providerName homepage request failed; trying parallel search fallback", error)
-                        }.getOrDefault(emptyList())
+                        }.onFailure { error -> android.util.Log.w("SANY-LIVE-SPORTS", "$providerName homepage request failed; trying parallel search fallback", error) }
+                            .getOrDefault(emptyList())
                     } else emptyList()
-                    if (realShelves.isNotEmpty()) {
-                        realShelves
-                    } else {
-                        // Search fallback runs concurrently; the old sequential loop could
-                        // leave the Sports page blank for up to 40 seconds.
+                    val mapped = homepage.map { (name, entries) ->
+                        SanyLiveSportsShelf(name.trim().ifBlank { "Sports" }, entries.mapNotNull { item ->
+                            val title = item.name.trim()
+                            val url = item.url.trim()
+                            if (title.isBlank() || url.isBlank()) null else SanyProviderItem(title, url, item.posterUrl.orEmpty(), providerName)
+                        }.distinctBy { it.url.trim().lowercase() })
+                    }.filter { it.items.isNotEmpty() }
+                    if (mapped.isNotEmpty()) mapped else {
                         val queries = listOf("sports", "football", "cricket", "live", "wwe")
                         val queryResults = kotlinx.coroutines.coroutineScope {
-                            queries.map { query ->
-                                async(kotlinx.coroutines.Dispatchers.IO) {
-                                    runCatching {
-                                        kotlinx.coroutines.withTimeout(8_000L) {
-                                            SanyCloudStreamPluginRuntime.search(providerName, query, forceRefresh = false)
-                                        }
-                                    }.onFailure { error ->
-                                        android.util.Log.w("SANY-LIVE-SPORTS", "$providerName search failed for $query", error)
-                                    }.getOrDefault(emptyList())
-                                }
-                            }.let { jobs -> kotlinx.coroutines.withTimeout(9_000L) { jobs.awaitAll() } }
+                            queries.map { query -> async(kotlinx.coroutines.Dispatchers.IO) {
+                                runCatching {
+                                    kotlinx.coroutines.withTimeout(8_000L) { SanyCloudStreamPluginRuntime.search(providerName, query, forceRefresh = true) }
+                                }.onFailure { error -> android.util.Log.w("SANY-LIVE-SPORTS", "$providerName search failed for $query", error) }
+                                    .getOrDefault(emptyList())
+                            } }.let { jobs -> kotlinx.coroutines.withTimeout(9_000L) { jobs.awaitAll() } }
                         }
-                        queryResults.flatten()
+                        queryResults.flatten().filter { it.name.isNotBlank() && it.url.isNotBlank() }
                             .distinctBy { it.url.trim().lowercase() }
-                            .filter { it.name.isNotBlank() && it.url.isNotBlank() }
-                            .groupBy { sportsCategory(it.name) }
-                            .toList()
-                            .sortedBy { it.first.lowercase() }
+                            .groupBy { sportsCategory(it.name) }.toSortedMap(String.CASE_INSENSITIVE_ORDER)
+                            .map { (category, items) -> SanyLiveSportsShelf(category, items.map {
+                                SanyProviderItem(it.name.trim(), it.url.trim(), it.posterUrl.orEmpty(), providerName)
+                            }) }
                     }
                 }
             }
             runOnUiThread {
                 if (isFinishing || isDestroyed || section != "Live Sports") return@runOnUiThread
-                results.removeAllViews()
-                if (outcome.isFailure) {
-                    val message = outcome.exceptionOrNull()?.message ?: "Unknown provider error"
-                    android.util.Log.e("SANY-LIVE-SPORTS", "$providerName catalogue failed: $message", outcome.exceptionOrNull())
-                    results.addView(text("Catalogue load failed: $message", 13, muted)
-                        .apply { setPadding(dp(8), dp(12), dp(8), dp(8)) })
-                    results.addView(actionButton("RETRY LOAD SPORTS HOME") {
-                        loadLiveSportsHome(providerName, host)
-                    }, LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(8) })
-                } else {
-                    val shelves = outcome.getOrDefault(emptyList())
-                    android.util.Log.i("SANY-LIVE-SPORTS", "$providerName returned ${shelves.size} category shelves")
-                    val visibleShelves = shelves.filter { it.first.isNotBlank() }
-                    if (visibleShelves.isEmpty()) {
+                if (outcome.isSuccess) {
+                    val fresh = outcome.getOrDefault(emptyList()).filter { it.name.isNotBlank() }
+                        .map { shelf -> shelf.copy(items = shelf.items.distinctBy { it.url.trim().lowercase() }) }
+                        .filter { it.items.isNotEmpty() }.sortedBy { it.name.trim().lowercase() }
+                    if (fresh.isNotEmpty()) {
+                        SanyLiveSportsHomeCache.write(filesDir, providerName, fresh)
+                        renderShelves(fresh, false)
+                        android.util.Log.i("SANY-LIVE-SPORTS", "$providerName refreshed ${fresh.size} cached categories")
+                    } else if (cached.isEmpty()) {
+                        results.removeAllViews()
                         results.addView(text("এই extension-এ এখন কোনো Sports category পাওয়া যায়নি। SEARCH দিয়ে চেষ্টা করুন।", 13, muted)
                             .apply { setPadding(dp(8), dp(12), dp(8), dp(8)) })
-                        results.addView(actionButton("RELOAD SPORTS HOME") {
-                            loadLiveSportsHome(providerName, host)
-                        }, LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(8) })
-                    } else {
-                        visibleShelves.forEach { (categoryName, rawItems) ->
-                            val categoryItems = rawItems.distinctBy { it.url.trim().lowercase() }
-                                .filter { it.name.isNotBlank() && it.url.isNotBlank() }
-                            val heading = text("$categoryName  •  ${categoryItems.size}", 16, white, true)
-                                .apply { setPadding(dp(8), dp(14), dp(8), dp(7)) }
-                            results.addView(heading, LinearLayout.LayoutParams(-1, -2))
-                            if (categoryItems.isEmpty()) {
-                                results.addView(text("এই ক্যাটাগরিতে এখন কোনো ইভেন্ট নেই", 12, muted)
-                                    .apply { setPadding(dp(8), 0, dp(8), dp(8)) })
-                            } else {
-                                val screenWidthDp = resources.displayMetrics.widthPixels /
-                                    resources.displayMetrics.density
-                                // Compact banners: keep them smaller than the viewport while
-                                // preserving a wide landscape shape and horizontal browsing.
-                                val cardWidth = (screenWidthDp * 0.82f).toInt().coerceAtLeast(140)
-                                val bannerHeight = (cardWidth * 0.48f).toInt().coerceIn(112, 168)
-                                val rail = LinearLayout(this).apply {
-                                    orientation = LinearLayout.HORIZONTAL
-                                    clipChildren = false
-                                    clipToPadding = false
-                                }
-                                val categoryScroller = android.widget.HorizontalScrollView(this).apply {
-                                    isHorizontalScrollBarEnabled = false
-                                    isFillViewport = false
-                                    overScrollMode = View.OVER_SCROLL_NEVER
-                                    clipToPadding = false
-                                    setPadding(0, 0, 0, dp(8))
-                                    addView(rail, ViewGroup.LayoutParams(-2, -2))
-                                }
-                                categoryItems.forEach { item ->
-                                    val isNowPlaying =
-                                        prefs.getString("sany_last_played_section", "") == "Live Sports" &&
-                                        prefs.getString("sany_last_played_provider", "").equals(providerName, true) &&
-                                        (prefs.getString("sany_last_played_item_url", "") == item.url ||
-                                            prefs.getString("sany_last_played_title", "").equals(item.name, true))
-                                    val card = FrameLayout(this).apply {
-                                        background = GradientDrawable().apply {
-                                            setColor(if (isNowPlaying) 0xFF123E70.toInt() else panel2)
-                                            cornerRadius = dp(16).toFloat()
-                                            if (isNowPlaying) setStroke(dp(3), 0xFF35B8FF.toInt())
-                                        }
-                                        clipToOutline = true
-                                        isClickable = true
-                                        isFocusable = true
-                                        if (isNowPlaying) elevation = dp(9).toFloat()
-                                        setOnClickListener { playLiveSportsItem(providerName, item.name, item.url) }
-                                    }
-                                    val image = ImageView(this).apply {
-                                        scaleType = ImageView.ScaleType.CENTER_CROP
-                                        setBackgroundColor(panel2)
-                                    }
-                                    val placeholder = TextView(this).apply {
-                                        text = "▶  LIVE SPORTS"
-                                        textSize = 11f
-                                        gravity = Gravity.CENTER
-                                        setTextColor(white)
-                                        setBackgroundColor(panel2)
-                                    }
-                                    card.addView(image, FrameLayout.LayoutParams(-1, -1))
-                                    card.addView(placeholder, FrameLayout.LayoutParams(-1, -1))
-                                    item.posterUrl?.takeIf { it.isNotBlank() }?.let {
-                                        loadCachedChannelLogo(image, placeholder, it)
-                                    }
-                                    val titleOverlay = TextView(this).apply {
-                                        text = item.name
-                                        textSize = 11f
-                                        maxLines = 2
-                                        ellipsize = android.text.TextUtils.TruncateAt.END
-                                        gravity = Gravity.BOTTOM or Gravity.START
-                                        setTextColor(Color.WHITE)
-                                        setPadding(dp(7), dp(18), dp(7), dp(6))
-                                        background = GradientDrawable(
-                                            GradientDrawable.Orientation.TOP_BOTTOM,
-                                            intArrayOf(0x00000000, 0xD9000000.toInt())
-                                        )
-                                    }
-                                    card.addView(titleOverlay, FrameLayout.LayoutParams(-1, dp(42), Gravity.BOTTOM))
-                                    if (isNowPlaying) {
-                                        card.addView(text("▶ PLAYING", 9, Color.WHITE, true).apply {
-                                            setPadding(dp(7), dp(4), dp(7), dp(4))
-                                            background = rounded(0xFF0875F5.toInt(), 14)
-                                        }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply {
-                                            setMargins(dp(6), dp(6), 0, 0)
-                                        })
-                                    }
-                                    rail.addView(card, LinearLayout.LayoutParams(dp(cardWidth), dp(bannerHeight)).apply {
-                                        // Small gutters separate compact banner cards.
-                                        marginEnd = dp(8)
-                                        bottomMargin = dp(2)
-                                    })
-                                }
-                                results.addView(categoryScroller, LinearLayout.LayoutParams(-1, -2))
-                            }
-                        }
+                        results.addView(actionButton("RETRY LOAD SPORTS HOME") { loadLiveSportsHome(providerName, host) },
+                            LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(8) })
                     }
+                } else if (cached.isEmpty()) {
+                    results.removeAllViews()
+                    val message = outcome.exceptionOrNull()?.message ?: "Unknown provider error"
+                    android.util.Log.e("SANY-LIVE-SPORTS", "$providerName catalogue failed: $message", outcome.exceptionOrNull())
+                    results.addView(text("Catalogue load failed: $message", 13, muted).apply { setPadding(dp(8), dp(12), dp(8), dp(8)) })
+                    results.addView(actionButton("RETRY LOAD SPORTS HOME") { loadLiveSportsHome(providerName, host) },
+                        LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(8) })
+                } else {
+                    android.util.Log.w("SANY-LIVE-SPORTS", "$providerName refresh failed; retaining cached homepage", outcome.exceptionOrNull())
                 }
             }
         }
