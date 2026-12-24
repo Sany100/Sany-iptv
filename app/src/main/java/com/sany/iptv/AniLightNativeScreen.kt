@@ -563,7 +563,7 @@ class AniLightNativeScreen(
         val screenWidthDp = context.resources.displayMetrics.widthPixels /
             context.resources.displayMetrics.density
         val sidePadding = 0
-        val cardWidth = (screenWidthDp / 3f).toInt().coerceAtLeast(88)
+        val cardWidth = ((screenWidthDp - 12f) / 2f).toInt().coerceAtLeast(140)
         val posterHeight = (cardWidth * 1.42f).toInt()
         val scroller = FastAnimeHorizontalScrollView(context).apply {
             isHorizontalScrollBarEnabled = false
@@ -777,7 +777,7 @@ class AniLightNativeScreen(
         val rail = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
         scroller.addView(rail)
         val screenWidthDp = context.resources.displayMetrics.widthPixels / context.resources.displayMetrics.density
-        val cardWidth = (screenWidthDp / 3f).toInt()
+        val cardWidth = ((screenWidthDp - 12f) / 2f).toInt()
         val posterHeight = (cardWidth * 1.45f).toInt()
         cards.forEach { item ->
             val cover = item.optJSONObject("coverImage")
@@ -1052,7 +1052,7 @@ class AniLightNativeScreen(
         body.addView(pageHeader, bottom(8))
 
         val screenWidthDp = context.resources.displayMetrics.widthPixels / context.resources.displayMetrics.density
-        val cardWidth = (screenWidthDp / 3f).toInt()
+        val cardWidth = ((screenWidthDp - 12f) / 2f).toInt()
         val posterHeight = (cardWidth * 1.42f).toInt()
         var gridRow = row().apply { gravity = Gravity.TOP; clipChildren = false; clipToPadding = false }
         cards.forEachIndexed { index, item ->
