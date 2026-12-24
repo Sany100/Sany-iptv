@@ -387,33 +387,21 @@ class NativeMoviesScreen(
                     kotlinx.coroutines.coroutineScope {
                         providerNames.map { providerName ->
                             async(Dispatchers.IO) {
+                                var lastError: Throwable? = null
                                 var homepage = runCatching {
                                     SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = false)
-                                }.getOrDefault(emptyList())
-                                // Retry an empty cached response against the extension's live homepage.
+                                }.onFailure { lastError = it }.getOrDefault(emptyList())
+                                // A blank/failed cached result must be retried against the provider's live homepage.
                                 if (homepage.isEmpty()) {
                                     homepage = runCatching {
                                         SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = true)
-                                    }.getOrDefault(emptyList())
+                                    }.onFailure { lastError = it }.getOrDefault(emptyList())
                                 }
-                                if (homepage.isNotEmpty()) {
-                                    providerName to homepage.map { shelf -> shelf.name to shelf.list }
-                                } else {
-                                    val queries = listOf("latest movies", "popular movies", "Hindi movies", "English movies", "Bengali movies", "Tamil movies")
-                                    val results: List<com.lagradost.cloudstream3.SearchResponse> =
-                                        kotlinx.coroutines.coroutineScope {
-                                            queries.map { query ->
-                                                async(Dispatchers.IO) {
-                                                    runCatching {
-                                                        kotlinx.coroutines.withTimeout(8_000L) {
-                                                            SanyCloudStreamPluginRuntime.search(providerName, query)
-                                                        }
-                                                    }.getOrDefault(emptyList<com.lagradost.cloudstream3.SearchResponse>())
-                                                }
-                                            }.map { it.await() }.flatten()
-                                        }.distinctBy { it.url.trim().lowercase() }
-                                    providerName to if (results.isEmpty()) emptyList() else listOf("Discover Movies" to results)
-                                }
+                                Triple(
+                                    providerName,
+                                    homepage.map { shelf -> shelf.name to shelf.list },
+                                    lastError?.message ?: if (homepage.isEmpty()) "Provider returned no homepage items." else null
+                                )
                             }
                         }.map { it.await() }
                     }
@@ -421,10 +409,11 @@ class NativeMoviesScreen(
             }
             mainHandler.post {
                 if (host.parent == null) return@post
-                result.onSuccess { providerShelves ->
+                result.onSuccess { providerResults ->
+                    val providerShelves = providerResults.map { Triple(it.first, it.second, it.third) }
                     val categoryItems = LinkedHashMap<String, LinkedHashMap<String, MovieShelfCard>>()
                     val sourceItems = mutableListOf<Triple<String, com.lagradost.cloudstream3.SearchResponse, String>>()
-                    providerShelves.forEach { (providerName, shelves) ->
+                    providerShelves.forEach { (providerName, shelves, _) ->
                         shelves.forEach shelfLoop@{ (shelfName, items) ->
                             val category = shelfName.trim().ifBlank { "Movies" }
                             val bucket = categoryItems.getOrPut(category) { LinkedHashMap() }
@@ -444,7 +433,20 @@ class NativeMoviesScreen(
                     val mergedShelves = categoryItems.entries.sortedBy { it.key.lowercase() }
                         .filter { it.value.isNotEmpty() }
                     if (mergedShelves.isEmpty()) {
-                        if (cachedShelves.isEmpty()) host.addView(label("Movie catalogue is updating automatically…", 13, muted, false))
+                        if (cachedShelves.isEmpty()) {
+                            host.removeAllViews()
+                            val detail = providerShelves.mapNotNull { (name, _, error) ->
+                                error?.takeIf { it.isNotBlank() }?.let { "$name: $it" }
+                            }.joinToString("\n")
+                            host.addView(label(
+                                if (detail.isBlank()) "MultiMovies homepage returned no categories. Check your internet connection and retry."
+                                else "MultiMovies homepage could not load:\n$detail",
+                                13, muted, false
+                            ))
+                            host.addView(button("RETRY MULTIMOVIES HOMEPAGE") {
+                                loadMergedExtensionHome(providerNames, host)
+                            }, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(10) })
+                        }
                     } else {
                         saveCachedMovieShelves(mergedShelves, sourceItems)
                         renderMovieCategoryPage(host, mergedShelves, 1)
