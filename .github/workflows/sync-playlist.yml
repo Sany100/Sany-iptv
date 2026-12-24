@@ -105,8 +105,8 @@ jobs:
           def key_for(entry):
               # Deduplicate by normalized display name even when EPG IDs differ.
               name = unicodedata.normalize("NFKD", entry["name"]).encode("ascii", "ignore").decode().lower()
-              name = re.sub(r"^\\s*\\d+\\s*[.)_-]\\s*", "", name)
-              name = re.sub(r"\\b(2160p|1080p|720p|576p|uhd|fhd|hd|sd|4k)\\b", " ", name)
+              name = re.sub(r"^\s*\\d+\s*[.)_-]\s*", "", name)
+              name = re.sub(r"\b(2160p|1080p|720p|576p|uhd|fhd|hd|sd|4k)\b", " ", name)
               name = re.sub(r"\\([^)]*\\)", " ", name)
               name = re.sub(r"[^a-z0-9]+", "", name)
               return "name:" + name if name else "id:" + entry["tvg_id"]
