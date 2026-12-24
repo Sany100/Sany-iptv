@@ -277,7 +277,7 @@ class NativeMoviesScreen(
         }
     }
 
-    private fun readCachedMovieShelves(): List<Map.Entry<String, LinkedHashMap<String, MovieShelfCard>>> {
+    private fun readCachedMovieShelves(allowedProviders: Set<String>): List<Map.Entry<String, LinkedHashMap<String, MovieShelfCard>>> {
         val file = java.io.File(context.filesDir, "movie_provider_home_cache_v1.json")
         if (!file.isFile || file.length() !in 1..(8L * 1024L * 1024L)) return emptyList()
         return runCatching {
@@ -294,6 +294,7 @@ class NativeMoviesScreen(
                 for (j in 0 until items.length()) {
                     val item = items.optJSONObject(j) ?: continue
                     val provider = item.optString("provider").trim()
+                    if (allowedProviders.none { it.equals(provider, true) }) continue
                     val title = item.optString("title").trim()
                     val url = item.optString("url").trim()
                     val poster = item.optString("poster")
@@ -347,7 +348,7 @@ class NativeMoviesScreen(
     /** Render saved Movie shelves immediately, then refresh both providers in the background. */
     private fun loadMergedExtensionHome(providerNames: List<String>, host: LinearLayout) {
         host.removeAllViews()
-        val cachedShelves = readCachedMovieShelves()
+        val cachedShelves = readCachedMovieShelves(providerNames.toSet())
         if (cachedShelves.isNotEmpty()) {
             renderMovieCategoryPage(host, cachedShelves, 1)
             host.addView(label("আপডেট করা হচ্ছে…", 10, muted, false), 0)
@@ -360,9 +361,15 @@ class NativeMoviesScreen(
                     kotlinx.coroutines.coroutineScope {
                         providerNames.map { providerName ->
                             async(Dispatchers.IO) {
-                                val homepage = runCatching {
+                                var homepage = runCatching {
                                     SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = false)
                                 }.getOrDefault(emptyList())
+                                // Retry an empty cached response against the extension's live homepage.
+                                if (homepage.isEmpty()) {
+                                    homepage = runCatching {
+                                        SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = true)
+                                    }.getOrDefault(emptyList())
+                                }
                                 if (homepage.isNotEmpty()) {
                                     providerName to homepage.map { shelf -> shelf.name to shelf.list }
                                 } else {
