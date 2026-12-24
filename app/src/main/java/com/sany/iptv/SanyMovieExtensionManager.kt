@@ -34,7 +34,6 @@ object SanyMovieExtensionManager {
     private const val KEY_INSTALLED = "installed"
     private const val KEY_SELECTED = "selected_movie_extension_ids"
     private const val KEY_DEFAULT_REPOSITORY_SEEDED = "default_repository_seeded"
-    private const val DEFAULT_MOVIE_REPOSITORY = "https://raw.githubusercontent.com/dipender98/Indflix/builds/repo.json"
     private const val SANY_MOVIE_CATALOGUE = "https://raw.githubusercontent.com/Sany100/Sany-iptv/main/movie-extensions/index.json"
     private const val CONNECT_TIMEOUT_MS = 12_000
     private const val READ_TIMEOUT_MS = 25_000
@@ -66,12 +65,19 @@ object SanyMovieExtensionManager {
     fun repositories(context: Context): List<Repository> {
         val store = prefs(context)
         val array = JSONArray(store.getString(KEY_REPOSITORIES, "[]") ?: "[]")
-        // Keep the SANY curated Movie catalogue and upstream Indflix repository
-        // available on both fresh installs and existing installs upgraded in place.
+        // SANY's own catalogue is authoritative for built-in Movie providers.
+        // Remove the legacy Indflix repository from existing installs as well.
         val defaultRepositories = listOf(
-            Repository(SANY_MOVIE_CATALOGUE, "SANY Movie Catalogue"),
-            Repository(DEFAULT_MOVIE_REPOSITORY, "Indflix")
+            Repository(SANY_MOVIE_CATALOGUE, "SANY Movie Catalogue")
         )
+        val legacyIndflixUrl = "https://raw.githubusercontent.com/dipender98/Indflix/builds/repo.json"
+        val retainedRepositories = (0 until array.length()).mapNotNull { i ->
+            val item = array.optJSONObject(i) ?: return@mapNotNull null
+            val url = normalizeRepositoryUrl(item.optString("url"))
+            if (url.equals(legacyIndflixUrl, true)) null
+            else JSONObject().put("url", url).put("name", item.optString("name", url))
+        }
+        array = JSONArray().apply { retainedRepositories.forEach { put(it) } }
         val knownUrls = (0 until array.length()).mapNotNull { array.optJSONObject(it)?.optString("url") }
             .map { normalizeRepositoryUrl(it).lowercase() }.toMutableSet()
         var defaultsChanged = false
