@@ -1766,12 +1766,24 @@ class MainActivity : AppCompatActivity() {
         }
         val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(0, dp(14), 0, dp(28))
+            // Phone-only inset glass canvas; Android TV has a separate source file and is untouched.
+            setPadding(dp(12), dp(14), dp(12), dp(28))
             clipChildren = false
             clipToPadding = false
             setBackgroundColor(bg)
         }
-        page.addView(text("LIVE SPORTS", 22, white, true))
+        val sportsHero = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(15), dp(16), dp(15))
+            background = glass(20)
+            elevation = dp(6).toFloat()
+        }
+        sportsHero.addView(text("LIVE SPORTS", 22, white, true))
+        sportsHero.addView(text("Watch live events from your installed sports providers", 11, muted)
+            .apply { setPadding(0, dp(4), 0, 0) })
+        page.addView(sportsHero, LinearLayout.LayoutParams(-1, -2).apply {
+            bottomMargin = dp(12)
+        })
 
         val installed = SanyLiveSportsExtensionManager.installed(this)
         // The curated package is the source of truth. Do not hide its provider just
@@ -1907,7 +1919,7 @@ class MainActivity : AppCompatActivity() {
                         isHorizontalScrollBarEnabled = false
                         overScrollMode = View.OVER_SCROLL_NEVER
                         clipToPadding = false
-                        setPadding(dp(4), 0, dp(12), 0)
+                        setPadding(dp(4), dp(3), dp(12), dp(3))
                     }
                     val row = LinearLayout(this).apply {
                         orientation = LinearLayout.HORIZONTAL
@@ -1921,11 +1933,13 @@ class MainActivity : AppCompatActivity() {
                                 (prefs.getString("sany_last_played_item_url", "") == item.url ||
                                     prefs.getString("sany_last_played_title", "").equals(item.title, true))
                             val card = FrameLayout(this).apply {
-                                background = GradientDrawable().apply {
-                                    setColor(if (isNowPlaying) 0xFF123E70.toInt() else if (isLight) Color.WHITE else 0xFF202D43.toInt())
-                                    cornerRadius = dp(8).toFloat()
-                                    if (isNowPlaying) setStroke(dp(3), 0xFF35B8FF.toInt())
+                                background = SanyLiquidGlass.background(this@MainActivity, 18, isLight, accent)
+                                if (isNowPlaying) foreground = GradientDrawable().apply {
+                                    setColor(Color.TRANSPARENT)
+                                    cornerRadius = dp(18).toFloat()
+                                    setStroke(dp(3), 0xFF35B8FF.toInt())
                                 }
+                                elevation = dp(5).toFloat()
                                 clipToOutline = true
                                 isClickable = true
                                 isFocusable = true
