@@ -1696,9 +1696,8 @@ class AniLightNativeScreen(
                     linkPool.shutdownNow()
                 }
                 val unique = sources.distinctBy { it.language + "|" + it.url }
-                // Auto-pick a source: prefer a dubbed stream when available,
-                // then the highest advertised rendition. Media3 selects audio
-                // tracks in Bengali > Hindi > English order within that stream.
+                // Automatically start the best available stream. Prefer DUB (typically Hindi)
+                // over SUB, then HLS and higher quality. Media3 prefers Hindi, then English audio.
                 val preferred = unique.sortedWith(
                     compareBy<ResolvedSource> {
                         when {
@@ -1712,72 +1711,42 @@ class AniLightNativeScreen(
                     }
                 )
                 ui.post {
-                    onPlaybackLoading("", false)
                     if (preferred.isEmpty()) {
                         episodeSourceResolving = false
+                        onPlaybackLoading("", false)
                         toast("কোনো playable source পাওয়া যায়নি। Main server বা backup server-এ এই Episode-এর link নাও থাকতে পারে।")
                         showDetailsAgain()
                         return@post
                     }
-
-                    // Choosing a source starts playback immediately. There is no
-                    // second PLAY confirmation step.
-                    val sourceLabels = preferred.map { source ->
-                        val languageLabel = when (source.language.lowercase()) {
-                            "dub" -> "DUB"
-                            "sub" -> "SUB"
-                            else -> source.language.uppercase()
-                        }
-                        "$languageLabel • ${source.quality} • ${source.server}"
-                    }.toTypedArray()
-                    lateinit var dialog: AlertDialog
-                    dialog = AlertDialog.Builder(context)
-                        .setTitle("$animeTitle • Episode $episode — Sources")
-                        .setItems(sourceLabels) { _, which ->
-                            val selected = preferred.getOrNull(which) ?: return@setItems
-                            episodeSourceResolving = false
-                            activeSourceDialog = null
-                            currentEpisodeNumber = episode
-                            language = selected.language
-                            saveWatchLater(anime ?: JSONObject(), episode, selected.language)
-                            val selectedSubtitles = subtitlesByLanguage[selected.language]
-                                .orEmpty()
-                                .mapIndexed { subtitleIndex, subtitleUrl ->
-                                    SanySubtitleTrack(
-                                        url = subtitleUrl,
-                                        language = selected.language,
-                                        mimeType = "text/vtt",
-                                        label = "${selected.language.uppercase()} Subtitle ${subtitleIndex + 1}"
-                                    )
-                                }
-                            onPlaybackLoading("$animeTitle • Episode $episode", true)
-                            onPlay(
-                                SanyPlaybackRequest(
-                                    title = "$animeTitle • Episode $episode",
-                                    url = selected.url,
-                                    provider = "AniLight",
-                                    streamMimeType = selected.mimeType,
-                                    quality = selected.quality,
-                                    audioLanguage = "bn,ben,hi,hin,en,eng",
-                                    headers = playbackHeaders(),
-                                    subtitles = selectedSubtitles
-                                )
+                    val selected = preferred.first()
+                    episodeSourceResolving = false
+                    currentEpisodeNumber = episode
+                    language = selected.language
+                    saveWatchLater(anime ?: JSONObject(), episode, selected.language)
+                    val selectedSubtitles = subtitlesByLanguage[selected.language]
+                        .orEmpty()
+                        .mapIndexed { subtitleIndex, subtitleUrl ->
+                            SanySubtitleTrack(
+                                url = subtitleUrl,
+                                language = selected.language,
+                                mimeType = "text/vtt",
+                                label = "${selected.language.uppercase()} Subtitle ${subtitleIndex + 1}"
                             )
-                            dialog.dismiss()
-                            showDetailsAgain()
                         }
-                        .setNegativeButton("Cancel") { _, _ ->
-                            episodeSourceResolving = false
-                            activeSourceDialog = null
-                            showDetailsAgain()
-                        }
-                        .create()
-                    dialog.setOnDismissListener {
-                        if (activeSourceDialog === dialog) activeSourceDialog = null
-                        episodeSourceResolving = false
-                    }
-                    activeSourceDialog = dialog
-                    dialog.show()
+                    onPlaybackLoading("$animeTitle • Episode $episode", true)
+                    onPlay(
+                        SanyPlaybackRequest(
+                            title = "$animeTitle • Episode $episode",
+                            url = selected.url,
+                            provider = "AniLight",
+                            streamMimeType = selected.mimeType,
+                            quality = selected.quality,
+                            audioLanguage = "hi,hin,en,eng",
+                            headers = playbackHeaders(),
+                            subtitles = selectedSubtitles
+                        )
+                    )
+                    showDetailsAgain()
                 }
             } catch (e: Exception) {
                 ui.post {
