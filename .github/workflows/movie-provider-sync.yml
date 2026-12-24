@@ -61,9 +61,12 @@ jobs:
                   }
               }'''
           updated, count = re.subn(pattern, lambda _: replacement, source, count=1, flags=re.S)
-          if count != 1:
-              raise SystemExit(f"Expected one legacy kotlinOptions block, found {count}")
-          path.write_text(updated)
+          if count > 1:
+              raise SystemExit(f"Expected at most one legacy kotlinOptions block, found {count}")
+          if count == 1:
+              path.write_text(updated)
+          else:
+              print("Template already uses modern Kotlin compiler options; no migration needed.")
           PY
           sed -i 's/val apk by configurations/val cloudstream by configurations/; s/apk("com.lagradost:cloudstream3:pre-release")/cloudstream("com.lagradost:cloudstream3:pre-release")/' "$RUNNER_TEMP/cloudstream-build/build.gradle.kts"
           cp -a "$GITHUB_WORKSPACE/source/cloudstream-original/Indflix-Multimovies" "$RUNNER_TEMP/cloudstream-build/Indflix-Multimovies"
