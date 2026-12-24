@@ -2772,20 +2772,21 @@ class MainActivity : AppCompatActivity() {
                     val accumulated = java.util.Collections.synchronizedList(
                         mutableListOf<Pair<String, SanyProviderItem>>()
                     )
-                    fun buildShelves(entries: List<Pair<String, SanyProviderItem>>): List<SanyProviderShelf> =
-                        entries.groupBy { it.first.trim().lowercase() }
-                            .toSortedMap()
-                            .mapNotNull { (_, categoryEntries) ->
-                                val titles = categoryEntries.map { it.second }
-                                    .distinctBy { it.title.trim().lowercase() }
-                                    .sortedBy { it.title.lowercase() }
-                                val category = categoryEntries.firstOrNull()?.first?.trim().orEmpty()
-                                if (titles.isEmpty()) null else SanyProviderShelf(
-                                    "SANY Anime",
-                                    category.ifBlank { "Anime" }.uppercase(),
-                                    titles
-                                )
-                            }
+                    fun buildShelves(entries: List<Pair<String, SanyProviderItem>>): List<SanyProviderShelf> {
+                        // Both approved extensions feed one shared Anime homepage shelf.
+                        // Keep Animedubhindi first, then append Animesalt without a second shelf.
+                        val mergedItems = entries.map { it.second }
+                            .distinctBy { it.url.trim().lowercase() }
+                            .sortedWith(
+                                compareBy<SanyProviderItem> {
+                                    if (it.sourceProvider.contains("Animedubhindi", ignoreCase = true) ||
+                                        it.sourceProvider.contains("AnimeDubHindi", ignoreCase = true)) 0 else 1
+                                }.thenBy { it.title.trim().lowercase() }
+                            )
+                        return if (mergedItems.isEmpty()) emptyList() else listOf(
+                            SanyProviderShelf("SANY Anime", "ANIME", mergedItems)
+                        )
+                    }
 
                     try {
                         kotlinx.coroutines.runBlocking {
@@ -2813,6 +2814,15 @@ class MainActivity : AppCompatActivity() {
                             }
                             val animeProviders = SanyCloudStreamPluginRuntime.providers()
                                 .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
+                                .filter { provider ->
+                                    provider.name.contains("Animedubhindi", ignoreCase = true) ||
+                                        provider.name.contains("AnimeDubHindi", ignoreCase = true) ||
+                                        provider.name.contains("Animesalt", ignoreCase = true)
+                                }
+                                .sortedBy { provider ->
+                                    if (provider.name.contains("Animedubhindi", ignoreCase = true) ||
+                                        provider.name.contains("AnimeDubHindi", ignoreCase = true)) 0 else 1
+                                }
                             android.util.Log.i(
                                 "SANY-Anime-Home",
                                 "Verified Anime provider count=${animeProviders.size}; syncFailures=${animeSyncFailures.joinToString()}"
