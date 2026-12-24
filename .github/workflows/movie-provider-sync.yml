@@ -1,0 +1,157 @@
+name: Build and Publish Movie Provider
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "cloudstream-original/Indflix-Multimovies/**"
+      - ".github/workflows/movie-provider-sync.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sany-movie-provider-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SANY IPTV source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          path: source
+          persist-credentials: true
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Prepare CloudStream plugin build project
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/cloudstream3/plugin-template.git "$RUNNER_TEMP/cloudstream-build"
+          rm -rf "$RUNNER_TEMP/cloudstream-build/ExampleProvider"
+          sed -i 's/com.github.recloudstream:gradle:master-SNAPSHOT/com.github.recloudstream:gradle:81b1d424d2/' "$RUNNER_TEMP/cloudstream-build/build.gradle.kts"
+          sed -i 's/gradle-7.4-bin.zip/gradle-8.12-bin.zip/' "$RUNNER_TEMP/cloudstream-build/gradle/wrapper/gradle-wrapper.properties"
+          sed -i 's/com.android.tools.build:gradle:7.0.4/com.android.tools.build:gradle:8.7.3/' "$RUNNER_TEMP/cloudstream-build/build.gradle.kts"
+          sed -i 's/kotlin-gradle-plugin:1.7.10/kotlin-gradle-plugin:2.4.0/' "$RUNNER_TEMP/cloudstream-build/build.gradle.kts"
+          sed -i 's/compileSdkVersion(30)/compileSdkVersion(36)/; s/targetSdk = 30/targetSdk = 35/' "$RUNNER_TEMP/cloudstream-build/build.gradle.kts"
+          python3 - "$RUNNER_TEMP/cloudstream-build/build.gradle.kts" <<'PY'
+          import pathlib, re, sys
+          path = pathlib.Path(sys.argv[1])
+          source = path.read_text()
+          pattern = r'tasks\\.withType<org\\.jetbrains\\.kotlin\\.gradle\\.tasks\\.KotlinCompile>\\s*\\{\\s*kotlinOptions\\s*\\{.*?\\n\\s*\\}\\s*\\}'
+          replacement = '''tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+                  compilerOptions {
+                      jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+                      freeCompilerArgs.addAll(
+                          "-Xno-call-assertions",
+                          "-Xno-param-assertions",
+                          "-Xno-receiver-assertions"
+                      )
+                  }
+              }'''
+          updated, count = re.subn(pattern, lambda _: replacement, source, count=1, flags=re.S)
+          if count != 1:
+              raise SystemExit(f"Expected one legacy kotlinOptions block, found {count}")
+          path.write_text(updated)
+          PY
+          sed -i 's/val apk by configurations/val cloudstream by configurations/; s/apk("com.lagradost:cloudstream3:pre-release")/cloudstream("com.lagradost:cloudstream3:pre-release")/' "$RUNNER_TEMP/cloudstream-build/build.gradle.kts"
+          cp -a "$GITHUB_WORKSPACE/source/cloudstream-original/Indflix-Multimovies" "$RUNNER_TEMP/cloudstream-build/Indflix-Multimovies"
+          test -f "$RUNNER_TEMP/cloudstream-build/Indflix-Multimovies/src/main/kotlin/com/multimovies/MultimoviesPlugin.kt"
+
+      - name: Build and verify MultiMovies package
+        working-directory: ${{ runner.temp }}/cloudstream-build
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+          ./gradlew --no-daemon Indflix-Multimovies:make
+          mkdir -p "$GITHUB_WORKSPACE/movie-output"
+          PACKAGE="$(find Indflix-Multimovies/build -type f -name 'Multimovies.cs3' -o -name '*.cs3' | head -n 1)"
+          test -n "$PACKAGE" && test -s "$PACKAGE"
+          cp "$PACKAGE" "$GITHUB_WORKSPACE/movie-output/Multimovies.cs3"
+          python3 - "$GITHUB_WORKSPACE/movie-output/Multimovies.cs3" "$GITHUB_WORKSPACE/movie-output/metadata.json" <<'PY'
+          import hashlib, json, pathlib, sys, zipfile
+          package = pathlib.Path(sys.argv[1])
+          with zipfile.ZipFile(package) as archive:
+              names = set(archive.namelist())
+              if not {"classes.dex", "manifest.json"}.issubset(names):
+                  raise SystemExit("MultiMovies package is missing classes.dex or manifest.json")
+              manifest = json.loads(archive.read("manifest.json"))
+          version = manifest.get("version")
+          plugin_class = manifest.get("pluginClassName")
+          if not isinstance(version, int) or version < 1:
+              raise SystemExit(f"Invalid MultiMovies package version: {version!r}")
+          if not isinstance(plugin_class, str) or not plugin_class:
+              raise SystemExit("MultiMovies manifest has no pluginClassName")
+          if package.stat().st_size > 80 * 1024 * 1024:
+              raise SystemExit("MultiMovies package exceeds 80 MiB")
+          metadata = {
+              "version": str(version),
+              "sha256": hashlib.sha256(package.read_bytes()).hexdigest(),
+              "pluginClassName": plugin_class
+          }
+          pathlib.Path(sys.argv[2]).write_text(json.dumps(metadata, indent=2))
+          print(f"Verified MultiMovies v{version}, {package.stat().st_size} bytes")
+          PY
+
+      - name: Publish package to SANY builds branch
+        uses: actions/checkout@v4
+        with:
+          ref: builds
+          path: publish
+          persist-credentials: true
+
+      - name: Update package and main-branch catalogue
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "$GITHUB_WORKSPACE/movie-output/Multimovies.cs3" "$GITHUB_WORKSPACE/publish/Multimovies.cs3"
+          cd "$GITHUB_WORKSPACE/publish"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Multimovies.cs3
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish updated MultiMovies provider package"
+            git push origin builds
+          fi
+
+          cd "$GITHUB_WORKSPACE/source"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          python3 - "$GITHUB_WORKSPACE/movie-output/metadata.json" movie-extensions/index.json <<'PY'
+          import json, pathlib, sys
+          metadata = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          path = pathlib.Path(sys.argv[2])
+          index = json.loads(path.read_text())
+          item = next((x for x in index.get("extensions", []) if x.get("id") == "multimovies"), None)
+          if item is None:
+              raise SystemExit("MultiMovies entry missing from movie-extensions/index.json")
+          item["version"] = metadata["version"]
+          item["packageUrl"] = "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/Multimovies.cs3"
+          item["sha256"] = metadata["sha256"]
+          path.write_text(json.dumps(index, indent=2) + "\\n")
+          PY
+          git add -- movie-extensions/index.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update MultiMovies package index"
+            git push origin main
+          fi
+
+      - name: Upload verified Movie provider package
+        uses: actions/upload-artifact@v4
+        with:
+          name: sany-multimovies-provider
+          path: movie-output/*
+          if-no-files-found: error
+          retention-days: 30
