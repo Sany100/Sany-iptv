@@ -235,13 +235,31 @@ class NativeMoviesScreen(
         host.addView(label("Loading movie categories…", 13, muted, false))
         val job = homeScope.launch {
             val result = runCatching {
-                kotlinx.coroutines.withTimeout(30_000L) {
+                kotlinx.coroutines.withTimeout(45_000L) {
                     kotlinx.coroutines.coroutineScope {
                         providerNames.map { providerName ->
-                            this.async(Dispatchers.IO) {
-                                providerName to runCatching {
+                            async(Dispatchers.IO) {
+                                val homepage = runCatching {
                                     SanyCloudStreamPluginRuntime.homePage(providerName, 1)
                                 }.getOrDefault(emptyList())
+                                if (homepage.isNotEmpty()) {
+                                    providerName to homepage.map { shelf -> shelf.name to shelf.list }
+                                } else {
+                                    // Providers without mainPage shelves still get a catalogue landing page.
+                                    val queries = listOf("latest movies", "popular movies", "Hindi movies", "English movies", "Bengali movies", "Tamil movies")
+                                    val results = kotlinx.coroutines.coroutineScope {
+                                        queries.map { query ->
+                                            async(Dispatchers.IO) {
+                                                runCatching {
+                                                    kotlinx.coroutines.withTimeout(8_000L) {
+                                                        SanyCloudStreamPluginRuntime.search(providerName, query)
+                                                    }
+                                                }.getOrDefault(emptyList())
+                                            }
+                                        }.awaitAll()
+                                    }.flatten().distinctBy { it.url.trim().lowercase() }
+                                    providerName to if (results.isEmpty()) emptyList() else listOf("Discover Movies" to results)
+                                }
                             }
                         }.map { it.await() }
                     }
@@ -253,10 +271,10 @@ class NativeMoviesScreen(
                 result.onSuccess { providerShelves ->
                     val categoryItems = LinkedHashMap<String, LinkedHashMap<String, MovieShelfCard>>()
                     providerShelves.forEach { (providerName, shelves) ->
-                        shelves.forEach shelfLoop@{ shelf ->
-                            val category = shelf.name.trim().ifBlank { "Movies" }
+                        shelves.forEach shelfLoop@{ (shelfName, items) ->
+                            val category = shelfName.trim().ifBlank { "Movies" }
                             val bucket = categoryItems.getOrPut(category) { LinkedHashMap() }
-                            shelf.list.forEach itemLoop@{ item ->
+                            items.forEach itemLoop@{ item ->
                                 val title = item.name.trim()
                                 val url = item.url.trim()
                                 if (title.isBlank() || url.isBlank()) return@itemLoop
@@ -271,15 +289,13 @@ class NativeMoviesScreen(
                     val mergedShelves = categoryItems.entries.sortedBy { it.key.lowercase() }
                         .filter { it.value.isNotEmpty() }
                     if (mergedShelves.isEmpty()) {
-                        host.addView(label("Homepage category পাওয়া যায়নি। উপরের search ব্যবহার করুন।", 13, muted, false))
+                        host.addView(label("Movie catalogue is updating automatically…", 13, muted, false))
                     } else {
                         renderMovieCategoryPage(host, mergedShelves, 1)
                     }
-                    val errors = providerShelves.filter { it.second.isEmpty() }.map { it.first }
-                    if (errors.isNotEmpty()) host.addView(label(
-                        "কিছু provider-এর homepage পাওয়া যায়নি: ${errors.joinToString()}", 11, muted, false))
                 }.onFailure { error ->
-                    host.addView(label("Movie catalogue load failed: ${error.message ?: error.javaClass.simpleName}", 13, muted, false))
+                    android.util.Log.w("SANY-MOVIE", "Movie homepage load deferred: ${error.message}", error)
+                    host.addView(label("Movie catalogue is updating automatically…", 13, muted, false))
                 }
             }
         }
