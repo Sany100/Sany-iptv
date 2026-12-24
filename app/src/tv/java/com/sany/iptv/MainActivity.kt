@@ -3744,10 +3744,16 @@ class MainActivity : AppCompatActivity() {
             }
             if (group.isNotBlank()) groupCounts[group] = (groupCounts[group] ?: 0) + 1
         }
+        val liveTvPriorityCategories = listOf(
+            "Bangla", "Indian Bangla", "Hindi", "English", "Sports", "News",
+            "Movies", "Entertainment", "Music", "Kids", "Documentary",
+            "Education", "General", "Religious"
+        )
         val groups = listOf("All") + groupCounts.keys.take(250).sorted()
         val options = when (section) {
             "Movies" -> listOf("All") + movieCategories + groups.drop(1).filterNot { it in movieCategories }
             "Series" -> listOf("All", "Anime") + groups.drop(1).filterNot { it.equals("Anime", true) }
+            "Live TV" -> listOf("All") + liveTvPriorityCategories + groups.drop(1).filterNot { group -> liveTvPriorityCategories.any { fixed -> fixed.equals(group, true) } }
             else -> groups
         }
         val categoryCards = mutableListOf<View>()
@@ -4218,11 +4224,19 @@ class MainActivity : AppCompatActivity() {
     private fun normalizeLiveTvCategory(group: String): String {
         val value = group.trim()
         return when {
-            value.equals("Hindi", true) -> "Hindi"
-            value.equals("Indian Bangla", true) -> "Indian Bangla"
-            value.equals("Bangla", true) ||
-            value.equals("Bangladesh", true) ||
-            value.equals("Akash Go", true) -> "Bangla"
+            value.equals("Hindi", true) || value.equals("Hindi Channels", true) -> "Hindi"
+            value.equals("Indian Bangla", true) || value.equals("India Bangla", true) || value.equals("Bangla India", true) -> "Indian Bangla"
+            value.equals("Bangla", true) || value.equals("Bangladesh", true) || value.equals("Bangladeshi", true) || value.equals("Akash Go", true) -> "Bangla"
+            value.equals("English", true) || value.equals("International", true) -> "English"
+            value.equals("News", true) || value.equals("News Channels", true) -> "News"
+            value.equals("Movies", true) || value.equals("Movie", true) || value.equals("Films", true) -> "Movies"
+            value.equals("Entertainment", true) || value.equals("Lifestyle", true) -> "Entertainment"
+            value.equals("Music", true) || value.equals("Music Channels", true) -> "Music"
+            value.equals("Kids", true) || value.equals("Children", true) || value.equals("Cartoon", true) -> "Kids"
+            value.equals("Documentary", true) || value.equals("Documentaries", true) -> "Documentary"
+            value.equals("Education", true) || value.equals("Educational", true) -> "Education"
+            value.equals("General", true) || value.equals("General Entertainment", true) -> "General"
+            value.equals("Religion", true) || value.equals("Religious", true) || value.equals("Islamic", true) -> "Religious"
             else -> value
         }
     }
