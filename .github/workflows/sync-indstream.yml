@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sany-indstream-sync
+  group: sany-extension-repository-publish
   cancel-in-progress: true
 
 jobs:
