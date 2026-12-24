@@ -69,8 +69,7 @@ object SanyInAppUpdater {
         }
         val apk = downloadedApk(activity)
         if (apk != null) {
-            val snoozeUntil = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong("snooze_until", 0L)
-            if (System.currentTimeMillis() >= snoozeUntil) {
+            if (shouldShowUpdatePrompt(activity, apk)) {
                 activity.runOnUiThread { showInstallDialog(activity, apk) }
             }
             return
@@ -173,25 +172,48 @@ object SanyInAppUpdater {
         return file.takeIf { archiveVersion > installedVersion }
     }
 
+    private fun shouldShowUpdatePrompt(context: Context, apk: File): Boolean {
+        val archive = context.packageManager.getPackageArchiveInfo(apk.absolutePath, 0) ?: return false
+        val version = archive.versionName ?: return false
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val snoozedVersion = prefs.getString("snooze_version", null)
+        if (snoozedVersion != version) return true
+        return System.currentTimeMillis() >= prefs.getLong("snooze_until", 0L)
+    }
+
     private fun showInstallDialog(activity: Activity, apk: File) {
         if (activity.isFinishing || activity.isDestroyed) return
         val archive = activity.packageManager.getPackageArchiveInfo(apk.absolutePath, 0) ?: return
         val version = archive.versionName ?: "নতুন সংস্করণ"
-        android.app.AlertDialog.Builder(activity)
-            .setTitle("SANY IPTV Update Available")
-            .setMessage("নতুন ভার্সন $version ডাউনলোড সম্পন্ন হয়েছে। এখনই অ্যাপ আপডেট করবেন?")
+        val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val sameSnoozedVersion = prefs.getString("snooze_version", null) == version
+        val mandatory = sameSnoozedVersion &&
+            System.currentTimeMillis() >= prefs.getLong("snooze_until", 0L)
+
+        val builder = android.app.AlertDialog.Builder(activity)
+            .setTitle(if (mandatory) "SANY IPTV Update Required" else "SANY IPTV Update Available")
+            .setMessage(
+                if (mandatory) {
+                    "SANY IPTV ব্যবহার চালিয়ে যেতে নতুন ভার্সন $version ইনস্টল করতে হবে। আপডেট ইনস্টল না করা পর্যন্ত অ্যাপ ব্যবহার করা যাবে না।"
+                } else {
+                    "নতুন ভার্সন $version ডাউনলোড সম্পন্ন হয়েছে। এখনই অ্যাপ আপডেট করবেন? পরে মনে করিয়ে দিতে পারেন; ১ ঘণ্টা পর আপডেট বাধ্যতামূলক হবে।"
+                }
+            )
             .setPositiveButton("Install Update") { _, _ -> install(activity, apk) }
-            .setNegativeButton("Later") { _, _ ->
-                activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                    .putLong("snooze_until", System.currentTimeMillis() + TimeUnit.HOURS.toMillis(24))
+
+        if (!mandatory) {
+            builder.setNegativeButton("Remind Me Later") { _, _ ->
+                prefs.edit()
+                    .putString("snooze_version", version)
+                    .putLong("snooze_until", System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1))
                     .apply()
             }
-            .setNeutralButton("Release Notes") { _, _ ->
-                runCatching {
-                    activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/$REPOSITORY/releases/latest")))
-                }
-            }
-            .show()
+        }
+
+        val dialog = builder.create()
+        dialog.setCancelable(!mandatory)
+        dialog.setCanceledOnTouchOutside(!mandatory)
+        dialog.show()
     }
 
     private fun install(activity: Activity, apk: File) {
