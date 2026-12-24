@@ -5580,7 +5580,11 @@ class MainActivity : AppCompatActivity() {
                 val content = try {
                     fetchPlaylistText(url)
                 } catch (networkError: Exception) {
-                    val cached = playlistCacheFile(url)
+                    val currentCache = playlistCacheFile(url)
+                    val legacyCache = playlistCacheFile(
+                        "https://raw.githubusercontent.com/Sany100/Sany-iptv/migration/cloudstream-runtime-toolchain/playlist.m3u"
+                    )
+                    val cached = if (currentCache.exists()) currentCache else legacyCache
                     if (!cached.exists()) throw networkError
                     usedCache = true
                     cached.readText()
@@ -6251,7 +6255,8 @@ class MainActivity : AppCompatActivity() {
             playerScreen?.findViewWithTag<View>("sany-channel-unavailable")?.let { playerScreen?.removeView(it) }
         }
         if (channel.url.isBlank()) {
-            toast("এই চ্যানেলের stream link নেই")
+            if (section == "Live TV") showChannelUnavailable()
+            else toast("এই চ্যানেলের stream link নেই")
             return
         }
         val streamUrl = channel.url.trim()
