@@ -1956,8 +1956,9 @@ class MainActivity : AppCompatActivity() {
                         .apply { setPadding(dp(4), 0, dp(4), dp(8)) })
                 } else {
                     val screenWidthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
-                    val cardWidth = (screenWidthDp * 0.88f).toInt().coerceAtLeast(240)
-                    val bannerHeight = (cardWidth * 0.56f).toInt().coerceAtLeast(135)
+                    // Two compact banners remain visible side by side on the TV shelf.
+                    val cardWidth = (screenWidthDp * 0.44f).toInt().coerceAtLeast(150)
+                    val bannerHeight = (cardWidth * 0.56f).toInt().coerceAtLeast(96)
                     // Each provider category is its own horizontal carousel. TV remote
                     // Left/Right moves through banners without pushing them into a tall grid.
                     val shelfScroll = FastSportsHorizontalScrollView(this).apply {
