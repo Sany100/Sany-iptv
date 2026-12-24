@@ -10,15 +10,6 @@
       "sha256": "2d09635d3dcb787feef64ea6ea34da884855d506b57cdbd53788c986da94627e",
       "sourceUrl": "https://github.com/Sany100/Sany-iptv/tree/main/cloudstream-original/Indflix-Multimovies",
       "license": "GPL-3.0"
-    },
-    {
-      "id": "indstream",
-      "name": "IndStream",
-      "version": "151",
-      "description": "Indflix IndStream Hindi Movie, TV series and Live provider. Package is mirrored and controlled by the SANY Movie Repository.",
-      "packageUrl": "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/IndStream.cs3",
-      "sha256": "d5c0a65994ab8f49df4ac52904c4b19ccffe82657d218fb022cd8e15b65c239d",
-      "sourceUrl": "https://github.com/dipender98/Indflix"
     }
   ]
 }
