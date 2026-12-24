@@ -203,10 +203,18 @@ object SanyInAppUpdater {
 
         if (!mandatory) {
             builder.setNegativeButton("Remind Me Later") { _, _ ->
+                val remindAt = System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1)
                 prefs.edit()
                     .putString("snooze_version", version)
-                    .putLong("snooze_until", System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1))
+                    .putLong("snooze_until", remindAt)
                     .apply()
+                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                    if (!activity.isFinishing && !activity.isDestroyed &&
+                        activity.hasWindowFocus() && shouldShowUpdatePrompt(activity, apk)
+                    ) {
+                        showInstallDialog(activity, apk)
+                    }
+                }, TimeUnit.HOURS.toMillis(1))
             }
         }
 
