@@ -57,7 +57,10 @@ object SanyInAppUpdater {
     fun checkAndShow(activity: Activity) {
         val apk = downloadedApk(activity)
         if (apk != null) {
-            activity.runOnUiThread { showInstallDialog(activity, apk) }
+            val snoozeUntil = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong("snooze_until", 0L)
+            if (System.currentTimeMillis() >= snoozeUntil) {
+                activity.runOnUiThread { showInstallDialog(activity, apk) }
+            }
             return
         }
         thread(name = "sany-release-update-check") {
@@ -114,7 +117,6 @@ object SanyInAppUpdater {
         val downloadUrl = selected.optString("browser_download_url")
         if (!downloadUrl.startsWith("https://github.com/")) return@synchronized null
 
-        prefs.edit().putLong("last_check_at", now).apply()
         val directory = File(app.filesDir, UPDATE_DIR).apply { mkdirs() }
         val apk = File(directory, "update.apk")
         val temporary = File(directory, "update.apk.part")
@@ -130,10 +132,15 @@ object SanyInAppUpdater {
             val installedVersion = if (Build.VERSION.SDK_INT >= 28) installed.longVersionCode else installed.versionCode.toLong()
             if (archive.packageName != app.packageName || archiveVersion <= installedVersion) {
                 temporary.delete()
+                prefs.edit().putLong("last_check_at", now).apply()
                 return@synchronized null
             }
             if (apk.exists()) apk.delete()
-            if (!temporary.renameTo(apk)) temporary.copyTo(apk, overwrite = true)
+            if (!temporary.renameTo(apk)) {
+                temporary.copyTo(apk, overwrite = true)
+                temporary.delete()
+            }
+            prefs.edit().putLong("last_check_at", now).apply()
             if (notify) postReadyNotification(app, tag)
             apk
         } catch (error: Exception) {
@@ -162,7 +169,11 @@ object SanyInAppUpdater {
             .setTitle("SANY IPTV Update Available")
             .setMessage("নতুন ভার্সন $version ডাউনলোড সম্পন্ন হয়েছে। এখনই অ্যাপ আপডেট করবেন?")
             .setPositiveButton("Install Update") { _, _ -> install(activity, apk) }
-            .setNegativeButton("Later", null)
+            .setNegativeButton("Later") { _, _ ->
+                activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                    .putLong("snooze_until", System.currentTimeMillis() + TimeUnit.HOURS.toMillis(24))
+                    .apply()
+            }
             .setNeutralButton("Release Notes") { _, _ ->
                 runCatching {
                     activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/$REPOSITORY/releases/latest")))
