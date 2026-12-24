@@ -2789,30 +2789,34 @@ class MainActivity : AppCompatActivity() {
 
                     try {
                         kotlinx.coroutines.runBlocking {
-                            // Anime is restricted to the two approved SANY extensions.
-                            // Load missing packages even when only one provider was registered.
-                            var animeProviders = SanyCloudStreamPluginRuntime.providers()
-                                .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
+                            // Always reconcile the two approved Anime packages against SANY's
+                            // current signed index. The old "both providers already registered"
+                            // shortcut skipped updates indefinitely and could leave stale/broken
+                            // provider instances resident in the DEX runtime.
                             var animeSyncFailures = emptyList<String>()
-                            val registeredPackages = animeProviders.mapNotNull { provider ->
-                                runCatching { java.io.File(provider.sourcePlugin).nameWithoutExtension.lowercase() }.getOrNull()
-                            }.toSet()
-                            val requiredPackages = setOf("animedubhindi", "animesalt")
-                            if (!registeredPackages.containsAll(requiredPackages)) {
-                                val installedAnimeFiles = SanyExtensionRepositories.syncOfficialAnimePlugins(applicationContext)
-                                animeSyncFailures = installedAnimeFiles.failures
-                                installedAnimeFiles.failures.forEach {
-                                    android.util.Log.e("SANY-Anime-Home", "Anime extension sync: $it")
-                                }
-                                installedAnimeFiles.packages.forEach { packageFile ->
-                                    val loaded = SanyCloudStreamPluginRuntime.load(applicationContext, packageFile)
-                                    if (!loaded.success) {
-                                        android.util.Log.e("SANY-Anime-Home", "Extension load failed: ${packageFile.name}: ${loaded.error}")
-                                    }
-                                }
-                                animeProviders = SanyCloudStreamPluginRuntime.providers()
-                                    .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
+                            val installedAnimeFiles = SanyExtensionRepositories.syncOfficialAnimePlugins(applicationContext)
+                            animeSyncFailures = installedAnimeFiles.failures
+                            installedAnimeFiles.failures.forEach {
+                                android.util.Log.e("SANY-Anime-Home", "Anime extension sync: $it")
                             }
+                            installedAnimeFiles.packages.forEach { packageFile ->
+                                // A package can be replaced on disk while its old classloader is
+                                // still registered. Unload that exact provider before loading the
+                                // freshly verified package from the same private path.
+                                SanyCloudStreamPluginRuntime.unload(packageFile)
+                                val loaded = SanyCloudStreamPluginRuntime.load(applicationContext, packageFile)
+                                if (!loaded.success) {
+                                    android.util.Log.e("SANY-Anime-Home", "Extension load failed: ${packageFile.name}: ${loaded.error}")
+                                } else {
+                                    android.util.Log.i("SANY-Anime-Home", "Extension ready: ${packageFile.name}: ${loaded.providerNames.joinToString()}")
+                                }
+                            }
+                            val animeProviders = SanyCloudStreamPluginRuntime.providers()
+                                .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
+                            android.util.Log.i(
+                                "SANY-Anime-Home",
+                                "Verified Anime provider count=${animeProviders.size}; syncFailures=${animeSyncFailures.joinToString()}"
+                            )
                             android.util.Log.i(
                                 "SANY-Anime-Home",
                                 "Anime homepage providers: " +
