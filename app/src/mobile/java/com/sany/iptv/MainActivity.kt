@@ -1880,7 +1880,7 @@ class MainActivity : AppCompatActivity() {
                                         providerName, 1, shelfTimeoutMs = 20_000L
                                     )
                                 } else {
-                                    SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = false)
+                                    SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = true)
                                         .map { shelf -> shelf.name to shelf.list }
                                 }
                             }
