@@ -5876,7 +5876,7 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
-        }, 350L)
+        }, 500L)
     }
 
     private fun updateCheckerUi() {
@@ -6050,6 +6050,11 @@ class MainActivity : AppCompatActivity() {
         val workerCount = minOf(maxWorkers, snapshot.size)
         val workers = (0 until workerCount).map { worker ->
             thread(name = "SANY-Stream-Check-$worker") {
+                // Keep network probes below the UI/player scheduling priority.
+                // This lets DPAD input, rendering and video playback stay responsive.
+                try {
+                    android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
+                } catch (_: Exception) { }
                 while (true) {
                     val index = nextIndex.getAndIncrement()
                     if (index >= snapshot.size || Thread.currentThread().isInterrupted) break
