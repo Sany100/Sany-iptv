@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generated_at_utc": "2026-12-24T11:28:52.278796+00:00",
+  "generated_at_utc": "2026-12-24T11:36:32.165664+00:00",
   "primary_source": "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u",
   "custom_source": "playlist.custom.m3u",
   "channel_inventory_policy": "Merge existing inventory, refreshed primary upstream, imported archive, and custom playlist; deduplicate by normalized channel name and stream URL.",
-  "replacement_policy": "Only a currently failing channel URL may be replaced, and only by a publicly reachable candidate that passes HTTP/HLS/DASH probes. Healthy channel URLs are unchanged.",
+  "replacement_policy": "A changed URL from the primary upstream may refresh a healthy channel only after HTTP/HLS/DASH validation; if validation fails, keep the current working URL. Failed URLs may use any verified public alternative.",
   "candidate_sources": [
     {
       "name": "Primary upstream",
@@ -233,6 +233,7 @@
       "name": "9x Jalwa",
       "group": "Hindi",
       "urls": [
+        "https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8?e=1784102591&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=6ff3e5a92d4d71f3fc281780d3831c05",
         "https://fta.ektv.in/live/161/master.m3u8"
       ]
     },
@@ -1153,6 +1154,7 @@
       "name": "Cricket Gold",
       "group": "Sports",
       "urls": [
+        "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8?e=1784102657&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=46102f1b8150e3d7fda5eb1ee9ffd94e",
         "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8?e=1784102529&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ae32567acc583949116a1ea5f4410044"
       ]
     },
@@ -1177,6 +1179,7 @@
       "name": "Dangal",
       "group": "Hindi",
       "urls": [
+        "https://tvsen6.aynaott.com/uS9QwrbB/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1f2a210560b673b66b0d398f2d6fc2fd",
         "https://live-dangal.akamaized.net/liveabr/playlist.m3u8"
       ]
     },
@@ -1185,6 +1188,7 @@
       "name": "Dangal 2",
       "group": "Hindi",
       "urls": [
+        "https://tvsen6.aynaott.com/U8SSRsqP/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=e51e1a1419a8e13a78b319b915184125",
         "https://live-dangal2.akamaized.net/liveabr/playlist.m3u8"
       ]
     },
@@ -1689,8 +1693,7 @@
       "name": "Ekhon TV",
       "group": "Bangla",
       "urls": [
-        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/index.m3u8",
-        "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/tracks-v1a1/mono.m3u8"
+        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/index.m3u8"
       ]
     },
     {
@@ -1698,6 +1701,7 @@
       "name": "Ekushe ETV",
       "group": "Bangladesh",
       "urls": [
+        "https://ekusheyserver.com/etvlivesn.m3u8",
         "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8"
       ]
     },
@@ -1958,15 +1962,6 @@
       ]
     },
     {
-      "key": "gseriesdrama",
-      "name": "G Series Drama",
-      "group": "Other",
-      "urls": [
-        "https://vods2.aynaott.com/gseriesDrama/index.m3u8",
-        "https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8"
-      ]
-    },
-    {
       "key": "gtv",
       "name": "G TV",
       "group": "Other",
@@ -2027,6 +2022,7 @@
       "name": "Goldmines",
       "group": "Hindi",
       "urls": [
+        "https://tvsen6.aynaott.com/hKrngve2/index.m3u8?e=1784102592&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c2995b4981869497cd8659e3a739f2d1",
         "https://streams.tangotv.in/GOLDMINES/ORIGIN/index.m3u8"
       ]
     },
@@ -2051,6 +2047,7 @@
       "name": "Goldmines Bollywood",
       "group": "Hindi",
       "urls": [
+        "https://tvsen6.aynaott.com/55xNrLdf/index.m3u8?e=1784102593&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=bdf9e0d52656d2f220337254a719a208",
         "https://samitaorigin.tangotv.in/GOLDMINESBOLLYWOOD/SAMITAORIGIN/index.m3u8"
       ]
     },
@@ -2723,6 +2720,7 @@
       "name": "Makkah Live",
       "group": "Other",
       "urls": [
+        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/makkah.stream/index.m3u8",
         "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/makkah.stream/index.m3u8#skym3u.dev"
       ]
     },
@@ -2747,6 +2745,7 @@
       "name": "Manoranjan TV",
       "group": "Hindi",
       "urls": [
+        "https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8?e=1784102598&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=a7992b8a768b673dd9befef8df89c6e8",
         "https://streams.tangotv.in/MANORANJANTV/ORIGIN/index.m3u8"
       ]
     },
@@ -3219,6 +3218,7 @@
       "name": "News 1 India",
       "group": "News",
       "urls": [
+        "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8?e=1784102555&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=48799eef4dce6bc5c63337d0e5a2312c",
         "https://fta.ektv.in/live/102/102_0.m3u8"
       ]
     },
@@ -3707,6 +3707,7 @@
       "name": "R Plus",
       "group": "Indian Bangla",
       "urls": [
+        "https://thelegitpro.in/pntv/rplusnews24x7/index.m3u8",
         "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5dcc9dc-3a33-4b19-a361-5a5b3aa022f7/index.m3u8"
       ]
     },
@@ -3763,6 +3764,7 @@
       "name": "Rajdhani TV (1080p)",
       "group": "Unknown",
       "urls": [
+        "https://stream.shariarsuvo.com/hls6/rajdhaniweb.m3u8",
         "https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8"
       ]
     },
@@ -3883,6 +3885,7 @@
       "name": "Rongeen TV",
       "group": "Indian Bangla",
       "urls": [
+        "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8",
         "https://server.thelegitpro.in/rongeentv/rongeentv/index.m3u8"
       ]
     },
@@ -4067,6 +4070,7 @@
       "name": "Shemaroo TV",
       "group": "Hindi",
       "urls": [
+        "https://tvsen6.aynaott.com/D3NDt6gn/index.m3u8?e=1784102595&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=2347b8a1b6f0ba558b12440528ea38a5",
         "https://airtelapp.shemaroo.com/shemarootv/smil:shemarootvadp.smil/playlist.m3u8"
       ]
     },
@@ -4427,6 +4431,7 @@
       "name": "T Sports (1080p) (1) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2)",
       "group": "Sports",
       "urls": [
+        "http://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/130714.ts",
         "http://rgkkw.live:80/live/1Aoen7elp5/IgMJ60tmAa/130714.ts"
       ]
     },
@@ -5395,6 +5400,7 @@
       "name": "Ekushey TV (480p)",
       "group": "Unknown",
       "urls": [
+        "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8",
         "https://ekusheyserver.com/etvlivesn.m3u8"
       ]
     },
@@ -5432,6 +5438,14 @@
       "urls": [
         "https://tvsen6.aynaott.com/TjGR1cgnhxfhxfgnfgnj/index.m3u8",
         "https://tvsen6.aynaott.com/TjGR1GcxKetHNVcMVxbq/index.m3u8?e=1784102576&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=901c0ca2f1ba54041a543dce43641c12"
+      ]
+    },
+    {
+      "key": "gseriesdrama",
+      "name": "G Series Drama",
+      "group": "Other",
+      "urls": [
+        "https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8#skym3u.dev"
       ]
     }
   ]
