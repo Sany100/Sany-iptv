@@ -40,8 +40,9 @@ object CloudStreamPlaybackBridge {
         return SanyPlaybackRequest(
             title = title,
             url = link.url,
-            provider = provider,
+            provider = if (link.name.isNotBlank() && !link.name.equals(provider, true)) "$provider • ${link.name}" else provider,
             streamMimeType = mime,
+            audioLanguage = "hi,hin,en,eng",
             quality = link.quality.takeIf { it > 0 }?.let { "${it}p" },
             headers = link.getAllHeaders(),
             subtitles = subtitleTracks,
