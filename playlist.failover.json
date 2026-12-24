@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at_utc": "2026-12-24T11:36:32.165664+00:00",
+  "generated_at_utc": "2026-12-24T12:20:03.978885+00:00",
   "primary_source": "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u",
   "custom_source": "playlist.custom.m3u",
   "channel_inventory_policy": "Merge existing inventory, refreshed primary upstream, imported archive, and custom playlist; deduplicate by normalized channel name and stream URL.",
@@ -52,7 +52,7 @@
       "name": "BDIX-IPTV International",
       "url": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/International-Playlist.m3u",
       "status": "loaded",
-      "entries": 4235
+      "entries": 4225
     },
     {
       "name": "iptv-org public free channels",
@@ -71,7 +71,7 @@
     {
       "key": "1mus",
       "name": "1Mus",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://hz1.teleport.cc/HLS/HD.m3u8#skym3u.dev"
       ]
@@ -79,7 +79,7 @@
     {
       "key": "1stt20i10dec2026engbangladeshwomenstourofnewzealand2026",
       "name": "1st T20I - 10 Dec 2026 [ENG] - Bangladesh Women's Tour of New Zealand 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2120308/criclive1012/ENG/std_lrh-800300010.m3u8?hdnea=exp=1796919598~acl=/*~id=21010368507324694636627264663596~hmac=ea00e0665c7222bf5f2f4bf3868f113f14164dab3afc811e778b22bce1df0e75"
       ]
@@ -87,7 +87,7 @@
     {
       "key": "1sttestday523nov2026engindiatourofnewzealand2026",
       "name": "1st Test - Day 5 - 23 Nov 2026 [ENG] - India Tour of New Zealand 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119931/cricodi_2211/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795448834~acl=/*~id=68148242552453844437950791560023~hmac=49a0fdd3a5a2593c27581462b0c95246a60961d3a42be2e9453ad82769d8f079"
       ]
@@ -95,7 +95,7 @@
     {
       "key": "1sttestday523nov2026hinindiatourofnewzealand2026",
       "name": "1st Test - Day 5 - 23 Nov 2026 [HIN] - India Tour of New Zealand 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119921/cricodi_2211/HIN/std_lrh-800300010.m3u8?hdnea=exp=1795448834~acl=/*~id=68148242552453844437950791560023~hmac=49a0fdd3a5a2593c27581462b0c95246a60961d3a42be2e9453ad82769d8f079"
       ]
@@ -103,7 +103,7 @@
     {
       "key": "1sttestday523nov2026kanindiatourofnewzealand2026",
       "name": "1st Test - Day 5 - 23 Nov 2026 [KAN] - India Tour of New Zealand 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119782/cricodi_2211/KAN/std_lrh-800300010.m3u8?hdnea=exp=1795448834~acl=/*~id=68148242552453844437950791560023~hmac=49a0fdd3a5a2593c27581462b0c95246a60961d3a42be2e9453ad82769d8f079"
       ]
@@ -111,7 +111,7 @@
     {
       "key": "1sttestday523nov2026tamindiatourofnewzealand2026",
       "name": "1st Test - Day 5 - 23 Nov 2026 [TAM] - India Tour of New Zealand 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119951/cricodi_2211/TAM/std_lrh-800300010.m3u8?hdnea=exp=1795448834~acl=/*~id=68148242552453844437950791560023~hmac=49a0fdd3a5a2593c27581462b0c95246a60961d3a42be2e9453ad82769d8f079"
       ]
@@ -119,7 +119,7 @@
     {
       "key": "1sttestday523nov2026telindiatourofnewzealand2026",
       "name": "1st Test - Day 5 - 23 Nov 2026 [TEL] - India Tour of New Zealand 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119941/cricodi_2211/TEL/std_lrh-800300010.m3u8?hdnea=exp=1795448834~acl=/*~id=68148242552453844437950791560023~hmac=49a0fdd3a5a2593c27581462b0c95246a60961d3a42be2e9453ad82769d8f079"
       ]
@@ -127,7 +127,7 @@
     {
       "key": "24hourfreemovies",
       "name": "24 Hour Free Movies",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8#skym3u.dev"
       ]
@@ -135,7 +135,7 @@
     {
       "key": "2ndt20i12dec2026engbangladeshwomenstourofnewzealand2026",
       "name": "2nd T20I - 12 Dec 2026 [ENG] - Bangladesh Women's Tour of New Zealand 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2120301/criclive1112/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797088788~acl=/*~id=06059826640371361497375359111024~hmac=19da7cf834e63e7e8c7ed780f100ccf12b6278777e946e671fe876665fdbd519"
       ]
@@ -143,7 +143,7 @@
     {
       "key": "2ndtestday329nov2026engindiatourofnewzealand2026",
       "name": "2nd Test - Day 3 - 29 Nov 2026 [ENG] - India Tour of New Zealand 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119931/cricodi_2811/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795966537~acl=/*~id=55812634324766153415466356664366~hmac=aec0c9c1b1b0ec6efed8be2cd1e1d08165fb2b4234951d1004a7bf7ac2941c58"
       ]
@@ -151,7 +151,7 @@
     {
       "key": "2ndtestday329nov2026hinindiatourofnewzealand2026",
       "name": "2nd Test - Day 3 - 29 Nov 2026 [HIN] - India Tour of New Zealand 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119921/cricodi_2811/HIN/std_lrh-800300010.m3u8?hdnea=exp=1795966537~acl=/*~id=55812634324766153415466356664366~hmac=aec0c9c1b1b0ec6efed8be2cd1e1d08165fb2b4234951d1004a7bf7ac2941c58"
       ]
@@ -159,7 +159,7 @@
     {
       "key": "2ndtestday329nov2026kanindiatourofnewzealand2026",
       "name": "2nd Test - Day 3 - 29 Nov 2026 [KAN] - India Tour of New Zealand 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119782/cricodi_2811/KAN/std_lrh-800300010.m3u8?hdnea=exp=1795966537~acl=/*~id=55812634324766153415466356664366~hmac=aec0c9c1b1b0ec6efed8be2cd1e1d08165fb2b4234951d1004a7bf7ac2941c58"
       ]
@@ -167,7 +167,7 @@
     {
       "key": "2ndtestday329nov2026tamindiatourofnewzealand2026",
       "name": "2nd Test - Day 3 - 29 Nov 2026 [TAM] - India Tour of New Zealand 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119951/cricodi_2811/TAM/std_lrh-800300010.m3u8?hdnea=exp=1795966537~acl=/*~id=55812634324766153415466356664366~hmac=aec0c9c1b1b0ec6efed8be2cd1e1d08165fb2b4234951d1004a7bf7ac2941c58"
       ]
@@ -175,7 +175,7 @@
     {
       "key": "2ndtestday329nov2026telindiatourofnewzealand2026",
       "name": "2nd Test - Day 3 - 29 Nov 2026 [TEL] - India Tour of New Zealand 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119941/cricodi_2811/TEL/std_lrh-800300010.m3u8?hdnea=exp=1795966537~acl=/*~id=55812634324766153415466356664366~hmac=aec0c9c1b1b0ec6efed8be2cd1e1d08165fb2b4234951d1004a7bf7ac2941c58"
       ]
@@ -199,7 +199,7 @@
     {
       "key": "travel",
       "name": "4k Travel",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://streams2.sofast.tv/sofastplayout/33c31ac4-51fa-46ae-afd0-0d1fe5e60a80_0_HLS/master.m3u8"
       ]
@@ -207,7 +207,7 @@
     {
       "key": "60daysin",
       "name": "60 Days In",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2b8jic9gadlvy.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-kvf8znfz3byu4/v1/aenetworks_60daysin_1/samsungheadend_us/latest/main/hls/playlist.m3u8#skym3u.dev"
       ]
@@ -215,7 +215,7 @@
     {
       "key": "7smusic",
       "name": "7S Music",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://cdn.pishow.tv/ott/live/1257/master.m3u8"
       ]
@@ -223,7 +223,7 @@
     {
       "key": "8xm",
       "name": "8XM",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://vodzong.mjunoon.tv:8087/streamtest/8XM-131/playlist.m3u8#skym3u.dev"
       ]
@@ -231,16 +231,15 @@
     {
       "key": "9xjalwa",
       "name": "9x Jalwa",
-      "group": "Hindi",
+      "group": "General",
       "urls": [
-        "https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8?e=1784102591&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=6ff3e5a92d4d71f3fc281780d3831c05",
-        "https://fta.ektv.in/live/161/master.m3u8"
+        "https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8?e=1784102591&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=6ff3e5a92d4d71f3fc281780d3831c05"
       ]
     },
     {
       "key": "9xjhakaas",
       "name": "9X Jhakaas",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cdn.pishow.tv/ott/live/6/master.m3u8"
       ]
@@ -248,7 +247,7 @@
     {
       "key": "9xtashan",
       "name": "9X Tashan",
-      "group": "Hindi",
+      "group": "General",
       "urls": [
         "https://cdn.pishow.tv/ott/live/1613/master.m3u8"
       ]
@@ -256,7 +255,7 @@
     {
       "key": "9xm",
       "name": "9XM",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://cc-706183qeo55ez.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-706183qeo55ez/DIYC/PMSL/9X/9XMusic_IN/9XMusic_IN.m3u8#skym3u.dev"
       ]
@@ -272,7 +271,7 @@
     {
       "key": "aajtak",
       "name": "Aaj Tak",
-      "group": "Other",
+      "group": "News",
       "urls": [
         "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8#skym3u.dev"
       ]
@@ -280,7 +279,7 @@
     {
       "key": "aakaashaath",
       "name": "Aakaash Aath",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://tvsen5.aynaott.com/Wm9Lv2RjZGT6/index.m3u8#skym3u.dev"
       ]
@@ -288,7 +287,7 @@
     {
       "key": "aapkiadalat",
       "name": "Aap Ki Adalat",
-      "group": "",
+      "group": "General",
       "urls": [
         "https://amg01550-indiatv-indiatv-aapkiadalat-mi-xiaomi-n5tuk.amagi.tv/ts-ap-s1-n1/playlist/amg01550-indiatv-indiatv-aapkiadalat-mi-xiaomi/playlist.m3u8#skym3u.dev"
       ]
@@ -328,7 +327,7 @@
     {
       "key": "actionhollywoodmovies",
       "name": "Action Hollywood Movies",
-      "group": "English",
+      "group": "Movies",
       "urls": [
         "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8"
       ]
@@ -336,7 +335,7 @@
     {
       "key": "adntv",
       "name": "ADN TV+",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://d3b73b34o7cvkq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-gz2sgqzp076kf/adn.m3u8#skym3u.dev"
       ]
@@ -344,7 +343,7 @@
     {
       "key": "adventureearth",
       "name": "Adventure Earth",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://autentic-adventure-earth-1-eu.rakuten.wurl.tv/playlist.m3u8"
       ]
@@ -352,7 +351,7 @@
     {
       "key": "afrasiabankmauritiusopenday211dec2026engdpworldtour",
       "name": "AfrAsia Bank Mauritius Open - Day 2 - 11 Dec 2026 [ENG] - DP World Tour",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2094587/Golf_Afr1112/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797026922~acl=/*~id=61730657520269899344850832217450~hmac=c9a699a30ead238ffa2f161496c13f924bec64a0ed93900aec3a2fb28d5f795b"
       ]
@@ -360,7 +359,7 @@
     {
       "key": "afrasiabankmauritiusopenday413dec2026engdpworldtour",
       "name": "AfrAsia Bank Mauritius Open - Day 4 - 13 Dec 2026 [ENG] - DP World Tour",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2120301/Golf_Afr1312/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797190616~acl=/*~id=00211845968973614848839683123301~hmac=695193aeb471df9b42c086a4d2fc202961eb26f1dea78b8a0769833728694ba8"
       ]
@@ -368,7 +367,7 @@
     {
       "key": "afrobeats",
       "name": "Afrobeats",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://stream.ecable.tv/afrobeats/index.m3u8#skym3u.dev"
       ]
@@ -376,7 +375,7 @@
     {
       "key": "alqamar",
       "name": "Al Qamar",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://streamer3.premio.link/alqamar/playlist.m3u8#skym3u.dev"
       ]
@@ -384,7 +383,7 @@
     {
       "key": "alquranalkareemtv",
       "name": "Al Quran Al Kareem TV",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8#skym3u.dev"
       ]
@@ -392,7 +391,7 @@
     {
       "key": "alzahratvturkic",
       "name": "Al-Zahra TV Turkic",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://live.al-zahratv.com/live/playlist.m3u8#skym3u.dev"
       ]
@@ -408,7 +407,7 @@
     {
       "key": "alone",
       "name": "Alone",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3181anftsyl2u.cloudfront.net/v1/aenetworks_alone_1/samsungheadend_us/latest/main/hls/playlist.m3u8#skym3u.dev"
       ]
@@ -416,7 +415,7 @@
     {
       "key": "amarbangla",
       "name": "Amar Bangla",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/amarbanglatv.stream/playlist.m3u8#skym3u.dev"
       ]
@@ -424,7 +423,7 @@
     {
       "key": "amarbangladigital",
       "name": "Amar Bangla Digital",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://115.187.41.216:8080/hls/amardigital/index.m3u8#skym3u.dev"
       ]
@@ -432,7 +431,7 @@
     {
       "key": "amc",
       "name": "AMC",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://5def33c73f084e11a19ca77697d6b413.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Plex_AMCPresents/playlist.m3u8#skym3u.dev"
       ]
@@ -440,7 +439,7 @@
     {
       "key": "amctriller",
       "name": "AMC Triller",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://436f59579436473e8168284cac5d725f.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Plex_RushByAMC/playlist.m3u8#skym3u.dev"
       ]
@@ -448,7 +447,7 @@
     {
       "key": "amctv",
       "name": "AMC TV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/amc/index.m3u8?e=1784102611&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ea6c08b4d5db4f78b5d801f40610e3e0"
       ]
@@ -456,7 +455,7 @@
     {
       "key": "americasgottalent",
       "name": "America's Got Talent",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2mexh8isep4mf.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wp08v1ibrni4i/AmericasGotTalent_GB.m3u8#skym3u.dev"
       ]
@@ -464,7 +463,7 @@
     {
       "key": "americanidol",
       "name": "American Idol",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2yn8dyffvmgy.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-2mt12zhezzrsh/AmericanIdol_GB.m3u8#skym3u.dev"
       ]
@@ -472,7 +471,7 @@
     {
       "key": "amgtvclassic",
       "name": "AMG TV Classic",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://2-fss-2.streamhoster.com/pl_138/201660-1270634-1/playlist.m3u8#skym3u.dev"
       ]
@@ -480,7 +479,7 @@
     {
       "key": "amritatv",
       "name": "Amrita TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://ddash74r36xqp.cloudfront.net/master.m3u8#skym3u.dev"
       ]
@@ -488,7 +487,7 @@
     {
       "key": "anandtv",
       "name": "Anand TV",
-      "group": "Other",
+      "group": "News",
       "urls": [
         "https://live.legitpro.co.in/anandtv/index.m3u8#skym3u.dev"
       ]
@@ -496,7 +495,7 @@
     {
       "key": "anandatv",
       "name": "Ananda TV",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8"
       ]
@@ -512,7 +511,7 @@
     {
       "key": "andyharyana",
       "name": "Andy Haryana",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt03.tangotv.in/Dsly5z3HANDYHARYANA/index.m3u8#skym3u.dev"
       ]
@@ -520,7 +519,7 @@
     {
       "key": "animalplanet",
       "name": "Animal Planet HD",
-      "group": "English",
+      "group": "Documentary",
       "urls": [
         "https://vodzong.mjunoon.tv:8087/streamtest/Animal-Planet-158-3/playlist.m3u8"
       ]
@@ -528,7 +527,7 @@
     {
       "key": "arabicatv",
       "name": "Arabica TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8#skym3u.dev"
       ]
@@ -536,7 +535,7 @@
     {
       "key": "arirang",
       "name": "Arirang",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/chunklist_b3256000_sleng.m3u8#skym3u.dev"
       ]
@@ -544,7 +543,7 @@
     {
       "key": "arsenalvsrealmadrid9dec2026enguefayouthleague202627",
       "name": "Arsenal vs Real Madrid - 9 Dec 2026 [ENG] - UEFA Youth League 2026-27",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2022317/Footlive0912/ENG/std_lrh-800300010.m3u8?hdnea=exp=1796865605~acl=/*~id=02304945348452418628990551793640~hmac=e3cff874c58df23ad27a2b0e8a2b0c8a140a7265bbfc259a573ef3044a89b10e"
       ]
@@ -552,7 +551,7 @@
     {
       "key": "aryqtv",
       "name": "ARY Q TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://aryqtvm.aryzap.com/v1/0183ea2a0eec0b8ed5941a38bc76/0183ea2a4e470b8ed5aa4d793457/ARYQTVH264_1080p.m3u8#skym3u.dev"
       ]
@@ -560,7 +559,7 @@
     {
       "key": "asiantv",
       "name": "Asian TV",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/asian_tv.m3u8"
       ]
@@ -568,7 +567,7 @@
     {
       "key": "asianet",
       "name": "Asianet",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starasianet.smil/chunklist_b1928000.m3u8#skym3u.dev"
       ]
@@ -576,7 +575,7 @@
     {
       "key": "assamtalks",
       "name": "Assam Talks",
-      "group": "Indian Bangla",
+      "group": "General",
       "urls": [
         "https://cdn.pishow.tv/ott/live/258/master.m3u8"
       ]
@@ -584,7 +583,7 @@
     {
       "key": "atnbangla",
       "name": "ATN Bangla",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbd-8-org.stream/tracks-v1a1/mono.m3u8"
       ]
@@ -600,7 +599,7 @@
     {
       "key": "aurlife",
       "name": "aur LIFE",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://124.109.47.101/hls/stream1.m3u8#skym3u.dev"
       ]
@@ -608,7 +607,7 @@
     {
       "key": "autenticadventureearth",
       "name": "Autentic Adventure Earth",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://a57e9c69976649b582a8d7604c00e69a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AdventureEarth/playlist.m3u8#skym3u.dev"
       ]
@@ -616,7 +615,7 @@
     {
       "key": "autentichistory",
       "name": "Autentic History",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/playlist.m3u8#skym3u.dev"
       ]
@@ -632,7 +631,7 @@
     {
       "key": "axnblackpoland",
       "name": "AXN Black Poland",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://185.227.34.179:8080/axn-black/index.m3u8#skym3u.dev"
       ]
@@ -640,7 +639,7 @@
     {
       "key": "axs",
       "name": "AXS",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/axs/index.m3u8?e=1784102603&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=5b48c4a7bd1890ccb2bba27e4471f1db"
       ]
@@ -648,7 +647,7 @@
     {
       "key": "b4ukadak",
       "name": "B4U Kadak",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://streams.tangotv.in/B4UKADAK/ORIGIN/index.m3u8#skym3u.dev"
       ]
@@ -656,7 +655,7 @@
     {
       "key": "b4umovies",
       "name": "B4U Movies",
-      "group": "HINDI",
+      "group": "Movies",
       "urls": [
         "https://streams.tangotv.in/B4UMOVIES/ORIGIN/index.m3u8#skym3u.dev"
       ]
@@ -664,7 +663,7 @@
     {
       "key": "b4umusic",
       "name": "B4U Music",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://streams.tangotv.in/B4UMUSIC/ORIGIN/index.m3u8#skym3u.dev"
       ]
@@ -680,7 +679,7 @@
     {
       "key": "bahrainsports2",
       "name": "Bahrain Sports 2",
-      "group": "Other",
+      "group": "Sports",
       "urls": [
         "https://tvsen6.aynaott.com/BahrainSports2/index.m3u8#skym3u.dev"
       ]
@@ -688,7 +687,7 @@
     {
       "key": "baiscopetv",
       "name": "Baiscope TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://live.ekamraott.com/baiscope/baiscope/index.m3u8#skym3u.dev"
       ]
@@ -696,7 +695,7 @@
     {
       "key": "balleballe",
       "name": "Balle Balle",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mcncdndigital.com/balleballetv/index.m3u8#skym3u.dev"
       ]
@@ -704,7 +703,7 @@
     {
       "key": "banglajagotv",
       "name": "Bangla Jago TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8#skym3u.dev"
       ]
@@ -712,7 +711,7 @@
     {
       "key": "banglaradio",
       "name": "Bangla Radio",
-      "group": "Radio",
+      "group": "General",
       "urls": [
         "https://apollo.ihostman.com:8002/stream?icy=https"
       ]
@@ -720,7 +719,7 @@
     {
       "key": "banglatv",
       "name": "Bangla TV",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/bangla_tv_hd.m3u8"
       ]
@@ -728,7 +727,7 @@
     {
       "key": "banglavision",
       "name": "Bangla Vision",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://tvsen5.aynaott.com/banglavision/index.m3u8?e=1784102560&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ddcd867c4b5ff4b8041ee4e513423464"
       ]
@@ -736,7 +735,7 @@
     {
       "key": "bangladeshvsnepal14dec2026engdpworldwomensu19asiacup2026",
       "name": "Bangladesh vs Nepal - 14 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2120306/criclive1412/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797288108~acl=/*~id=84934653901679120471122830019557~hmac=a783cb774e0dd1b50fa06a89910f8ff38cc0d73d71ad05cdea51f2433b1b562f"
       ]
@@ -744,7 +743,7 @@
     {
       "key": "barazamusictv",
       "name": "Baraza Music TV",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://eco.streams.ovh:8081/barazatv/index.m3u8#skym3u.dev"
       ]
@@ -752,7 +751,7 @@
     {
       "key": "bbcearth",
       "name": "BBC Earth",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist.m3u8#skym3u.dev"
       ]
@@ -760,7 +759,7 @@
     {
       "key": "bbcnews",
       "name": "BBC News",
-      "group": "Akash Go",
+      "group": "News",
       "urls": [
         "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8"
       ]
@@ -800,7 +799,7 @@
     {
       "key": "bhichannel",
       "name": "BHI Channel",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://server.livelegitpro.in/bhichannel/bhichannel/index.m3u8#skym3u.dev"
       ]
@@ -808,7 +807,7 @@
     {
       "key": "bhojpuricinema",
       "name": "Bhojpuri Cinema",
-      "group": "India",
+      "group": "Movies",
       "urls": [
         "https://live-bhojpuri.akamaized.net/liveabr/playlist.m3u8"
       ]
@@ -816,7 +815,7 @@
     {
       "key": "bijoytv",
       "name": "Bijoy TV",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/bijoy_tv.m3u8"
       ]
@@ -840,7 +839,7 @@
     {
       "key": "bmwaustralianpgachampionshipday429nov2026engdpworldtour",
       "name": "BMW Australian PGA Championship - Day 4 - 29 Nov 2026 [ENG] - DP World Tour",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2120304/Golf_BMW2811/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795966537~acl=/*~id=55812634324766153415466356664366~hmac=aec0c9c1b1b0ec6efed8be2cd1e1d08165fb2b4234951d1004a7bf7ac2941c58"
       ]
@@ -848,7 +847,7 @@
     {
       "key": "boishakhitv",
       "name": "Boishakhi TV",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8"
       ]
@@ -856,7 +855,7 @@
     {
       "key": "bravo",
       "name": "BRAVO",
-      "group": "English",
+      "group": "General",
       "urls": [
         "http://41.205.93.154/BRAVO/index.m3u8"
       ]
@@ -872,7 +871,7 @@
     {
       "key": "btvchattogram",
       "name": "BTV Chattogram",
-      "group": "Bangladesh",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/TjGR1cgnhxfhxfgnfgnj/index.m3u8"
       ]
@@ -880,7 +879,7 @@
     {
       "key": "btvnational",
       "name": "BTV NATIONAL HD",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://nkafmbewiff.gpcdn.net/tile_2/master.m3u8"
       ]
@@ -896,7 +895,7 @@
     {
       "key": "btvworld",
       "name": "BTV World",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/opREbXLqJ2HFYPCXTJBa/index.m3u8?e=1784102575&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c85b53f4cee30af4a19d4b9ad0cd60c7"
       ]
@@ -904,7 +903,7 @@
     {
       "key": "cmalayalamtv",
       "name": "C Malayalam TV",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://2-fss-2.streamhoster.com/pl_120/206508-3261972-1/playlist.m3u8#skym3u.dev"
       ]
@@ -920,7 +919,7 @@
     {
       "key": "cbstv",
       "name": "CBS TV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen7.aynaott.com/cbs/index.m3u8?e=1784102616&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=090e7d0dc284e7ec6ad993c1a8c9fc18"
       ]
@@ -928,7 +927,7 @@
     {
       "key": "cgtndocu",
       "name": "CGTN Docu",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/cgtnDocumentary/index.m3u8?e=1784102601&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=e219182793529f01b10009fa276c071e"
       ]
@@ -936,7 +935,7 @@
     {
       "key": "cgtndocumentary",
       "name": "CGTN Documentary",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://english-livebkali.cgtn.com/live/doccgtn_1.m3u8#skym3u.dev"
       ]
@@ -944,7 +943,7 @@
     {
       "key": "channel1",
       "name": "Channel 1",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channel1bd.stream/tracks-v1a1/mono.m3u8#skym3u.dev"
       ]
@@ -960,7 +959,7 @@
     {
       "key": "channel9",
       "name": "Channel 9",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://nkafmbewiff.gpcdn.net/tile_7/1080p.m3u8"
       ]
@@ -968,7 +967,7 @@
     {
       "key": "channeli",
       "name": "Channel I",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channeli-8-org.stream/tracks-v1a1/mono.m3u8"
       ]
@@ -976,7 +975,7 @@
     {
       "key": "channels",
       "name": "Channel S",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/chsukoff.stream/playlist.m3u8"
       ]
@@ -992,7 +991,7 @@
     {
       "key": "choppertown",
       "name": "Choppertown",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://7d8dc76d676946ec8d372d4ed7b22333.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-11-CHOPPERTOWN-SPORTSTRIBAL/mt/sportstribaltv/11/hls/master/playlist.m3u8#skym3u.dev"
       ]
@@ -1000,7 +999,7 @@
     {
       "key": "circle",
       "name": "Circle",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://circle-roku.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -1008,7 +1007,7 @@
     {
       "key": "cmactv",
       "name": "CMAC TV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-2/live.m3u8"
       ]
@@ -1016,7 +1015,7 @@
     {
       "key": "cmctv",
       "name": "CMC TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://stream.cmctv.hr:49998/cmc/live.m3u8#skym3u.dev"
       ]
@@ -1040,7 +1039,7 @@
     {
       "key": "colorsbangla",
       "name": "Colors Bangla",
-      "group": "INDIAN BANGLA",
+      "group": "Entertainment",
       "urls": [
         "https://catchup.yuppcdn.net/amazonv2/36/preview/colorsbanglahd/master/chunklist.m3u8#skym3u.dev"
       ]
@@ -1048,7 +1047,7 @@
     {
       "key": "colorscineplexuk",
       "name": "Colors Cineplex [UK]",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://d1rc86nwwc9fag.cloudfront.net/260723/smil:rishteycineplexukdev.smil/chunklist_b1928000.m3u8#skym3u.dev"
       ]
@@ -1056,7 +1055,7 @@
     {
       "key": "colorscineplexbollywood",
       "name": "Colors Cineplex Bollywood",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "http://163.61.226.31:9981/stream/channelid/1709941389?profile=pass"
       ]
@@ -1064,7 +1063,7 @@
     {
       "key": "colorscineplexsuperhits",
       "name": "Colors Cineplex Superhits",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "http://163.61.226.31:9981/stream/channelid/2039746374?profile=pass"
       ]
@@ -1072,7 +1071,7 @@
     {
       "key": "colorskannada",
       "name": "Colors Kannada",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorskannadahd1.smil/playlist.m3u8#skym3u.dev"
       ]
@@ -1080,7 +1079,7 @@
     {
       "key": "colorsmarathi",
       "name": "Colors Marathi",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorsmarathihd.smil/playlist.m3u8#skym3u.dev"
       ]
@@ -1088,7 +1087,7 @@
     {
       "key": "colorsmena",
       "name": "Colors MENA",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorsme.smil/playlist.m3u8#skym3u.dev"
       ]
@@ -1096,7 +1095,7 @@
     {
       "key": "colorsrishtey",
       "name": "Colors Rishtey",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://manatv.akamaized.net/090823/smil:ristheyamerica.smil/playlist.m3u8#skym3u.dev"
       ]
@@ -1104,7 +1103,7 @@
     {
       "key": "colorstamil",
       "name": "Colors Tamil",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorstamilhd11.smil/playlist.m3u8#skym3u.dev"
       ]
@@ -1112,7 +1111,7 @@
     {
       "key": "comedycentral",
       "name": "COMEDY CENTRAL",
-      "group": "English",
+      "group": "Entertainment",
       "urls": [
         "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/comedy_central/live.livx/playlist.m3u8"
       ]
@@ -1120,7 +1119,7 @@
     {
       "key": "cookingtv",
       "name": "COOKING TV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen7.aynaott.com/cooking/index.m3u8?e=1784102620&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=5b879064b7a6da5ae5e100c1f71ad522"
       ]
@@ -1128,7 +1127,7 @@
     {
       "key": "courttv",
       "name": "Court TV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8"
       ]
@@ -1136,7 +1135,7 @@
     {
       "key": "cowboymoviechannel",
       "name": "Cowboy Movie Channel",
-      "group": "English",
+      "group": "Movies",
       "urls": [
         "https://streams2.sofast.tv/sofastplayout/32eb332e-f644-46e5-ad91-e55ad80d14f7_0_HLS/master.m3u8"
       ]
@@ -1154,14 +1153,14 @@
       "name": "Cricket Gold",
       "group": "Sports",
       "urls": [
-        "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8?e=1784102657&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=46102f1b8150e3d7fda5eb1ee9ffd94e",
-        "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8?e=1784102529&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ae32567acc583949116a1ea5f4410044"
+        "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8?e=1784102529&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ae32567acc583949116a1ea5f4410044",
+        "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8?e=1784102657&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=46102f1b8150e3d7fda5eb1ee9ffd94e"
       ]
     },
     {
       "key": "crimejustice",
       "name": "Crime & Justice",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d1vsdt3c2xcxl2.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-h309rib7av3rk/playlist.m3u8#skym3u.dev"
       ]
@@ -1169,7 +1168,7 @@
     {
       "key": "dancetv",
       "name": "Dance TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://m1b2.worldcast.tv/dancetelevisionone/2/dancetelevisionone.m3u8#skym3u.dev"
       ]
@@ -1177,19 +1176,17 @@
     {
       "key": "dangal",
       "name": "Dangal",
-      "group": "Hindi",
+      "group": "General",
       "urls": [
-        "https://tvsen6.aynaott.com/uS9QwrbB/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1f2a210560b673b66b0d398f2d6fc2fd",
-        "https://live-dangal.akamaized.net/liveabr/playlist.m3u8"
+        "https://tvsen6.aynaott.com/uS9QwrbB/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1f2a210560b673b66b0d398f2d6fc2fd"
       ]
     },
     {
       "key": "dangal2",
       "name": "Dangal 2",
-      "group": "Hindi",
+      "group": "General",
       "urls": [
-        "https://tvsen6.aynaott.com/U8SSRsqP/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=e51e1a1419a8e13a78b319b915184125",
-        "https://live-dangal2.akamaized.net/liveabr/playlist.m3u8"
+        "https://tvsen6.aynaott.com/U8SSRsqP/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=e51e1a1419a8e13a78b319b915184125"
       ]
     },
     {
@@ -1203,7 +1200,7 @@
     {
       "key": "ddarunprabha",
       "name": "DD Arun Prabha",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/308556d9fd1246adb479ef012a39bbfe/index.m3u8#skym3u.dev"
       ]
@@ -1211,7 +1208,7 @@
     {
       "key": "ddassam",
       "name": "DD Assam",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/d380bf5c167b4319a46cdd8204bc26b2/index.m3u8#skym3u.dev"
       ]
@@ -1219,7 +1216,7 @@
     {
       "key": "ddbangla",
       "name": "DD Bangla",
-      "group": "Indian Bangla",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8"
       ]
@@ -1227,7 +1224,7 @@
     {
       "key": "ddbharati",
       "name": "DD Bharati",
-      "group": "",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/67cec794d8b14f9ba21f73924ac65797/index.m3u8#skym3u.dev"
       ]
@@ -1235,7 +1232,7 @@
     {
       "key": "ddchandana",
       "name": "DD Chandana",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/0c980455d2fb4b69bcc6235745ee6039/index.m3u8#skym3u.dev"
       ]
@@ -1243,7 +1240,7 @@
     {
       "key": "ddgirnar",
       "name": "DD Girnar",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/558fdb9aebb54bb5bbbf0ced03686148/index.m3u8#skym3u.dev"
       ]
@@ -1251,7 +1248,7 @@
     {
       "key": "ddgoa",
       "name": "DD Goa",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/e5b9db1cc184406bb97159da2f120f91/index.m3u8#skym3u.dev"
       ]
@@ -1259,7 +1256,7 @@
     {
       "key": "ddharyana",
       "name": "DD Haryana",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/950fc69666474351bde0a32b9600c804/index.m3u8#skym3u.dev"
       ]
@@ -1267,7 +1264,7 @@
     {
       "key": "ddhimachalpradesh",
       "name": "DD Himachal Pradesh",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/afd2e335b0ba40eb9bdf1096118c6ede/index.m3u8#skym3u.dev"
       ]
@@ -1275,7 +1272,7 @@
     {
       "key": "ddindia",
       "name": "DD India",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/ceda14583477426aa162a65392d8ea07/index.m3u8#skym3u.dev"
       ]
@@ -1283,7 +1280,7 @@
     {
       "key": "ddjharkhand",
       "name": "DD Jharkhand",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/e8c3741f8c154d3185831f4e31777fb2/index.m3u8#skym3u.dev"
       ]
@@ -1291,7 +1288,7 @@
     {
       "key": "ddkashir",
       "name": "DD Kashir",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/8a59a828e80c49d0958925950cec0204/index.m3u8#skym3u.dev"
       ]
@@ -1299,7 +1296,7 @@
     {
       "key": "ddmadhyapradesh",
       "name": "DD Madhya Pradesh",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumbai-edge.smartplaytv.in/ddmadhyapradesh/index.m3u8#skym3u.dev"
       ]
@@ -1307,7 +1304,7 @@
     {
       "key": "ddmalayalam",
       "name": "DD Malayalam",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/c313674ffced4c9a90f1bba436df2b9b/index.m3u8#skym3u.dev"
       ]
@@ -1315,7 +1312,7 @@
     {
       "key": "ddmanipur",
       "name": "DD Manipur",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/8b75afc6576f450e8f554b6c877681d2/index.m3u8#skym3u.dev"
       ]
@@ -1323,7 +1320,7 @@
     {
       "key": "ddmeghalaya",
       "name": "DD Meghalaya",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f81bc8d13dd49b484da35988abb8729/index.m3u8#skym3u.dev"
       ]
@@ -1331,7 +1328,7 @@
     {
       "key": "ddmizoram",
       "name": "DD Mizoram",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/eea48c6b61074052a2fa8532ff795ff1/index.m3u8#skym3u.dev"
       ]
@@ -1339,7 +1336,7 @@
     {
       "key": "ddnagaland",
       "name": "DD Nagaland",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/29c92e0bef954a6d9b0908d1be29c1f0/index.m3u8#skym3u.dev"
       ]
@@ -1347,7 +1344,7 @@
     {
       "key": "ddnational",
       "name": "DD National",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/40492a64c1db4a1385ba1a397d357d3a/index.m3u8#skym3u.dev"
       ]
@@ -1355,7 +1352,7 @@
     {
       "key": "ddodia",
       "name": "DD Odia",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/ef4ea632b77a480ebd77106968aa99a9/index.m3u8#skym3u.dev"
       ]
@@ -1363,7 +1360,7 @@
     {
       "key": "ddpunjabi",
       "name": "DD Punjabi",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/da821c24a59d4e57960497aeaca8fb33/index.m3u8#skym3u.dev"
       ]
@@ -1371,7 +1368,7 @@
     {
       "key": "ddrajasthan",
       "name": "DD Rajasthan",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/5b6bbbf682b741ecbe279f75a4a9a3e6/index.m3u8#skym3u.dev"
       ]
@@ -1379,7 +1376,7 @@
     {
       "key": "ddsahyadri",
       "name": "DD Sahyadri",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/66dcc3ebe182447ba42837e746cf0c7c/index.m3u8#skym3u.dev"
       ]
@@ -1387,7 +1384,7 @@
     {
       "key": "ddsaptagiri",
       "name": "DD Saptagiri",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/26e915d6d12b4a06822c5e33c088ed56/index.m3u8#skym3u.dev"
       ]
@@ -1403,7 +1400,7 @@
     {
       "key": "ddtamil",
       "name": "DD Tamil",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/abf46b14847e45499f4a47f3a9afe93d/index.m3u8#skym3u.dev"
       ]
@@ -1411,7 +1408,7 @@
     {
       "key": "ddtripura",
       "name": "DD Tripura",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/52b998e9510d41c29ad2ceca8ea3d849/index.m3u8#skym3u.dev"
       ]
@@ -1419,7 +1416,7 @@
     {
       "key": "ddurdu",
       "name": "DD Urdu",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/9b91e9007e754db39a8b32c6bfc5b24a/index.m3u8#skym3u.dev"
       ]
@@ -1427,7 +1424,7 @@
     {
       "key": "deadlywomen",
       "name": "Deadly Women",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d1mgh147xpmgs8.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-c1w8i9yzp8w93/DeadlyWomen_GB.m3u8#skym3u.dev"
       ]
@@ -1435,7 +1432,7 @@
     {
       "key": "deentv",
       "name": "Deen TV",
-      "group": "Religious",
+      "group": "Entertainment",
       "urls": [
         "https://cd198.anystream.uk:9092/iqapp/d33ntv/playlist.m3u8"
       ]
@@ -1443,7 +1440,7 @@
     {
       "key": "deeptotv",
       "name": "Deepto TV",
-      "group": "Akash Go",
+      "group": "General",
       "urls": [
         "https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8?e=1784102563&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=89a6bfdee0a7ecb358080b2c44f18b41"
       ]
@@ -1451,7 +1448,7 @@
     {
       "key": "deshtv",
       "name": "Desh TV",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/deshtv.stream/index.m3u8"
       ]
@@ -1459,7 +1456,7 @@
     {
       "key": "deshebideshe",
       "name": "Deshe Bideshe",
-      "group": "BANGLA",
+      "group": "General",
       "urls": [
         "https://dbcanada.sonarbanglatv.com/deshebideshe/dbtv/index.m3u8"
       ]
@@ -1467,7 +1464,7 @@
     {
       "key": "deshitv",
       "name": "Deshi TV (720p)",
-      "group": "Unknown",
+      "group": "General",
       "urls": [
         "https://deshitv.deshitv24.net/live/myStream/playlist.m3u8"
       ]
@@ -1475,7 +1472,7 @@
     {
       "key": "desichannel",
       "name": "Desi Channel",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://livestream.unlimitedcdn.com/agm-dc/desi-channel/index.m3u8#skym3u.dev"
       ]
@@ -1483,7 +1480,7 @@
     {
       "key": "dhinchaak",
       "name": "Dhinchaak",
-      "group": "Hindi",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8?e=1784102597&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=18f202477e23fba0f1d6d5e94ac5c4f3"
       ]
@@ -1491,7 +1488,7 @@
     {
       "key": "dhoommusicbangla",
       "name": "Dhoom Music Bangla",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://mumt06.tangotv.in/qYyB8fXVDHOOMMUSIC/index.m3u8#skym3u.dev"
       ]
@@ -1499,7 +1496,7 @@
     {
       "key": "digitalfashion",
       "name": "Digital Fashion",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://115.187.41.216:8080/hls/digitalfashion/index.m3u8#skym3u.dev"
       ]
@@ -1515,7 +1512,7 @@
     {
       "key": "discoverpakistan",
       "name": "Discover Pakistan",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/discoverpakistan.stream/playlist.m3u8#skym3u.dev"
       ]
@@ -1523,7 +1520,7 @@
     {
       "key": "discoverpikstan",
       "name": "Discover Pikstan",
-      "group": "Weather",
+      "group": "General",
       "urls": [
         "https://livecdn.live247stream.com/discoverpakistan/web/playlist.m3u8"
       ]
@@ -1531,7 +1528,7 @@
     {
       "key": "discoveryfamily",
       "name": "Discovery Family",
-      "group": "Kids",
+      "group": "Documentary",
       "urls": [
         "https://tvsen5.aynaott.com/discoveryfamily/index.m3u8?e=1784102581&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=7551ec4daacd3d773ab2a992615f1f6c"
       ]
@@ -1539,7 +1536,7 @@
     {
       "key": "discoveryscience",
       "name": "Discovery Science",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/discovery_science.m3u8"
       ]
@@ -1547,7 +1544,7 @@
     {
       "key": "discoveryturbo",
       "name": "Discovery Turbo",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://tvsen3.aynaott.com/9tYGMmMS/index.m3u8#skym3u.dev"
       ]
@@ -1563,7 +1560,7 @@
     {
       "key": "disneychannelindia",
       "name": "Disney Channel India",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "http://181.119.215.61:8000/play/a0g1/index.m3u8#skym3u.dev"
       ]
@@ -1587,7 +1584,7 @@
     {
       "key": "docubaytv",
       "name": "DocuBay TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cc-mgr91yrk4pehy.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mgr91yrk4pehy/playlist.m3u8#skym3u.dev"
       ]
@@ -1595,7 +1592,7 @@
     {
       "key": "documentaryusa",
       "name": "Documentary+ USA",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://ef79b15c8c7c46c7a9de9d33001dbd07.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-859-DOCUMENTARYPLUS-DOCUMENTARYPLUS/mt/documentaryplus/859/hls/master/playlist.m3u8#skym3u.dev"
       ]
@@ -1603,7 +1600,7 @@
     {
       "key": "drama24",
       "name": "Drama 24",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://vods2.aynaott.com/gseriesDrama/index.m3u8"
       ]
@@ -1611,7 +1608,7 @@
     {
       "key": "duachannel",
       "name": "Dua Channel",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://newyork.zeuscdn724.com/H9/index.m3u8#skym3u.dev"
       ]
@@ -1619,7 +1616,7 @@
     {
       "key": "ducktv",
       "name": "Duck TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d6lk10bkdgfae.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n0stmvwxmsf5c/playlist.m3u8#skym3u.dev"
       ]
@@ -1627,7 +1624,7 @@
     {
       "key": "durontotv",
       "name": "Duronto TV",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://tvsen5.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.fmp4.m3u8?token=26849003e1fe1bed0b0c40f6d3be853eb9a2b4f7-6a6a5971089a426fc1829aad7d929e8a-1784095967-1784095067&remote=no_check_ip"
       ]
@@ -1635,7 +1632,7 @@
     {
       "key": "dw",
       "name": "DW",
-      "group": "Others",
+      "group": "General",
       "urls": [
         "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8"
       ]
@@ -1643,7 +1640,7 @@
     {
       "key": "e24",
       "name": "E24",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://amg13643-amg13643c2-amgplt0016.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg13643-amg13643c2-amgplt0016/playlist.m3u8#skym3u.dev"
       ]
@@ -1651,7 +1648,7 @@
     {
       "key": "ekamrabharatodia",
       "name": "Ekamra Bharat Odia",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://live.ekamraott.com/bharat/bharat/index.m3u8#skym3u.dev"
       ]
@@ -1659,7 +1656,7 @@
     {
       "key": "ekamracinema",
       "name": "Ekamra Cinema",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://live.ekamraott.com/cynema/cynema/index.m3u8#skym3u.dev"
       ]
@@ -1667,7 +1664,7 @@
     {
       "key": "ekamramanoranjan",
       "name": "Ekamra Manoranjan",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://live.ekamraott.com/manoranjan/manoranjan/index.m3u8#skym3u.dev"
       ]
@@ -1675,7 +1672,7 @@
     {
       "key": "ekamramusiq",
       "name": "Ekamra Musiq",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://live.ekamraott.com/musiq/musiq/index.m3u8#skym3u.dev"
       ]
@@ -1691,7 +1688,7 @@
     {
       "key": "ekhontv",
       "name": "Ekhon TV",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/index.m3u8"
       ]
@@ -1699,10 +1696,10 @@
     {
       "key": "ekusheetv",
       "name": "Ekushe ETV",
-      "group": "Bangladesh",
+      "group": "General",
       "urls": [
-        "https://ekusheyserver.com/etvlivesn.m3u8",
-        "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8"
+        "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8",
+        "https://ekusheyserver.com/etvlivesn.m3u8"
       ]
     },
     {
@@ -1716,7 +1713,7 @@
     {
       "key": "enter10bangla",
       "name": "Enter 10 Bangla",
-      "group": "Indian Bangla",
+      "group": "General",
       "urls": [
         "https://live-bangla.akamaized.net/liveabr/playlist.m3u8"
       ]
@@ -1724,7 +1721,7 @@
     {
       "key": "entertv",
       "name": "Enter TV",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://live1.entertv.com.bd/entertv/tracks-v1a1/mono.m3u8#skym3u.dev"
       ]
@@ -1732,7 +1729,7 @@
     {
       "key": "epicbharat",
       "name": "Epic Bharat",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt06.tangotv.in/qYyB8fXVEPICTV/index.m3u8#skym3u.dev"
       ]
@@ -1740,7 +1737,7 @@
     {
       "key": "epicbhojpuri",
       "name": "Epic Bhojpuri",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt01.tangotv.in/O5aw8Zn3EPICBHOJPURI/index.m3u8#skym3u.dev"
       ]
@@ -1748,7 +1745,7 @@
     {
       "key": "epicbhojpuridigital",
       "name": "Epic Bhojpuri Digital",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cc-8hy4a26pz2uos.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8hy4a26pz2uos/playlist.m3u8#skym3u.dev"
       ]
@@ -1756,7 +1753,7 @@
     {
       "key": "epiccrimes",
       "name": "Epic Crimes",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cc-wsuyg2uxeak04.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wsuyg2uxeak04/master.m3u8#skym3u.dev"
       ]
@@ -1764,7 +1761,7 @@
     {
       "key": "epickidsdigital",
       "name": "Epic Kids Digital",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cc-t8lqe1o99pszu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-t8lqe1o99pszu/playlist.m3u8#skym3u.dev"
       ]
@@ -1772,7 +1769,7 @@
     {
       "key": "epicmusic",
       "name": "Epic Music",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://mumt04.tangotv.in/m18aqlK4EPICMUSIC/index.m3u8#skym3u.dev"
       ]
@@ -1780,7 +1777,7 @@
     {
       "key": "epixtv",
       "name": "EPIX TV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen3.aynaott.com/Ah3tLAfA/index.m3u8"
       ]
@@ -1796,7 +1793,7 @@
     {
       "key": "etv",
       "name": "ETV",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://sb.err.ee/live/etv.m3u8"
       ]
@@ -1804,7 +1801,7 @@
     {
       "key": "etvcomedy",
       "name": "ETV Comedy",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://cc-wie8j8y69d2uy.akamaized.net/WWBI/Amagi/ETV_Comedy_IN/playlist.m3u8#skym3u.dev"
       ]
@@ -1812,7 +1809,7 @@
     {
       "key": "etvjosh",
       "name": "ETV Josh",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cc-uyh1ow5zouoio.akamaized.net/WWBI/Amagi/ETV_Josh_IN/playlist.m3u8#skym3u.dev"
       ]
@@ -1820,7 +1817,7 @@
     {
       "key": "etvmusic",
       "name": "ETV Music",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://cc-szivnms4rlah6.akamaized.net/WWBI/Amagi/ETV_Music_IN/playlist.m3u8#skym3u.dev"
       ]
@@ -1828,7 +1825,7 @@
     {
       "key": "faktmarathi",
       "name": "Fakt Marathi",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cdn.pishow.tv/ott/live/10002/master.m3u8"
       ]
@@ -1836,7 +1833,7 @@
     {
       "key": "falaktv",
       "name": "Falak TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://falak.rst.ae/index.m3u8#skym3u.dev"
       ]
@@ -1852,7 +1849,7 @@
     {
       "key": "fashionone",
       "name": "Fashion One",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e2ee690051.smil/playlist.m3u8#skym3u.dev"
       ]
@@ -1860,7 +1857,7 @@
     {
       "key": "fashiontv",
       "name": "Fashion TV",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://ftv1.b-cdn.net/bfdbb576-83f7-11f0-9f89-0200170e3e04_1000028043_HLS/manifest.m3u8#skym3u.dev"
       ]
@@ -1876,7 +1873,7 @@
     {
       "key": "fite247",
       "name": "FITE 24/7",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3d85c7qkywguj.cloudfront.net/scheduler/scheduleMaster/263.m3u8#skym3u.dev"
       ]
@@ -1884,7 +1881,7 @@
     {
       "key": "flowersus",
       "name": "Flowers US",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/flowers_nim_https/050522/flowers/playlist.m3u8#skym3u.dev"
       ]
@@ -1892,7 +1889,7 @@
     {
       "key": "foodfood",
       "name": "Food Food",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://tvsen3.aynaott.com/s2FwmdbM/index.m3u8#skym3u.dev"
       ]
@@ -1900,7 +1897,7 @@
     {
       "key": "foodnetwork",
       "name": "Food Network",
-      "group": "English",
+      "group": "General",
       "urls": [
         "http://88.212.15.50/live/test_food_network_atk_tv/playlist.m3u8"
       ]
@@ -1924,7 +1921,7 @@
     {
       "key": "foxnews",
       "name": "Fox News",
-      "group": "Other",
+      "group": "News",
       "urls": [
         "https://tvsen6.aynaott.com/foxnews/index.m3u8#skym3u.dev"
       ]
@@ -1932,7 +1929,7 @@
     {
       "key": "foxsports1",
       "name": "Fox Sports 1",
-      "group": "Other",
+      "group": "Sports",
       "urls": [
         "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8#skym3u.dev"
       ]
@@ -1956,7 +1953,7 @@
     {
       "key": "fxtv",
       "name": "FX TV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen3.aynaott.com/jTqkTE8W/index.m3u8"
       ]
@@ -1964,7 +1961,7 @@
     {
       "key": "gtv",
       "name": "G TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8"
       ]
@@ -1972,7 +1969,7 @@
     {
       "key": "geoent",
       "name": "Geo ENT",
-      "group": "Urdhu",
+      "group": "General",
       "urls": [
         "https://jk3lz82elw79-hls-live.5centscdn.com/harPalGeo/955ad3298db330b5ee880c2c9e6f23a0.sdp/playlist.m3u8"
       ]
@@ -1980,7 +1977,7 @@
     {
       "key": "getfactual",
       "name": "Get factual",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d1nhni5l2n8hjt.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rzh07me7cf8x7/gf.m3u8#skym3u.dev"
       ]
@@ -1988,7 +1985,7 @@
     {
       "key": "globalpunjab",
       "name": "Global Punjab",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://server.livelegitpro.in/globalpunjab/globalpunjab/index.m3u8#skym3u.dev"
       ]
@@ -1996,7 +1993,7 @@
     {
       "key": "globaltv",
       "name": "Global TV",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "http://190.93.224.42/GLOBAL/index.m3u8"
       ]
@@ -2004,7 +2001,7 @@
     {
       "key": "gnt",
       "name": "GNT",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://tezlive-amd.akamaized.net/hls/live/2016145/gnt/gntlive/live_720p/chunks.m3u8#skym3u.dev"
       ]
@@ -2020,16 +2017,16 @@
     {
       "key": "goldmines",
       "name": "Goldmines",
-      "group": "Hindi",
+      "group": "General",
       "urls": [
-        "https://tvsen6.aynaott.com/hKrngve2/index.m3u8?e=1784102592&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c2995b4981869497cd8659e3a739f2d1",
-        "https://streams.tangotv.in/GOLDMINES/ORIGIN/index.m3u8"
+        "https://mumt04.tangotv.in/m18aqlK4GOLDMINES/index.m3u8",
+        "https://tvsen6.aynaott.com/hKrngve2/index.m3u8?e=1784102592&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c2995b4981869497cd8659e3a739f2d1"
       ]
     },
     {
       "key": "goldmines2",
       "name": "Goldmines 2",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://samitaorigin.tangotv.in/GOLDMINES2/SAMITAORIGIN/index.m3u8"
       ]
@@ -2037,7 +2034,7 @@
     {
       "key": "goldminesaction",
       "name": "Goldmines Action",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://samitaorigin.tangotv.in/GOLDMINESACTION/SAMITAORIGIN/index.m3u8"
       ]
@@ -2045,16 +2042,16 @@
     {
       "key": "goldminesbollywood",
       "name": "Goldmines Bollywood",
-      "group": "Hindi",
+      "group": "General",
       "urls": [
-        "https://tvsen6.aynaott.com/55xNrLdf/index.m3u8?e=1784102593&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=bdf9e0d52656d2f220337254a719a208",
-        "https://samitaorigin.tangotv.in/GOLDMINESBOLLYWOOD/SAMITAORIGIN/index.m3u8"
+        "https://samitaorigin.tangotv.in/GOLDMINESBOLLYWOOD/SAMITAORIGIN/index.m3u8",
+        "https://tvsen6.aynaott.com/55xNrLdf/index.m3u8?e=1784102593&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=bdf9e0d52656d2f220337254a719a208"
       ]
     },
     {
       "key": "goldminesmovies",
       "name": "Goldmines Movies",
-      "group": "Hindi",
+      "group": "Movies",
       "urls": [
         "https://tvsen6.aynaott.com/FsD43fcG/index.m3u8?e=1784102593&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=5da1770fba3540984206a834fafb382a"
       ]
@@ -2070,7 +2067,7 @@
     {
       "key": "gravitasmovies",
       "name": "Gravitas Movies",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://d6dg3ebeih71x.cloudfront.net/Gravitas_Movies.m3u8#skym3u.dev"
       ]
@@ -2078,7 +2075,7 @@
     {
       "key": "greatmovies",
       "name": "GREAT! movies",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://amg01753-narrativeentert-greatmovies-samsunguk-7z6eh.amagi.tv/playlist/amg01753-narrativeentert-greatmovies-samsunguk/playlist.m3u8#skym3u.dev"
       ]
@@ -2086,7 +2083,7 @@
     {
       "key": "greatromance",
       "name": "GREAT! romance",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://amg01753-narrativeentert-greatchristmas-samsunguk-8atls.amagi.tv/playlist/amg01753-narrativeentert-greatchristmas-samsunguk/playlist.m3u8#skym3u.dev"
       ]
@@ -2094,7 +2091,7 @@
     {
       "key": "greentv",
       "name": "Green TV HD",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://tvsen6.aynaott.com/cLuA3hJR/index.m3u8?e=1784102578&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=57bcdefd396bd85d72461ff29cbde00d"
       ]
@@ -2102,7 +2099,7 @@
     {
       "key": "groove",
       "name": "Groove",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://web.onair-radio.eu:1935/groovytv/groovytv/playlist.m3u8#skym3u.dev"
       ]
@@ -2110,7 +2107,7 @@
     {
       "key": "hbo",
       "name": "HBO",
-      "group": "English",
+      "group": "Movies",
       "urls": [
         "http://88.212.15.50/live/test_hbo_hd_hevc/playlist.m3u8"
       ]
@@ -2118,7 +2115,7 @@
     {
       "key": "hbo2",
       "name": "HBO 2",
-      "group": "English",
+      "group": "Movies",
       "urls": [
         "http://45.228.234.30:16000/play/a009/index.m3u8"
       ]
@@ -2126,7 +2123,7 @@
     {
       "key": "hgtv",
       "name": "HGTV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "http://88.212.15.50/live/test_hgtv_hevc_25p/playlist.m3u8"
       ]
@@ -2134,7 +2131,7 @@
     {
       "key": "highwaythruhell",
       "name": "Highway Thru Hell",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://duplpbng64yvf.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-zep04k6ngk3x6/HighwayThruHell.m3u8#skym3u.dev"
       ]
@@ -2158,7 +2155,7 @@
     {
       "key": "hindimovieclassic24",
       "name": "Hindi Movie Classic 24",
-      "group": "Hindi",
+      "group": "Movies",
       "urls": [
         "https://vods2.aynaott.com/hindimovies/index.m3u8"
       ]
@@ -2166,7 +2163,7 @@
     {
       "key": "historywarfarenow",
       "name": "History & Warfare Now",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://d1nzda2a2b3swt.cloudfront.net/History_Warfare_Now.m3u8#skym3u.dev"
       ]
@@ -2174,7 +2171,7 @@
     {
       "key": "historyhit",
       "name": "History Hit",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://ldsaaaaaa-timeline-samsung-uk-azlgu.amagi.tv/ts-eu-w1-n2/playlist/ldsAAAAAA-timeline-samsung-uk/playlist.m3u8#skym3u.dev"
       ]
@@ -2182,7 +2179,7 @@
     {
       "key": "historytv",
       "name": "HISTORY TV",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "http://88.212.15.50/live/test_history/playlist.m3u8"
       ]
@@ -2190,7 +2187,7 @@
     {
       "key": "historytv18",
       "name": "History TV18",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://n18syndication.akamaized.net/bpk-tv/History_HD_NW18_MOB/output01/master.m3u8#skym3u.dev"
       ]
@@ -2206,7 +2203,7 @@
     {
       "key": "houseofcrime",
       "name": "House of Crime",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cc-y2z89muounal4.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-y2z89muounal4/IQJW/WBD/HouseOfCrime_IN/HouseOfCrime_IN.m3u8#skym3u.dev"
       ]
@@ -2214,7 +2211,7 @@
     {
       "key": "hummasala",
       "name": "HUM Masala",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://j6nfugukcl.gpcdn.net/tile_1/master.m3u8#skym3u.dev"
       ]
@@ -2222,7 +2219,7 @@
     {
       "key": "humsitaray",
       "name": "HUM Sitaray",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://j6nfugukcl.gpcdn.net/tile_2/master.m3u8#skym3u.dev"
       ]
@@ -2230,7 +2227,7 @@
     {
       "key": "ibtvusa",
       "name": "IBTV USA",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://tvsen7.aynaott.com/ibtvusa/index.m3u8?e=1784102566&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=3bc7a2a5fe20a69e8fadc40261b2cbba"
       ]
@@ -2238,7 +2235,7 @@
     {
       "key": "iconfilmchannel",
       "name": "Icon Film Channel",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://09e3020901654256a51f2f2e9213765a.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/LG-gb_IconFilmChannelClassics/playlist.m3u8#skym3u.dev"
       ]
@@ -2254,7 +2251,7 @@
     {
       "key": "indiaavspakistanshaheens22nov2026engaccmensasiacuprisingstars2026",
       "name": "India A vs Pakistan Shaheens - 22 Nov 2026 [ENG] - ACC Men's Asia Cup Rising Stars 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119931/cricodi_2211/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795384925~acl=/*~id=65612509238218936105721553315154~hmac=c990048fdd1092a694a9106de7728d70716d5676f1911000464e0778e45e5243"
       ]
@@ -2262,7 +2259,7 @@
     {
       "key": "indiaavspakistanshaheens22nov2026hinaccmensasiacuprisingstars2026",
       "name": "India A vs Pakistan Shaheens - 22 Nov 2026 [HIN] - ACC Men's Asia Cup Rising Stars 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119921/cricodi_2211/HIN/std_lrh-800300010.m3u8?hdnea=exp=1795384925~acl=/*~id=65612509238218936105721553315154~hmac=c990048fdd1092a694a9106de7728d70716d5676f1911000464e0778e45e5243"
       ]
@@ -2270,7 +2267,7 @@
     {
       "key": "indiaavspakistanshaheens22nov2026kanaccmensasiacuprisingstars2026",
       "name": "India A vs Pakistan Shaheens - 22 Nov 2026 [KAN] - ACC Men's Asia Cup Rising Stars 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119782/cricodi_2211/KAN/std_lrh-800300010.m3u8?hdnea=exp=1795384925~acl=/*~id=65612509238218936105721553315154~hmac=c990048fdd1092a694a9106de7728d70716d5676f1911000464e0778e45e5243"
       ]
@@ -2278,7 +2275,7 @@
     {
       "key": "indiaavspakistanshaheens22nov2026tamaccmensasiacuprisingstars2026",
       "name": "India A vs Pakistan Shaheens - 22 Nov 2026 [TAM] - ACC Men's Asia Cup Rising Stars 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119951/cricodi_2211/TAM/std_lrh-800300010.m3u8?hdnea=exp=1795384925~acl=/*~id=65612509238218936105721553315154~hmac=c990048fdd1092a694a9106de7728d70716d5676f1911000464e0778e45e5243"
       ]
@@ -2286,7 +2283,7 @@
     {
       "key": "indiaavspakistanshaheens22nov2026telaccmensasiacuprisingstars2026",
       "name": "India A vs Pakistan Shaheens - 22 Nov 2026 [TEL] - ACC Men's Asia Cup Rising Stars 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119941/cricodi_2211/TEL/std_lrh-800300010.m3u8?hdnea=exp=1795384925~acl=/*~id=65612509238218936105721553315154~hmac=c990048fdd1092a694a9106de7728d70716d5676f1911000464e0778e45e5243"
       ]
@@ -2294,7 +2291,7 @@
     {
       "key": "indiaavsuae24nov2026engaccmensasiacuprisingstars2026",
       "name": "India A vs UAE - 24 Nov 2026 [ENG] - ACC Men's Asia Cup Rising Stars 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119931/cricodi_2411/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795561045~acl=/*~id=40299324667696236618405203464960~hmac=4397bd197787cea5a690ecf53e6c3ed4799bc4d1df4029d9c6fef9c19af7d35d"
       ]
@@ -2302,7 +2299,7 @@
     {
       "key": "indiaavsuae24nov2026hinaccmensasiacuprisingstars2026",
       "name": "India A vs UAE - 24 Nov 2026 [HIN] - ACC Men's Asia Cup Rising Stars 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119921/cricodi_2411/HIN/std_lrh-800300010.m3u8?hdnea=exp=1795561045~acl=/*~id=40299324667696236618405203464960~hmac=4397bd197787cea5a690ecf53e6c3ed4799bc4d1df4029d9c6fef9c19af7d35d"
       ]
@@ -2310,7 +2307,7 @@
     {
       "key": "indiaavsuae24nov2026kanaccmensasiacuprisingstars2026",
       "name": "India A vs UAE - 24 Nov 2026 [KAN] - ACC Men's Asia Cup Rising Stars 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119782/cricodi_2411/KAN/std_lrh-800300010.m3u8?hdnea=exp=1795561045~acl=/*~id=40299324667696236618405203464960~hmac=4397bd197787cea5a690ecf53e6c3ed4799bc4d1df4029d9c6fef9c19af7d35d"
       ]
@@ -2318,7 +2315,7 @@
     {
       "key": "indiaavsuae24nov2026tamaccmensasiacuprisingstars2026",
       "name": "India A vs UAE - 24 Nov 2026 [TAM] - ACC Men's Asia Cup Rising Stars 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119951/cricodi_2411/TAM/std_lrh-800300010.m3u8?hdnea=exp=1795561045~acl=/*~id=40299324667696236618405203464960~hmac=4397bd197787cea5a690ecf53e6c3ed4799bc4d1df4029d9c6fef9c19af7d35d"
       ]
@@ -2326,7 +2323,7 @@
     {
       "key": "indiaavsuae24nov2026telaccmensasiacuprisingstars2026",
       "name": "India A vs UAE - 24 Nov 2026 [TEL] - ACC Men's Asia Cup Rising Stars 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2119941/cricodi_2411/TEL/std_lrh-800300010.m3u8?hdnea=exp=1795561045~acl=/*~id=40299324667696236618405203464960~hmac=4397bd197787cea5a690ecf53e6c3ed4799bc4d1df4029d9c6fef9c19af7d35d"
       ]
@@ -2342,7 +2339,7 @@
     {
       "key": "indiavsbangladeshsemifinal18dec2026engdpworldwomensu19asiacup2026",
       "name": "India vs Bangladesh - Semi-Final - 18 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2094590/criclive1812/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797626876~acl=/*~id=26258354884142676636025977564454~hmac=791dad97daef36c5a5136e449ebbc082ef47d400560a4b347776690816457d32"
       ]
@@ -2350,7 +2347,7 @@
     {
       "key": "indiavsindonesia11dec2026engdpworldwomensu19asiacup2026",
       "name": "India vs Indonesia - 11 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2120299/Criclive1112/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797026922~acl=/*~id=61730657520269899344850832217450~hmac=c9a699a30ead238ffa2f161496c13f924bec64a0ed93900aec3a2fb28d5f795b"
       ]
@@ -2358,7 +2355,7 @@
     {
       "key": "indiavsthailand15dec2026engdpworldwomensu19asiacup2026",
       "name": "India vs Thailand - 15 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2120303/criclive1512/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797364470~acl=/*~id=85520445750679241658984562034235~hmac=ca21083b2d60e1e6be47e87ad5b892a259e2102ac5b4bc6c02cf0bb5843d18ad"
       ]
@@ -2366,7 +2363,7 @@
     {
       "key": "indonesiavsthailand13dec2026engdpworldwomensu19asiacup2026",
       "name": "Indonesia vs Thailand - 13 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2094589/criclive1312/ENG/std_lrh-800300010.m3u8?hdnea=exp=1797190616~acl=/*~id=00211845968973614848839683123301~hmac=695193aeb471df9b42c086a4d2fc202961eb26f1dea78b8a0769833728694ba8"
       ]
@@ -2374,7 +2371,7 @@
     {
       "key": "infast",
       "name": "InFast",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://amg00861-terninternation-lifestyle-samsungau-kdlyy.amagi.tv/playlist/amg00861-terninternation-lifestyle-samsungau/playlist.m3u8#skym3u.dev"
       ]
@@ -2382,7 +2379,7 @@
     {
       "key": "insidecrime",
       "name": "Inside Crime",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://aenetworks-insidecrime-rakuten.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -2390,7 +2387,7 @@
     {
       "key": "insync",
       "name": "Insync",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt04.tangotv.in/m18aqlK4INSYNC/index.m3u8#skym3u.dev"
       ]
@@ -2398,7 +2395,7 @@
     {
       "key": "intravel",
       "name": "InTravel",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://amg00861-amg00861c10-rakuten-uk-3152.playouts.now.amagi.tv/playlist.m3u8"
       ]
@@ -2406,7 +2403,7 @@
     {
       "key": "inwild",
       "name": "InWild",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/ts-eu-w1-n2/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8#skym3u.dev"
       ]
@@ -2414,7 +2411,7 @@
     {
       "key": "inwonder",
       "name": "InWonder",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://amg00861-terninternation-inwonder-samsungau-1k63k.amagi.tv/playlist/amg00861-terninternation-inwonder-samsungau/playlist.m3u8#skym3u.dev"
       ]
@@ -2422,7 +2419,7 @@
     {
       "key": "iontvuk",
       "name": "iON TV UK",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://app.ncare.live/live-orgin/iontvuk.stream/playlist.m3u8#skym3u.dev"
       ]
@@ -2430,7 +2427,7 @@
     {
       "key": "iqrabangla",
       "name": "Iqra Bangla",
-      "group": "Other",
+      "group": "Religious",
       "urls": [
         "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/iqrabanglatvoffice.stream/live-orgin/iqrabanglatvoffice.stream/chunks.m3u8#skym3u.dev"
       ]
@@ -2446,7 +2443,7 @@
     {
       "key": "islamtv",
       "name": "Islam TV",
-      "group": "Religious",
+      "group": "Music",
       "urls": [
         "https://tvsen1.aynaott.com/bB3A5dyq/index.m3u8"
       ]
@@ -2454,7 +2451,7 @@
     {
       "key": "jagonews24",
       "name": "Jago News 24",
-      "group": "BANGLADESH",
+      "group": "News",
       "urls": [
         "https://app.ncare.live/live-orgin/jagonews24.stream/playlist.m3u8#skym3u.dev"
       ]
@@ -2462,7 +2459,7 @@
     {
       "key": "jalshabanglabd",
       "name": "Jalsha Bangla BD",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://dish.porosh.com.bd/hls/jalshabangla.m3u8#skym3u.dev"
       ]
@@ -2470,7 +2467,7 @@
     {
       "key": "jalshamovies",
       "name": "Jalsha Movies",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://box.bbaria.net:8083/Jalsha_Movie/tracks-v1a1/mono.m3u8#skym3u.dev"
       ]
@@ -2486,7 +2483,7 @@
     {
       "key": "jhankartv",
       "name": "Jhankar TV",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://dbcanada.sonarbanglatv.com/jhankartv/jtv/index.m3u8#skym3u.dev"
       ]
@@ -2494,7 +2491,7 @@
     {
       "key": "jtvbangla",
       "name": "JTV Bangla",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://103.67.97.45:81/0.ts#skym3u.dev"
       ]
@@ -2502,7 +2499,7 @@
     {
       "key": "jtvclassic",
       "name": "Jtv Classic",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://103.67.97.46/0.ts#skym3u.dev"
       ]
@@ -2510,7 +2507,7 @@
     {
       "key": "junglebook",
       "name": "Jungle Book",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cc-4bhi5osabejc9.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-4bhi5osabejc9/junglebook.m3u8#skym3u.dev"
       ]
@@ -2518,7 +2515,7 @@
     {
       "key": "kcine",
       "name": "K Cine",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://w2.manasat.com/kcine/smil:kcine.smil/playlist.m3u8#skym3u.dev"
       ]
@@ -2526,7 +2523,7 @@
     {
       "key": "kairaliarabia",
       "name": "Kairali Arabia",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://samitaorigin.tangotv.in/KAIRALIARABIA/SAMITAORIGIN/index.m3u8"
       ]
@@ -2534,7 +2531,7 @@
     {
       "key": "kairalitv",
       "name": "Kairali TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://streams.tangotv.in/KAIRALI/ORIGIN/index.m3u8#skym3u.dev"
       ]
@@ -2542,7 +2539,7 @@
     {
       "key": "kairaliwe",
       "name": "Kairali We",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://streams.tangotv.in/WETV/ORIGIN/index.m3u8#skym3u.dev"
       ]
@@ -2550,7 +2547,7 @@
     {
       "key": "kalaignarmurasu",
       "name": "Kalaignar Murasu",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/murasu_nim_https/050522/murasu/playlist.m3u8#skym3u.dev"
       ]
@@ -2558,7 +2555,7 @@
     {
       "key": "kalikatv",
       "name": "Kalika TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://server.applelive.in/kalikatv/kalikatv.m3u8#skym3u.dev"
       ]
@@ -2566,7 +2563,7 @@
     {
       "key": "kappatv",
       "name": "Kappa TV (Music)",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://cdn.pishow.tv/ott/live/1123/master.m3u8"
       ]
@@ -2574,7 +2571,7 @@
     {
       "key": "kartoonchannel",
       "name": "Kartoon Channel!",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2z0ysa6dgxhlc.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ajxyy4yaic6nq/kchan.m3u8#skym3u.dev"
       ]
@@ -2582,7 +2579,7 @@
     {
       "key": "keralavision",
       "name": "Kerala Vision",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cdn.pishow.tv/ott/live/243/master.m3u8"
       ]
@@ -2590,7 +2587,7 @@
     {
       "key": "khushboo",
       "name": "Khushboo",
-      "group": "Indian Bangla",
+      "group": "Movies",
       "urls": [
         "https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8?e=1784102631&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=98108f8c82a0dc91e30e52fe77713a09"
       ]
@@ -2598,7 +2595,7 @@
     {
       "key": "khushboobangla",
       "name": "Khushboo Bangla",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://mumt01.tangotv.in/O5aw8Zn3KHUSHBOOTVBANGLA/index.m3u8#skym3u.dev"
       ]
@@ -2614,7 +2611,7 @@
     {
       "key": "knowledgenetwork",
       "name": "Knowledge Network",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://d1wal6k3d7ssin.cloudfront.net/out/v1/ea91db0906c847a4931b46a9ec36e77b/index.m3u8#skym3u.dev"
       ]
@@ -2622,7 +2619,7 @@
     {
       "key": "kolkatatv",
       "name": "kolkata TV",
-      "group": "Indian Bangla",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/kolkatatv/index.m3u8?e=1784102634&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=7dd61eff112afc871fa5ff030faacde9"
       ]
@@ -2638,7 +2635,7 @@
     {
       "key": "lafftv",
       "name": "LAFF TV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen3.aynaott.com/UC6a8nsf/index.m3u8"
       ]
@@ -2646,7 +2643,7 @@
     {
       "key": "legochannel",
       "name": "Lego Channel",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://dltiqboxjw21d.cloudfront.net/index.m3u8#skym3u.dev"
       ]
@@ -2662,7 +2659,7 @@
     {
       "key": "lovenature",
       "name": "Love Nature",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumbai-edge.smartplaytv.in/LoveNature/index.m3u8"
       ]
@@ -2670,7 +2667,7 @@
     {
       "key": "m3uworld",
       "name": "M3U World 4K (1080p)",
-      "group": "Unknown",
+      "group": "General",
       "urls": [
         "https://m3uworld4k.paid4k.workers.dev/index.m3u8"
       ]
@@ -2678,7 +2675,7 @@
     {
       "key": "maasranga",
       "name": "MAASRANGA HD",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://mtv.sunplex.live/MAASRANGA/index.m3u8"
       ]
@@ -2686,7 +2683,7 @@
     {
       "key": "mad",
       "name": "Mad",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://web.onair-radio.eu:1935/Alpha-Host/Alpha-Host/playlist.m3u8#skym3u.dev"
       ]
@@ -2694,7 +2691,7 @@
     {
       "key": "madanitv",
       "name": "MADANI TV",
-      "group": "Bangla",
+      "group": "Religious",
       "urls": [
         "https://tvsen3.aynaott.com/z24qLsqV/index.m3u8"
       ]
@@ -2702,7 +2699,7 @@
     {
       "key": "madhimugamtv",
       "name": "Madhimugam TV",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://mumt01.tangotv.in/O5aw8Zn3MATHIMUGAMTV/index.m3u8#skym3u.dev"
       ]
@@ -2710,7 +2707,7 @@
     {
       "key": "mahaamax",
       "name": "Mahaa Max",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumbai-edge.smartplaytv.in/MahaMax/index.m3u8#skym3u.dev"
       ]
@@ -2718,16 +2715,16 @@
     {
       "key": "makkahlive",
       "name": "Makkah Live",
-      "group": "Other",
+      "group": "General",
       "urls": [
-        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/makkah.stream/index.m3u8",
-        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/makkah.stream/index.m3u8#skym3u.dev"
+        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/makkah.stream/index.m3u8#skym3u.dev",
+        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/makkah.stream/index.m3u8"
       ]
     },
     {
       "key": "manoranjanmovies",
       "name": "Manoranjan Movies",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://mumt04.tangotv.in/m18aqlK4MANORANJANMOVIES/index.m3u8#skym3u.dev"
       ]
@@ -2735,7 +2732,7 @@
     {
       "key": "manoranjanprime",
       "name": "Manoranjan Prime",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt06.tangotv.in/qYyB8fXVMANORANJANPRIME/index.m3u8#skym3u.dev"
       ]
@@ -2743,10 +2740,10 @@
     {
       "key": "manoranjantv",
       "name": "Manoranjan TV",
-      "group": "Hindi",
+      "group": "Entertainment",
       "urls": [
-        "https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8?e=1784102598&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=a7992b8a768b673dd9befef8df89c6e8",
-        "https://streams.tangotv.in/MANORANJANTV/ORIGIN/index.m3u8"
+        "http://163.61.226.31:9981/stream/channelid/889274687?profile=pass",
+        "https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8?e=1784102598&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=a7992b8a768b673dd9befef8df89c6e8"
       ]
     },
     {
@@ -2760,7 +2757,7 @@
     {
       "key": "mastiii",
       "name": "Mastiii",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://mumbai-edge.smartplaytv.in/MastiMusic/index.m3u8#skym3u.dev"
       ]
@@ -2768,7 +2765,7 @@
     {
       "key": "matribhumitv",
       "name": "Matribhumi TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://live.playmax.live/matribhumi/index.m3u8#skym3u.dev"
       ]
@@ -2776,7 +2773,7 @@
     {
       "key": "maydayairdisaster",
       "name": "Mayday: Air Disaster",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d1vx4007e1im6x.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-dky7xycz2xs4b/playlist.m3u8#skym3u.dev"
       ]
@@ -2784,7 +2781,7 @@
     {
       "key": "mazhavilmanorama",
       "name": "Mazhavil Manorama",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/mazhavilmanorama_nim_https/050522/mazhavilmanorama/playlist.m3u8#skym3u.dev"
       ]
@@ -2792,7 +2789,7 @@
     {
       "key": "mbc1",
       "name": "MBC 1",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8#skym3u.dev"
       ]
@@ -2800,7 +2797,7 @@
     {
       "key": "mbc4",
       "name": "MBC 4",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8#skym3u.dev"
       ]
@@ -2808,7 +2805,7 @@
     {
       "key": "mbcbollywood",
       "name": "MBC Bollywood",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8#skym3u.dev"
       ]
@@ -2816,7 +2813,7 @@
     {
       "key": "mbcdramausa",
       "name": "MBC Drama USA",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama-usa/ea2f5db904aff224b7066e59c7f585a2/index.m3u8#skym3u.dev"
       ]
@@ -2824,7 +2821,7 @@
     {
       "key": "mbcdrama",
       "name": "MBC+ Drama",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8#skym3u.dev"
       ]
@@ -2832,7 +2829,7 @@
     {
       "key": "metv",
       "name": "ME TV",
-      "group": "BANGLADESH",
+      "group": "General",
       "urls": [
         "https://iptvbd.live/metv1080/1080.m3u8#skym3u.dev"
       ]
@@ -2840,7 +2837,7 @@
     {
       "key": "medinalive",
       "name": "Medina Live",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8#skym3u.dev"
       ]
@@ -2848,7 +2845,7 @@
     {
       "key": "meialaitv",
       "name": "Mei Alai TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://meialai.iptelevishion.com/meialai/2/index.m3u8#skym3u.dev"
       ]
@@ -2856,7 +2853,7 @@
     {
       "key": "menswomensdoublesfinal27nov2026engaoasiapacificwildcardplayoffs2027",
       "name": "Men's & Women's Doubles - Final - 27 Nov 2026 [ENG] - AO Asia Pacific Wildcard Playoffs 2027",
-      "group": "Live Event",
+      "group": "Documentary",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2118867/Tennis_A2711/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795809380~acl=/*~id=41604033981698629000367464642702~hmac=51037a8ce0d0fa3fe379a2cfb5aed901fceadf6bd0399ba01ed2904a5b10333d"
       ]
@@ -2864,7 +2861,7 @@
     {
       "key": "menswomenssinglesfinal28nov2026engaoasiapacificwildcardplayoffs2027",
       "name": "Men's & Women's Singles - Final - 28 Nov 2026 [ENG] - AO Asia Pacific Wildcard Playoffs 2027",
-      "group": "Live Event",
+      "group": "Documentary",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2120299/Tennis_A2811/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795900438~acl=/*~id=55846910246190900376569639004300~hmac=eecc81fffe58ee157a98edea2a1b1202abac59ccc4565fc39bc78b5c3cb3e6c5"
       ]
@@ -2872,7 +2869,7 @@
     {
       "key": "mhonedilse",
       "name": "MH One Dil Se",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://streams.tangotv.in/MHONEDILSE/ORIGIN/index.m3u8#skym3u.dev"
       ]
@@ -2880,7 +2877,7 @@
     {
       "key": "mhonemovies",
       "name": "MH One Movies",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://fta.ektv.in/live/639/master.m3u8"
       ]
@@ -2888,7 +2885,7 @@
     {
       "key": "mhoneprime",
       "name": "MH One Prime",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://streams.tangotv.in/MHONE/ORIGIN/index.m3u8#skym3u.dev"
       ]
@@ -2896,7 +2893,7 @@
     {
       "key": "mini",
       "name": "MINI",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://vodzong.mjunoon.tv:8087/streamtest/disckids-157-1/playlist.m3u8#skym3u.dev"
       ]
@@ -2904,7 +2901,7 @@
     {
       "key": "mksix",
       "name": "MK Six",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt06.tangotv.in/qYyB8fXVMKSIX/index.m3u8#skym3u.dev"
       ]
@@ -2912,7 +2909,7 @@
     {
       "key": "mohonatv",
       "name": "Mohona TV",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/mohona_tv.m3u8"
       ]
@@ -2920,7 +2917,7 @@
     {
       "key": "mohunbagansupergiantvsbengalurufc9dec2026benmgindiansuperleague202627",
       "name": "Mohun Bagan Super Giant vs Bengaluru FC - 9 Dec 2026 [BEN] - MG Indian Super League 2026-27",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2022322/Footlive0912/BEN/std_lrh-800300010.m3u8?hdnea=exp=1796865605~acl=/*~id=02304945348452418628990551793640~hmac=e3cff874c58df23ad27a2b0e8a2b0c8a140a7265bbfc259a573ef3044a89b10e"
       ]
@@ -2928,7 +2925,7 @@
     {
       "key": "mohunbagansupergiantvsbengalurufc9dec2026engmgindiansuperleague202627",
       "name": "Mohun Bagan Super Giant vs Bengaluru FC - 9 Dec 2026 [ENG] - MG Indian Super League 2026-27",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2022320/Footlive0912/ENG/std_lrh-800300010.m3u8?hdnea=exp=1796865605~acl=/*~id=02304945348452418628990551793640~hmac=e3cff874c58df23ad27a2b0e8a2b0c8a140a7265bbfc259a573ef3044a89b10e"
       ]
@@ -2936,7 +2933,7 @@
     {
       "key": "mohunbagansupergiantvsbengalurufc9dec2026hinmgindiansuperleague202627",
       "name": "Mohun Bagan Super Giant vs Bengaluru FC - 9 Dec 2026 [HIN] - MG Indian Super League 2026-27",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2037139/Footlive0912/HIN/std_lrh-800300010.m3u8?hdnea=exp=1796865605~acl=/*~id=02304945348452418628990551793640~hmac=e3cff874c58df23ad27a2b0e8a2b0c8a140a7265bbfc259a573ef3044a89b10e"
       ]
@@ -2944,7 +2941,7 @@
     {
       "key": "monbangla",
       "name": "Mon Bangla",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://115.187.41.216:8080/hls/montvbangla/index.m3u8#skym3u.dev"
       ]
@@ -2968,7 +2965,7 @@
     {
       "key": "moviebangla",
       "name": "Movie Bangla",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "http://alvetv.com/moviebanglatv/8080/index.m3u8#skym3u.dev"
       ]
@@ -2976,7 +2973,7 @@
     {
       "key": "moviedomefamily",
       "name": "Movie Dome Family",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://amg00771-kochfilmsgerman-moviedomefamily-tcl-tpicw.amagi.tv/playlist/amg00771-kochfilmsgerman-moviedomefamily-tcl/playlist.m3u8#skym3u.dev"
       ]
@@ -2984,7 +2981,7 @@
     {
       "key": "moviesphere",
       "name": "Movie Sphere",
-      "group": "English",
+      "group": "Movies",
       "urls": [
         "https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8"
       ]
@@ -2992,7 +2989,7 @@
     {
       "key": "moviesthriller",
       "name": "Movies Thriller",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8#skym3u.dev"
       ]
@@ -3000,7 +2997,7 @@
     {
       "key": "moviesphereau",
       "name": "MovieSphere AU",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://amg00353-lionsgatefilmsi-moviesphereaus-samsungau-7qzhf.amagi.tv/playlist/amg00353-lionsgatefilmsi-moviesphereaus-samsungau/playlist.m3u8#skym3u.dev"
       ]
@@ -3008,7 +3005,7 @@
     {
       "key": "moviespheregold",
       "name": "MovieSphere Gold",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionmystery-tablo/playlist.m3u8#skym3u.dev"
       ]
@@ -3016,7 +3013,7 @@
     {
       "key": "msnbc",
       "name": "MSNBC",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/msnbc/index.m3u8#skym3u.dev"
       ]
@@ -3040,7 +3037,7 @@
     {
       "key": "mtv",
       "name": "MTV",
-      "group": "English",
+      "group": "Music",
       "urls": [
         "https://tvsen6.aynaott.com/mtv/index.m3u8?e=1784102610&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=b99f4b905260714794250d1410a936a2"
       ]
@@ -3048,7 +3045,7 @@
     {
       "key": "mundial",
       "name": "Mundial",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://s2.bufaloweb.com/bufalo9/tracks-v4a1/mono.ts.m3u8#skym3u.dev"
       ]
@@ -3056,7 +3053,7 @@
     {
       "key": "musicbangla",
       "name": "MUSIC BANGLA",
-      "group": "Bangla",
+      "group": "Music",
       "urls": [
         "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/musicbangla2025.stream/tracks-v1a1/mono.m3u8"
       ]
@@ -3064,7 +3061,7 @@
     {
       "key": "musicchannel",
       "name": "Music Channel",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "http://media.boni-records.com/index.m3u8#skym3u.dev"
       ]
@@ -3072,7 +3069,7 @@
     {
       "key": "musicindia",
       "name": "Music India",
-      "group": "Hindi",
+      "group": "Music",
       "urls": [
         "https://streams.tangotv.in/MUSICINDIA/ORIGIN/index.m3u8"
       ]
@@ -3088,7 +3085,7 @@
     {
       "key": "mycinema",
       "name": "My Cinema",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://mytime-tcl.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -3096,7 +3093,7 @@
     {
       "key": "mycinemaeurope",
       "name": "My Cinema Europe",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://op-group1-densxvisionhd-1.dens.tv/h/h18/index.m3u8#skym3u.dev"
       ]
@@ -3104,7 +3101,7 @@
     {
       "key": "mytv",
       "name": "MY TV",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/mytv-up-off.stream/live-orgin/mytv-up-off.stream/playlist.m3u8"
       ]
@@ -3112,7 +3109,7 @@
     {
       "key": "mysteriesxplored",
       "name": "Mysteries Xplored",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://dwqz6akge0ila.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lw48tj5rg6t4f/v1/aenetworks_mysteriesxplored_1/samsungheadend_us/latest/main/hls/playlist.m3u8#skym3u.dev"
       ]
@@ -3120,7 +3117,7 @@
     {
       "key": "mysterytv",
       "name": "Mystery TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://aenetworks-mysterytv-rakuten.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -3128,7 +3125,7 @@
     {
       "key": "mythbusters",
       "name": "Mythbusters",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d1cgf0ptrv4t22.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-xvoparaodgcw9/Mythbusters_GB.m3u8#skym3u.dev"
       ]
@@ -3136,7 +3133,7 @@
     {
       "key": "mytimemovie",
       "name": "Mytime Movie",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://mytimeuk-rakuten-samsung.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -3144,7 +3141,7 @@
     {
       "key": "mytimemovienetwork",
       "name": "MyTime Movie Network",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://appletree-mytime-samsungbrazil.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -3152,7 +3149,7 @@
     {
       "key": "mytimemovienetworkbr",
       "name": "MyTime Movie Network BR",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://appletree-mytime-samsungbrazil.amagi.tv/playlist360p.m3u8#skym3u.dev"
       ]
@@ -3160,7 +3157,7 @@
     {
       "key": "mytimemovienetworkeast",
       "name": "MyTime Movie Network East",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://appletree-mytimeau-samsung.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -3168,7 +3165,7 @@
     {
       "key": "nagoriktv",
       "name": "Nagorik TV",
-      "group": "BANGLADESH",
+      "group": "Entertainment",
       "urls": [
         "https://box.bbaria.net/Nagorik_TV/tracks-v1a1/mono.m3u8#skym3u.dev"
       ]
@@ -3176,7 +3173,7 @@
     {
       "key": "natgeotv",
       "name": "Nat Geo TV",
-      "group": "English",
+      "group": "Documentary",
       "urls": [
         "https://tvsen6.aynaott.com/natgeo/index.m3u8?e=1784102611&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=be23b688e0d8482e77b3a038a220a900"
       ]
@@ -3184,7 +3181,7 @@
     {
       "key": "naturetime",
       "name": "Nature Time",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://bamusa-naturetime-emea-eng-rakuten.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -3200,7 +3197,7 @@
     {
       "key": "nedbankgolfchallengeday35dec2026engdpworldtour",
       "name": "Nedbank Golf Challenge - Day 3 - 5 Dec 2026 [ENG] - DP World Tour",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2120305/Golf_Ned0512/ENG/std_lrh-800300010.m3u8?hdnea=exp=1796504579~acl=/*~id=91822758076709724244352497578384~hmac=3eb241f4a055f55f1faa34b12a6df464b4f517e125dc7f6368806ab210710419"
       ]
@@ -3208,7 +3205,7 @@
     {
       "key": "network10",
       "name": "Network 10",
-      "group": "Hindi",
+      "group": "General",
       "urls": [
         "https://mumbai-edge.smartplaytv.in/Network10/index.m3u8"
       ]
@@ -3218,14 +3215,13 @@
       "name": "News 1 India",
       "group": "News",
       "urls": [
-        "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8?e=1784102555&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=48799eef4dce6bc5c63337d0e5a2312c",
-        "https://fta.ektv.in/live/102/102_0.m3u8"
+        "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8?e=1784102555&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=48799eef4dce6bc5c63337d0e5a2312c"
       ]
     },
     {
       "key": "news21",
       "name": "News 21",
-      "group": "Other",
+      "group": "News",
       "urls": [
         "http://103.190.133.68:1935/news21live/live/playlist.m3u8#skym3u.dev"
       ]
@@ -3233,7 +3229,7 @@
     {
       "key": "news24",
       "name": "News 24",
-      "group": "Other",
+      "group": "News",
       "urls": [
         "https://amg13643-amg13643c1-amgplt0016.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg13643-amg13643c1-amgplt0016/playlist.m3u8"
       ]
@@ -3257,7 +3253,7 @@
     {
       "key": "newstimebangla",
       "name": "News Time Bangla",
-      "group": "Indian Bangla",
+      "group": "News",
       "urls": [
         "https://tvsen6.aynaott.com/NewsTime/index.m3u8?e=1784102637&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=31255bb35aab8fb1f34e5e741754152c"
       ]
@@ -3265,7 +3261,7 @@
     {
       "key": "nexustv",
       "name": "NEXUS TV",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/nexus_tv.m3u8"
       ]
@@ -3281,7 +3277,7 @@
     {
       "key": "nhbollyflix",
       "name": "NH BollyFlix",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://cc-r5hupcym5oehh.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-r5hupcym5oehh/SBUM/RunnTV/BollyFlix_IN/BollyFlix_IN.m3u8#skym3u.dev"
       ]
@@ -3289,7 +3285,7 @@
     {
       "key": "nhbollyraga",
       "name": "NH BollyRaga",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://cc-up9j649x4thrj.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-up9j649x4thrj/SBUM/RunnTV/BollyRaga_IN/BollyRaga_IN.m3u8#skym3u.dev"
       ]
@@ -3299,13 +3295,14 @@
       "name": "NHK World",
       "group": "News",
       "urls": [
+        "https://tvsen6.aynaott.com/xfJ3PuYS/index.m3u8?e=1784102545&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=dbc117649b51bf27bb2048647c01a038",
         "https://cdn.pishow.tv/ott/live/455/master.m3u8"
       ]
     },
     {
       "key": "nhlnetwork",
       "name": "NHL Network",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://nhl-firetv.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -3337,7 +3334,7 @@
     {
       "key": "nkrtvkannada",
       "name": "NKR TV Kannada",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://stream.ottlive.co.in/nkrtv/index.m3u8#skym3u.dev"
       ]
@@ -3345,7 +3342,7 @@
     {
       "key": "nowrock",
       "name": "NOW Rock",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://lightning-now90s-samsungnz.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -3353,7 +3350,7 @@
     {
       "key": "nrbtv",
       "name": "NRB TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://app.ncare.live/live-orgin/nrb-eu.stream/playlist.m3u8#skym3u.dev"
       ]
@@ -3361,7 +3358,7 @@
     {
       "key": "ntv",
       "name": "NTV",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://2-fss-1.streamhoster.com/pl_122/201748-1431018-1/chunklist.m3u8"
       ]
@@ -3369,7 +3366,7 @@
     {
       "key": "ntveurope",
       "name": "NTV Europe",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8#skym3u.dev"
       ]
@@ -3377,7 +3374,7 @@
     {
       "key": "oan",
       "name": "OAN",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://a-cdn.klowdtv.com/live1/oan_720p/playlist.m3u8"
       ]
@@ -3385,7 +3382,7 @@
     {
       "key": "odishafcvsfcgoa9dec2026engmgindiansuperleague202627",
       "name": "Odisha FC vs FC Goa - 9 Dec 2026 [ENG] - MG Indian Super League 2026-27",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2018458/Footlive0912/ENG/std_lrh-800300010.m3u8?hdnea=exp=1796865605~acl=/*~id=02304945348452418628990551793640~hmac=e3cff874c58df23ad27a2b0e8a2b0c8a140a7265bbfc259a573ef3044a89b10e"
       ]
@@ -3393,7 +3390,7 @@
     {
       "key": "odishafcvsfcgoa9dec2026hinmgindiansuperleague202627",
       "name": "Odisha FC vs FC Goa - 9 Dec 2026 [HIN] - MG Indian Super League 2026-27",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2022316/Footlive0912/HIN/std_lrh-800300010.m3u8?hdnea=exp=1796865605~acl=/*~id=02304945348452418628990551793640~hmac=e3cff874c58df23ad27a2b0e8a2b0c8a140a7265bbfc259a573ef3044a89b10e"
       ]
@@ -3417,7 +3414,7 @@
     {
       "key": "onepaschima",
       "name": "One Paschima",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://live.ekamraott.com/onepaschima/onepaschima/index.m3u8#skym3u.dev"
       ]
@@ -3425,7 +3422,7 @@
     {
       "key": "onlymusic",
       "name": "Only Music",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://livestream.unlimitedcdn.com/onlymusic/index.m3u8"
       ]
@@ -3433,7 +3430,7 @@
     {
       "key": "outdoorchannel",
       "name": "Outdoor Channel",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://23.237.104.106:8080/USA_OUTDOOR/index.m3u8"
       ]
@@ -3441,7 +3438,7 @@
     {
       "key": "outersphere",
       "name": "OuterSphere",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3o593mz1glx8d.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-1ca6ra6358f5t/OuterSphere_US.m3u8#skym3u.dev"
       ]
@@ -3449,7 +3446,7 @@
     {
       "key": "pakistanavsnepal24nov2026engaccmensasiacuprisingstars2026",
       "name": "Pakistan A vs Nepal - 24 Nov 2026 [ENG] - ACC Men's Asia Cup Rising Stars 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2120299/Criclive2411/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795561045~acl=/*~id=40299324667696236618405203464960~hmac=4397bd197787cea5a690ecf53e6c3ed4799bc4d1df4029d9c6fef9c19af7d35d"
       ]
@@ -3457,7 +3454,7 @@
     {
       "key": "pardesitv",
       "name": "Pardesi TV",
-      "group": "India",
+      "group": "General",
       "urls": [
         "http://stream.pardesitv.online/pardesi/tracks-v1a1/mono.m3u8"
       ]
@@ -3465,7 +3462,7 @@
     {
       "key": "pbsarts",
       "name": "PBS Arts",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3v8uchko88gmi.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-9435fptcvdedz/PBSART_GB.m3u8#skym3u.dev"
       ]
@@ -3481,7 +3478,7 @@
     {
       "key": "peacetvbangla",
       "name": "Peace TV Bangla HD",
-      "group": "Bangla",
+      "group": "Religious",
       "urls": [
         "https://dzkyvlfyge.erbvr.com/PeaceTvBangla/index.m3u8"
       ]
@@ -3497,7 +3494,7 @@
     {
       "key": "peartv",
       "name": "Pear TV",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://mumt01.tangotv.in/O5aw8Zn3PEARTV/index.m3u8#skym3u.dev"
       ]
@@ -3505,7 +3502,7 @@
     {
       "key": "peoplesradio",
       "name": "Peoples Radio",
-      "group": "Radio",
+      "group": "General",
       "urls": [
         "http://s3.myradiostream.com:14498/;stream.mp3"
       ]
@@ -3513,7 +3510,7 @@
     {
       "key": "persianakorea",
       "name": "Persiana Korea",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://korhls.persiana.live/hls/stream.m3u8"
       ]
@@ -3521,7 +3518,7 @@
     {
       "key": "persianatravel",
       "name": "Persiana Travel",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://ptravelhls.persiana.live/hls/stream.m3u8"
       ]
@@ -3529,7 +3526,7 @@
     {
       "key": "pgatour",
       "name": "PGA Tour",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d11k1mnrgfposz.cloudfront.net/playlist.m3u8#skym3u.dev"
       ]
@@ -3537,7 +3534,7 @@
     {
       "key": "pitaaratv",
       "name": "Pitaara TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/500a6b45f5ae41dda445d912b59eaa09/index.m3u8#skym3u.dev"
       ]
@@ -3545,7 +3542,7 @@
     {
       "key": "pix11",
       "name": "pix 11",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/pix11/index.m3u8?e=1784102618&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=a0dee7e79b0bdfa720434250b5fa6240"
       ]
@@ -3553,7 +3550,7 @@
     {
       "key": "pocketfilms",
       "name": "Pocket Films",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://vglivessai.akamaized.net/sg/v1/manifest/611d79b11b77e2f571934fd80ca1413453772ac7/b8ada260-bb81-472b-b7c1-3a79213a84b8/e02a0ce5-6c42-4cca-bb53-e5cfecff74a9/0.m3u8#skym3u.dev"
       ]
@@ -3561,7 +3558,7 @@
     {
       "key": "pop",
       "name": "POP",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://amg01753-narrativeentert-popkids-samsunguk-yjjil.amagi.tv/ts-eu-w1-n2/playlist/amg01753-narrativeentert-popkids-samsunguk/playlist.m3u8#skym3u.dev"
       ]
@@ -3569,7 +3566,7 @@
     {
       "key": "popflix",
       "name": "Popflix",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://2e90a1efd576492a8eaf4364feedf8d5.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/LG-gb_Popflix/playlist.m3u8#skym3u.dev"
       ]
@@ -3577,7 +3574,7 @@
     {
       "key": "powerturk",
       "name": "Power Turk",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8"
       ]
@@ -3585,7 +3582,7 @@
     {
       "key": "powerkidskartoonchannel",
       "name": "Powerkids Kartoon Channel",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cc-j2qrmdlg5y7lg.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j2qrmdlg5y7lg/powerkids.m3u8#skym3u.dev"
       ]
@@ -3593,7 +3590,7 @@
     {
       "key": "powertrktv",
       "name": "PowerTürk TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://live.artidijitalmedya.com/artidijital_powerturktv/powerturktv/playlist.m3u8#skym3u.dev"
       ]
@@ -3601,7 +3598,7 @@
     {
       "key": "probashitv",
       "name": "Probashi TV",
-      "group": "BANGLADESH",
+      "group": "General",
       "urls": [
         "http://158.69.24.53:8080/probashi_tv/index.m3u8#skym3u.dev"
       ]
@@ -3609,7 +3606,7 @@
     {
       "key": "ptcmusic",
       "name": "PTC Music",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://d2lk5u59tns74c.cloudfront.net/out/v1/f913cf893c594f73b114216e74a2efbc/index.m3u8#skym3u.dev"
       ]
@@ -3617,7 +3614,7 @@
     {
       "key": "ptcpunjabi",
       "name": "PTC Punjabi",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/3e22a9c278db4e3eb779afd42e41b0a6/index.m3u8#skym3u.dev"
       ]
@@ -3625,7 +3622,7 @@
     {
       "key": "ptcpunjabigold",
       "name": "PTC Punjabi Gold",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/6e14bac6d0384e129521a4d005188bfb/index.m3u8#skym3u.dev"
       ]
@@ -3633,7 +3630,7 @@
     {
       "key": "ptvsports",
       "name": "PTV Sports",
-      "group": "Football",
+      "group": "Sports",
       "urls": [
         "http://103.16.24.4:8083/4.m3u8"
       ]
@@ -3641,7 +3638,7 @@
     {
       "key": "publicmovies",
       "name": "Public Movies",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://mumt04.tangotv.in/m18aqlK4PUBLICMOVIES/index.m3u8#skym3u.dev"
       ]
@@ -3649,7 +3646,7 @@
     {
       "key": "publicmusic",
       "name": "Public Music",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://mumt04.tangotv.in/m18aqlK4PUBLICMUSIC/index.m3u8#skym3u.dev"
       ]
@@ -3657,7 +3654,7 @@
     {
       "key": "pularitv",
       "name": "Pulari TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumbai-edge.smartplaytv.in/PulariTV/index.m3u8#skym3u.dev"
       ]
@@ -3665,7 +3662,7 @@
     {
       "key": "punjabihits",
       "name": "Punjabi Hits",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://stream.ottlive.co.in/punjabihits/index.m3u8#skym3u.dev"
       ]
@@ -3673,7 +3670,7 @@
     {
       "key": "punjabishorts",
       "name": "Punjabi Shorts",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://vglivessai.akamaized.net/ptnr-yupptv/title-Punjabi_Shorts/in/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/27c3fd7a-b01f-4b00-ac03-557ac77acd47/index.m3u8#skym3u.dev"
       ]
@@ -3681,7 +3678,7 @@
     {
       "key": "puthuyugamtv",
       "name": "Puthuyugam TV",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://mumt04.tangotv.in/m18aqlK4PUTHUYUGAMTV/index.m3u8#skym3u.dev"
       ]
@@ -3689,7 +3686,7 @@
     {
       "key": "qtv",
       "name": "Q TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt05.tangotv.in/87NeALx2THEQ/index.m3u8#skym3u.dev"
       ]
@@ -3697,7 +3694,7 @@
     {
       "key": "qelloconcertsbystingray",
       "name": "Qello Concerts by Stingray",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://lotus.stingray.com/manifest/qello-qello001-montreal/samsungtvplus/master.m3u8#skym3u.dev"
       ]
@@ -3705,16 +3702,15 @@
     {
       "key": "rplus",
       "name": "R Plus",
-      "group": "Indian Bangla",
+      "group": "General",
       "urls": [
-        "https://thelegitpro.in/pntv/rplusnews24x7/index.m3u8",
-        "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5dcc9dc-3a33-4b19-a361-5a5b3aa022f7/index.m3u8"
+        "https://thelegitpro.in/pntv/rplusnews24x7/index.m3u8"
       ]
     },
     {
       "key": "rplusgold",
       "name": "R Plus Gold",
-      "group": "Indian Bangla",
+      "group": "General",
       "urls": [
         "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/cf883da3-f9f5-4c70-b0ef-b3ac2e2ad1e3/index.m3u8"
       ]
@@ -3722,7 +3718,7 @@
     {
       "key": "radiobangladeshco",
       "name": "Radio Bangladesh CO",
-      "group": "Radio",
+      "group": "General",
       "urls": [
         "http://radiobangladesh.co.uk:8000/live"
       ]
@@ -3730,7 +3726,7 @@
     {
       "key": "radiobbc",
       "name": "Radio BBC",
-      "group": "Radio",
+      "group": "General",
       "urls": [
         "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_vlow_sbr_v1/cfs/bbc_world_service_news_internet.m3u8"
       ]
@@ -3738,7 +3734,7 @@
     {
       "key": "radiobhumi9280fm",
       "name": "Radio Bhumi 92.80 FM",
-      "group": "Radio",
+      "group": "General",
       "urls": [
         "https://apollo.ihostman.com/8002/stream"
       ]
@@ -3746,7 +3742,7 @@
     {
       "key": "rajmusictelugu",
       "name": "Raj Music Telugu",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://mumt07.tangotv.in/zHjX9OFlRAJMUSIXTELUGU/index.m3u8#skym3u.dev"
       ]
@@ -3754,7 +3750,7 @@
     {
       "key": "rajmusixkannada",
       "name": "Raj Musix Kannada",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt01.tangotv.in/O5aw8Zn3RAJMUSIXKANDA/index.m3u8#skym3u.dev"
       ]
@@ -3762,16 +3758,16 @@
     {
       "key": "rajdhanitv",
       "name": "Rajdhani TV (1080p)",
-      "group": "Unknown",
+      "group": "General",
       "urls": [
-        "https://stream.shariarsuvo.com/hls6/rajdhaniweb.m3u8",
-        "https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8"
+        "https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8",
+        "https://stream.shariarsuvo.com/hls6/rajdhaniweb.m3u8"
       ]
     },
     {
       "key": "rakutenmovies",
       "name": "Rakuten Movies",
-      "group": "English",
+      "group": "Movies",
       "urls": [
         "https://0145451975a64b35866170fd2e8fa486.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-5987/master.m3u8"
       ]
@@ -3779,7 +3775,7 @@
     {
       "key": "rakutentvfamilymoviesuk",
       "name": "Rakuten TV Family Movies UK",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://e3207568b726401995c25670faaf32e4.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6203/master.m3u8#skym3u.dev"
       ]
@@ -3787,7 +3783,7 @@
     {
       "key": "ramdhenu",
       "name": "Ramdhenu",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt01.tangotv.in/O5aw8Zn3RAMDHENU/mpegts#skym3u.dev"
       ]
@@ -3795,7 +3791,7 @@
     {
       "key": "rangrangoli",
       "name": "Rang Rangoli",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://live.ekamraott.com/rr/rr/video.m3u8#skym3u.dev"
       ]
@@ -3803,7 +3799,7 @@
     {
       "key": "rdssocialtv",
       "name": "RDS Social TV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/RDSSocialTV/index.m3u8?e=1784102624&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1ac300264468f2f6fe391b1cac109e95"
       ]
@@ -3811,7 +3807,7 @@
     {
       "key": "realwild",
       "name": "Real Wild",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realwild-tcl/playlist.m3u8#skym3u.dev"
       ]
@@ -3819,7 +3815,7 @@
     {
       "key": "relaksradio",
       "name": "Relaks Radio",
-      "group": "Radio",
+      "group": "General",
       "urls": [
         "http://stream.spicefmbd.com/stream.m3u8"
       ]
@@ -3827,7 +3823,7 @@
     {
       "key": "republicbangla",
       "name": "Republic Bangla",
-      "group": "Indian Bangla",
+      "group": "News",
       "urls": [
         "https://cdn.pishow.tv/ott/live/270/master.m3u8"
       ]
@@ -3837,13 +3833,14 @@
       "name": "Republic TV Bharat",
       "group": "News",
       "urls": [
+        "https://tvsen6.aynaott.com/faGd3tuq/index.m3u8?e=1784102553&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=8133079644fb0609090a409e519aaa73",
         "https://cdn.pishow.tv/ott/live/1053/master.m3u8"
       ]
     },
     {
       "key": "retromusictv",
       "name": "Retro Music TV",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "http://stream.mediawork.cz/retrotv//retrotvHQ1/playlist.m3u8#skym3u.dev"
       ]
@@ -3851,7 +3848,7 @@
     {
       "key": "retrocrush",
       "name": "RetroCrush",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://linear-899.frequency.stream/dist/cineverse/899/hls/master/playlist.m3u8#skym3u.dev"
       ]
@@ -3859,7 +3856,7 @@
     {
       "key": "robotwarsbymech",
       "name": "Robot Wars by Mech+",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://0a644b20819046a0935afa1cf6debf23.mediatailor.us-east-1.amazonaws.com/v1/master/0fb304b2320b25f067414d481a779b77db81760d/Samsung-gb_MechPlus/playlist.m3u8#skym3u.dev"
       ]
@@ -3867,7 +3864,7 @@
     {
       "key": "rojamovies",
       "name": "Roja Movies",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://stream.rojatv.cloud/rojatv/rojatv/index.m3u8#skym3u.dev"
       ]
@@ -3875,7 +3872,7 @@
     {
       "key": "rojatv",
       "name": "Roja TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://live.rojatv.cloud/rojatv/rojatv/index.m3u8#skym3u.dev"
       ]
@@ -3883,16 +3880,16 @@
     {
       "key": "rongeentv",
       "name": "Rongeen TV",
-      "group": "Indian Bangla",
+      "group": "Entertainment",
       "urls": [
-        "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8",
-        "https://server.thelegitpro.in/rongeentv/rongeentv/index.m3u8"
+        "https://server.thelegitpro.in/rongeentv/rongeentv/index.m3u8",
+        "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8"
       ]
     },
     {
       "key": "rtdocumentary",
       "name": "RT Documentary",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "http://rt-esp.rttv.com/live/rtesp/playlist_800Kb.m3u8#skym3u.dev"
       ]
@@ -3900,7 +3897,7 @@
     {
       "key": "rtv",
       "name": "RTV",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://j6nfugukcl.gpcdn.net/tile_6/master.m3u8"
       ]
@@ -3916,7 +3913,7 @@
     {
       "key": "ruposhibangla",
       "name": "Ruposhi Bangla",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt05.tangotv.in/87NeALx2RUPASIBANGLA/index.m3u8#skym3u.dev"
       ]
@@ -3924,7 +3921,7 @@
     {
       "key": "satv",
       "name": "SA TV",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://nkafmbewiff.gpcdn.net/tile_3/master.m3u8"
       ]
@@ -3932,7 +3929,7 @@
     {
       "key": "sadatv",
       "name": "SADA TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://cdn12.henico.net:8080/live/sadatv/index.m3u8#skym3u.dev"
       ]
@@ -3948,7 +3945,7 @@
     {
       "key": "safaritv",
       "name": "Safari TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt04.tangotv.in/m18aqlK4SAFARITV/index.m3u8#skym3u.dev"
       ]
@@ -3956,7 +3953,7 @@
     {
       "key": "sagamusic",
       "name": "Saga Music",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://amg01412-xiaomiasia-sagamusic-xiaomi-h54ye.amagi.tv/playlist/amg01412-xiaomiasia-sagamusic-xiaomi/playlist.m3u8#skym3u.dev"
       ]
@@ -3964,7 +3961,7 @@
     {
       "key": "sagamusicharyanvi",
       "name": "Saga Music Haryanvi",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://amg01412-xiaomiasia-sagamusicharyanvi-xiaomi-0v34j.amagi.tv/playlist/amg01412-xiaomiasia-sagamusicharyanvi-xiaomi/playlist.m3u8#skym3u.dev"
       ]
@@ -3972,7 +3969,7 @@
     {
       "key": "sanaplus",
       "name": "Sana Plus",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumbai-edge.smartplaytv.in/SanaPlusHD/index.m3u8#skym3u.dev"
       ]
@@ -3980,7 +3977,7 @@
     {
       "key": "sanatv",
       "name": "Sana TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://galaxyott.live/hls/sanatv.m3u8"
       ]
@@ -3988,7 +3985,7 @@
     {
       "key": "sananda",
       "name": "Sananda",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://115.187.41.216:8080/hls/sanandatv/index.m3u8#skym3u.dev"
       ]
@@ -3996,7 +3993,7 @@
     {
       "key": "sanandatv",
       "name": "Sananda TV",
-      "group": "Indian Bangla",
+      "group": "Entertainment",
       "urls": [
         "http://115.187.41.216:8080/sanandatv.ts"
       ]
@@ -4012,7 +4009,7 @@
     {
       "key": "sangeetbhojpuri",
       "name": "Sangeet Bhojpuri",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt01.tangotv.in/O5aw8Zn3SANGEETBHOJPURI/index.m3u8#skym3u.dev"
       ]
@@ -4020,7 +4017,7 @@
     {
       "key": "sauditv",
       "name": "Saudi TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-saudi-tv/2ad66056b51fd8c1b624854623112e43/index.m3u8#skym3u.dev"
       ]
@@ -4028,7 +4025,7 @@
     {
       "key": "saudiaradio",
       "name": "Saudia Radio",
-      "group": "Radio",
+      "group": "General",
       "urls": [
         "https://live.kwikmotion.com/sbrksasaudiaradiolive/srpksasaudiaradio/playlist.m3u8"
       ]
@@ -4036,7 +4033,7 @@
     {
       "key": "seetv",
       "name": "See TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://vodzong.mjunoon.tv:8087/streamtest/SeeTV-156/playlist.m3u8#skym3u.dev"
       ]
@@ -4044,7 +4041,7 @@
     {
       "key": "shansontv",
       "name": "Shanson TV",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "http://catchup.videoline.ru/shanson/index.m3u8#skym3u.dev"
       ]
@@ -4052,7 +4049,7 @@
     {
       "key": "shemaroobollywood",
       "name": "Shemaroo Bollywood",
-      "group": "India",
+      "group": "General",
       "urls": [
         "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00864-shemarooenterta-shemabollywood-ono/playlist.m3u8"
       ]
@@ -4060,7 +4057,7 @@
     {
       "key": "shemaroojosh",
       "name": "Shemaroo Josh",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt04.tangotv.in/m18aqlK4SHEMAROOJOSH/index.m3u8#skym3u.dev"
       ]
@@ -4068,16 +4065,16 @@
     {
       "key": "shemarootv",
       "name": "Shemaroo TV",
-      "group": "Hindi",
+      "group": "General",
       "urls": [
-        "https://tvsen6.aynaott.com/D3NDt6gn/index.m3u8?e=1784102595&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=2347b8a1b6f0ba558b12440528ea38a5",
-        "https://airtelapp.shemaroo.com/shemarootv/smil:shemarootvadp.smil/playlist.m3u8"
+        "https://airtelapp.shemaroo.com/shemarootv/smil:shemarootvadp.smil/playlist.m3u8",
+        "https://tvsen6.aynaott.com/D3NDt6gn/index.m3u8?e=1784102595&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=2347b8a1b6f0ba558b12440528ea38a5"
       ]
     },
     {
       "key": "shubhcinematv",
       "name": "Shubh Cinema TV",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/index.m3u8#skym3u.dev"
       ]
@@ -4085,7 +4082,7 @@
     {
       "key": "sirikannada",
       "name": "Siri Kannada",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://samitaorigin.tangotv.in/SIRIKANNADA/SAMITAORIGIN/index.m3u8"
       ]
@@ -4093,7 +4090,7 @@
     {
       "key": "sirikannadaalltime",
       "name": "Siri Kannada All Time",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt07.tangotv.in/zHjX9OFlSIRIKANNADAALLTIME/index.m3u8#skym3u.dev"
       ]
@@ -4117,7 +4114,7 @@
     {
       "key": "smurftv",
       "name": "Smurf TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d144py1prrd7ns.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-affg2ev32s0dq/smrfe.m3u8#skym3u.dev"
       ]
@@ -4125,7 +4122,7 @@
     {
       "key": "snbcinema",
       "name": "SNB Cinema",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "http://103.182.83.246/hls/snbcinema.m3u8#skym3u.dev"
       ]
@@ -4133,7 +4130,7 @@
     {
       "key": "somoytv",
       "name": "Somoy TV",
-      "group": "Other",
+      "group": "News",
       "urls": [
         "https://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/422.ts"
       ]
@@ -4149,7 +4146,7 @@
     {
       "key": "sonyentertainmenttv",
       "name": "Sony Entertainment TV",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "http://38.96.178.205/SONYHD/index.m3u8#skym3u.dev"
       ]
@@ -4157,7 +4154,7 @@
     {
       "key": "sonyonefavoris",
       "name": "Sony One Favoris",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://49d735318d6b4c30a24a7997ea594e1b.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-820-FR-SONYONEFAVORIS-LG_FR/playlist.m3u8#skym3u.dev"
       ]
@@ -4165,7 +4162,7 @@
     {
       "key": "sonyonehitsaction",
       "name": "Sony One Hits Action",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://5098a8b860504a3690fd2e7c0a18d68f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-817-FR-SONYONEHITSACTION-LG_FR/playlist.m3u8#skym3u.dev"
       ]
@@ -4173,7 +4170,7 @@
     {
       "key": "sonyonehitscomedie",
       "name": "Sony One Hits Comedie",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://7aa9671895264ec9a384dfed1b992171.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-818-FR-SONYONEHITSCOMDIE-LG_FR/playlist.m3u8#skym3u.dev"
       ]
@@ -4181,7 +4178,7 @@
     {
       "key": "sonyonetheblacklist",
       "name": "Sony One: The Blacklist (FR)",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://06cb85ad6ccb4a6b97f561e62d16ad3f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-822-FR-SONYONETHEBLACKLIST-LG_FR/playlist.m3u8#skym3u.dev"
       ]
@@ -4189,7 +4186,7 @@
     {
       "key": "sonypal",
       "name": "Sony PAL",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "http://163.61.226.31:9981/stream/channelid/1571254341?profile=pass"
       ]
@@ -4197,7 +4194,7 @@
     {
       "key": "sonytv",
       "name": "Sony TV HD",
-      "group": "India",
+      "group": "General",
       "urls": [
         "http://premimum.online:80/live/jen12345/jen54321/98854.ts"
       ]
@@ -4205,7 +4202,7 @@
     {
       "key": "southstation",
       "name": "South Station",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cc-yw7ztecy8do3q.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-yw7ztecy8do3q/SS_IN.m3u8#skym3u.dev"
       ]
@@ -4213,7 +4210,7 @@
     {
       "key": "sparklemovies",
       "name": "Sparkle Movies",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://61fc4f1a40a342daa23f92141853b7b4.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/Samsung-gb_SparkleMovies/playlist.m3u8#skym3u.dev"
       ]
@@ -4229,7 +4226,7 @@
     {
       "key": "spicefm",
       "name": "Spice FM",
-      "group": "Radio",
+      "group": "General",
       "urls": [
         "https://stream.spicefmbd.com/stream.m3u8"
       ]
@@ -4261,7 +4258,7 @@
     {
       "key": "starjalsha",
       "name": "Star Jalsha",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://catchup.yuppcdn.net/amazonv2/36/preview/starjalsha/master/chunklist.m3u8#skym3u.dev"
       ]
@@ -4269,7 +4266,7 @@
     {
       "key": "starmaa",
       "name": "Star Maa",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starmaa1.smil/chunklist_b2628000.m3u8#skym3u.dev"
       ]
@@ -4277,7 +4274,7 @@
     {
       "key": "starmaamovies",
       "name": "Star Maa Movies",
-      "group": "Other",
+      "group": "Movies",
       "urls": [
         "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/chunklist_b2628000.m3u8#skym3u.dev"
       ]
@@ -4293,7 +4290,7 @@
     {
       "key": "starpravah",
       "name": "Star Pravah",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/chunklist_b1928000.m3u8#skym3u.dev"
       ]
@@ -4301,7 +4298,7 @@
     {
       "key": "starsports2",
       "name": "Star Sports 2",
-      "group": "Other",
+      "group": "Sports",
       "urls": [
         "https://tvsen7.aynaott.com/ssport2hd/index.m3u8#skym3u.dev"
       ]
@@ -4309,7 +4306,7 @@
     {
       "key": "starvijay",
       "name": "Star Vijay",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starvijayuk.smil/playlist.m3u8#skym3u.dev"
       ]
@@ -4317,7 +4314,7 @@
     {
       "key": "stingraydjazz",
       "name": "Stingray DJAZZ",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://lotus.stingray.com/manifest/djazz-djaads-montreal/samsungtvplus/master.m3u8#skym3u.dev"
       ]
@@ -4325,7 +4322,7 @@
     {
       "key": "stingraynaturescape",
       "name": "Stingray Naturescape",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/master.m3u8#skym3u.dev"
       ]
@@ -4333,7 +4330,7 @@
     {
       "key": "stingrayrockalternative",
       "name": "Stingray Rock Alternative",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://lotus.stingray.com/manifest/ose-102ads-montreal/samsungtvplus/master.m3u8#skym3u.dev"
       ]
@@ -4341,7 +4338,7 @@
     {
       "key": "stingraystream101",
       "name": "Stingray Stream 101",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://lotus.stingray.com/manifest/ose-101ads-montreal/samsungtvplus/master.m3u8#skym3u.dev"
       ]
@@ -4349,7 +4346,7 @@
     {
       "key": "stingraystream137",
       "name": "Stingray Stream 137",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://lotus.stingray.com/manifest/ose-137ads-montreal/samsungtvplus/master.m3u8#skym3u.dev"
       ]
@@ -4357,7 +4354,7 @@
     {
       "key": "stingraythespa",
       "name": "Stingray The Spa",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://lotus.stingray.com/manifest/ose-122ads-montreal/samsungtvplus/master.m3u8#skym3u.dev"
       ]
@@ -4365,7 +4362,7 @@
     {
       "key": "stingraytodayskpop",
       "name": "Stingray Today's KPOP",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://lotus.stingray.com/manifest/ose-317ads-montreal/samsungtvplus/master.m3u8#skym3u.dev"
       ]
@@ -4373,7 +4370,7 @@
     {
       "key": "stingraytodayslatinpop",
       "name": "Stingray Today's Latin Pop",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://lotus.stingray.com/manifest/ose-190ads-montreal/samsungtvplus/master.m3u8#skym3u.dev"
       ]
@@ -4381,7 +4378,7 @@
     {
       "key": "strawberryshortcake",
       "name": "Strawberry Shortcake",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d10c3fwb9yju0h.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-r5zgefp9c8p0b/master.m3u8#skym3u.dev"
       ]
@@ -4389,7 +4386,7 @@
     {
       "key": "studioyuva",
       "name": "Studio Yuva",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt01.tangotv.in/O5aw8Zn3STUDIOYUVA/index.m3u8#skym3u.dev"
       ]
@@ -4397,7 +4394,7 @@
     {
       "key": "subintv",
       "name": "Subin TV",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://stream.galaxyott.live/live/subintv/index.m3u8#skym3u.dev"
       ]
@@ -4405,7 +4402,7 @@
     {
       "key": "survivor",
       "name": "Survivor",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://amg00627-banijaygroup-surviour-uk-samsunguk-uyz22.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijaygroup-survivor-samsunguk/playlist.m3u8#skym3u.dev"
       ]
@@ -4413,7 +4410,7 @@
     {
       "key": "swantham",
       "name": "Swantham",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://cloud.logichost.in:1935/SWANTHAM/live/index.m3u8#skym3u.dev"
       ]
@@ -4421,7 +4418,7 @@
     {
       "key": "syfytv",
       "name": "SYFY TV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen7.aynaott.com/syfy/index.m3u8?e=1784102623&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=5e174d1f2948823df1ef557767e4aa8d"
       ]
@@ -4431,8 +4428,8 @@
       "name": "T Sports (1080p) (1) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2)",
       "group": "Sports",
       "urls": [
-        "http://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/130714.ts",
-        "http://rgkkw.live:80/live/1Aoen7elp5/IgMJ60tmAa/130714.ts"
+        "http://rgkkw.live:80/live/1Aoen7elp5/IgMJ60tmAa/130714.ts",
+        "http://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/130714.ts"
       ]
     },
     {
@@ -4454,7 +4451,7 @@
     {
       "key": "taazatv",
       "name": "Taaza TV",
-      "group": "Hindi",
+      "group": "General",
       "urls": [
         "https://live.we2live.in/taazatv/live/playlist.m3u8"
       ]
@@ -4462,7 +4459,7 @@
     {
       "key": "tabbarhits",
       "name": "Tabbar Hits",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e11b0319-52e8-4190-ab03-3931cc68eac9/index.m3u8#skym3u.dev"
       ]
@@ -4478,7 +4475,7 @@
     {
       "key": "tamilantv",
       "name": "Tamilan TV",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://mumt04.tangotv.in/m18aqlK4TAMILANTELEVISION/index.m3u8#skym3u.dev"
       ]
@@ -4494,7 +4491,7 @@
     {
       "key": "taratv",
       "name": "Tara TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://stream.ottlive.co.in/taratv/index.m3u8"
       ]
@@ -4502,7 +4499,7 @@
     {
       "key": "tbn24",
       "name": "TBN24",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://cdn01.palki.tv/live/TBN24-M/index.m3u8#skym3u.dev"
       ]
@@ -4510,7 +4507,7 @@
     {
       "key": "tbs",
       "name": "TBS",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://cdntv.tbs.seoul.kr/tbs/tbs_tv_web.smil/playlist.m3u8"
       ]
@@ -4526,7 +4523,7 @@
     {
       "key": "teleritmo",
       "name": "Teleritmo",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://ed04.top-ix.org/avtvlive/teleritmo/streaming/playlist.m3u8"
       ]
@@ -4534,7 +4531,7 @@
     {
       "key": "teletubbies",
       "name": "Teletubbies",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://dv8lsrd8fecw9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-dkls74gdpo7r0/master.m3u8#skym3u.dev"
       ]
@@ -4542,7 +4539,7 @@
     {
       "key": "thanthione",
       "name": "Thanthi One",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt07.tangotv.in/zHjX9OFlTHANTHIONE/index.m3u8#skym3u.dev"
       ]
@@ -4550,7 +4547,7 @@
     {
       "key": "theq",
       "name": "The Q",
-      "group": "Hindi",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/3PjZZahm/index.m3u8?e=1784102596&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=92ddc6a5821e135aef133dbd8b8b6fc7"
       ]
@@ -4558,7 +4555,7 @@
     {
       "key": "thewalkingdeaduniverse",
       "name": "The Walking Dead Universe",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://amc-twdfanexperience-1-us.xumo.wurl.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -4566,7 +4563,7 @@
     {
       "key": "thikana",
       "name": "Thikana",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://5dd3981940faa.streamlock.net:443/thikanatv/thikanatv/playlist.m3u8"
       ]
@@ -4574,8 +4571,9 @@
     {
       "key": "timetelevision",
       "name": "Time Television",
-      "group": "Other",
+      "group": "General",
       "urls": [
+        "https://cdn.streamcast.xyz/timetv/index.m3u8",
         "https://app.ncare.live/live-orgin/timetvusa.stream/playlist.m3u8#skym3u.dev"
       ]
     },
@@ -4590,7 +4588,7 @@
     {
       "key": "tinypop",
       "name": "Tiny Pop",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://amg01753-narrativeentert-tinypop-samsunguk-hvvb7.amagi.tv/ts-eu-w1-n2/playlist/amg01753-narrativeentert-tinypop-samsunguk/playlist.m3u8#skym3u.dev"
       ]
@@ -4598,7 +4596,7 @@
     {
       "key": "tippingpoint",
       "name": "Tipping Point",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3qecywadovut1.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mzbml32mpwf83/TippingPointPoweredbyBanijay_GB.m3u8#skym3u.dev"
       ]
@@ -4606,7 +4604,7 @@
     {
       "key": "tlc",
       "name": "TLC HD",
-      "group": "English",
+      "group": "General",
       "urls": [
         "http://rgkkw.live:80/live/1Aoen7elp5/IgMJ60tmAa/36.ts"
       ]
@@ -4622,7 +4620,7 @@
     {
       "key": "tooku",
       "name": "Tooku",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "http://live-saha.cdnvideo.ru/saha/tooky/playlist.m3u8#skym3u.dev"
       ]
@@ -4630,7 +4628,7 @@
     {
       "key": "toongoggles",
       "name": "Toon Goggles",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d1eg24xrsfr6kv.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-b4b1bzxkt1uzo-prod/tg/tg/tg.m3u8#skym3u.dev"
       ]
@@ -4638,7 +4636,7 @@
     {
       "key": "toongogglesjunior",
       "name": "Toon Goggles Junior",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3i6upqaqzosi1.cloudfront.net/tg/jr_us/tg_jr_us.m3u8#skym3u.dev"
       ]
@@ -4646,7 +4644,7 @@
     {
       "key": "totalmusic",
       "name": "Totalmusic",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic/SA_LIVE_hls_enc/master.m3u8#skym3u.dev"
       ]
@@ -4654,7 +4652,7 @@
     {
       "key": "totalmusicconcerts",
       "name": "Totalmusic Concerts",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8#skym3u.dev"
       ]
@@ -4662,7 +4660,7 @@
     {
       "key": "totalmusicdance",
       "name": "Totalmusic Dance",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Dance/SA_LIVE_hls_enc/master.m3u8#skym3u.dev"
       ]
@@ -4670,7 +4668,7 @@
     {
       "key": "tracelatina",
       "name": "Trace Latina",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://amg01131-tracetv-tracelatina-klowdtv-v10em.amagi.tv/playlist/amg01131-tracetv-tracelatina-klowdtv/playlist.m3u8#skym3u.dev"
       ]
@@ -4686,7 +4684,7 @@
     {
       "key": "traceuk",
       "name": "Trace UK",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2l4tng0wskzvn.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-i4w0aagbo260c/Trace_GB.m3u8#skym3u.dev"
       ]
@@ -4694,7 +4692,7 @@
     {
       "key": "traceurban",
       "name": "Trace Urban",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://lightning-traceurban-samsungau.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -4702,7 +4700,7 @@
     {
       "key": "travelchannel",
       "name": "Travel Channel",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen3.aynaott.com/sFwCR6Fu/index.m3u8"
       ]
@@ -4710,7 +4708,7 @@
     {
       "key": "travelxp",
       "name": "Travel XP",
-      "group": "English",
+      "group": "Documentary",
       "urls": [
         "https://27c980761ff9437d929e64647afe183a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RakutenTV-eu_TravelXP/playlist.m3u8"
       ]
@@ -4750,7 +4748,7 @@
     {
       "key": "tunes6",
       "name": "Tunes 6",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://stream.d6-pro.com/Tunes6music/live/video.m3u8"
       ]
@@ -4758,7 +4756,7 @@
     {
       "key": "tv9bangla",
       "name": "TV9 Bangla",
-      "group": "Indian Bangla",
+      "group": "General",
       "urls": [
         "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8"
       ]
@@ -4766,7 +4764,7 @@
     {
       "key": "tvcarabickids",
       "name": "TVC Arabic Kids",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/TVCArabicKids/index.m3u8#skym3u.dev"
       ]
@@ -4782,7 +4780,7 @@
     {
       "key": "ubangla",
       "name": "U Bangla",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://stream.ottlive.co.in/ubangla/index.m3u8#skym3u.dev"
       ]
@@ -4790,7 +4788,7 @@
     {
       "key": "uaevsnepal22nov2026engaccmensasiacuprisingstars2026",
       "name": "UAE vs Nepal - 22 Nov 2026 [ENG] - ACC Men's Asia Cup Rising Stars 2026",
-      "group": "Live Event",
+      "group": "Sports",
       "urls": [
         "https://sonyeventsglobal.akamaized.net/hls/live/2018457/criclive2211/ENG/std_lrh-800300010.m3u8?hdnea=exp=1795384925~acl=/*~id=65612509238218936105721553315154~hmac=c990048fdd1092a694a9106de7728d70716d5676f1911000464e0778e45e5243"
       ]
@@ -4798,7 +4796,7 @@
     {
       "key": "ultimatetv",
       "name": "Ultimate TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://stream.ottlive.co.in/utvtamil/index.m3u8#skym3u.dev"
       ]
@@ -4806,7 +4804,7 @@
     {
       "key": "unidentified",
       "name": "Unidentified",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d3ify425qsio2d.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/Unidentified-prod/playlist.m3u8#skym3u.dev"
       ]
@@ -4830,7 +4828,7 @@
     {
       "key": "usatv",
       "name": "USA TV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/usa/index.m3u8?e=1784102617&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=3859c38f5a35c0c3d95b5244f5e393d4"
       ]
@@ -4838,7 +4836,7 @@
     {
       "key": "vanithatv",
       "name": "Vanitha TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt01.tangotv.in/O5aw8Zn3VANITHA/index.m3u8#skym3u.dev"
       ]
@@ -4846,7 +4844,7 @@
     {
       "key": "vasanthtv",
       "name": "Vasanth TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt04.tangotv.in/m18aqlK4VASANTHTV/index.m3u8#skym3u.dev"
       ]
@@ -4854,7 +4852,7 @@
     {
       "key": "vendhartv",
       "name": "Vendhar TV",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://mumt04.tangotv.in/m18aqlK4VENDHARTV/index.m3u8#skym3u.dev"
       ]
@@ -4862,7 +4860,7 @@
     {
       "key": "vevohiphoprb",
       "name": "Vevo Hip Hop & R&B",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d7i20u8nlyf1b.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lymqk2na77cwn/VevoHipHopRB_GB.m3u8#skym3u.dev"
       ]
@@ -4870,7 +4868,7 @@
     {
       "key": "vevopop",
       "name": "Vevo Pop",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2n3779oy6efpi.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5rxuagztow0k3/playlist.m3u8#skym3u.dev"
       ]
@@ -4878,7 +4876,7 @@
     {
       "key": "vissatv",
       "name": "Vissa TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://mumt07.tangotv.in/zHjX9OFlVISSATV/index.m3u8#skym3u.dev"
       ]
@@ -4886,7 +4884,7 @@
     {
       "key": "zeebanglacinema",
       "name": "[BD] Zee Bangla Cinema",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Movies",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_cinema_e7kn3tv8qp5lx2z.m3u8"
       ]
@@ -4894,7 +4892,7 @@
     {
       "key": "hum",
       "name": "[BD] HUM",
-      "group": "[LIVE] BDIX ♛",
+      "group": "General",
       "urls": [
         "https://bldcmprod-cdn.toffeelive.com/cdn/live/hum_tv/playlist.m3u8"
       ]
@@ -4902,7 +4900,7 @@
     {
       "key": "discoverykids",
       "name": "[BD] Discovery Kids",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Kids",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/discovery_kids.m3u8"
       ]
@@ -4910,7 +4908,7 @@
     {
       "key": "tv",
       "name": "[BD] &TV HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "General",
       "urls": [
         "https://3f56f997.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9BbmRUVl9ITFM/playlist.m3u8"
       ]
@@ -4918,7 +4916,7 @@
     {
       "key": "zeecinema",
       "name": "[BD] Zee Cinema HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Movies",
       "urls": [
         "https://j6nfugukcl.gpcdn.net/tile_5/master.m3u8"
       ]
@@ -4926,7 +4924,7 @@
     {
       "key": "eplchannel5",
       "name": "[BD] EPL Channel 5",
-      "group": "[LIVE] BDIX ♛",
+      "group": "General",
       "urls": [
         "https://mprod-cdn.toffeelive.com/live/match-5/index.m3u8"
       ]
@@ -4934,7 +4932,7 @@
     {
       "key": "zeeanmol",
       "name": "[BD] Zee Anmol",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Entertainment",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/zee_anmol_h8tq4lm2rv6wz1p.m3u8"
       ]
@@ -4942,7 +4940,7 @@
     {
       "key": "sonymax",
       "name": "[BD] Sony MAX HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Movies",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8"
       ]
@@ -4950,7 +4948,7 @@
     {
       "key": "investigationdiscovery",
       "name": "[BD] Investigation Discovery HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Documentary",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/id_hd.m3u8"
       ]
@@ -4958,7 +4956,7 @@
     {
       "key": "toffeemovies",
       "name": "[BD] Toffee Movies",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Movies",
       "urls": [
         "https://bldcmprod-cdn.toffeelive.com/cdn/live/toffee_movie/playlist.m3u8"
       ]
@@ -4966,7 +4964,7 @@
     {
       "key": "zing",
       "name": "[BD] Zing",
-      "group": "[LIVE] BDIX ♛",
+      "group": "General",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/zing_r2wp8mv4kq1yt6m.m3u8"
       ]
@@ -4974,7 +4972,7 @@
     {
       "key": "sonysab",
       "name": "[BD] Sony SAB HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Entertainment",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/sony_sab_b3rt8lp1kx9fm6y.m3u8"
       ]
@@ -4982,7 +4980,7 @@
     {
       "key": "sonyyay",
       "name": "[BD] Sony YAY",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Kids",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/sony_yay_d8vp2xm7qc1nw5z.m3u8"
       ]
@@ -4990,7 +4988,7 @@
     {
       "key": "sonymax2",
       "name": "[BD] Sony MAX 2",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Movies",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/sony_max_2_h2gn8bv4sk6tp9m.m3u8"
       ]
@@ -4998,7 +4996,7 @@
     {
       "key": "eplchannel1",
       "name": "[BD] EPL channel 1",
-      "group": "[LIVE] BDIX ♛",
+      "group": "General",
       "urls": [
         "https://mprod-cdn.toffeelive.com/live/match-1/index.m3u8"
       ]
@@ -5006,7 +5004,7 @@
     {
       "key": "discovery",
       "name": "[BD] Discovery HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Documentary",
       "urls": [
         "http://88.212.7.14/live/discovery_hungary/index.m3u8"
       ]
@@ -5014,7 +5012,7 @@
     {
       "key": "zeebangla",
       "name": "[BD] Zee Bangla",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Entertainment",
       "urls": [
         "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/ZeeBanglaHD.m3u8"
       ]
@@ -5022,7 +5020,7 @@
     {
       "key": "zeetv",
       "name": "[BD] Zee TV HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Entertainment",
       "urls": [
         "https://d47ddb99.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1kZV9aZWVUVkhEVUtHZXJtYW55X0hMUw/playlist.m3u8"
       ]
@@ -5030,7 +5028,7 @@
     {
       "key": "sonypix",
       "name": "[BD] Sony PIX HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Movies",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/sony_pix_t8pz2vb6gd4ry1m.m3u8"
       ]
@@ -5038,7 +5036,7 @@
     {
       "key": "sonybbcearth",
       "name": "[BD] Sony BBC Earth HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Documentary",
       "urls": [
         "https://bldcmprod-cdn.toffeelive.com/cdn/live/sonybbc_earth_hd/playlist.m3u8"
       ]
@@ -5046,7 +5044,7 @@
     {
       "key": "eplchannel2",
       "name": "[BD] EPL channel 2",
-      "group": "[LIVE] BDIX ♛",
+      "group": "General",
       "urls": [
         "https://mprod-cdn.toffeelive.com/live/match-2/index.m3u8"
       ]
@@ -5054,7 +5052,7 @@
     {
       "key": "pogo",
       "name": "[BD] POGO",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Kids",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/pogo_sd.m3u8"
       ]
@@ -5062,7 +5060,7 @@
     {
       "key": "zeebollywood",
       "name": "[BD] Zee Bollywood",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Entertainment",
       "urls": [
         "https://bldcmprod-cdn.toffeelive.com/cdn/live/zee_bollywood/playlist.m3u8"
       ]
@@ -5070,7 +5068,7 @@
     {
       "key": "eplchannel4",
       "name": "[BD] EPL Channel 4",
-      "group": "[LIVE] BDIX ♛",
+      "group": "General",
       "urls": [
         "https://mprod-cdn.toffeelive.com/live/match-4/index.m3u8"
       ]
@@ -5078,7 +5076,7 @@
     {
       "key": "zeeaction",
       "name": "[BD] Zee Action",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Entertainment",
       "urls": [
         "http://103.175.73.12:8080/live/270/270_0.m3u8"
       ]
@@ -5086,7 +5084,7 @@
     {
       "key": "b4umoviesapac",
       "name": "[BD] B4U Movies APAC",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Movies",
       "urls": [
         "https://bldcmprod-cdn.toffeelive.com/cdn/live/b4u_movies/playlist.m3u8"
       ]
@@ -5094,7 +5092,7 @@
     {
       "key": "eplchannel3",
       "name": "[BD] EPL channel 3",
-      "group": "[LIVE] BDIX ♛",
+      "group": "General",
       "urls": [
         "https://mprod-cdn.toffeelive.com/live/match-3/index.m3u8"
       ]
@@ -5102,7 +5100,7 @@
     {
       "key": "sonytensports1",
       "name": "[BD] Sony Ten Sports 1 HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Sports",
       "urls": [
         "https://bldcmprod-cdn.toffeelive.com/cdn/live/sony_sports_1_hd/playlist.m3u8"
       ]
@@ -5110,7 +5108,7 @@
     {
       "key": "pictures",
       "name": "[BD] & Pictures HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "General",
       "urls": [
         "https://bldcmprod-cdn.toffeelive.com/cdn/live/andpicture_hd/playlist.m3u8"
       ]
@@ -5118,7 +5116,7 @@
     {
       "key": "sonytencricket",
       "name": "[BD] Sony Ten Cricket",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Sports",
       "urls": [
         "https://bldcmprod-cdn.toffeelive.com/cdn/live/ten_cricket/playlist.m3u8"
       ]
@@ -5126,7 +5124,7 @@
     {
       "key": "zeecafe",
       "name": "[BD] Zee Cafe",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Entertainment",
       "urls": [
         "https://bldcmprod-cdn.toffeelive.com/cdn/live/zee_cafe_hd/playlist.m3u8"
       ]
@@ -5134,7 +5132,7 @@
     {
       "key": "eurosport",
       "name": "[BD] Eurosport HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Sports",
       "urls": [
         "https://bldcmprod-cdn.toffeelive.com/cdn/live/euro_sports_hd/playlist.m3u8"
       ]
@@ -5142,7 +5140,7 @@
     {
       "key": "sonytensports5",
       "name": "[BD] Sony Ten Sports 5 HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Sports",
       "urls": [
         "https://bldcmprod-cdn.toffeelive.com/cdn/live/sony_sports_5_hd/playlist.m3u8"
       ]
@@ -5150,7 +5148,7 @@
     {
       "key": "sonyaath",
       "name": "[BD] Sony Aath",
-      "group": "[LIVE] BDIX ♛",
+      "group": "General",
       "urls": [
         "https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w_720/index.m3u8"
       ]
@@ -5158,7 +5156,7 @@
     {
       "key": "wasebtv",
       "name": "Waseb TV",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://vodzong.mjunoon.tv:8087/streamtest/WASEB-130/playlist.m3u8#skym3u.dev"
       ]
@@ -5166,7 +5164,7 @@
     {
       "key": "waterbear",
       "name": "WaterBear",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://amg01415-waterbearnetwor-waterbear-samsunguk-1h0y8.amagi.tv/ts-eu-w1-n2/playlist/amg01415-waterbearnetwor-waterbear-samsunguk/playlist.m3u8#skym3u.dev"
       ]
@@ -5190,7 +5188,7 @@
     {
       "key": "wheelworld",
       "name": "Wheel World",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cc-ii7599ywyixac.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ii7599ywyixac/IQJW/WBD/WheelWorld_IN/WheelWorld_IN.m3u8#skym3u.dev"
       ]
@@ -5198,7 +5196,7 @@
     {
       "key": "wildflixhindi",
       "name": "Wild Flix Hindi",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://cc-qgrxgp51645lw.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-qgrxgp51645lw/IQJW/WBD/WildFlix_IN/WildFlix_IN.m3u8#skym3u.dev"
       ]
@@ -5206,7 +5204,7 @@
     {
       "key": "wildplanet",
       "name": "Wild Planet",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://d1h8whhtg5u7om.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-3u3ceovu5thv6/WildPlanet_GB.m3u8#skym3u.dev"
       ]
@@ -5214,7 +5212,7 @@
     {
       "key": "wildtv",
       "name": "Wild TV",
-      "group": "English",
+      "group": "Documentary",
       "urls": [
         "https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476.m3u8"
       ]
@@ -5222,7 +5220,7 @@
     {
       "key": "wildearth",
       "name": "WildEarth",
-      "group": "Other",
+      "group": "Documentary",
       "urls": [
         "https://wildearth-plex.amagi.tv/masterR1080p.m3u8#skym3u.dev"
       ]
@@ -5230,7 +5228,7 @@
     {
       "key": "willow",
       "name": "Willow",
-      "group": "Other",
+      "group": "Sports",
       "urls": [
         "https://tvsen5.aynaott.com/willowhd/index.m3u8#skym3u.dev"
       ]
@@ -5262,7 +5260,7 @@
     {
       "key": "witnesstojustice",
       "name": "Witness to Justice",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://dxwldsv8fdzik.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-l2dz2a7mdvmzc/v1/aenetworks_witnesstojustice_1/samsungheadend_us/latest/main/hls/playlist.m3u8#skym3u.dev"
       ]
@@ -5278,7 +5276,7 @@
     {
       "key": "worldwartv",
       "name": "World War TV",
-      "group": "English",
+      "group": "Entertainment",
       "urls": [
         "https://aenetworks-worldwartv-rakuten.amagi.tv/playlist.m3u8"
       ]
@@ -5286,7 +5284,7 @@
     {
       "key": "xite",
       "name": "XITE",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://xite-rakuten.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -5294,7 +5292,7 @@
     {
       "key": "xitehits",
       "name": "XITE Hits",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d726x48n2pd5h.cloudfront.net/XITE_Hits.m3u8#skym3u.dev"
       ]
@@ -5302,7 +5300,7 @@
     {
       "key": "xitehitsuk",
       "name": "XITE Hits UK",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://amg01243-xitenetworksint-hitsuk-samsunguk-mvovq.amagi.tv/playlist/amg01243-xitenetworksint-hitsuk-samsunguk/playlist.m3u8#skym3u.dev"
       ]
@@ -5318,7 +5316,7 @@
     {
       "key": "xxtremejobshindi",
       "name": "XXTreme Jobs Hindi",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://cc-zko1curyce7jh.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-zko1curyce7jh/IQJW/WBD/XXtremeJobs_IN/XXtremeJobs_IN.m3u8#skym3u.dev"
       ]
@@ -5326,7 +5324,7 @@
     {
       "key": "youngbollywood",
       "name": "Young Bollywood",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://amg00143-younghollywoodl-younghollywood-xiaomi-8k5gd.amagi.tv/playlist/amg00143-younghollywoodl-younghollywood-xiaomi/playlist.m3u8#skym3u.dev"
       ]
@@ -5334,7 +5332,7 @@
     {
       "key": "yrfmusic",
       "name": "YRF Music",
-      "group": "Other",
+      "group": "Music",
       "urls": [
         "https://amg01412-xiaomiasia-yrfmusic-xiaomi-1rmk2.amagi.tv/playlist/amg01412-xiaomiasia-yrfmusic-xiaomi/playlist.m3u8#skym3u.dev"
       ]
@@ -5342,7 +5340,7 @@
     {
       "key": "ytv",
       "name": "YTV",
-      "group": "English",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/ytv/index.m3u8?e=1784102618&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=984e9148885e8c2f8cc1fbbf456eaa27"
       ]
@@ -5350,7 +5348,7 @@
     {
       "key": "zbbhakti",
       "name": "ZB Bhakti",
-      "group": "Other",
+      "group": "Religious",
       "urls": [
         "https://server.zillarbarta.com/zbbhakti/index.m3u8#skym3u.dev"
       ]
@@ -5358,7 +5356,7 @@
     {
       "key": "zee24ghanta",
       "name": "Zee 24 Ghanta",
-      "group": "Indian Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://d2dsoyvkr33m05.cloudfront.net/index_5.m3u8"
       ]
@@ -5366,7 +5364,7 @@
     {
       "key": "zeebanglasonar",
       "name": "Zee Bangla Sonar",
-      "group": "Indian Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://d1g8wgjurz8via.cloudfront.net/bpk-tv/NGCHD/default/NGCHD.m3u8"
       ]
@@ -5374,7 +5372,7 @@
     {
       "key": "zeetamil",
       "name": "Zee Tamil",
-      "group": "Other",
+      "group": "Entertainment",
       "urls": [
         "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:zeetamil1.smil/playlist.m3u8#skym3u.dev"
       ]
@@ -5382,7 +5380,7 @@
     {
       "key": "zoomoo",
       "name": "Zoo Moo",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://zoomoo-samsungau.amagi.tv/playlist.m3u8#skym3u.dev"
       ]
@@ -5390,7 +5388,7 @@
     {
       "key": "zoom",
       "name": "Zoom",
-      "group": "Other",
+      "group": "General",
       "urls": [
         "https://d2esfk1pb9cdob.cloudfront.net/master.m3u8#skym3u.dev"
       ]
@@ -5398,16 +5396,24 @@
     {
       "key": "ekusheytv",
       "name": "Ekushey TV (480p)",
-      "group": "Unknown",
+      "group": "General",
       "urls": [
-        "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8",
-        "https://ekusheyserver.com/etvlivesn.m3u8"
+        "https://ekusheyserver.com/etvlivesn.m3u8",
+        "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8"
+      ]
+    },
+    {
+      "key": "gseriesdrama",
+      "name": "G Series Drama",
+      "group": "Entertainment",
+      "urls": [
+        "https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8#skym3u.dev"
       ]
     },
     {
       "key": "sonyentertainmenttelevision",
       "name": "[BD] Sony Entertainment Television HD",
-      "group": "[LIVE] BDIX ♛",
+      "group": "Entertainment",
       "urls": [
         "http://38.96.178.205/SONYHD/index.m3u8",
         "https://bldcmprod-cdn.toffeelive.com/cdn/live/sonyentertainmnt_hd/playlist.m3u8"
@@ -5416,7 +5422,7 @@
     {
       "key": "maasrangatv",
       "name": "Maasranga TV",
-      "group": "Bangla",
+      "group": "Entertainment",
       "urls": [
         "https://mtv.sunplex.live/MAASRANGA/index.m3u8",
         "https://tvsen5.aynaott.com/maasrangatv/index.m3u8?e=1784102562&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=2044540ee613d44b1175f2885b2ab1ee"
@@ -5425,7 +5431,7 @@
     {
       "key": "gazitv",
       "name": "Gazi TV",
-      "group": "Bangla",
+      "group": "Sports",
       "urls": [
         "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8",
         "https://tvsen5.aynaott.com/Ravc7gPCZpxk/index.m3u8?e=1784102565&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=36497099fc726a799b13d41016259efc"
@@ -5434,18 +5440,10 @@
     {
       "key": "btvctg",
       "name": "BTV CTG",
-      "group": "Bangla",
+      "group": "General",
       "urls": [
         "https://tvsen6.aynaott.com/TjGR1cgnhxfhxfgnfgnj/index.m3u8",
         "https://tvsen6.aynaott.com/TjGR1GcxKetHNVcMVxbq/index.m3u8?e=1784102576&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=901c0ca2f1ba54041a543dce43641c12"
-      ]
-    },
-    {
-      "key": "gseriesdrama",
-      "name": "G Series Drama",
-      "group": "Other",
-      "urls": [
-        "https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8#skym3u.dev"
       ]
     }
   ]
