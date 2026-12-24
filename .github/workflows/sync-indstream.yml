@@ -2,6 +2,12 @@ name: Sync IndStream into SANY Movie Repository
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/sync-indstream.yml"
+      - "movie-extensions/index.json"
   schedule:
     - cron: "*/30 * * * *"
 
@@ -66,7 +72,7 @@ jobs:
               "sourceUrl": "https://github.com/dipender98/Indflix"
           })
           root["extensions"] = extensions
-          index_path.write_text(json.dumps(root, ensure_ascii=False, indent=2) + "\\n")
+          index_path.write_text(json.dumps(root, ensure_ascii=False, indent=2) + "\n")
           print(f"Verified IndStream v{version}, {len(package)} bytes, sha256={actual}")
           PY
 
