@@ -1769,7 +1769,7 @@ class MainActivity : AppCompatActivity() {
         val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             // Phone-only inset glass canvas; Android TV has a separate source file and is untouched.
-            setPadding(dp(12), dp(14), dp(12), dp(28))
+            setPadding(0, dp(14), 0, dp(28))
             clipChildren = false
             clipToPadding = false
             setBackgroundColor(bg)
@@ -1784,7 +1784,7 @@ class MainActivity : AppCompatActivity() {
         sportsHero.addView(text("Watch live events from your installed sports providers", 11, muted)
             .apply { setPadding(0, dp(4), 0, 0) })
         page.addView(sportsHero, LinearLayout.LayoutParams(-1, -2).apply {
-            bottomMargin = dp(12)
+            leftMargin = dp(12); rightMargin = dp(12); bottomMargin = dp(12)
         })
 
         val installed = SanyLiveSportsExtensionManager.installed(this)
@@ -1915,13 +1915,13 @@ class MainActivity : AppCompatActivity() {
                 } else {
                     val screenWidthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
                     // Smartphone Sports categories use one horizontal banner carousel per shelf.
-                    val cardWidth = (screenWidthDp * 0.72f).toInt().coerceIn(220, 300)
-                    val bannerHeight = (cardWidth * 0.58f).toInt().coerceIn(124, 174)
+                    val cardWidth = (screenWidthDp - 16f).toInt().coerceAtLeast(220)
+                    val bannerHeight = (cardWidth * 0.56f).toInt().coerceAtLeast(124)
                     val horizontalScroll = FastSportsHorizontalScrollView(this).apply {
                         isHorizontalScrollBarEnabled = false
                         overScrollMode = View.OVER_SCROLL_NEVER
                         clipToPadding = false
-                        setPadding(dp(4), dp(3), dp(12), dp(3))
+                        setPadding(dp(8), dp(3), dp(8), dp(3))
                     }
                     val row = LinearLayout(this).apply {
                         orientation = LinearLayout.HORIZONTAL
@@ -1987,7 +1987,7 @@ class MainActivity : AppCompatActivity() {
                                 setPadding(dp(6), dp(4), dp(6), dp(4)); background = rounded(0xFF0875F5.toInt(), 14)
                             }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(5), dp(5), 0, 0) })
                             row.addView(card, LinearLayout.LayoutParams(dp(cardWidth), dp(bannerHeight)).apply {
-                                marginStart = dp(4); marginEnd = dp(8); bottomMargin = dp(8)
+                                marginStart = dp(4); marginEnd = dp(4); bottomMargin = dp(8)
                             })
                     }
                     horizontalScroll.addView(row, FrameLayout.LayoutParams(-2, -2))
