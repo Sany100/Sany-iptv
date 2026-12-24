@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at_utc": "2026-12-24T10:38:58.372971+00:00",
+  "generated_at_utc": "2026-12-24T10:45:54.776628+00:00",
   "primary_source": "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u",
   "custom_source": "playlist.custom.m3u",
   "channel_inventory_policy": "Existing playlist.m3u is canonical; no channel additions; no duplicate channels.",
@@ -11,6 +11,18 @@
       "url": "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u",
       "status": "loaded",
       "entries": 323
+    },
+    {
+      "name": "iptv-org Bangladesh country playlist",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u",
+      "status": "loaded",
+      "entries": 35
+    },
+    {
+      "name": "iptv-org India country playlist",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u",
+      "status": "loaded",
+      "entries": 1825
     },
     {
       "name": "BDIX-IPTV Master",
@@ -475,6 +487,7 @@
       "name": "ANB News",
       "group": "News",
       "urls": [
+        "https://stream.ottlive.co.in/anb/index.m3u8",
         "https://tvsen6.aynaott.com/H5aeGVSj/index.m3u8?e=1784102558&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=d854e648379933601524b35077263247"
       ]
     },
@@ -1675,6 +1688,7 @@
       "name": "Ekhon TV",
       "group": "Bangla",
       "urls": [
+        "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/tracks-v1a1/mono.m3u8",
         "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/index.m3u8"
       ]
     },
@@ -1963,6 +1977,7 @@
       "name": "G TV",
       "group": "Other",
       "urls": [
+        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8",
         "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/gazibdz.stream/tracks-v1a1/mono.m3u8#skym3u.dev"
       ]
     },
@@ -2531,6 +2546,7 @@
       "name": "Kairali Arabia",
       "group": "Other",
       "urls": [
+        "https://samitaorigin.tangotv.in/KAIRALIARABIA/SAMITAORIGIN/index.m3u8",
         "https://mumt03.tangotv.in/Dsly5z3HKAIRALIARABIA/index.m3u8#skym3u.dev"
       ]
     },
@@ -3067,8 +3083,7 @@
       "name": "MUSIC BANGLA",
       "group": "Bangla",
       "urls": [
-        "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/musicbangla2025.stream/tracks-v1a1/mono.m3u8",
-        "http://live.matribhumitv.com/music-bangla/index.m3u8"
+        "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/musicbangla2025.stream/tracks-v1a1/mono.m3u8"
       ]
     },
     {
@@ -3228,6 +3243,7 @@
       "name": "News 1 India",
       "group": "News",
       "urls": [
+        "https://fta.ektv.in/live/102/102_0.m3u8",
         "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8?e=1784102555&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=48799eef4dce6bc5c63337d0e5a2312c"
       ]
     },
@@ -3716,6 +3732,7 @@
       "name": "R Plus",
       "group": "Indian Bangla",
       "urls": [
+        "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5dcc9dc-3a33-4b19-a361-5a5b3aa022f7/index.m3u8",
         "https://thelegitpro.in/pntv/rplusnews24x7/index.m3u8"
       ]
     },
@@ -4500,6 +4517,7 @@
       "name": "Tara TV",
       "group": "Other",
       "urls": [
+        "https://stream.ottlive.co.in/taratv/index.m3u8",
         "https://legitpro.co.in/taratv/taratv/tracks-v1a1/mono.m3u8#skym3u.dev"
       ]
     },
@@ -4532,8 +4550,7 @@
       "name": "Teleritmo",
       "group": "Other",
       "urls": [
-        "https://ed04.top-ix.org/avtvlive/teleritmo/streaming/playlist.m3u8",
-        "http://mdstrm.com/live-stream-playlist/57b4dc126338448314449d0c.m3u8#skym3u.dev"
+        "https://ed04.top-ix.org/avtvlive/teleritmo/streaming/playlist.m3u8"
       ]
     },
     {
