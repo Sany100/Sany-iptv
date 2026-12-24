@@ -71,6 +71,21 @@ jobs:
           sed -i 's/val apk by configurations/val cloudstream by configurations/; s/apk("com.lagradost:cloudstream3:pre-release")/cloudstream("com.lagradost:cloudstream3:pre-release")/' "$RUNNER_TEMP/cloudstream-build/build.gradle.kts"
           cp -a "$GITHUB_WORKSPACE/source/cloudstream-original/Indflix-Multimovies" "$RUNNER_TEMP/cloudstream-build/Indflix-Multimovies"
           test -f "$RUNNER_TEMP/cloudstream-build/Indflix-Multimovies/src/main/kotlin/com/multimovies/MultimoviesPlugin.kt"
+          cat >> "$RUNNER_TEMP/cloudstream-build/build.gradle.kts" <<'KOTLIN'
+
+          // Match the current Indflix provider source dependency; the template plugin
+          // otherwise pins an unavailable legacy NiceHttp 0.3.2 artifact.
+          allprojects {
+              configurations.configureEach {
+                  resolutionStrategy.eachDependency {
+                      if (requested.group == "com.github.Blatzar" && requested.name == "NiceHttp") {
+                          useVersion("0.4.18")
+                          because("Use the NiceHttp version required by the current Indflix provider source")
+                      }
+                  }
+              }
+          }
+          KOTLIN
 
       - name: Build and verify MultiMovies package
         working-directory: ${{ runner.temp }}/cloudstream-build
