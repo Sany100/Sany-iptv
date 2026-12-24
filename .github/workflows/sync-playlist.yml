@@ -1,6 +1,11 @@
 name: Sync SANY IPTV Playlist
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-playlist.yml"
+      - "scripts/auto_playlist_recovery.py"
   schedule:
     # 09:15 Bangladesh time (UTC+6)
     - cron: "15 3 * * *"
