@@ -1,12 +1,12 @@
 {
-  "checked_at_utc": "2026-12-24T12:54:23+00:00",
+  "checked_at_utc": "2026-12-24T12:57:01+00:00",
   "total": 670,
   "unique_urls": 667,
   "counts": {
-    "Working": 531,
+    "Working": 532,
     "Offline": 45,
     "Restricted": 61,
-    "Error": 33
+    "Error": 32
   },
   "note": "Reachability check only; not a guarantee of continuous playback. Playlist entries were not modified.",
   "results": [
@@ -1080,17 +1080,17 @@
     {
       "name": "Dangal",
       "url": "https://tvsen6.aynaott.com/uS9QwrbB/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1f2a210560b673b66b0d398f2d6fc2fd",
-      "status": "Offline",
-      "http_code": 404,
-      "detail": "HTTP 404"
+      "status": "Working",
+      "http_code": 206,
+      "detail": "HTTP stream endpoint responded",
+      "final_url": "https://tvsen6.aynaott.com/uS9QwrbB/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1f2a210560b673b66b0d398f2d6fc2fd"
     },
     {
       "name": "Dangal 2",
       "url": "https://tvsen6.aynaott.com/U8SSRsqP/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=e51e1a1419a8e13a78b319b915184125",
-      "status": "Working",
-      "http_code": 206,
-      "detail": "HTTP stream endpoint responded",
-      "final_url": "https://tvsen6.aynaott.com/U8SSRsqP/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=e51e1a1419a8e13a78b319b915184125"
+      "status": "Offline",
+      "http_code": 404,
+      "detail": "HTTP 404"
     },
     {
       "name": "DBC News",
@@ -1457,7 +1457,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "http://1716770.2734260009.aftermarketbulk.com/live/1Aoen7elp5/IgMJ60tmAa/19741.ts?token=ShJcU0BbQQNHWlUAAVYGCQoJAgBXVFFRA1UEUlJXUFECUgwGAwZTDFEbGBpEF0dcWF1vWQIXXlAIVVYGSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWw9UVQUKBgMYEENaBxtfGwMOBlQGDxscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHxZV0BcQAxfERl1QkIRUBsVElJZEkcFFVRAWBVWUwoFExwWUVxGDU0XQBYCFTZmGxUSVUgSUAoSWA0MFV9GR0ETHBZbQGwRXBZNRl1WDlBLGwoSAEQZRgxQGj1UCgpdV1JEXV1dQEEDRwgWFBUOWldQRF9COUUNBRNYQAZXVAEGAwIWHhFGFlABGw4aDlMCC1sACAFXUAADBFEHVVdXVgNQUwFTBgtQCQMLDVkVHg=="
+      "final_url": "http://1716770.2734260009.aftermarketbulk.com/live/1Aoen7elp5/IgMJ60tmAa/19741.ts?token=ShJcU0BbQQNHDFcLVFUHDAECAFRUBlxTCVEHUVBQBwoDBAJQAlcHXFUbGBpEF0dcWF1vWQIXXlAIVVYGSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWw9UVQQCAgEYEENaBxtfGwMOBlQGDxscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHxZV0BcQAxfERl1QkIRUBsVElJZEkcFFVRAWBVRVwMAExwWUVxGDU0XQBYCFSR3GxUSVUgSUAoSWA0MFV9GR0ETHBZbQGwRXBZNRl1WDlBLGwoSAEQZRgxQGj1UCgpdV1JEXV1dQEEDRwgWFBUOWldQRF9COUUNBRNYQAZXVAEGAwIWHhFGFlABGw4aD1oMDg0IAFRQVgECAlBRBFAGV1FSVVYHVVZVXAYKDVsVHg=="
     },
     {
       "name": "Disney Channel India",
@@ -2135,7 +2135,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "http://1204786.1567738636.favermeto.com/live/YqXTywueEV/damp2purchase/423.ts?token=ShJcU0BbQQNHCw0JBVYNCFpWB1JUBVBYB1ZVBFFcUFAGVAIBAAZaX1EbGBpEF0dcWF1vWQIXXlUDUU4VEBdWQG5ZUBAJEVILVQ0DAAFBGRtNWV1VRA9VVghaUwZTXAQEHRJEW1cRWRtWCwcOAVUDGxUSVUgSUBYPUA49UwASWlFUEg5cRl8PFUdWWmdTBlhYV1QSCkQFRk0TCxFHR14Rf1hTRl1AXAVNRXhOTUUGFxUbUllEFFQQBBNYQABSUwMQHRJXXUZdF0scGw4aYjAXFRtVSEQDWxcIXgxADUcQQBAdEl1BbEEGShFLUVlaBkcbAxIAEkoXCQBJPQFYCwpWUUVZW1xAEVkbVBsYGloMW1BNX0JvFlwAQwtAUwBTXAsLExwWR0ZaBxtfGwBbAVcACFwBUQJRU1cABgQEUVFXBlcGUwcLVgpTWlQKFkU="
+      "final_url": "http://1204786.1567738636.favermeto.com/live/YqXTywueEV/damp2purchase/423.ts?token=ShJcU0BbQQNHWlEPAQcBWAtSVAEEB1JYBFFVVgQAUFQDVQQCC1JQClUbGBpEF0dcWF1vWQIXXlUDUU4VEBdWQG5ZUBAJEVILVQ0DAAFBGRtNWV1VRA9VVghaUwZSVAAGHRJEW1cRWRtWCwcOAVUDGxUSVUgSUBYPUA49UwASWlFUEg5cRl8PFUdWWmdTBlhYV1QSCkQFRk0TCxFHR14Rf1hTRl1AXAVNRXhOTUUGFxUbUllEFFQQBBNYQABSUgsQHRJXXUZdF0scGw4acCEXFRtVSEQDWxcIXgxADUcQQBAdEl1BbEEGShFLUVlaBkcbAxIAEkoXCQBJPQFYCwpWUUVZW1xAEVkbVBsYGloMW1BNX0JvFlwAQwtAUwBTXAsLExwWR0ZaBxtfGwMJVVsBWAtUBlNVAgVTCFIDAgdSBAUDCVZUVgMHXQMNFkU="
     },
     {
       "name": "India A vs Pakistan Shaheens - 22 Nov 2026 [ENG] - ACC Men's Asia Cup Rising Stars 2026",
@@ -3225,9 +3225,10 @@
     {
       "name": "OAN",
       "url": "https://a-cdn.klowdtv.com/live1/oan_720p/playlist.m3u8",
-      "status": "Error",
-      "http_code": 206,
-      "detail": "Playlist response has no #EXTM3U header"
+      "status": "Working",
+      "http_code": 200,
+      "detail": "HTTP stream endpoint responded",
+      "final_url": "https://a-cdn.klowdtv.com/live1/oan_720p/playlist.m3u8"
     },
     {
       "name": "Odisha FC vs FC Goa - 9 Dec 2026 [ENG] - MG Indian Super League 2026-27",
@@ -3328,7 +3329,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "https://dzkyvlfyge.erbvr.com/PeaceTvBangla/index.m3u8?sid=NcpBYrA00E2aBzZK2U3cuQ"
+      "final_url": "https://dzkyvlfyge.erbvr.com/PeaceTvBangla/index.m3u8?sid=HloZ5Kg050mRQfwD1HiLVQ"
     },
     {
       "name": "Peace TV Urdu HD",
@@ -3336,7 +3337,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "https://dzkyvlfyge.erbvr.com/PeaceTvUrdu/tracks-v4a1/mono.m3u8?sid=iBZ5YCEgX0eVGlMdTmN4LQ"
+      "final_url": "https://dzkyvlfyge.erbvr.com/PeaceTvUrdu/tracks-v4a1/mono.m3u8?sid=Nk6uw_urcUmEq-r9VcUjyA"
     },
     {
       "name": "Pear TV",
@@ -3966,7 +3967,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "https://1716770.nineteen.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/422.ts?token=ShJcU0BbQQNHXFYOUgICCVpTBlYFUFwCBltQAQdVBQcCBQYKBAMCDVwbGBpEF0dcWF1vWQIXXlUDUE4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghaUwZTXAsHHRJEW1cRWRtUCgQABFYHGxUSVUgSUBYPUA49UwASWlFUEg5cRl8PFUdWWmdTBlhYV1QSCkQFRk0TCxFHR14Rf1hTRl1AXAVNRXhOTUUGFxUbUllEFFQQBBNYQANdUQcQHRJXXUZdF0scGw4aYjAXFRtVSEQDWxcIXgxADUcQQBAdEl1BbEEGShFLUVlaBkcbAxIAEkoXCQBJPQFYCwpWUUVZW1xAEVkbVBsYGloMW1BNX0JvFlwAQwtAVwJVVQIAExwWR0ZaBxtfGwcOVlVXDw8HBlFTBwdXB1NVUVVcAlMACAVUUgsGX11bFkU="
+      "final_url": "https://1716770.nineteen.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/422.ts?token=ShJcU0BbQQNHDQ1bBgVQWAkHAAgHBVYFVwFRAQAABwsJAQULUAFTXVUbGBpEF0dcWF1vWQIXXlUDUE4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghaUwZSVAcGHRJEW1cRWRtUCgQABFYHGxUSVUgSUBYPUA49UwASWlFUEg5cRl8PFUdWWmdTBlhYV1QSCkQFRk0TCxFHR14Rf1hTRl1AXAVNRXhOTUUGFxUbUllEFFQQBBNYQANdUQEQHRJXXUZdF0scGw4acCEXFRtVSEQDWxcIXgxADUcQQBAdEl1BbEEGShFLUVlaBkcbAxIAEkoXCQBJPQFYCwpWUUVZW1xAEVkbVBsYGloMW1BNX0JvFlwAQwtAVwJVVQIAExwWR0ZaBxtfGwMOAAdXDwFUUwRXBlJQA1JVUgFdBAUHUwFUCldQAFZYFkU="
     },
     {
       "name": "Sony ATTH",
@@ -4258,7 +4259,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHXQVeA1IGDVhSAglXAFRVB1BWAFFWUQtXBwQCAVVSClAbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5dVQIECQgCHhFDCl1HAxYJD1IFDA4SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBN9XVFBXBBWA00UeU0WR1wbHBJSD0EWAEUHQA1HVQABBBIYEFBcFlcRS00aDUFgahscElUeQQEPQgsNWUdeEUZCEhgQWkA8SwBKQEpSAlhcSxIKElYXSENcAxpoBgtdXFRTQFtcXRAbXxsFGhtBWFZXWURfFGoUCFVAWBVUVAcDBggHEB8RFkwMXRYCFVBXCA4DAwQABF1WVVVVBAYCA1YHAANUUlVSX1BaDV1TQUg="
+      "final_url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHD1FZDlNTCAABUlVRBV0DBFBRVFVdAAdTAlEFCgYCAFwbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5dVQIFAQQBHhFDCl1HAxYJD1IFDA4SHBIDTRAEQwwDWzoAVkRYU1EQCV0WVQkVFldZPFFcVFFeVEQPRlETTkBeFhQRCBN9XVFBXBBWA00UeU0WR1wbHBJSD0EWAEUHQA1HVQABBRIYEFBcFlcRS00aDUFyexscElUeQQEPQgsNWUdeEUZCEhgQWkA8SwBKQEpSAlhcSxIKElYXSENcAxpoBgtdXFRTQFtcXRAbXxsFGhtBWFZXWURfFGoUCFVAWBVUVAcDBggHEB8RFkwMXRYCFVMNWgAHBVRTVAECBVJUA10ABFcDBQIAUgBXWlRaDA9WQUg="
     },
     {
       "name": "T Sports 7 (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6)",
@@ -4429,7 +4430,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "http://1716770.twenty.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/36.ts?token=ShJcU0BbQQNHCgVbAQdRCg4HAFYEBAdSBQEEVlZXBwBXCFELBwBTWlcbGBpEF0dcWF1vWQIXXlIHTkBCFgFBbVhUFggRAlQIUw4DCBVPF01QXVUSXARTWAlTUwFdXAQeE0BdVhEJQQpXDwYAAFUXFRtVSEQDRwoAXT0GUhMNUFcTClpHX19PGwpXa1xSDlRXXRIKElYXSENYERIVX0Z+W1JCW0FcVRcZJENBSlJBGRtbWURCB0EBQwtAUQFQVREeE1NbR11HEUBHAxZtZEEZG1xIRFUIRg0OX0BYFREXER4TWUdtQVYQTRdcVVVSERcDGwASHERYBRluAQ1ZCwFQRlhfWkERCUEIRxUWVVgNXE1WQm9AD1FGWxNTUw9SVwQFExwWR0ZaBxtfG1BcU1YBCwkAUQJQAFUDUFUBVFAHAwAGB1AGVwUFWlxdFkU="
+      "final_url": "http://1716770.twenty.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/36.ts?token=ShJcU0BbQQNHDQ0OBlVXCA9SCQcHB1EFBlpXAgNVV1NTBFZTVVcCDlEbGBpEF0dcWF1vWQIXXlIHTkBCFgFBbVhUFggRAlQIUw4DCBVPF01QXVUSXARTWAlTUwBVUAYeE0BdVhEJQQpXDwYAAFUXFRtVSEQDRwoAXT0GUhMNUFcTClpHX19PGwpXa1xSDlRXXRIKElYXSENYERIVX0Z+W1JCW0FcVRcZJENBSlJBGRtbWURCB0EBQwtAUQFdXREeE1NbR11HEUBHAxZ/dUEZG1xIRFUIRg0OX0BYFREXER4TWUdtQVYQTRdcVVVSERcDGwASHERYBRluAQ1ZCwFQRlhfWkERCUEIRxUWVVgNXE1WQm9AD1FGWxNTUw9SVwQFExwWR0ZaBxtfGwxeAlUGCgxRBFNfVlcFB1MHBFJQVgICA1YKAwoCDVQJFkU="
     },
     {
       "name": "TNT Music",
