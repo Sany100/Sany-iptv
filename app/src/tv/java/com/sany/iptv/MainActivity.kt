@@ -6325,9 +6325,8 @@ class MainActivity : AppCompatActivity() {
         input.requestFocus()
     }
 
-    // Live TV playlists can contain multiple entries for the same channel name/group.
-    // If one URL returns 404, try another listed URL for that exact channel before
-    // asking the viewer to choose a different channel.
+    // Live TV uses the daily per-channel backup manifest plus any duplicate
+    // playlist entries. Try another URL after any Media3 playback error.
     private val liveTvFallbackTriedUrls = linkedSetOf<String>()
     private var liveTvFallbackInProgress = false
 
