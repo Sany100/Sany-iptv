@@ -1,0 +1,85 @@
+name: Temporary channel alternative audit
+on:
+  push:
+    paths:
+      - '.github/workflows/temporary-channel-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit matching channel streams
+        run: |
+          python - <<'PY'
+          import csv, re, requests, concurrent.futures, time
+          from collections import defaultdict
+          SANY='https://raw.githubusercontent.com/Sany100/Sany-iptv/main/playlist.m3u'
+          EXT='https://raw.githubusercontent.com/abusaeeidx/IPTV-Scraper-Zilla/main/combined-playlist.m3u'
+          def parse(url, source):
+              text=requests.get(url,timeout=45).text
+              lines=text.splitlines(); out=[]
+              for i,line in enumerate(lines):
+                  if not line.startswith('#EXTINF'): continue
+                  name=(line.rsplit(',',1)[-1]).strip()
+                  attrs=dict(re.findall(r'([\\w-]+)="([^"]*)"',line))
+                  stream=''
+                  for nxt in lines[i+1:]:
+                      if nxt.strip() and not nxt.startswith('#'):
+                          stream=nxt.strip(); break
+                  if stream: out.append({'name':name,'url':stream,'group':attrs.get('group-title',''),'tvg_id':attrs.get('tvg-id',''),'source':source})
+              return out
+          def norm(s):
+              s=s.lower()
+              s=re.sub(r'\\([^)]*\\)|\\[[^]]*\\]',' ',s)
+              s=re.sub(r'\\b(4k|uhd|fhd|hd|sd|1080p|720p|live)\\b',' ',s)
+              return re.sub(r'\\s+',' ',re.sub(r'[^a-z0-9]+',' ',s)).strip()
+          def nu(u): return u.split('#',1)[0].rstrip('/').strip().lower()
+          sany=parse(SANY,'SANY'); ext=parse(EXT,'External')
+          sany_urls={nu(x['url']) for x in sany}
+          sany_names=defaultdict(list)
+          for x in sany:
+              k=norm(x['name'])
+              if k: sany_names[k].append(x)
+          uniq={}
+          for x in ext:
+              u=nu(x['url'])
+              if u and u not in uniq: uniq[u]=x
+          candidates=[x for u,x in uniq.items() if norm(x['name']) in sany_names and u not in sany_urls]
+          def probe(x):
+              u=x['url']; start=time.time()
+              try:
+                  r=requests.get(u,headers={'User-Agent':'VLC/3.0.20','Range':'bytes=0-4095'},stream=True,timeout=(8,12),allow_redirects=True)
+                  status=r.status_code
+                  ctype=r.headers.get('Content-Type','')
+                  chunk=next(r.iter_content(1024),b'')
+                  r.close()
+                  ok=(200<=status<300 or status==206)
+                  body=chunk.decode('utf-8','ignore')
+                  if ok and ('.m3u8' in u.lower() or 'mpegurl' in ctype.lower() or body.lstrip().startswith('#EXTM3U')):
+                      if body and not body.lstrip().startswith('#EXTM3U') and 'mpegurl' not in ctype.lower():
+                          result='HTTP_OK_UNCONFIRMED'
+                      else: result='WORKING_MANIFEST'
+                  elif ok: result='HTTP_OK_UNCONFIRMED'
+                  else: result='HTTP_ERROR'
+                  return {**x,'status':status,'result':result,'content_type':ctype,'latency_sec':round(time.time()-start,2),'sany_name_matches':' | '.join(sorted({z['name'] for z in sany_names[norm(x['name'])]}))}
+              except Exception as e:
+                  return {**x,'status':'','result':'CONNECTION_ERROR','content_type':'','latency_sec':round(time.time()-start,2),'error':str(e)[:240],'sany_name_matches':' | '.join(sorted({z['name'] for z in sany_names[norm(x['name'])]}))}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=36) as pool:
+              rows=list(pool.map(probe,candidates))
+          with open('same_name_alternative_audit.csv','w',newline='',encoding='utf-8-sig') as f:
+              w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+          from collections import Counter
+          print('SANY entries:',len(sany),'External entries:',len(ext),'External unique URLs:',len(uniq))
+          print('Same-name candidates excluding exact SANY URLs:',len(candidates))
+          print('Audit results:',dict(Counter(x['result'] for x in rows)))
+          print('Same-name normalized channels:',len({norm(x['name']) for x in candidates}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: same-name-alternative-audit
+          path: same_name_alternative_audit.csv
+          retention-days: 3
