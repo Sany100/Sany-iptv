@@ -6335,7 +6335,7 @@ class MainActivity : AppCompatActivity() {
         val keepFullscreenMode = if (wasAlreadyPlaying) isPlayerFullscreen else true
         val oldChannel = currentChannel
         if (oldChannel != null && oldChannel.url != channel.url) previousChannel = oldChannel
-        closePlayer(keepOrientation = true)
+        closePlayer(keepOrientation = true, reusePlayer = wasAlreadyPlaying && section == "Live TV")
         currentChannel = channel
         if (section == "Movies") {
             prefs.edit()
@@ -6446,7 +6446,7 @@ class MainActivity : AppCompatActivity() {
                                 else -> 4000
                             }
                         } else if (section == "Live TV") {
-                            1000
+                            800
                         } else when {
                             wifiOn24Ghz -> 4500
                             wifiOnHighBand -> 2500
@@ -6483,7 +6483,7 @@ class MainActivity : AppCompatActivity() {
                         },
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 1800 else if (wifiOnHighBand) 1000 else 1500
-                        } else if (section == "Live TV") 500 else when {
+                        } else if (section == "Live TV") 400 else when {
                             wifiOn24Ghz -> 1200
                             wifiOnHighBand -> 800
                             highSpeedStreaming -> 1200
@@ -6497,7 +6497,7 @@ class MainActivity : AppCompatActivity() {
                         // Keep the rebuffer threshold below the selected minimum for every mode.
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 3000 else if (wifiOnHighBand) 2000 else 3000
-                        } else if (section == "Live TV") 750 else when {
+                        } else if (section == "Live TV") 500 else when {
                             wifiOn24Ghz -> 2500
                             wifiOnHighBand -> 1500
                             highSpeedStreaming -> 2500
@@ -7297,11 +7297,12 @@ class MainActivity : AppCompatActivity() {
             else p.setMediaSource(mergedSource)
         }
         p.setPlaybackSpeed(prefs.getFloat("playback_speed", 1.0f).coerceIn(0.5f, 2.0f))
-        // Hold both audio and video until Media3 renders the first frame.
-        animeAutoPlayWhenReady = startPlayback
+        // Live TV starts immediately; waiting for a first-frame callback before
+        // enabling playback adds channel-start latency. Keep the first-frame gate for VOD.
+        animeAutoPlayWhenReady = section != "Live TV" && startPlayback
         animeFirstFrameRendered = false
         animePlaybackLoadingRequested = true
-        p.playWhenReady = false
+        p.playWhenReady = if (section == "Live TV") startPlayback else false
         updateAnimeFullscreenBuffering()
         p.prepare()
         if (section == "Live TV" && startPlayback) armLiveTvFirstFrameWatchdog(channel)
@@ -7624,7 +7625,7 @@ class MainActivity : AppCompatActivity() {
             View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
     }
 
-    private fun closePlayer(keepOrientation: Boolean = false) {
+    private fun closePlayer(keepOrientation: Boolean = false, reusePlayer: Boolean = false) {
         // Save Anime Series progress before the player is stopped or released.
         saveAnimeResumePosition(player, currentChannel)
         // When changing channels, do not briefly unlock orientation: Android may
@@ -7652,13 +7653,18 @@ class MainActivity : AppCompatActivity() {
             home.layoutParams = FrameLayout.LayoutParams(-1, -1)
         }
         playbackRetryHandler.removeCallbacksAndMessages(null)
-        player?.stop()
+        if (!reusePlayer) player?.stop()
         pipPlaybackActionHandler = null
         playerView?.player = null
-        // Release codec, audio and renderer resources as soon as playback is closed.
-        player?.release()
-        player = null
-        trackSelector = null
+        // Reuse the existing Media3 engine for Live TV channel changes to avoid
+        // rebuilding ExoPlayer and codecs on every channel selection.
+        if (reusePlayer) {
+            player?.stop()
+        } else {
+            player?.release()
+            player = null
+            trackSelector = null
+        }
         playerView = null
         animeEpisodePanel = null
         animeCenterPlayButton = null
