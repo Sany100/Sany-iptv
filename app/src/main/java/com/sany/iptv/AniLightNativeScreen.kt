@@ -868,7 +868,9 @@ class AniLightNativeScreen(
                 kotlinx.coroutines.runBlocking {
                     // Search providers concurrently so one slow source does not block the rest.
                     coroutineScope {
-                        val providerResults = SanyCloudStreamPluginRuntime.providers().map { provider ->
+                        val providerResults = SanyCloudStreamPluginRuntime.providers()
+                            .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
+                            .map { provider ->
                             async(kotlinx.coroutines.Dispatchers.IO) {
                                 provider to runCatching {
                                     withTimeoutOrNull(12_000L) {
@@ -904,7 +906,7 @@ class AniLightNativeScreen(
                 val host = animeSearchResultsHost ?: return@post
                 host.removeAllViews()
                 val titleCount = grouped.size
-                host.addView(label("ALL 6 PROVIDERS • $titleCount TITLES", 13, accent, true).apply {
+                host.addView(label("ANIME PROVIDERS • $titleCount TITLES", 13, accent, true).apply {
                     setPadding(0, dp(14), 0, dp(8))
                 })
                 if (grouped.isEmpty()) {
