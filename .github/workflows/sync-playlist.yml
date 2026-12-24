@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/sync-playlist.yml"
       - "scripts/auto_playlist_recovery.py"
+      - "playlist.custom.m3u"
   schedule:
     # 09:15 Bangladesh time (UTC+6)
     - cron: "15 3 * * *"
@@ -33,7 +34,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Discover, test, recover and merge channels
+      - name: Merge upstream and persistent custom channels
         run: python3 scripts/auto_playlist_recovery.py
 
       - name: Validate generated playlist
@@ -65,7 +66,7 @@ jobs:
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: daily IPTV channel health sync and recovery"
+            git commit -m "chore: sync upstream and persistent custom IPTV channels"
             # Rebase over any app/source commits that landed during the long URL health scan.
             git pull --rebase origin main
             git push
