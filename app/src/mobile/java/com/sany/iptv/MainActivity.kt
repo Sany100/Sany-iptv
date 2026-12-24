@@ -2849,15 +2849,24 @@ class MainActivity : AppCompatActivity() {
                                                 }
                                             }
 
+                                            // Anime providers can publish many independent homepage categories.
+                                            // homePage() waits for every category and fails the entire request if
+                                            // the global 18s screen timeout expires. Fetch sections independently
+                                            // so a slow/empty category cannot hide the provider's other shelves.
                                             val homepageItems = runCatching {
-                                                kotlinx.coroutines.withTimeout(18_000L) {
-                                                    SanyCloudStreamPluginRuntime.homePage(provider.name, 1)
-                                                        .flatMap { page -> mapItems(page.list, page.name) }
+                                                kotlinx.coroutines.withTimeout(45_000L) {
+                                                    SanyCloudStreamPluginRuntime.homePageSections(
+                                                        provider.name,
+                                                        page = 1,
+                                                        shelfTimeoutMs = 20_000L
+                                                    ).flatMap { (categoryName, items) ->
+                                                        mapItems(items, categoryName)
+                                                    }
                                                 }
                                             }.onFailure { error ->
                                                 android.util.Log.w(
                                                     "SANY-Anime-Home",
-                                                    "${provider.name} homepage failed: ${error.message}",
+                                                    "${provider.name} homepage sections failed: ${error.message}",
                                                     error
                                                 )
                                             }.getOrDefault(emptyList())
