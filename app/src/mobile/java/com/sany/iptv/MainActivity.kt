@@ -165,6 +165,8 @@ class MainActivity : AppCompatActivity() {
     private var playbackRetryCount = 0
     // Ordered CloudStream sources for automatic fallback after a real Media3 playback error.
     private var animeFallbackRequests: List<SanyPlaybackRequest> = emptyList()
+    // Keep the latest resolved Movie sources available to the compact player controls.
+    private var playerSidePlaybackOptions: List<SanyPlaybackRequest> = emptyList()
     private var animeFallbackIndex = -1
     private var animeAutoNextInProgress = false
     private var liveSportsFirstFrameWatchdog: Runnable? = null
