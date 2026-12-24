@@ -5683,7 +5683,9 @@ class MainActivity : AppCompatActivity() {
                     cached.readText()
                 }
                 val parsed = M3uParser.parse(content)
-                val failoverMap = if (url == permanentPlaylistUrl) fetchLiveTvFailoverManifest() else emptyMap()
+                // Use the cached backup map immediately; refresh it asynchronously
+                // so the daily manifest download never delays opening the channel list.
+                val failoverMap = if (url == permanentPlaylistUrl) readCachedLiveTvFailoverManifest() else emptyMap()
                 val detectedEpgUrl = extractEpgUrl(content)
                 if (parsed.isNotEmpty() && !usedCache) {
                     try { playlistCacheFile(url).writeText(content) } catch (_: Exception) { }
@@ -5716,6 +5718,14 @@ class MainActivity : AppCompatActivity() {
                         startPlaylistCheck(false)
                         toast(if (usedCache) "Offline mode: loaded ${channels.size} saved items"
                             else "Loaded ${channels.size} items — checking streams")
+                    }
+                }
+                if (parsed.isNotEmpty() && url == permanentPlaylistUrl) {
+                    thread(name = "SANY-Failover-Manifest-Refresh") {
+                        val refreshed = fetchLiveTvFailoverManifest()
+                        if (refreshed.isNotEmpty()) {
+                            runOnUiThread { liveTvFailoverUrlsByKey = refreshed }
+                        }
                     }
                 }
             } catch (e: Exception) {
