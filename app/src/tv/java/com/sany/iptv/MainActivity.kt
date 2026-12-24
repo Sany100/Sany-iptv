@@ -363,6 +363,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        SanyInAppUpdater.checkAndShow(this)
         // Refresh only while the Live TV directory is visible; never interrupt another section or playback.
         val now = System.currentTimeMillis()
         if (section == "Live TV" && player == null &&
