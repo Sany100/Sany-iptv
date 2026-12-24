@@ -299,13 +299,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Persistent disk cache makes channel logos appear immediately on later visits.
-    private fun loadCachedChannelLogo(image: ImageView, fallback: View?, logoUrl: String) {
+    private fun loadCachedChannelLogo(image: ImageView, fallback: View?, logoUrl: String, allowNetworkFetch: Boolean = true) {
         image.tag = logoUrl
         logoExecutor.execute {
             try {
                 val cacheDir = java.io.File(cacheDir, "channel_logos").apply { mkdirs() }
                 val cachedFile = java.io.File(cacheDir, logoUrl.hashCode().toString() + ".img")
                 if (!cachedFile.exists() || cachedFile.length() == 0L) {
+                    if (!allowNetworkFetch) return@execute
                     val tempFile = java.io.File(cacheDir, cachedFile.name + ".tmp")
                     try {
                         val connection = URL(logoUrl).openConnection().apply {
@@ -3932,7 +3933,7 @@ class MainActivity : AppCompatActivity() {
             if (renderToken != channelRenderGeneration || (isTvDevice && section != "Live TV")) return
             // Keep each UI-thread slice short so scrolling and remote focus remain responsive
             // on low-memory Android TV hardware.
-            val batchEnd = minOf(renderIndex + if (isTvDevice) 8 else channelsToRender.size, channelsToRender.size)
+            val batchEnd = minOf(renderIndex + if (isTvDevice) 4 else channelsToRender.size, channelsToRender.size)
             for (index in renderIndex until batchEnd) {
                 val channel = channelsToRender[index]
                 val row = LinearLayout(this).apply {
@@ -3980,7 +3981,7 @@ class MainActivity : AppCompatActivity() {
                 addView(fallbackLogo, FrameLayout.LayoutParams(-1, -1))
             }
             channel.logo?.takeIf { it.startsWith("http://", true) || it.startsWith("https://", true) }?.let { logoUrl ->
-                loadCachedChannelLogo(logo, fallbackLogo, logoUrl)
+                loadCachedChannelLogo(logo, fallbackLogo, logoUrl, allowNetworkFetch = false)
             }
             row.addView(logoFrame, LinearLayout.LayoutParams(dp(46), dp(46)))
             val details = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, dp(6), 0) }
