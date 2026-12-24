@@ -74,6 +74,7 @@ class NativeMoviesScreen(
     private val searchHandler = Handler(Looper.getMainLooper())
     private var searchGeneration = 0
     private var activeMovieProviders: List<String> = emptyList()
+    @Volatile private var movieProviderRecoveryStarted = false
     private var searchResultsHost: LinearLayout? = null
     private lateinit var body: LinearLayout
     // Shared outer scroll container lets numbered category pages always reopen at the top.
@@ -204,7 +205,14 @@ class NativeMoviesScreen(
 
         // Only manually selected, installed Movie extensions are rendered here.
         val installedExtensions = SanyMovieExtensionManager.installed(context)
-        val selectedIds = SanyMovieExtensionManager.selectedIds(context)
+        val selectedIds = SanyMovieExtensionManager.selectedIds(context).ifEmpty {
+            // MultiMovies is the built-in permanent Movie provider; recover its default
+            // selection if older installs lost the selected-provider preference.
+            installedExtensions.filter { it.id.equals("multimovies", true) }
+                .map { it.id }.toSet().also { defaults ->
+                    if (defaults.isNotEmpty()) SanyMovieExtensionManager.setSelectedIds(context, defaults)
+                }
+        }
         val selectedFiles = installedExtensions.filter { it.id in selectedIds }
             .map { java.io.File(it.packagePath) }
         val selectedPaths = selectedFiles.mapNotNull {
@@ -248,9 +256,27 @@ class NativeMoviesScreen(
             loadMergedExtensionHome(extensionProviders.map { it.name }, homeHost)
         } else {
             body.addView(label(
-                "Movie provider homepage loading…",
+                "MultiMovies provider is starting…",
                 13, muted, false
             ).apply { setPadding(dp(4), dp(12), dp(4), dp(16)) })
+            if (!movieProviderRecoveryStarted) {
+                movieProviderRecoveryStarted = true
+                homeJobs += homeScope.launch {
+                    val recovered = runCatching {
+                        SanyMovieExtensionManager.syncBuiltInMovieProviders(context)
+                        SanyMovieExtensionManager.loadInstalled(context)
+                        SanyCloudStreamPluginRuntime.providers().any { provider ->
+                            provider.supportedTypes.any { it == com.lagradost.cloudstream3.TvType.Movie || it == com.lagradost.cloudstream3.TvType.AnimeMovie } &&
+                                SanyMovieExtensionManager.selectedIds(context).contains("multimovies")
+                        }
+                    }.onFailure { error ->
+                        android.util.Log.e("SANY-MOVIE", "Automatic MultiMovies recovery failed", error)
+                    }.getOrDefault(false)
+                    if (recovered) mainHandler.post {
+                        if (::body.isInitialized) renderMovies()
+                    }
+                }
+            }
         }
 
         val lastUrl = prefs.getString("movies_continue_url", null)
@@ -357,7 +383,7 @@ class NativeMoviesScreen(
         }
         val job = homeScope.launch {
             val result = runCatching {
-                kotlinx.coroutines.withTimeout(45_000L) {
+                kotlinx.coroutines.withTimeout(90_000L) {
                     kotlinx.coroutines.coroutineScope {
                         providerNames.map { providerName ->
                             async(Dispatchers.IO) {
