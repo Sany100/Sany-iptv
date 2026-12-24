@@ -2870,7 +2870,7 @@ class MainActivity : AppCompatActivity() {
                                                 )
                                                 kotlinx.coroutines.coroutineScope {
                                                     queries.map { query ->
-                                                        kotlinx.coroutines.async(kotlinx.coroutines.Dispatchers.IO) {
+                                                        this.async(kotlinx.coroutines.Dispatchers.IO) {
                                                             runCatching {
                                                                 kotlinx.coroutines.withTimeout(8_000L) {
                                                                     SanyCloudStreamPluginRuntime.search(provider.name, query)
