@@ -201,13 +201,13 @@ object SanyExtensionRepositories {
      * or user-supplied repository is required for the built-in AniLight provider.
      */
     /**
-     * Synchronizes the two approved Hindi Anime providers from the Phisher98 CloudStream index.
-     * Only Animedubhindi and Animesalt are accepted; package URLs and SHA-256 values come from the upstream provider index.
+     * Synchronizes the two approved Hindi Anime providers from the SANY-owned CloudStream index.
+     * Only Animedubhindi and Animesalt are accepted; package URLs and SHA-256 values come only from the SANY builds/plugins.json index.
      * Each package must carry a SHA-256 hash and is independently validated.
      */
     @Synchronized
     fun syncOfficialAnimePlugins(context: Context): CloudStreamAutoSyncReport {
-        val indexUrl = "https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/builds/plugins.json"
+        val indexUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/plugins.json"
         val curatedNames = linkedSetOf("Animedubhindi", "Animesalt")
         val packages = mutableListOf<File>()
         val failures = mutableListOf<String>()
@@ -257,20 +257,21 @@ object SanyExtensionRepositories {
                     val installed = if (existing != null && sha256(existing).equals(expectedDigest, true) && validatePackage(existing).version == plugin.version)
                         existing else downloadAndValidate(context, plugin).file
                     packages += installed
-                    Log.i("SANY-AnimeRepo", "Verified $internalName v${plugin.version} from SANY builds index")
+                    Log.i("SANY-AnimeRepo", "Verified $internalName v${plugin.version} from SANY-owned repository")
                 } catch (error: Throwable) { failures += "$internalName: ${error.message ?: error.javaClass.simpleName}" }
             }
             val foundNames = curatedPlugins.map { it.optString("internalName") }.toSet()
-            (curatedNames - foundNames).forEach { failures += "$it: not present in SANY builds/plugins.json" }
-        } catch (error: Throwable) { failures += "SANY Anime index: ${error.message ?: error.javaClass.simpleName}" }
+            (curatedNames - foundNames).forEach { failures += "$it: not present in SANY-owned builds/plugins.json" }
+        } catch (error: Throwable) { failures += "SANY-owned Anime index: ${error.message ?: error.javaClass.simpleName}" }
         return CloudStreamAutoSyncReport(packages.distinctBy { it.name }, failures)
     }
+    @Deprecated("Use syncOfficialAnimePlugins; the curated Anime repository now contains Animedubhindi and Animesalt.")
     @Synchronized
     fun syncOfficialAniLight(context: Context): File {
         val report = syncOfficialAnimePlugins(context)
-        return report.packages.firstOrNull { it.name == "AniLight.cs3" }
-            ?: error(report.failures.firstOrNull { it.startsWith("AniLight:") }
-                ?: "AniLight was not synchronized")
+        return report.packages.firstOrNull()
+            ?: error(report.failures.firstOrNull()
+                ?: "No approved Anime provider was synchronized")
     }
 
     /**
