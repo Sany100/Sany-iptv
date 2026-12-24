@@ -139,6 +139,7 @@ class MainActivity : AppCompatActivity() {
     private var checkerSummaryView: TextView? = null
     private var checkerRunButton: TextView? = null
     private var checkerListAdapter: android.widget.BaseAdapter? = null
+    @Volatile private var checkerVisibleChannels: List<Channel> = emptyList()
     private val checkerUiHandler = Handler(Looper.getMainLooper())
     private val checkerUiRefreshQueued = java.util.concurrent.atomic.AtomicBoolean(false)
     private val permanentPlaylistUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/main/playlist.m3u"
@@ -5875,10 +5876,11 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
-        }, 500L)
+        }, 350L)
     }
 
     private fun updateCheckerUi() {
+        checkerVisibleChannels = computeCheckerSelectedChannels()
         checkerSummaryView?.text = checkerSummaryText()
         checkerListAdapter?.notifyDataSetChanged()
         checkerRunButton?.text = if (checkerRunning) (if (checkerPaused) "▶  RESUME CHECKING" else "Ⅱ  PAUSE CHECKING") else "↻  CHECK ALL CHANNELS AGAIN"
@@ -6038,8 +6040,13 @@ class MainActivity : AppCompatActivity() {
         val nextIndex = java.util.concurrent.atomic.AtomicInteger(0)
         // Run more parallel probes on TV so large playlists finish sooner.
         // Keep a conservative limit on low-RAM boxes; phone behavior is unchanged.
-        val maxWorkers = if (isTvDevice) { if (isLowRamTvDevice) 3 else 8 }
-            else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) 48 else 8
+        val maxWorkers = if (isTvDevice) {
+            when {
+                isLowRamTvDevice -> 4
+                isStandardRamTvDevice -> 10
+                else -> 14
+            }
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) 48 else 8
         val workerCount = minOf(maxWorkers, snapshot.size)
         val workers = (0 until workerCount).map { worker ->
             thread(name = "SANY-Stream-Check-$worker") {
@@ -6161,6 +6168,8 @@ class MainActivity : AppCompatActivity() {
             }
             filterGroup.addView(text(filter + " (" + count + ")", 11, if (checkerFilter == filter) bg else muted, true).apply {
                 gravity = Gravity.CENTER
+                isFocusable = true
+                isFocusableInTouchMode = false
                 setPadding(dp(12), 0, dp(10), 0)
                 background = if (checkerFilter == filter) rounded(accent, 24) else null
                 setOnClickListener {
@@ -6181,6 +6190,9 @@ class MainActivity : AppCompatActivity() {
         box.addView(filterScroll, LinearLayout.LayoutParams(-1, dp(44)))
 
         val list = ListView(this).apply {
+            isFocusable = true
+            isFocusableInTouchMode = false
+            isScrollingCacheEnabled = true
             divider = null
             dividerHeight = dp(5)
             cacheColorHint = Color.TRANSPARENT
@@ -6246,7 +6258,9 @@ class MainActivity : AppCompatActivity() {
         updateCheckerUi()
     }
 
-    private fun checkerSelectedChannels(): List<Channel> = channels.filter { channel ->
+    private fun checkerSelectedChannels(): List<Channel> = checkerVisibleChannels
+
+    private fun computeCheckerSelectedChannels(): List<Channel> = channels.filter { channel ->
         val status = streamChecks[channel.url]?.first
         when (checkerFilter) {
             "All" -> true
@@ -6306,8 +6320,8 @@ class MainActivity : AppCompatActivity() {
             connection = URL(streamUrl).openConnection() as HttpURLConnection
             connection.requestMethod = "GET"
             // Short probe deadlines prevent dead hosts from stalling the full scan.
-            connection.connectTimeout = 1200
-            connection.readTimeout = 1400
+            connection.connectTimeout = 900
+            connection.readTimeout = 1100
             connection.instanceFollowRedirects = true
             connection.useCaches = false
             connection.defaultUseCaches = false
