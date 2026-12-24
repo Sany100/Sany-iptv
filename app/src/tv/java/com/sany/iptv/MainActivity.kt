@@ -5595,7 +5595,9 @@ class MainActivity : AppCompatActivity() {
         val candidates = if (url == permanentPlaylistUrl) listOf(
             "https://cdn.jsdelivr.net/gh/Sany100/Sany-iptv@main/playlist.m3u",
             permanentPlaylistUrl,
-            "https://github.com/Sany100/Sany-iptv/raw/refs/heads/main/playlist.m3u"
+            "https://github.com/Sany100/Sany-iptv/raw/refs/heads/main/playlist.m3u",
+            // Legacy delivery route is last-resort compatibility only.
+            "https://raw.githubusercontent.com/Sany100/Sany-iptv/migration/cloudstream-runtime-toolchain/playlist.m3u"
         ) else listOf(url)
         var lastError: Exception? = null
         for (candidate in candidates.distinct()) {
@@ -5677,7 +5679,11 @@ class MainActivity : AppCompatActivity() {
                 val content = try {
                     fetchPlaylistText(url)
                 } catch (networkError: Exception) {
-                    val cached = playlistCacheFile(url)
+                    val currentCache = playlistCacheFile(url)
+                    val legacyCache = playlistCacheFile(
+                        "https://raw.githubusercontent.com/Sany100/Sany-iptv/migration/cloudstream-runtime-toolchain/playlist.m3u"
+                    )
+                    val cached = if (currentCache.exists()) currentCache else legacyCache
                     if (!cached.exists()) throw networkError
                     usedCache = true
                     cached.readText()
