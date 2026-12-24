@@ -285,35 +285,116 @@ class AniLightNativeScreen(
             clipToPadding = false
         }
         body.addView(contentHost, bottom(12))
-        addAnimeHomeHeader()
-        val loading = label("নতুন Bangla ও Hindi Anime Extension লোড হচ্ছে…", 14, muted, false).apply {
-            gravity = Gravity.CENTER
-            setPadding(dp(12), dp(24), dp(12), dp(36))
+        // Load the last successful homepage from private storage before starting any
+        // provider network calls. A stale cache is still useful for instant first paint.
+        if (cachedProviderShelves.isEmpty()) {
+            cachedProviderShelves = readPersistentProviderShelves()
         }
-        contentHost.addView(loading)
+        if (cachedProviderShelves.isNotEmpty()) {
+            addAnimeHomeHeader()
+            homeCategoryPage = 1
+            renderHomeCategoryPage()
+            contentHost.addView(label("আপডেট করা হচ্ছে…", 10, muted, false).apply {
+                gravity = Gravity.CENTER
+                setPadding(0, dp(8), 0, dp(12))
+            })
+        } else {
+            addAnimeHomeHeader()
+            contentHost.addView(label("Anime হোমপেজ প্রথমবার লোড হচ্ছে…", 14, muted, false).apply {
+                gravity = Gravity.CENTER
+                setPadding(dp(12), dp(24), dp(12), dp(36))
+            })
+        }
 
+        // Always refresh in the background; cached content remains visible on failure.
         onLoadProviderShelves { providerShelves ->
             ui.post {
-                // Ignore stale async homepage responses after retry/navigation.
                 if (!isHomePage || requestGeneration != homeLoadGeneration || !::contentHost.isInitialized) return@post
-                // The loading view may already have been detached; clear safely rather than
-                // calling removeViews() with an invalid start index on an empty container.
-                contentHost.removeAllViews()
-                addAnimeHomeHeader()
-                if (providerShelves.isEmpty()) {
-                    contentHost.addView(android.widget.ProgressBar(context).apply {
-                        isIndeterminate = true
-                        indeterminateTintList = android.content.res.ColorStateList.valueOf(accent)
-                    }, LinearLayout.LayoutParams(dp(36), dp(36)).apply {
-                        gravity = Gravity.CENTER
-                        topMargin = dp(28)
-                    })
-                } else {
-                    cachedProviderShelves = providerShelves.filter { it.items.isNotEmpty() }
-                    homeCategoryPage = 1
-                    renderHomeCategoryPage()
+                val fresh = providerShelves.filter { it.items.isNotEmpty() }
+                if (fresh.isEmpty()) {
+                    if (cachedProviderShelves.isEmpty()) {
+                        contentHost.removeAllViews()
+                        addAnimeHomeHeader()
+                        contentHost.addView(label("এখন Provider হোমপেজ পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।", 13, muted, false).apply {
+                            gravity = Gravity.CENTER
+                            setPadding(dp(12), dp(24), dp(12), dp(24))
+                        })
+                    }
+                    return@post
+                }
+                cachedProviderShelves = fresh
+                writePersistentProviderShelves(fresh)
+                homeCategoryPage = 1
+                renderHomeCategoryPage()
+            }
+        }
+    }
+
+    private fun providerShelvesCacheFile(): File =
+        File(context.filesDir, "anime_provider_home_cache_v1.json")
+
+    private fun readPersistentProviderShelves(): List<SanyProviderShelf> {
+        return runCatching {
+            val file = providerShelvesCacheFile()
+            if (!file.isFile || file.length() !in 2..(8L * 1024L * 1024L)) return emptyList()
+            val root = JSONObject(file.readText(Charsets.UTF_8))
+            if (root.optInt("schema") != 1) return emptyList()
+            val shelves = root.optJSONArray("shelves") ?: return emptyList()
+            buildList {
+                for (i in 0 until shelves.length()) {
+                    val shelf = shelves.optJSONObject(i) ?: continue
+                    val entries = shelf.optJSONArray("items") ?: continue
+                    val items = buildList {
+                        for (j in 0 until entries.length()) {
+                            val item = entries.optJSONObject(j) ?: continue
+                            val title = item.optString("title").trim()
+                            val url = item.optString("url").trim()
+                            if (title.isNotBlank() && url.isNotBlank()) {
+                                add(SanyProviderItem(
+                                    title = title,
+                                    url = url,
+                                    posterUrl = item.optString("posterUrl"),
+                                    sourceProvider = item.optString("sourceProvider")
+                                ))
+                            }
+                        }
+                    }
+                    if (items.isNotEmpty()) add(SanyProviderShelf(
+                        providerName = shelf.optString("providerName", "SANY Anime"),
+                        shelfName = shelf.optString("shelfName", "ANIME"),
+                        items = items
+                    ))
                 }
             }
+        }.getOrDefault(emptyList())
+    }
+
+    private fun writePersistentProviderShelves(shelves: List<SanyProviderShelf>) {
+        runCatching {
+            val root = JSONObject().put("schema", 1).put("savedAt", System.currentTimeMillis())
+            val shelfArray = JSONArray()
+            shelves.forEach { shelf ->
+                val items = JSONArray()
+                shelf.items.forEach { item ->
+                    items.put(JSONObject()
+                        .put("title", item.title)
+                        .put("url", item.url)
+                        .put("posterUrl", item.posterUrl)
+                        .put("sourceProvider", item.sourceProvider))
+                }
+                shelfArray.put(JSONObject()
+                    .put("providerName", shelf.providerName)
+                    .put("shelfName", shelf.shelfName)
+                    .put("items", items))
+            }
+            root.put("shelves", shelfArray)
+            val file = providerShelvesCacheFile()
+            val temporary = File(file.parentFile, file.name + ".tmp")
+            temporary.writeText(root.toString(), Charsets.UTF_8)
+            if (file.exists()) file.delete()
+            check(temporary.renameTo(file)) { "Could not atomically save Anime homepage cache" }
+        }.onFailure { error ->
+            android.util.Log.w("SANY-Anime-Home", "Could not persist homepage cache", error)
         }
     }
 
