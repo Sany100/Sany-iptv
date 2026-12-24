@@ -126,6 +126,17 @@ data class CloudStreamHostCompatibility(
 )
 
 object SanyExtensionRepositories {
+    // Anime is intentionally isolated to these two approved packages. Movie and
+    // Live Sports packages share the same CloudStream runtime but must never
+    // leak into Anime search, shelves, or provider selection.
+    private val OFFICIAL_ANIME_PACKAGE_NAMES = setOf("animedubhindi", "animesalt")
+
+    fun isOfficialAnimeProvider(sourcePlugin: String): Boolean {
+        val packageName = runCatching { File(sourcePlugin).nameWithoutExtension.lowercase() }
+            .getOrDefault("")
+        return packageName in OFFICIAL_ANIME_PACKAGE_NAMES
+    }
+
     private const val PREFS = "sany_extension_repositories"
     private const val KEY_URLS = "urls"
     private const val MAX_JSON_BYTES = 1_500_000
