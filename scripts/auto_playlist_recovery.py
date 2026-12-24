@@ -138,7 +138,8 @@ def key_for(entry: dict) -> str:
     name = re.sub(r"\s*\(\s*\d+\s*\)", " ", name)
     name = re.sub(r"\([^)]*\)", " ", name)
     name = re.sub(r"[^a-z0-9]+", "", name)
-    return name
+    # Preserve non-Latin channel names (for example Bangla) as stable identities.
+    return name or unicodedata.normalize("NFKC", entry["name"]).casefold()
 
 
 def download_sources() -> tuple[list[tuple[str, Path]], dict]:
@@ -222,6 +223,7 @@ def main() -> None:
     replaced = 0
     no_verified_alt = 0
     failed_urls = 0
+    chosen_by_key = {}
     for key, items in grouped.items():
         passed = [item for item in items if cache.get(item["url"], (False, ""))[0]]
         if passed:
@@ -236,6 +238,7 @@ def main() -> None:
             # Never delete a channel solely because GitHub's network cannot reach it.
             chosen = next((x for x in items if x["source"] == "previous"), items[0])
             no_verified_alt += 1
+        chosen_by_key[key] = chosen
         output_entries.append(chosen)
 
     if working == 0:
@@ -254,6 +257,48 @@ def main() -> None:
     if temp_path.stat().st_size < 100:
         raise SystemExit("Generated playlist is unexpectedly small; refusing to publish.")
     temp_path.replace(current_path)
+
+    # Publish a companion manifest containing every candidate URL per channel.
+    # The Android TV player uses this map to try backup URLs without showing
+    # duplicate channel tiles. Put the selected primary URL first, then reachable
+    # candidates, then remaining candidates as last-resort runtime fallbacks.
+    manifest_channels = []
+    for key, items in grouped.items():
+        primary = chosen_by_key[key]
+        ordered_items = [primary] + [
+            item for item in sorted(
+                items,
+                key=lambda item: (
+                    not cache.get(item["url"], (False, ""))[0],
+                    item["source"] == "previous",
+                ),
+            )
+            if get_url(item["url"]) != get_url(primary["url"])
+        ]
+        candidate_urls = []
+        for item in ordered_items:
+            candidate_url = get_url(item["url"])
+            if candidate_url.startswith(("http://", "https://")) and candidate_url not in candidate_urls:
+                candidate_urls.append(candidate_url)
+        if candidate_urls:
+            manifest_channels.append({
+                "key": key,
+                "name": primary["name"],
+                "group": primary["group"],
+                "urls": candidate_urls[:8],
+            })
+
+    failover_manifest = {
+        "version": 1,
+        "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "channels": manifest_channels,
+    }
+    manifest_path = Path("playlist.failover.json")
+    manifest_tmp = manifest_path.with_suffix(".json.tmp")
+    manifest_tmp.write_text(json.dumps(failover_manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not manifest_channels:
+        raise SystemExit("Failover manifest is empty; refusing to publish.")
+    manifest_tmp.replace(manifest_path)
 
     for url, (ok, detail) in cache.items():
         if not ok:
