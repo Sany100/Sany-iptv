@@ -253,7 +253,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Persistent disk cache makes channel logos appear immediately on later visits.
-    private fun loadCachedChannelLogo(image: ImageView, fallback: View?, logoUrl: String) {
+    private fun loadCachedChannelLogo(image: ImageView, fallback: View?, logoUrl: String, targetPixelsOverride: Int? = null) {
         image.tag = logoUrl
         logoExecutor.execute {
             try {
@@ -283,7 +283,7 @@ class MainActivity : AppCompatActivity() {
                 if (cachedFile.exists() && cachedFile.length() > 0L) {
                     // Channel marks and poster tiles are small on screen; decode only
                     // enough pixels for their target bounds to avoid full-size bitmap RAM spikes.
-                    val targetPixels = if (image.scaleType == ImageView.ScaleType.CENTER_CROP) dp(240) else dp(96)
+                    val targetPixels = targetPixelsOverride?.coerceAtLeast(96) ?: if (image.scaleType == ImageView.ScaleType.CENTER_CROP) dp(240) else dp(96)
                     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                     BitmapFactory.decodeFile(cachedFile.absolutePath, bounds)
                     var sampleSize = 1
@@ -1904,8 +1904,8 @@ class MainActivity : AppCompatActivity() {
                     // Slightly widen the two smartphone Live Sports banners while
                     // keeping both cards visible side-by-side on a typical phone screen.
                     // Additional events remain available in the horizontal carousel.
-                    val cardWidth = (screenWidthDp * 0.52f).toInt().coerceAtLeast(176)
-                    val bannerHeight = (cardWidth * 0.68f).toInt().coerceAtLeast(104)
+                    val cardWidth = (screenWidthDp * 0.58f).toInt().coerceAtLeast(190)
+                    val bannerHeight = (cardWidth * 0.72f).toInt().coerceAtLeast(132)
                     val horizontalScroll = FastSportsHorizontalScrollView(this).apply {
                         isHorizontalScrollBarEnabled = false
                         overScrollMode = View.OVER_SCROLL_NEVER
@@ -1950,7 +1950,7 @@ class MainActivity : AppCompatActivity() {
                             }
                             card.addView(image, FrameLayout.LayoutParams(-1, -1))
                             card.addView(placeholder, FrameLayout.LayoutParams(-1, -1))
-                            item.posterUrl.takeIf { it.startsWith("http") }?.let { loadCachedChannelLogo(image, placeholder, it) }
+                            item.posterUrl.takeIf { it.startsWith("http") }?.let { loadCachedChannelLogo(image, placeholder, it, targetPixelsOverride = dp(420)) }
                             val titleOverlay = TextView(this).apply {
                                 text = item.title.replace(Regex("^(🔴|🔜|✅)\\s*"), "")
                                 textSize = 11f
