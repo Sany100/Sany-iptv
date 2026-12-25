@@ -246,6 +246,12 @@ class MainActivity : AppCompatActivity() {
     private val maintenanceHandler = Handler(Looper.getMainLooper())
     private val maintenanceConfigUrl = "https://raw.githubusercontent.com/Sany100/Sany-iptv/main/maintenance.json"
     // A small bounded pool prevents one thread per channel logo on low-memory phones.
+    // Small decoded-image cache makes Sports banners paint instantly on repeat visits.
+    private val logoBitmapMemoryCache = object : android.util.LruCache<String, android.graphics.Bitmap>(
+        maxOf(1024, minOf(8 * 1024, (Runtime.getRuntime().maxMemory() / 1024L / 32L).toInt()))
+    ) {
+        override fun sizeOf(key: String, value: android.graphics.Bitmap): Int = value.byteCount / 1024
+    }
     private val logoExecutor by lazy {
         java.util.concurrent.Executors.newFixedThreadPool(
             if (isLowMemoryDevice) 2 else 4
@@ -255,6 +261,14 @@ class MainActivity : AppCompatActivity() {
     // Persistent disk cache makes channel logos appear immediately on later visits.
     private fun loadCachedChannelLogo(image: ImageView, fallback: View?, logoUrl: String, targetPixelsOverride: Int? = null) {
         image.tag = logoUrl
+        val targetPixels = targetPixelsOverride?.coerceAtLeast(96)
+            ?: if (image.scaleType == ImageView.ScaleType.CENTER_CROP) dp(240) else dp(96)
+        val memoryKey = "$logoUrl#$targetPixels"
+        logoBitmapMemoryCache.get(memoryKey)?.let { cached ->
+            image.setImageBitmap(cached)
+            fallback?.visibility = View.GONE
+            return
+        }
         logoExecutor.execute {
             try {
                 val cacheDir = java.io.File(cacheDir, "channel_logos").apply { mkdirs() }
@@ -263,8 +277,8 @@ class MainActivity : AppCompatActivity() {
                     val tempFile = java.io.File(cacheDir, cachedFile.name + ".tmp")
                     try {
                         val connection = URL(logoUrl).openConnection().apply {
-                            connectTimeout = 4000
-                            readTimeout = 5000
+                            connectTimeout = 3500
+                            readTimeout = 4500
                             useCaches = true
                         }
                         connection.getInputStream().use { input ->
@@ -281,9 +295,6 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
                 if (cachedFile.exists() && cachedFile.length() > 0L) {
-                    // Channel marks and poster tiles are small on screen; decode only
-                    // enough pixels for their target bounds to avoid full-size bitmap RAM spikes.
-                    val targetPixels = targetPixelsOverride?.coerceAtLeast(96) ?: if (image.scaleType == ImageView.ScaleType.CENTER_CROP) dp(240) else dp(96)
                     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                     BitmapFactory.decodeFile(cachedFile.absolutePath, bounds)
                     var sampleSize = 1
@@ -295,11 +306,14 @@ class MainActivity : AppCompatActivity() {
                         inSampleSize = sampleSize
                     }
                     val bitmap = BitmapFactory.decodeFile(cachedFile.absolutePath, options)
-                    if (bitmap != null) runOnUiThread {
-                        if (!isFinishing && !isDestroyed && image.tag == logoUrl) {
-                            image.setImageBitmap(bitmap)
-                            fallback?.visibility = View.GONE
-                        } else bitmap.recycle()
+                    if (bitmap != null) {
+                        logoBitmapMemoryCache.put(memoryKey, bitmap)
+                        runOnUiThread {
+                            if (!isFinishing && !isDestroyed && image.tag == logoUrl) {
+                                image.setImageBitmap(bitmap)
+                                fallback?.visibility = View.GONE
+                            }
+                        }
                     }
                 }
             } catch (_: Exception) {
@@ -1998,9 +2012,9 @@ class MainActivity : AppCompatActivity() {
                         runCatching {
                             kotlinx.coroutines.withTimeout(45_000L) {
                                 if (providerName.equals("PlayZTVProvider", true)) {
-                                    SanyCloudStreamPluginRuntime.homePageSections(providerName, 1, shelfTimeoutMs = 20_000L)
+                                    SanyCloudStreamPluginRuntime.homePageSections(providerName, 1, shelfTimeoutMs = 8_000L)
                                 } else {
-                                    SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = true).map { it.name to it.list }
+                                    SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = false).map { it.name to it.list }
                                 }
                             }
                         }.onFailure { error -> android.util.Log.w("SANY-LIVE-SPORTS", "$providerName homepage request failed; trying parallel search fallback", error) }
