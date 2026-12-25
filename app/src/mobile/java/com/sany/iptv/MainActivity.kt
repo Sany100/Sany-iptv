@@ -2996,27 +2996,8 @@ class MainActivity : AppCompatActivity() {
                                                 collected.distinctBy { it.url.trim().lowercase() }
                                             }
 
-                                            // Keep the extension's real category homepage as an additional
-                                            // source, but do not make it a prerequisite for showing results.
-                                            val homepageSections = runCatching {
-                                                kotlinx.coroutines.withTimeout(18_000L) {
-                                                    SanyCloudStreamPluginRuntime.homePageSections(
-                                                        provider.name,
-                                                        page = 1,
-                                                        shelfTimeoutMs = 8_000L
-                                                    )
-                                                }
-                                            }.onFailure { error ->
-                                                android.util.Log.w(
-                                                    "SANY-Anime-Home",
-                                                    "${provider.name} homepage sections failed after search seed: ${error.message}",
-                                                    error
-                                                )
-                                            }.getOrDefault(emptyList())
-                                            val homepageItems = homepageSections.flatMap { (categoryName, items) ->
-                                                mapItems(items, categoryName)
-                                            }
-                                            val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
+                                            // The real homepage sections were fetched and published before search fallback.
+val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
                                                 .distinctBy { it.second.url.trim().lowercase() }
                                             android.util.Log.i(
                                                 "SANY-Anime-Home",
