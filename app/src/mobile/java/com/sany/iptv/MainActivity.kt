@@ -3235,129 +3235,128 @@ val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
                         toast("এই title-এ playable episode/source data নেই")
                         return@onSuccess
                     }
-                    val labels = episodes.mapIndexed { index, ep ->
-                        buildString {
-                            ep.episode?.let { append("Episode $it") }
-                            ep.name?.takeIf { it.isNotBlank() }?.let {
-                                if (isNotEmpty()) append(" • ")
-                                append(it)
-                            }
-                            if (isEmpty()) append("Episode ${index + 1}")
-                        }
-                    }.toTypedArray()
-                    // Keep the exact parent page so Android Back can return to it
-                    // after details or video playback without resetting Anime navigation.
+                    // Match the Movies detail-page visual system: glass header,
+                    // cinematic poster hero, synopsis and the same episode/play cards.
                     animeExternalPageReturnToProvider = returnToProviderBrowser
                     animeExternalPageActive = true
-                    // Open a dedicated Anime details page instead of a compact episode popup.
                     contentArea.removeAllViews()
                     val detailPage = LinearLayout(this@MainActivity).apply {
                         orientation = LinearLayout.VERTICAL
+                        setPadding(dp(12), dp(8), dp(12), dp(24))
                         setBackgroundColor(bg)
+                    }
+                    val detailScroll = ScrollView(this@MainActivity).apply {
+                        isFillViewport = true
+                        overScrollMode = View.OVER_SCROLL_NEVER
+                        addView(detailPage)
                     }
                     val pageHeader = LinearLayout(this@MainActivity).apply {
                         orientation = LinearLayout.HORIZONTAL
                         gravity = Gravity.CENTER_VERTICAL
-                        setPadding(dp(14), dp(10), dp(14), dp(10))
                     }
                     val backButton = TextView(this@MainActivity).apply {
                         text = "‹  BACK"
-                        textSize = 14f
-                        setTextColor(white)
-                        setPadding(dp(8), dp(10), dp(18), dp(10))
+                        textSize = 13f
+                        typeface = Typeface.DEFAULT_BOLD
+                        gravity = Gravity.CENTER
+                        setTextColor(Color.WHITE)
+                        setPadding(dp(14), dp(10), dp(14), dp(10))
+                        background = glass(16)
+                        elevation = dp(3).toFloat()
                         setOnClickListener { restoreAnimeExternalPage() }
                     }
                     pageHeader.addView(backButton)
-                    pageHeader.addView(TextView(this@MainActivity).apply {
-                        text = "ANIME DETAILS"
-                        textSize = 15f
-                        setTextColor(white)
-                        setTypeface(null, android.graphics.Typeface.BOLD)
-                    })
-                    detailPage.addView(pageHeader, LinearLayout.LayoutParams(-1, -2))
-                    val detailScroll = ScrollView(this@MainActivity)
-                    val detailBody = LinearLayout(this@MainActivity).apply {
-                        orientation = LinearLayout.VERTICAL
-                        setPadding(dp(14), dp(4), dp(14), dp(22))
-                    }
+                    pageHeader.addView(text("ANIME DETAILS", 14, Color.WHITE, true),
+                        LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dp(12) })
+                    detailPage.addView(pageHeader,
+                        LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
+
+                    val posterUrl = response.posterUrl.orEmpty()
                     val banner = FrameLayout(this@MainActivity).apply {
-                        background = android.graphics.drawable.GradientDrawable(
-                            android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
-                            intArrayOf(0xFF123D70.toInt(), 0xFF101827.toInt(), 0xFF080B12.toInt())
-                        ).apply { cornerRadius = dp(14).toFloat() }
+                        background = glass(22)
+                        elevation = dp(4).toFloat()
                         clipToOutline = true
                     }
                     val bannerImage = ImageView(this@MainActivity).apply {
                         scaleType = ImageView.ScaleType.CENTER_CROP
-                        alpha = 0.72f
+                        setBackgroundColor(0xFF20242C.toInt())
+                        tag = posterUrl
                     }
                     banner.addView(bannerImage, FrameLayout.LayoutParams(-1, -1))
-                    val bannerTitle = TextView(this@MainActivity).apply {
-                        text = response.name
-                        textSize = 23f
-                        setTextColor(Color.WHITE)
-                        setTypeface(null, android.graphics.Typeface.BOLD)
-                        setShadowLayer(8f, 1f, 2f, Color.BLACK)
-                        setPadding(dp(16), dp(12), dp(16), dp(12))
-                        gravity = Gravity.BOTTOM or Gravity.START
-                    }
-                    banner.addView(bannerTitle, FrameLayout.LayoutParams(-1, -1))
-                    detailBody.addView(banner, LinearLayout.LayoutParams(-1, dp(176)).apply { bottomMargin = dp(14) })
-                    val posterUrl = response.posterUrl.orEmpty()
-                    // Reuse the bounded, disk-cached image loader so repeat banner
-                    // visits display immediately without another full-size download.
                     if (posterUrl.startsWith("http", true)) {
                         loadCachedChannelLogo(bannerImage, null, posterUrl)
                     }
-                    detailBody.addView(TextView(this@MainActivity).apply {
-                        text = "EPISODES  •  ${episodes.size}"
-                        textSize = 16f
-                        setTextColor(white)
-                        setTypeface(null, android.graphics.Typeface.BOLD)
-                    }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
-                    episodes.indices.sortedWith(compareBy<Int> { episodes[it].season ?: 0 }.thenBy { episodes[it].episode ?: (it + 1) }).forEach { i ->
+                    banner.addView(View(this@MainActivity).apply {
+                        background = android.graphics.drawable.GradientDrawable(
+                            android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                            intArrayOf(0x00000000, 0xCC000000.toInt(), 0xF5000000.toInt())
+                        )
+                    }, FrameLayout.LayoutParams(-1, -1))
+                    val bannerTitle = LinearLayout(this@MainActivity).apply {
+                        orientation = LinearLayout.VERTICAL
+                        gravity = Gravity.BOTTOM
+                        setPadding(dp(16), dp(16), dp(16), dp(16))
+                    }
+                    bannerTitle.addView(text(if (response is com.lagradost.cloudstream3.MovieLoadResponse) "MOVIE" else "SERIES",
+                        11, 0xFFB9D7FF.toInt(), true))
+                    bannerTitle.addView(text(response.name.ifBlank { fallbackTitle }, 23, Color.WHITE, true).apply {
+                        maxLines = 2
+                        ellipsize = android.text.TextUtils.TruncateAt.END
+                    })
+                    banner.addView(bannerTitle, FrameLayout.LayoutParams(-1, -1))
+                    detailPage.addView(banner,
+                        LinearLayout.LayoutParams(-1, dp(224)).apply { bottomMargin = dp(14) })
+
+                    response.plot?.takeIf { it.isNotBlank() }?.let { synopsis ->
+                        detailPage.addView(text(synopsis, 13, 0xFFD0D0D0.toInt()).apply {
+                            setPadding(dp(4), dp(2), dp(4), dp(12))
+                        })
+                    }
+                    detailPage.addView(text("EPISODES  •  ${episodes.size}", 17, Color.WHITE, true),
+                        LinearLayout.LayoutParams(-1, -2).apply {
+                            topMargin = dp(8); bottomMargin = dp(10)
+                        })
+                    episodes.indices.sortedWith(
+                        compareBy<Int> { episodes[it].season ?: 0 }
+                            .thenBy { episodes[it].episode ?: (it + 1) }
+                    ).forEach { i ->
                         val episode = episodes[i]
                         val episodeNumber = episode.episode ?: (i + 1)
                         val episodeTitle = episode.name?.takeIf { it.isNotBlank() } ?: "Episode $episodeNumber"
+                        val episodeLabel = buildString {
+                            episode.season?.let { append("S").append(it).append("  ") }
+                            append("E").append(episodeNumber).append("  ").append(episodeTitle)
+                        }
                         val row = LinearLayout(this@MainActivity).apply {
                             orientation = LinearLayout.HORIZONTAL
                             gravity = Gravity.CENTER_VERTICAL
-                            setPadding(dp(13), dp(13), dp(13), dp(13))
-                            background = android.graphics.drawable.GradientDrawable().apply {
-                                setColor(if (isLight) Color.rgb(245, 249, 255) else 0xD51B2B43.toInt())
-                                cornerRadius = dp(16).toFloat()
-                                setStroke(dp(1), if (isLight) 0x668BA7C8 else 0x668BB6E8)
-                            }
-                            isClickable = true
+                            setPadding(dp(14), dp(13), dp(14), dp(13))
+                            background = glass(16)
+                            elevation = dp(2).toFloat()
                             isFocusable = true
+                            isClickable = true
                             setOnClickListener {
-                                resolveCloudStreamEpisode(providerName, response.name, episode.data, episode.episode, episode.name.orEmpty(), i)
+                                resolveCloudStreamEpisode(providerName, response.name, episode.data,
+                                    episode.episode, episode.name.orEmpty(), i)
                             }
                         }
                         row.addView(TextView(this@MainActivity).apply {
                             text = "▶"
-                            textSize = 19f
-                            setTextColor(accent)
-                        }, LinearLayout.LayoutParams(dp(34), -2))
-                        val episodeInfo = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL }
-                        episodeInfo.addView(TextView(this@MainActivity).apply {
-                            text = "EPISODE $episodeNumber"
-                            textSize = 10f
-                            setTextColor(accent)
-                            setTypeface(null, android.graphics.Typeface.BOLD)
-                        })
-                        episodeInfo.addView(TextView(this@MainActivity).apply {
-                            text = episodeTitle
-                            textSize = 14f
-                            setTextColor(white)
+                            textSize = 17f
+                            gravity = Gravity.CENTER
+                            setTextColor(Color.WHITE)
+                            background = rounded(0xFF315E9E.toInt(), 30)
+                        }, LinearLayout.LayoutParams(dp(42), dp(42)))
+                        row.addView(text(episodeLabel, 14, Color.WHITE, true).apply {
                             maxLines = 2
-                        })
-                        row.addView(episodeInfo, LinearLayout.LayoutParams(0, -2, 1f))
-                        detailBody.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+                            ellipsize = android.text.TextUtils.TruncateAt.END
+                            setPadding(dp(12), 0, 0, 0)
+                        }, LinearLayout.LayoutParams(0, -2, 1f))
+                        row.addView(text("›", 25, 0xFFB9D7FF.toInt(), true))
+                        detailPage.addView(row,
+                            LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
                     }
-                    detailScroll.addView(detailBody)
-                    detailPage.addView(detailScroll, LinearLayout.LayoutParams(-1, 0, 1f))
-                    contentArea.addView(detailPage, LinearLayout.LayoutParams(-1, -1))
+                    contentArea.addView(detailScroll, LinearLayout.LayoutParams(-1, -1))
                 }.onFailure { toast("Details error: ${it.message ?: it.javaClass.simpleName}"); android.util.Log.e("SANY-CS", "Load failed", it) }
             }
         }
