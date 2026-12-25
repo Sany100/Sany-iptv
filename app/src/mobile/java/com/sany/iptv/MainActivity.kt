@@ -1904,13 +1904,13 @@ class MainActivity : AppCompatActivity() {
                     // Slightly widen the two smartphone Live Sports banners while
                     // keeping both cards visible side-by-side on a typical phone screen.
                     // Additional events remain available in the horizontal carousel.
-                    val cardWidth = (screenWidthDp * 0.48f).toInt().coerceAtLeast(160)
+                    val cardWidth = (screenWidthDp * 0.47f).toInt().coerceAtLeast(160)
                     val bannerHeight = (cardWidth * 0.68f).toInt().coerceAtLeast(104)
                     val horizontalScroll = FastSportsHorizontalScrollView(this).apply {
                         isHorizontalScrollBarEnabled = false
                         overScrollMode = View.OVER_SCROLL_NEVER
                         clipToPadding = false
-                        setPadding(dp(8), dp(3), dp(8), dp(3))
+                        setPadding(dp(4), dp(3), dp(4), dp(3))
                     }
                     val row = LinearLayout(this).apply {
                         orientation = LinearLayout.HORIZONTAL
@@ -1976,7 +1976,7 @@ class MainActivity : AppCompatActivity() {
                                 setPadding(dp(6), dp(4), dp(6), dp(4)); background = rounded(0xFF0875F5.toInt(), 14)
                             }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(5), dp(5), 0, 0) })
                             row.addView(card, LinearLayout.LayoutParams(dp(cardWidth), dp(bannerHeight)).apply {
-                                marginStart = dp(4); marginEnd = dp(4); bottomMargin = dp(8)
+                                marginStart = dp(3); marginEnd = dp(3); bottomMargin = dp(8)
                             })
                     }
                     horizontalScroll.addView(row, FrameLayout.LayoutParams(-2, -2))
@@ -2924,7 +2924,7 @@ class MainActivity : AppCompatActivity() {
                                                         "naruto", "demon slayer", "solo leveling",
                                                         "jujutsu kaisen"
                                                     )
-                                                ).filter(String::isNotBlank).distinct().take(18)
+                                                ).filter(String::isNotBlank).distinct().take(12)
                                                 val queryResults = kotlinx.coroutines.coroutineScope {
                                                     queries.map { query ->
                                                         this.async(kotlinx.coroutines.Dispatchers.IO) {
