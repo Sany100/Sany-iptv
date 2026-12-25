@@ -66,7 +66,7 @@ class NativeMoviesScreen(
         val manager = context.getSystemService(android.app.ActivityManager::class.java)
         manager?.isLowRamDevice == true || (manager?.memoryClass ?: 256) <= 128
     }
-    private val posterExecutor = Executors.newFixedThreadPool(if (isLowMemoryContext) 1 else 2)
+    private val posterExecutor = Executors.newFixedThreadPool(if (isLowMemoryContext) 2 else 4)
     // Keep homepage jobs attached to this screen and cancel stale work on rerender.
     private val homeScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val homeJobs = mutableListOf<Job>()
