@@ -294,7 +294,7 @@ class MainActivity : AppCompatActivity() {
     // A small bounded pool prevents one thread per channel logo on low-memory phones.
     private val logoExecutor by lazy {
         java.util.concurrent.Executors.newFixedThreadPool(
-            if (isLowMemoryDevice) 1 else 2
+            if (isLowMemoryDevice) 2 else 4
         )
     }
 
