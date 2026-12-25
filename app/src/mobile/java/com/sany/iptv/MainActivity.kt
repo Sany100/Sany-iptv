@@ -1931,7 +1931,7 @@ class MainActivity : AppCompatActivity() {
                         clipChildren = false
                         clipToPadding = false
                     }
-                    items.take(2).forEach { item ->
+                    items.forEach { item ->
                             val isNowPlaying =
                                 prefs.getString("sany_last_played_section", "") == "Live Sports" &&
                                 prefs.getString("sany_last_played_provider", "").equals(providerName, true) &&
