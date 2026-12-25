@@ -294,7 +294,7 @@ class MainActivity : AppCompatActivity() {
     // A small bounded pool prevents one thread per channel logo on low-memory phones.
     // Small decoded-image cache makes Sports banners paint instantly on repeat visits.
     private val logoBitmapMemoryCache = object : android.util.LruCache<String, android.graphics.Bitmap>(
-        maxOf(1024, minOf(8 * 1024, (Runtime.getRuntime().maxMemory() / 1024L / 32L).toInt()))
+        maxOf(512, minOf(4 * 1024, (Runtime.getRuntime().maxMemory() / 1024L / 64L).toInt()))
     ) {
         override fun sizeOf(key: String, value: android.graphics.Bitmap): Int = value.byteCount / 1024
     }
