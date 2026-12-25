@@ -135,8 +135,19 @@ object SanyCloudStreamPluginRuntime {
 
             if (instance is Plugin) instance.load(context) else instance.load()
 
-            val providers = APIHolder.allProviders.filter { it.sourcePlugin == file.absolutePath }
-            require(providers.isNotEmpty()) { "Plugin loaded but registered no CloudStream MainAPI providers" }
+            // CloudStream may normalize the plugin source path while registering MainAPI.
+            // Compare canonical paths instead of raw strings; otherwise a valid provider can
+            // be registered successfully but rejected here, leaving Anime home with no providers.
+            val providers = APIHolder.allProviders.filter { provider ->
+                runCatching {
+                    val source = provider.sourcePlugin?.takeIf { it.isNotBlank() } ?: return@runCatching false
+                    File(source).canonicalPath.equals(file.canonicalPath, ignoreCase = true)
+                }.getOrDefault(false)
+            }
+            require(providers.isNotEmpty()) {
+                "Plugin loaded but registered no CloudStream MainAPI providers for ${file.name}; " +
+                    "registered sources=${APIHolder.allProviders.mapNotNull { it.sourcePlugin }.distinct().joinToString()}"
+            }
             val providerNames = providers.map { it.name }
             loaded[file.absolutePath] = LoadedPlugin(file, loader, instance, providerNames)
             Log.i(TAG, "Loaded ${manifest.name}: ${providerNames.joinToString()}")
