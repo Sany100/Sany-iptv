@@ -2519,15 +2519,19 @@ class MainActivity : AppCompatActivity() {
         }
         if (movieStreamingPlaybackStarted) {
             val updated = preferredAutoPlaybackSources(movieStreamingSourceRequests)
-            animeFallbackRequests = updated
-            playerSidePlaybackOptions = updated
-            renderMinimizedPlayerChannels()
+            if (updated.isNotEmpty()) {
+                animeFallbackRequests = updated
+                animeFallbackIndex = updated.indexOfFirst { it.url == currentChannel?.url }.takeIf { it >= 0 } ?: 0
+                playerSidePlaybackOptions = updated
+                renderMinimizedPlayerChannels()
+            }
             return
         }
-        if (!finished) return
+        // Start as soon as the first playable extractor link arrives instead of
+        // waiting for every extractor/provider request to finish (up to 25 seconds).
         val ordered = preferredAutoPlaybackSources(movieStreamingSourceRequests)
         if (ordered.isEmpty()) {
-            toast("এই Movie/Episode-এর কোনো playable source পাওয়া যায়নি")
+            if (finished) toast("এই Movie/Episode-এর কোনো playable source পাওয়া যায়নি")
             return
         }
         movieStreamingPlaybackStarted = true
@@ -7603,10 +7607,12 @@ class MainActivity : AppCompatActivity() {
         // Live TV should start decoding immediately after prepare; waiting for a
         // first-frame callback before setting playWhenReady added needless channel
         // switch latency. Keep the guarded first-frame start only for VOD/anime.
-        animeAutoPlayWhenReady = section != "Live TV" && startPlayback
+        // Movies should begin decoding immediately; the first-frame autoplay gate
+        // is retained for Anime only, where the existing guarded startup is intentional.
+        animeAutoPlayWhenReady = section == "Series" && startPlayback
         animeFirstFrameRendered = false
         animePlaybackLoadingRequested = true
-        p.playWhenReady = if (section == "Live TV") startPlayback else false
+        p.playWhenReady = if (section == "Live TV" || section == "Movies") startPlayback else false
         updateAnimeFullscreenBuffering()
         p.prepare()
         if (section == "Live TV" && startPlayback) armLiveTvFirstFrameWatchdog(channel)
