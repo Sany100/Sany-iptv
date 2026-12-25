@@ -2840,11 +2840,11 @@ class MainActivity : AppCompatActivity() {
                             // signed packages. Source-path checks are only a fallback: CloudStream
                             // may normalize/canonicalize a plugin path differently from the package
                             // file path, which previously caused valid loaded providers to vanish.
-                            val approvedNames = approvedProviderNames.map { it.trim() }
+                            val approvedNames = approvedProviderNames.map { it.trim().lowercase() }
                                 .filter { it.isNotBlank() }.toSet()
                             val animeProviders = registeredAnimeProviders
                                 .filter { provider ->
-                                    provider.name.trim() in approvedNames ||
+                                    provider.name.trim().lowercase() in approvedNames ||
                                         SanyExtensionRepositories.isOfficialAnimeProvider(provider.sourcePlugin)
                                 }
                                 .distinctBy { it.name.trim().lowercase() }
