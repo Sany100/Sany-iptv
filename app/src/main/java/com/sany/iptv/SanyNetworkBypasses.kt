@@ -16,6 +16,19 @@ object SanyNetworkBypasses {
     private const val CLONES = "clone_sites"
     private val rawGithub = Regex("^https://raw\\.githubusercontent\\.com/([A-Za-z0-9-]+)/([A-Za-z0-9_.-]+)/(.+)$")
 
+    // Reuse transport resources. Rebuilding OkHttp clients for every provider request
+    // leaves old dispatchers, connection pools and HTTP/2 readers alive during bursts.
+    private val dohBootstrapClient: OkHttpClient by lazy {
+        OkHttpClient.Builder()
+            .connectionPool(okhttp3.ConnectionPool(2, 2, TimeUnit.MINUTES))
+            .build()
+    }
+    @Volatile private var configuredCloudClient: OkHttpClient? = null
+    @Volatile private var configuredInsecureClient: OkHttpClient? = null
+    @Volatile private var cloudConfigKey: String? = null
+    @Volatile private var repositoryClient: OkHttpClient? = null
+    @Volatile private var repositoryConfigKey: String? = null
+
     fun githubProxyEnabled(context: Context) = context.getSharedPreferences(PREFS, 0).getBoolean("github_proxy", true)
     fun dohEnabled(context: Context) = context.getSharedPreferences(PREFS, 0).getBoolean("doh_enabled", true)
     fun dohProvider(context: Context) = context.getSharedPreferences(PREFS, 0).getString("doh_provider", "Cloudflare") ?: "Cloudflare"
@@ -72,11 +85,29 @@ object SanyNetworkBypasses {
      * Apply SANY's DoH choice to CloudStream's shared NiceHttp clients.
      * CloudStream providers and its own Media3 player both consume app.baseClient.
      */
+    @Synchronized
     fun configureCloudStream(context: Context) {
-        val appClient = client(context, com.lagradost.cloudstream3.app.baseClient)
-        com.lagradost.cloudstream3.app.baseClient = appClient
-        com.lagradost.cloudstream3.insecureApp.baseClient =
-            client(context, com.lagradost.cloudstream3.insecureApp.baseClient)
+        val key = "${dohEnabled(context)}:${dohProvider(context)}"
+        val current = com.lagradost.cloudstream3.app.baseClient
+        if (current !== configuredCloudClient || cloudConfigKey != key) {
+            // Bound queued HTTP work so provider homepages cannot exhaust the app heap
+            // by opening dozens of simultaneous HTTP/2 response streams.
+            current.dispatcher.maxRequests = minOf(current.dispatcher.maxRequests, 24)
+            current.dispatcher.maxRequestsPerHost = minOf(current.dispatcher.maxRequestsPerHost, 6)
+            val configured = client(context, current)
+            com.lagradost.cloudstream3.app.baseClient = configured
+            configuredCloudClient = configured
+            cloudConfigKey = key
+        }
+
+        val insecureCurrent = com.lagradost.cloudstream3.insecureApp.baseClient
+        if (insecureCurrent !== configuredInsecureClient || cloudConfigKey != key) {
+            insecureCurrent.dispatcher.maxRequests = minOf(insecureCurrent.dispatcher.maxRequests, 12)
+            insecureCurrent.dispatcher.maxRequestsPerHost = minOf(insecureCurrent.dispatcher.maxRequestsPerHost, 4)
+            val configured = client(context, insecureCurrent)
+            com.lagradost.cloudstream3.insecureApp.baseClient = configured
+            configuredInsecureClient = configured
+        }
     }
 
     fun client(
@@ -96,7 +127,7 @@ object SanyNetworkBypasses {
                 "Quad9" -> "https://dns.quad9.net/dns-query" to listOf("9.9.9.9", "149.112.112.112")
                 else -> "https://cloudflare-dns.com/dns-query" to listOf("1.1.1.1", "1.0.0.1")
             }
-            val dohDns = DnsOverHttps.Builder().client(OkHttpClient())
+            val dohDns = DnsOverHttps.Builder().client(dohBootstrapClient)
                 .url(endpoint.toHttpUrl())
                 .bootstrapDnsHosts(ips.map { InetAddress.getByName(it) })
                 .build()
@@ -104,14 +135,25 @@ object SanyNetworkBypasses {
         } else {
             builder.dns(okhttp3.Dns.SYSTEM)
         }
+        builder.connectionPool(okhttp3.ConnectionPool(4, 2, TimeUnit.MINUTES))
         return builder.build()
+    }
+
+    @Synchronized
+    private fun sharedRepositoryClient(context: Context): OkHttpClient {
+        val key = "${dohEnabled(context)}:${dohProvider(context)}"
+        repositoryClient?.takeIf { repositoryConfigKey == key }?.let { return it }
+        return client(context).also {
+            repositoryClient = it
+            repositoryConfigKey = key
+        }
     }
 
     fun execute(context: Context, url: String): Response {
         val request = Request.Builder().url(rewriteUrl(context, url))
             .header("User-Agent", "SANY-IPTV-Extensions/1.0")
             .header("Accept", "application/json, application/zip, application/octet-stream").build()
-        val response = client(context).newCall(request).execute()
+        val response = sharedRepositoryClient(context).newCall(request).execute()
         if (!response.isSuccessful || !response.request.url.isHttps) {
             val code = response.code
             response.close()
