@@ -1984,8 +1984,8 @@ class MainActivity : AppCompatActivity() {
                         .apply { setPadding(dp(4), 0, dp(4), dp(8)) })
                 } else {
                     val screenWidthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
-                    // Show exactly four banners on each Android TV Sports shelf.
-                    val cardWidth = ((screenWidthDp - 36f) / 4f).toInt().coerceAtLeast(120)
+                    // Show three larger banners across each Android TV Sports shelf.
+                    val cardWidth = ((screenWidthDp - 36f) / 3f).toInt().coerceAtLeast(120)
                     val bannerHeight = (cardWidth * 0.56f).toInt().coerceAtLeast(96)
                     // Each provider category is its own horizontal carousel. TV remote
                     // Left/Right moves through banners without pushing them into a tall grid.
