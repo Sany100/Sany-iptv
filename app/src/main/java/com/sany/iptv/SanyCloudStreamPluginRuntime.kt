@@ -278,6 +278,10 @@ object SanyCloudStreamPluginRuntime {
                     .sortedBy { it.name.trim().lowercase() }
             }
             if (shelves.isEmpty()) {
+                if (isMovieProvider) Log.w(
+                    "SANY-MOVIE",
+                    "Homepage empty: provider=${provider.name} elapsedMs=${System.currentTimeMillis() - startedAt} failedOrEmpty=${failedShelves.size} details=${failedShelves.joinToString("; ")}"
+                )
                 error("Homepage returned no items for ${provider.mainUrl}. Failed/empty categories: ${failedShelves.joinToString("; ")}")
             }
             homePageCache[cacheKey] = CachedHomePage(System.currentTimeMillis(), shelves)
