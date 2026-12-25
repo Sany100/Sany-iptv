@@ -91,10 +91,8 @@ class NativeMoviesScreen(
     fun create(): View {
         body = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            // Smartphone Movies follows the app's inset Liquid Glass page layout;
-            // Android TV keeps its original full-bleed layout and dimensions.
-            setPadding(if (useTvFocus) 0 else dp(12), dp(if (useTvFocus) 8 else 12),
-                if (useTvFocus) 0 else dp(12), dp(24))
+            // Smartphone Movies uses edge-to-edge content; Android TV layout is unchanged.
+            setPadding(0, dp(if (useTvFocus) 8 else 12), 0, dp(24))
             setBackgroundColor(bg)
         }
         val scroll = FastMovieScrollView(context).apply {
