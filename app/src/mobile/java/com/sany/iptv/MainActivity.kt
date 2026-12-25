@@ -2808,7 +2808,7 @@ class MainActivity : AppCompatActivity() {
                             installedAnimeFiles.failures.forEach {
                                 android.util.Log.e("SANY-Anime-Home", "Anime extension sync: $it")
                             }
-                            val approvedProviderNames = linkedSetOf<String>()
+                            val approvedProviderPackageByName = linkedMapOf<String, String>()
                             installedAnimeFiles.packages.forEach { packageFile ->
                                 // A package can be replaced on disk while its old classloader is
                                 // still registered. Unload that exact provider before loading the
@@ -2818,7 +2818,10 @@ class MainActivity : AppCompatActivity() {
                                 if (!loaded.success) {
                                     android.util.Log.e("SANY-Anime-Home", "Extension load failed: ${packageFile.name}: ${loaded.error}")
                                 } else {
-                                    approvedProviderNames.addAll(loaded.providerNames)
+                                    loaded.providerNames.forEach { providerName ->
+                                        approvedProviderPackageByName[providerName.trim().lowercase()] =
+                                            packageFile.nameWithoutExtension
+                                    }
                                     android.util.Log.i("SANY-Anime-Home", "Extension ready: ${packageFile.name}: ${loaded.providerNames.joinToString()}")
                                 }
                             }
@@ -2840,11 +2843,9 @@ class MainActivity : AppCompatActivity() {
                             // signed packages. Source-path checks are only a fallback: CloudStream
                             // may normalize/canonicalize a plugin path differently from the package
                             // file path, which previously caused valid loaded providers to vanish.
-                            val approvedNames = approvedProviderNames.map { it.trim().lowercase() }
-                                .filter { it.isNotBlank() }.toSet()
                             val animeProviders = registeredAnimeProviders
                                 .filter { provider ->
-                                    provider.name.trim().lowercase() in approvedNames ||
+                                    provider.name.trim().lowercase() in approvedProviderPackageByName ||
                                         SanyExtensionRepositories.isOfficialAnimeProvider(provider.sourcePlugin)
                                 }
                                 .distinctBy { it.name.trim().lowercase() }
@@ -2873,10 +2874,12 @@ class MainActivity : AppCompatActivity() {
                                             // arbitrary MainAPI display name. Search can succeed with
                                             // names such as "HindiAnime" while the UI allowlist is
                                             // intentionally keyed to Animesalt / Animedubhindi.
-                                            val animeSourceLabel = when (
-                                                runCatching { java.io.File(provider.sourcePlugin).nameWithoutExtension.lowercase() }
-                                                    .getOrDefault("")
-                                            ) {
+                                            val animePackageName = approvedProviderPackageByName[
+                                                provider.name.trim().lowercase()
+                                            ] ?: runCatching {
+                                                java.io.File(provider.sourcePlugin).nameWithoutExtension
+                                            }.getOrDefault("")
+                                            val animeSourceLabel = when (animePackageName.lowercase()) {
                                                 "animesalt" -> "Animesalt"
                                                 "animedubhindi" -> "Animedubhindi"
                                                 else -> ""
@@ -2903,11 +2906,39 @@ class MainActivity : AppCompatActivity() {
                                                 }
                                             }
 
-                                            // Seed the Anime homepage from the same provider search endpoint
-                                            // that powers working manual searches. Some extension getMainPage()
-                                            // implementations block inside synchronous network calls; coroutine
-                                            // timeouts cannot reliably interrupt those calls and previously kept
-                                            // the whole homepage blank while waiting for every category.
+                                            // Fetch the real provider homepage before running search fallbacks.
+                                            // Previously all generic searches had to finish first; one
+                                            // blocking provider search could keep valid home shelves hidden.
+                                            val homepageSections = runCatching {
+                                                kotlinx.coroutines.withTimeout(18_000L) {
+                                                    SanyCloudStreamPluginRuntime.homePageSections(
+                                                        provider.name,
+                                                        page = 1,
+                                                        shelfTimeoutMs = 8_000L
+                                                    )
+                                                }
+                                            }.onFailure { error ->
+                                                android.util.Log.w(
+                                                    "SANY-Anime-Home",
+                                                    "${provider.name} homepage sections failed: ${error.message}",
+                                                    error
+                                                )
+                                            }.getOrDefault(emptyList())
+                                            val homepageItems = homepageSections.flatMap { (categoryName, items) ->
+                                                mapItems(items, categoryName)
+                                            }
+                                            android.util.Log.i(
+                                                "SANY-Anime-Home",
+                                                "${provider.name} homepage response: sections=${homepageSections.size}, items=${homepageItems.size}"
+                                            )
+                                            if (homepageItems.isNotEmpty()) {
+                                                val firstSnapshot = synchronized(accumulated) {
+                                                    accumulated.addAll(homepageItems)
+                                                    buildShelves(accumulated.toList())
+                                                }
+                                                runOnUiThread { onLoaded(firstSnapshot) }
+                                            }
+
                                             val queries = (
                                                 provider.mainPage.map { it.name.trim() } + listOf(
                                                     "anime", "latest anime", "popular anime",
@@ -2985,11 +3016,6 @@ class MainActivity : AppCompatActivity() {
                                             val homepageItems = homepageSections.flatMap { (categoryName, items) ->
                                                 mapItems(items, categoryName)
                                             }
-                                            android.util.Log.i(
-                                                "SANY-Anime-Home",
-                                                "${provider.name} homepage response: sections=${homepageSections.size}, " +
-                                                    "items=${homepageItems.size}, searchSeedItems=${searchItems.size}"
-                                            )
                                             val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
                                                 .distinctBy { it.second.url.trim().lowercase() }
                                             android.util.Log.i(
