@@ -66,10 +66,12 @@ class NativeMoviesScreen(
         val manager = context.getSystemService(android.app.ActivityManager::class.java)
         manager?.isLowRamDevice == true || (manager?.memoryClass ?: 256) <= 128
     }
-    private val posterExecutor = Executors.newFixedThreadPool(if (isLowMemoryContext) 2 else 4)
-    // Keep recently decoded homepage posters in RAM so returning to Movies paints banners immediately.
+    private val posterExecutor = Executors.newFixedThreadPool(
+        if (isLowMemoryContext) 1 else if (Runtime.getRuntime().maxMemory() <= 256L * 1024L * 1024L) 2 else 4
+    )
+    // Bitmap cache sizes are KiB; keep this small on the app's 256MB Java heap devices.
     private val posterMemoryCache = object : android.util.LruCache<String, android.graphics.Bitmap>(
-        maxOf(2 * 1024, (Runtime.getRuntime().maxMemory() / 1024L / 16L).toInt())
+        maxOf(512, minOf(4 * 1024, (Runtime.getRuntime().maxMemory() / 1024L / 64L).toInt()))
     ) {
         override fun sizeOf(key: String, value: android.graphics.Bitmap): Int = value.byteCount / 1024
     }
