@@ -34,7 +34,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withTimeoutOrNull
 
 data class SanyProviderItem(val title: String, val url: String, val posterUrl: String, val sourceProvider: String = "")
-data class SanyProviderShelf(val providerName: String, val shelfName: String, val items: List<SanyProviderItem>)
+data class SanyProviderShelf(val providerName: String, val shelfName: String, val items: List<SanyProviderItem>, val diagnostic: String = "")
 
 /** Native AniLight browser backed by the provider's public JSON API. */
 class AniLightNativeScreen(
@@ -312,14 +312,20 @@ class AniLightNativeScreen(
         onLoadProviderShelves { providerShelves ->
             ui.post {
                 if (!isHomePage || requestGeneration != homeLoadGeneration || !::contentHost.isInitialized) return@post
-                val fresh = providerShelves.filter { it.items.isNotEmpty() }
+                val diagnostic = providerShelves.firstOrNull { it.providerName == "__SANY_DIAGNOSTIC__" }?.diagnostic.orEmpty()
+                val fresh = providerShelves.filter { it.providerName != "__SANY_DIAGNOSTIC__" && it.items.isNotEmpty() }
                 if (fresh.isEmpty()) {
                     if (cachedProviderShelves.isEmpty()) {
                         contentHost.removeAllViews()
                         addAnimeHomeHeader()
-                        contentHost.addView(label("এখন Provider হোমপেজ পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।", 13, muted, false).apply {
+                        contentHost.addView(label("এখন Provider হোমপেজ পাওয়া যাচ্ছে না।", 13, muted, false).apply {
                             gravity = Gravity.CENTER
-                            setPadding(dp(12), dp(24), dp(12), dp(24))
+                            setPadding(dp(12), dp(16), dp(12), dp(8))
+                        })
+                        contentHost.addView(label(diagnostic.ifBlank { "Diagnostic details পাওয়া যায়নি।" }, 11, muted, false).apply {
+                            setPadding(dp(14), dp(8), dp(14), dp(20))
+                            gravity = Gravity.START
+                            setTextIsSelectable(true)
                         })
                     }
                     return@post
