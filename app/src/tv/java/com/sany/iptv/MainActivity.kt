@@ -6801,7 +6801,7 @@ class MainActivity : AppCompatActivity() {
                                 else -> 4000
                             }
                         } else if (section == "Live TV") {
-                            2500
+                            5000
                         } else when {
                             wifiOn24Ghz -> 4500
                             wifiOnHighBand -> 2500
@@ -6820,7 +6820,7 @@ class MainActivity : AppCompatActivity() {
                                 else -> 30000
                             }
                         } else if (section == "Live TV") {
-                            25000
+                            45000
                         } else when {
                             wifiOn24Ghz -> 36000
                             wifiOnHighBand -> 24000
@@ -6833,7 +6833,7 @@ class MainActivity : AppCompatActivity() {
                         },
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 1800 else if (wifiOnHighBand) 1000 else 1500
-                        } else if (section == "Live TV") 1000 else when {
+                        } else if (section == "Live TV") 2500 else when {
                             wifiOn24Ghz -> 1200
                             wifiOnHighBand -> 800
                             highSpeedStreaming -> 1200
@@ -6847,7 +6847,7 @@ class MainActivity : AppCompatActivity() {
                         // Keep the rebuffer threshold below the selected minimum for every mode.
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 3000 else if (wifiOnHighBand) 2000 else 3000
-                        } else if (section == "Live TV") 1800 else when {
+                        } else if (section == "Live TV") 4500 else when {
                             wifiOn24Ghz -> 2500
                             wifiOnHighBand -> 1500
                             highSpeedStreaming -> 2500
@@ -7672,7 +7672,8 @@ class MainActivity : AppCompatActivity() {
             if (animeResumePosition > 0L) p.setMediaSource(mergedSource, animeResumePosition)
             else p.setMediaSource(mergedSource)
         }
-        p.setPlaybackSpeed(prefs.getFloat("playback_speed", 1.0f).coerceIn(0.5f, 2.0f))
+        // Live TV uses normal speed to avoid cadence judder from a persisted VOD speed setting.
+        p.setPlaybackSpeed(if (section == "Live TV") 1.0f else prefs.getFloat("playback_speed", 1.0f).coerceIn(0.5f, 2.0f))
         // Live TV should start decoding immediately after prepare; waiting for a
         // first-frame callback before setting playWhenReady added needless channel
         // switch latency. Keep the guarded first-frame start only for VOD/anime.
@@ -7784,11 +7785,12 @@ class MainActivity : AppCompatActivity() {
         val builder = target.buildUponParameters()
         // Android TV Live TV: keep HD quality but avoid heavy 1080p/high-bitrate
         // renditions that can overwhelm entry-level TV decoders and cause dropped frames.
-        // Prefer a stable 720p stream up to 4 Mbps; other sections and phone builds are unchanged.
+        // Keep Live TV at HD while limiting decoder/network load on Android TV devices.
+        // Allow 720p renditions up to 3.5 Mbps to reduce dropped frames on low-power TVs.
         if (isTvDevice && section == "Live TV") {
             builder.setMinVideoSize(1280, 720)
                 .setMaxVideoSize(1280, 720)
-                .setMaxVideoBitrate(4_000_000)
+                .setMaxVideoBitrate(3_500_000)
             target.setParameters(builder)
             return
         }
