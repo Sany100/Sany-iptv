@@ -316,31 +316,44 @@ object SanyCloudStreamPluginRuntime {
         require(provider.hasMainPage && provider.mainPage.isNotEmpty()) {
             "$providerName does not publish homepage categories"
         }
-        return coroutineScope {
-            provider.mainPage
-                .sortedBy { it.name.trim().lowercase() }
-                .map { data ->
-                    async(Dispatchers.IO) {
-                        homePageRequestGate.withPermit {
-                            val returned = runCatching {
-                                kotlinx.coroutines.withTimeout(shelfTimeoutMs) {
-                                    provider.getMainPage(
-                                        page,
-                                        MainPageRequest(data.name, data.data, data.horizontalImages)
-                                    )
-                                }?.items.orEmpty().map { shelf -> shelf.name to shelf.list }
-                            }.onFailure { error ->
-                                Log.w(TAG, "$providerName category failed: ${data.name}", error)
-                            }.getOrDefault(emptyList())
-                            if (returned.isEmpty()) listOf(data.name to emptyList())
-                            else returned
-                        }
+        val categories = provider.mainPage.sortedBy { it.name.trim().lowercase() }
+
+        suspend fun fetchCategory(data: com.lagradost.cloudstream3.MainPageData): List<Pair<String, List<SearchResponse>>> =
+            withContext(Dispatchers.IO) {
+                homePageRequestGate.withPermit {
+                    runCatching {
+                        kotlinx.coroutines.withTimeout(shelfTimeoutMs) {
+                            provider.getMainPage(
+                                page,
+                                MainPageRequest(data.name, data.data, data.horizontalImages)
+                            )
+                        }?.items.orEmpty().map { shelf -> shelf.name to shelf.list }
+                    }.onFailure { error ->
+                        Log.w(TAG, "$providerName category failed: ${data.name}", error)
+                    }.getOrDefault(emptyList()).ifEmpty {
+                        listOf(data.name to emptyList())
                     }
                 }
-                .awaitAll()
-                .flatten()
-                .distinctBy { it.first.trim().lowercase() }
+            }
+
+        // CloudStream providers may explicitly require sequential homepage requests.
+        // Ignoring this flag and firing every category concurrently can trigger host
+        // rate limits and leave every shelf empty even though provider search works.
+        val sections = if (provider.sequentialMainPage) {
+            val result = mutableListOf<Pair<String, List<SearchResponse>>>()
+            val delayMs = if (page <= 1) provider.sequentialMainPageDelay
+                else provider.sequentialMainPageScrollDelay
+            categories.forEachIndexed { index, data ->
+                if (index > 0 && delayMs > 0L) kotlinx.coroutines.delay(delayMs)
+                result.addAll(fetchCategory(data))
+            }
+            result
+        } else {
+            coroutineScope {
+                categories.map { data -> async { fetchCategory(data) } }.awaitAll().flatten()
+            }
         }
+        sections.distinctBy { it.first.trim().lowercase() }
     }
 
     suspend fun load(providerName: String, url: String): LoadResponse? {
