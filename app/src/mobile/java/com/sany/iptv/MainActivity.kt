@@ -1904,8 +1904,8 @@ class MainActivity : AppCompatActivity() {
                     // Slightly widen the two smartphone Live Sports banners while
                     // keeping both cards visible side-by-side on a typical phone screen.
                     // Additional events remain available in the horizontal carousel.
-                    val cardWidth = (screenWidthDp * 0.455f).toInt().coerceAtLeast(150)
-                    val bannerHeight = (cardWidth * 0.64f).toInt().coerceAtLeast(96)
+                    val cardWidth = (screenWidthDp * 0.48f).toInt().coerceAtLeast(160)
+                    val bannerHeight = (cardWidth * 0.68f).toInt().coerceAtLeast(104)
                     val horizontalScroll = FastSportsHorizontalScrollView(this).apply {
                         isHorizontalScrollBarEnabled = false
                         overScrollMode = View.OVER_SCROLL_NEVER
@@ -2768,8 +2768,8 @@ class MainActivity : AppCompatActivity() {
                             .distinctBy { it.url.trim().lowercase() }
                             .sortedWith(
                                 compareBy<SanyProviderItem> {
-                                    if (it.sourceProvider.contains("Animedubhindi", ignoreCase = true) ||
-                                        it.sourceProvider.contains("AnimeDubHindi", ignoreCase = true)) 0 else 1
+                                    val providerKey = it.sourceProvider.lowercase().replace(Regex("[^a-z0-9]"), "")
+                                    if (providerKey.startsWith("animedubhindi")) 0 else 1
                                 }.thenBy { it.title.trim().lowercase() }
                             )
                         return if (mergedItems.isEmpty()) emptyList() else listOf(
@@ -2877,12 +2877,15 @@ class MainActivity : AppCompatActivity() {
                                             // homePage() waits for every category and fails the entire request if
                                             // the global 18s screen timeout expires. Fetch sections independently
                                             // so a slow/empty category cannot hide the provider's other shelves.
+                                            // Do not let one stalled category keep the entire Anime
+                                            // homepage blank. Fetch provider shelves with a short bounded
+                                            // window; search fallback below can still populate the page.
                                             val homepageSections = runCatching {
-                                                kotlinx.coroutines.withTimeout(60_000L) {
+                                                kotlinx.coroutines.withTimeout(18_000L) {
                                                     SanyCloudStreamPluginRuntime.homePageSections(
                                                         provider.name,
                                                         page = 1,
-                                                        shelfTimeoutMs = 25_000L
+                                                        shelfTimeoutMs = 8_000L
                                                     )
                                                 }
                                             }.onFailure { error ->
@@ -2909,18 +2912,24 @@ class MainActivity : AppCompatActivity() {
                                                 // publish empty/broken MainPage categories. Fall back
                                                 // to their own category names plus known Anime searches.
                                                 // Force refresh so an earlier empty response is not reused.
+                                                // Search endpoints are often healthier than a provider's
+                                                // homepage categories. Probe a wider set of broad Anime terms
+                                                // concurrently so at least one useful catalogue can seed Home.
                                                 val queries = (
-                                                    listOf(
-                                                        "anime", "popular anime", "latest anime",
-                                                        "hindi dubbed anime", "one piece", "naruto",
-                                                        "demon slayer", "solo leveling"
-                                                    ) + provider.mainPage.map { it.name.trim() }
-                                                ).filter(String::isNotBlank).distinct().take(12)
+                                                    provider.mainPage.map { it.name.trim() } + listOf(
+                                                        "anime", "latest anime", "popular anime",
+                                                        "hindi dubbed anime", "dubbed anime", "ongoing anime",
+                                                        "completed anime", "action anime", "romance anime",
+                                                        "anime series", "anime movies", "one piece",
+                                                        "naruto", "demon slayer", "solo leveling",
+                                                        "jujutsu kaisen"
+                                                    )
+                                                ).filter(String::isNotBlank).distinct().take(18)
                                                 val queryResults = kotlinx.coroutines.coroutineScope {
                                                     queries.map { query ->
                                                         this.async(kotlinx.coroutines.Dispatchers.IO) {
                                                             val result = runCatching {
-                                                                kotlinx.coroutines.withTimeout(12_000L) {
+                                                                kotlinx.coroutines.withTimeout(9_000L) {
                                                                     SanyCloudStreamPluginRuntime.search(
                                                                         provider.name,
                                                                         query,
