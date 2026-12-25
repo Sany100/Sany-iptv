@@ -2603,19 +2603,12 @@ class MainActivity : AppCompatActivity() {
         startAnimeSourceFallback(ordered, 0)
     }
 
-    /** Hindi audio is preferred, English is second; otherwise keep extractor arrival order. */
+    /** Anime uses the exact same source ranking as Movies:
+     * Hindi audio, English audio, HLS, DASH, then practical video quality.
+     * The complete extractor result is collected before this ordering is applied.
+     */
     private fun preferredAutoPlaybackSources(requests: List<SanyPlaybackRequest>): List<SanyPlaybackRequest> {
-        val unique = requests.filter { it.url.isNotBlank() }.distinctBy { it.url }
-        return unique.withIndex().sortedWith(
-            compareBy<IndexedValue<SanyPlaybackRequest>> { indexed ->
-                val hint = "${indexed.value.provider} ${indexed.value.quality.orEmpty()}".lowercase()
-                when {
-                    Regex("(^|[^a-z])(hindi|hin|hi|dub)([^a-z]|$)").containsMatchIn(hint) -> 0
-                    Regex("(^|[^a-z])(english|eng|en)([^a-z]|$)").containsMatchIn(hint) -> 1
-                    else -> 2
-                }
-            }.thenBy { it.index }
-        ).map { it.value }
+        return preferredMovieAutoPlaybackSources(requests)
     }
 
     /** Rank Movie extractor links by audio preference, adaptive streaming, then practical quality. */
