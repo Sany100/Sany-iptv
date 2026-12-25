@@ -64,11 +64,11 @@ jobs:
             app/build/outputs/apk/mobile/debug/*.apk
             app/build/outputs/apk/tv/debug/*.apk
 
-  # Production releases run automatically for qualifying pushes to main; manual dispatch remains available.
+  # Production releases are manual only; use workflow_dispatch on main.
   release:
     permissions:
       contents: write
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
