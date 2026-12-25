@@ -7782,13 +7782,13 @@ class MainActivity : AppCompatActivity() {
         val target = selector ?: return
         val quality = prefs.getString("video_quality", "auto") ?: "auto"
         val builder = target.buildUponParameters()
-        // Android TV Live TV: never select a rendition below 720p, and cap
-        // adaptive selection at 1080p. This is TV-package-only; phone behavior
-        // and Movies/Anime quality preferences remain unchanged.
+        // Android TV Live TV: keep HD quality but avoid heavy 1080p/high-bitrate
+        // renditions that can overwhelm entry-level TV decoders and cause dropped frames.
+        // Prefer a stable 720p stream up to 4 Mbps; other sections and phone builds are unchanged.
         if (isTvDevice && section == "Live TV") {
             builder.setMinVideoSize(1280, 720)
-                .setMaxVideoSize(1920, 1080)
-                .setMaxVideoBitrate(Int.MAX_VALUE)
+                .setMaxVideoSize(1280, 720)
+                .setMaxVideoBitrate(4_000_000)
             target.setParameters(builder)
             return
         }
