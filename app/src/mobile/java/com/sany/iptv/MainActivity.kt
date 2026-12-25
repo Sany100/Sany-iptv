@@ -2925,7 +2925,12 @@ class MainActivity : AppCompatActivity() {
                                                     SanyCloudStreamPluginRuntime.homePageSections(
                                                         provider.name,
                                                         page = 1,
-                                                        shelfTimeoutMs = 8_000L
+                                                        shelfTimeoutMs = 8_000L,
+                                                        onDiagnostic = { detail ->
+                                                            recordAnimeDiagnostic(
+                                                                "${animeSourceLabel.ifBlank { provider.name }}: $detail"
+                                                            )
+                                                        }
                                                     )
                                                 }
                                             }.onFailure { error ->
@@ -2938,7 +2943,13 @@ class MainActivity : AppCompatActivity() {
                                             val homepageItems = homepageSections.flatMap { (categoryName, items) ->
                                                 mapItems(items, categoryName)
                                             }
-                                            recordAnimeDiagnostic((animeSourceLabel.ifBlank { provider.name }) + ": homepage sections=" + homepageSections.size + ", mappedItems=" + homepageItems.size)
+                                            val rawHomeItems = homepageSections.sumOf { it.second.size }
+                                            val blankTitle = homepageSections.sumOf { section -> section.second.count { it.name.isBlank() } }
+                                            val blankUrl = homepageSections.sumOf { section -> section.second.count { it.url.isBlank() } }
+                                            recordAnimeDiagnostic(
+                                                (animeSourceLabel.ifBlank { provider.name }) +
+                                                    ": homepage sections=${homepageSections.size}, rawItems=$rawHomeItems, mappedItems=${homepageItems.size}, blankTitle=$blankTitle, blankUrl=$blankUrl, sourceLabelBlank=${animeSourceLabel.isBlank()}"
+                                            )
                                             android.util.Log.i(
                                                 "SANY-Anime-Home",
                                                 "${provider.name} homepage response: sections=${homepageSections.size}, items=${homepageItems.size}"
