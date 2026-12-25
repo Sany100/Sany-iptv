@@ -2220,8 +2220,15 @@ class MainActivity : AppCompatActivity() {
         }
     }
     private fun showMovieExtensionSearch(providerName: String) {
-        val field = EditText(this).apply { hint = "Search movie title"; setSingleLine(true) }
-        AlertDialog.Builder(this).setTitle("Search • $providerName").setView(field)
+        val field = EditText(this).apply {
+            hint = "Search movie title"
+            setSingleLine(true)
+            isFocusable = true
+            isFocusableInTouchMode = true
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        }
+        val dialog = AlertDialog.Builder(this).setTitle("Search • $providerName").setView(field)
             .setNegativeButton("CANCEL", null)
             .setPositiveButton("SEARCH") { _, _ ->
                 val query = field.text.toString().trim()
@@ -2242,7 +2249,19 @@ class MainActivity : AppCompatActivity() {
                         }.onFailure { toast("Movie search failed: ${it.message}") }
                     }
                 }
-            }.show()
+            }.create()
+        dialog.setOnShowListener {
+            dialog.window?.setSoftInputMode(
+                android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE or
+                    android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+            )
+            field.requestFocus()
+            field.post {
+                getSystemService(android.view.inputmethod.InputMethodManager::class.java)
+                    ?.showSoftInput(field, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT)
+            }
+        }
+        dialog.show()
     }
 
     private fun openMovieExtensionTitle(providerName: String, url: String, fallbackTitle: String) {
