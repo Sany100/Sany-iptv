@@ -319,7 +319,7 @@ object SanyCloudStreamPluginRuntime {
         val categories = provider.mainPage.sortedBy { it.name.trim().lowercase() }
 
         suspend fun fetchCategory(data: com.lagradost.cloudstream3.MainPageData): List<Pair<String, List<SearchResponse>>> =
-            withContext(Dispatchers.IO) {
+            kotlinx.coroutines.withContext(Dispatchers.IO) {
                 homePageRequestGate.withPermit {
                     runCatching {
                         kotlinx.coroutines.withTimeout(shelfTimeoutMs) {
