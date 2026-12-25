@@ -2869,13 +2869,25 @@ class MainActivity : AppCompatActivity() {
                                 kotlinx.coroutines.coroutineScope {
                                     animeProviders.map { provider ->
                                         launch(kotlinx.coroutines.Dispatchers.IO) {
+                                            // Use the signed package identity, not the extension's
+                                            // arbitrary MainAPI display name. Search can succeed with
+                                            // names such as "HindiAnime" while the UI allowlist is
+                                            // intentionally keyed to Animesalt / Animedubhindi.
+                                            val animeSourceLabel = when (
+                                                runCatching { java.io.File(provider.sourcePlugin).nameWithoutExtension.lowercase() }
+                                                    .getOrDefault("")
+                                            ) {
+                                                "animesalt" -> "Animesalt"
+                                                "animedubhindi" -> "Animedubhindi"
+                                                else -> ""
+                                            }
                                             fun mapItems(
                                                 items: List<com.lagradost.cloudstream3.SearchResponse>,
                                                 categoryName: String
                                             ): List<Pair<String, SanyProviderItem>> = items.mapNotNull { item ->
                                                 val title = item.name.trim()
                                                 val url = item.url.trim()
-                                                if (title.isBlank() || url.isBlank()) null else {
+                                                if (title.isBlank() || url.isBlank() || animeSourceLabel.isBlank()) null else {
                                                     val category = categoryName.trim()
                                                         .ifBlank {
                                                             if (item.type == com.lagradost.cloudstream3.TvType.AnimeMovie) "Anime Movies"
@@ -2886,7 +2898,7 @@ class MainActivity : AppCompatActivity() {
                                                         title = title,
                                                         url = url,
                                                         posterUrl = item.posterUrl.orEmpty(),
-                                                        sourceProvider = provider.name
+                                                        sourceProvider = animeSourceLabel
                                                     )
                                                 }
                                             }
