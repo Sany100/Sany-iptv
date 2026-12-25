@@ -6801,7 +6801,7 @@ class MainActivity : AppCompatActivity() {
                                 else -> 4000
                             }
                         } else if (section == "Live TV") {
-                            800
+                            2500
                         } else when {
                             wifiOn24Ghz -> 4500
                             wifiOnHighBand -> 2500
@@ -6820,12 +6820,7 @@ class MainActivity : AppCompatActivity() {
                                 else -> 30000
                             }
                         } else if (section == "Live TV") {
-                            when {
-                                wifiOn24Ghz -> 18000
-                                wifiOnHighBand -> 14000
-                                highSpeedStreaming -> 18000
-                                else -> 16000
-                            }
+                            25000
                         } else when {
                             wifiOn24Ghz -> 36000
                             wifiOnHighBand -> 24000
@@ -6838,7 +6833,7 @@ class MainActivity : AppCompatActivity() {
                         },
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 1800 else if (wifiOnHighBand) 1000 else 1500
-                        } else if (section == "Live TV") 400 else when {
+                        } else if (section == "Live TV") 1000 else when {
                             wifiOn24Ghz -> 1200
                             wifiOnHighBand -> 800
                             highSpeedStreaming -> 1200
@@ -6852,7 +6847,7 @@ class MainActivity : AppCompatActivity() {
                         // Keep the rebuffer threshold below the selected minimum for every mode.
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 3000 else if (wifiOnHighBand) 2000 else 3000
-                        } else if (section == "Live TV") 500 else when {
+                        } else if (section == "Live TV") 1800 else when {
                             wifiOn24Ghz -> 2500
                             wifiOnHighBand -> 1500
                             highSpeedStreaming -> 2500
