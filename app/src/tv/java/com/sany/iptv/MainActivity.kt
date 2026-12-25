@@ -298,6 +298,11 @@ class MainActivity : AppCompatActivity() {
     ) {
         override fun sizeOf(key: String, value: android.graphics.Bitmap): Int = value.byteCount / 1024
     }
+    // De-duplicate simultaneous Sports poster requests across cache/fresh homepage renders.
+    private val logoRequests = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+    private val logoTargets = java.util.concurrent.ConcurrentHashMap<String,
+        java.util.concurrent.CopyOnWriteArrayList<Pair<java.lang.ref.WeakReference<ImageView>, java.lang.ref.WeakReference<View>?>>>()
+
     private val logoExecutor by lazy {
         java.util.concurrent.Executors.newFixedThreadPool(
             if (isLowMemoryDevice) 2 else 4
@@ -309,19 +314,26 @@ class MainActivity : AppCompatActivity() {
         image.tag = logoUrl
         val targetPixels = when {
             image.contentDescription == "live-sports-banner" ->
-                dp(if (isLowRamTvDevice) 360 else 640)
+                dp(if (isLowRamTvDevice) 320 else 480)
             isLowRamTvDevice -> dp(32)
             isTvDevice -> dp(48)
             image.scaleType == ImageView.ScaleType.CENTER_CROP -> dp(240)
             else -> dp(96)
         }
         val memoryKey = "$logoUrl#$targetPixels"
-        logoBitmapMemoryCache.get(memoryKey)?.let { cached ->
+        logoBitmapMemoryCache.get(memoryKey)?.takeUnless { it.isRecycled }?.let { cached ->
             image.setImageBitmap(cached)
             fallback?.visibility = View.GONE
             return
         }
+        // Register every current ImageView before the in-flight check. If a homepage
+        // rerender replaces a card while its poster is downloading, the result still
+        // paints the new card instead of being downloaded again.
+        logoTargets.computeIfAbsent(memoryKey) { java.util.concurrent.CopyOnWriteArrayList() }
+            .add(Pair(java.lang.ref.WeakReference(image), fallback?.let { java.lang.ref.WeakReference(it) }))
+        if (!logoRequests.add(memoryKey)) return
         logoExecutor.execute {
+            var decoded: android.graphics.Bitmap? = null
             try {
                 val cacheDir = java.io.File(cacheDir, "channel_logos").apply { mkdirs() }
                 val cachedFile = java.io.File(cacheDir, logoUrl.hashCode().toString() + ".img")
@@ -330,8 +342,8 @@ class MainActivity : AppCompatActivity() {
                     val tempFile = java.io.File(cacheDir, cachedFile.name + ".tmp")
                     try {
                         val connection = URL(logoUrl).openConnection().apply {
-                            connectTimeout = 3500
-                            readTimeout = 4500
+                            connectTimeout = 2500
+                            readTimeout = 3500
                             useCaches = true
                         }
                         connection.getInputStream().use { input ->
@@ -358,19 +370,28 @@ class MainActivity : AppCompatActivity() {
                         inPreferredConfig = android.graphics.Bitmap.Config.RGB_565
                         inSampleSize = sampleSize
                     }
-                    val bitmap = BitmapFactory.decodeFile(cachedFile.absolutePath, options)
-                    if (bitmap != null) {
+                    decoded = BitmapFactory.decodeFile(cachedFile.absolutePath, options)
+                    decoded?.let { bitmap ->
                         logoBitmapMemoryCache.put(memoryKey, bitmap)
                         runOnUiThread {
-                            if (!isFinishing && !isDestroyed && image.tag == logoUrl) {
-                                image.setImageBitmap(bitmap)
-                                fallback?.visibility = View.GONE
+                            val targets = logoTargets.remove(memoryKey).orEmpty()
+                            targets.forEach { target ->
+                                val targetImage = target.first.get()
+                                if (!isFinishing && !isDestroyed && targetImage != null &&
+                                    targetImage.tag == logoUrl && !bitmap.isRecycled
+                                ) {
+                                    targetImage.setImageBitmap(bitmap)
+                                    target.second?.get()?.visibility = View.GONE
+                                }
                             }
                         }
                     }
                 }
             } catch (_: Exception) {
                 // Keep the channel-name fallback if the logo is unavailable.
+            } finally {
+                logoRequests.remove(memoryKey)
+                if (decoded == null) logoTargets.remove(memoryKey)
             }
         }
     }
