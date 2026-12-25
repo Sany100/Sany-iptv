@@ -67,6 +67,12 @@ class NativeMoviesScreen(
         manager?.isLowRamDevice == true || (manager?.memoryClass ?: 256) <= 128
     }
     private val posterExecutor = Executors.newFixedThreadPool(if (isLowMemoryContext) 2 else 4)
+    // Keep recently decoded homepage posters in RAM so returning to Movies paints banners immediately.
+    private val posterMemoryCache = object : android.util.LruCache<String, android.graphics.Bitmap>(
+        maxOf(2 * 1024, (Runtime.getRuntime().maxMemory() / 1024L / 16L).toInt())
+    ) {
+        override fun sizeOf(key: String, value: android.graphics.Bitmap): Int = value.byteCount / 1024
+    }
     // Keep homepage jobs attached to this screen and cancel stale work on rerender.
     private val homeScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val homeJobs = mutableListOf<Job>()
@@ -894,6 +900,10 @@ class NativeMoviesScreen(
 
     private fun loadPoster(url: String, target: ImageView) {
         target.tag = url
+        posterMemoryCache.get(url)?.let { cached ->
+            target.setImageBitmap(cached)
+            return
+        }
         posterExecutor.execute {
             var connection: HttpURLConnection? = null
             var decoded: android.graphics.Bitmap? = null
@@ -905,8 +915,8 @@ class NativeMoviesScreen(
                     val temp = java.io.File(directory, cachedFile.name + ".tmp")
                     tempFile = temp
                     connection = (URL(url).openConnection() as HttpURLConnection).apply {
-                        connectTimeout = 2500
-                        readTimeout = 3500
+                        connectTimeout = 2000
+                        readTimeout = 3000
                         instanceFollowRedirects = true
                         useCaches = true
                         setRequestProperty("User-Agent", "Mozilla/5.0 SANY-IPTV")
@@ -944,11 +954,10 @@ class NativeMoviesScreen(
                     }
                     decoded = BitmapFactory.decodeFile(cachedFile.absolutePath, options)
                 }
-                val bitmap = decoded
-                if (bitmap != null) {
+                decoded?.let { bitmap ->
+                    posterMemoryCache.put(url, bitmap)
                     mainHandler.post {
                         if (target.tag == url && !bitmap.isRecycled) target.setImageBitmap(bitmap)
-                        else if (!bitmap.isRecycled) bitmap.recycle()
                     }
                 }
             } catch (_: Exception) {
@@ -959,7 +968,6 @@ class NativeMoviesScreen(
             }
         }
     }
-
     private fun playMovie(movie: Movie) {
         prefs.edit().putString("movies_continue_url", movie.url).apply()
         onPlay(movie.title, movie.url)
