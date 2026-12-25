@@ -738,7 +738,7 @@ class NativeMoviesScreen(
         val cardWidth = ((screenWidthDp - horizontalInset) / visibleCount).toInt().coerceAtLeast(96)
         // Slightly taller phone posters make the three visible Movie banners easier to see.
         val posterHeight = (cardWidth * if (useTvFocus) 1.45f else 1.58f).toInt()
-        cards.take(visibleCount).forEach { item ->
+        cards.forEach { item ->
             val tile = LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER_HORIZONTAL
