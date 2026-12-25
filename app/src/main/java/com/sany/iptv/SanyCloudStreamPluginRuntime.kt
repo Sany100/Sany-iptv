@@ -353,7 +353,7 @@ object SanyCloudStreamPluginRuntime {
                 categories.map { data -> async { fetchCategory(data) } }.awaitAll().flatten()
             }
         }
-        sections.distinctBy { it.first.trim().lowercase() }
+        return sections.distinctBy { it.first.trim().lowercase() }
     }
 
     suspend fun load(providerName: String, url: String): LoadResponse? {
