@@ -1904,7 +1904,7 @@ class MainActivity : AppCompatActivity() {
                     // Slightly widen the two smartphone Live Sports banners while
                     // keeping both cards visible side-by-side on a typical phone screen.
                     // Additional events remain available in the horizontal carousel.
-                    val cardWidth = (screenWidthDp * 0.47f).toInt().coerceAtLeast(160)
+                    val cardWidth = (screenWidthDp * 0.52f).toInt().coerceAtLeast(176)
                     val bannerHeight = (cardWidth * 0.68f).toInt().coerceAtLeast(104)
                     val horizontalScroll = FastSportsHorizontalScrollView(this).apply {
                         isHorizontalScrollBarEnabled = false
