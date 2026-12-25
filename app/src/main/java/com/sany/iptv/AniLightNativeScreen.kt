@@ -538,6 +538,19 @@ class AniLightNativeScreen(
                 setPadding(0, 0, 0, dp(14))
             })
         }
+        // The first homepage render can happen while the ScrollView is still completing
+        // its initial measure/layout pass. Explicitly invalidate both levels so the first
+        // six provider shelves are laid out immediately, without requiring a page change.
+        contentHost.requestLayout()
+        contentHost.invalidate()
+        catalogueScroll?.requestLayout()
+        catalogueScroll?.invalidate()
+        contentHost.post {
+            if (isHomePage && ::contentHost.isInitialized) {
+                contentHost.requestLayout()
+                catalogueScroll?.requestLayout()
+            }
+        }
     }
 
     private fun addProviderShelf(shelf: SanyProviderShelf) {
