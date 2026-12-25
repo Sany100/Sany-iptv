@@ -64,7 +64,8 @@ class AniLightNativeScreen(
     // This avoids decoding full-size artwork repeatedly and prevents a burst of requests
     // when a long catalogue page is rendered on a mobile device.
     private val posterMemoryCache = object : LruCache<String, Bitmap>(
-        (Runtime.getRuntime().maxMemory() / 8L).coerceAtMost(32L * 1024L * 1024L).toInt()
+        // LruCache.sizeOf reports KiB, so maxSize must also be KiB (not bytes).
+        maxOf(512, minOf(4 * 1024, (Runtime.getRuntime().maxMemory() / 1024L / 64L).toInt()))
     ) {
         override fun sizeOf(key: String, value: Bitmap): Int = (value.byteCount / 1024).coerceAtLeast(1)
     }
