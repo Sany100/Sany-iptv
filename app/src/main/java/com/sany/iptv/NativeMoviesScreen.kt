@@ -133,7 +133,7 @@ class NativeMoviesScreen(
         val movies = readMovies()
         val searchBanner = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(16), dp(16), dp(16))
+            setPadding(dp(16), dp(11), dp(16), dp(11))
             background = if (useTvFocus) {
                 GradientDrawable(GradientDrawable.Orientation.TL_BR,
                     intArrayOf(accent, 0xFF172B4D.toInt())).apply { cornerRadius = dp(18).toFloat() }
@@ -177,7 +177,7 @@ class NativeMoviesScreen(
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        searchRow.addView(searchField, LinearLayout.LayoutParams(0, dp(48), 1f))
+        searchRow.addView(searchField, LinearLayout.LayoutParams(0, dp(42), 1f))
         searchRow.addView(button("SEARCH") {
             val query = searchField.text?.toString().orEmpty().trim()
             if (query.isBlank()) {
@@ -187,7 +187,7 @@ class NativeMoviesScreen(
                 searchField.error = null
                 scheduleMovieSearch(query, immediate = true)
             }
-        }, LinearLayout.LayoutParams(dp(92), dp(48)).apply { leftMargin = dp(8) })
+        }, LinearLayout.LayoutParams(dp(92), dp(42)).apply { leftMargin = dp(8) })
         searchField.setOnEditorActionListener { _, actionId, event ->
             val enterPressed = event?.keyCode == KeyEvent.KEYCODE_ENTER &&
                 event.action == KeyEvent.ACTION_DOWN
@@ -197,8 +197,8 @@ class NativeMoviesScreen(
                 true
             } else false
         }
-        searchBanner.addView(searchRow, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(12) })
-        body.addView(searchBanner, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(14) })
+        searchBanner.addView(searchRow, LinearLayout.LayoutParams(-1, dp(42)).apply { topMargin = dp(8) })
+        body.addView(searchBanner, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
         val liveResults = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         searchResultsHost = liveResults
         body.addView(liveResults, LinearLayout.LayoutParams(-1, -2))
@@ -529,7 +529,7 @@ class NativeMoviesScreen(
         scroller.addView(rail)
         val screenWidthDp = context.resources.displayMetrics.widthPixels /
             context.resources.displayMetrics.density
-        val bannerWidth = (screenWidthDp * 0.42f).toInt().coerceIn(148, 240)
+        val bannerWidth = (screenWidthDp * 0.36f).toInt().coerceIn(136, 205)
         val bannerHeight = (bannerWidth * 0.58f).toInt().coerceIn(86, 132)
         categories.forEach { (category, cards) ->
             val first = cards.values.firstOrNull() ?: return@forEach
