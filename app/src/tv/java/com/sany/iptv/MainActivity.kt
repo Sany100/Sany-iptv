@@ -4003,7 +4003,7 @@ class MainActivity : AppCompatActivity() {
             val logoUrl = channel.logo?.takeIf { it.startsWith("http://", true) || it.startsWith("https://", true) }
             if (logoUrl != null) {
                 holder.logo.tag = logoUrl
-                loadCachedChannelLogo(holder.logo, holder.fallback, logoUrl, allowNetworkFetch = false)
+                loadCachedChannelLogo(holder.logo, holder.fallback, logoUrl)
             }
             holder.row.background = if (playing) GradientDrawable(
                 GradientDrawable.Orientation.TL_BR,
