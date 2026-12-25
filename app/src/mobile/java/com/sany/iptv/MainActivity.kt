@@ -1176,12 +1176,6 @@ class MainActivity : AppCompatActivity() {
         if (channels.isEmpty()) {
             connectionStatus.addView(text("NOT CONNECTED", 9, muted, true))
         } else {
-            val connectedDot = text("●", 9, Color.rgb(45, 210, 115), true).apply {
-                gravity = Gravity.CENTER
-            }
-            // Keep the connected indicator visible without blinking.
-            connectedDot.alpha = 1f
-            connectionStatus.addView(connectedDot)
             connectionStatus.addView(text(" CONNECTED", 9,
                 if (settingsHeader && isLight) Color.rgb(38, 119, 245) else accent, true))
         }
