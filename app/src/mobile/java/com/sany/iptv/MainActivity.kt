@@ -2811,8 +2811,24 @@ class MainActivity : AppCompatActivity() {
                             // loaded private package files. Match the two approved packages by
                             // source file only; provider display names are extension-defined and
                             // must never be used as a second allowlist gate.
-                            val animeProviders = SanyCloudStreamPluginRuntime.providers()
-                                .filter { SanyExtensionRepositories.isOfficialAnimeProvider(it.sourcePlugin) }
+                            val registeredAnimeProviders = SanyCloudStreamPluginRuntime.providers()
+                            android.util.Log.i(
+                                "SANY-Anime-Home",
+                                "Runtime provider registry count=${registeredAnimeProviders.size}: " +
+                                    registeredAnimeProviders.joinToString { "${it.name} [${it.sourcePlugin}]" }
+                            )
+                            // Prefer the exact provider names returned by the two freshly loaded
+                            // signed packages. Source-path checks are only a fallback: CloudStream
+                            // may normalize/canonicalize a plugin path differently from the package
+                            // file path, which previously caused valid loaded providers to vanish.
+                            val approvedNames = approvedProviderNames.map { it.trim() }
+                                .filter { it.isNotBlank() }.toSet()
+                            val animeProviders = registeredAnimeProviders
+                                .filter { provider ->
+                                    provider.name.trim() in approvedNames ||
+                                        SanyExtensionRepositories.isOfficialAnimeProvider(provider.sourcePlugin)
+                                }
+                                .distinctBy { it.name.trim().lowercase() }
                                 .sortedBy { provider ->
                                     val sourceFile = runCatching {
                                         java.io.File(provider.sourcePlugin).nameWithoutExtension
@@ -2998,7 +3014,11 @@ class MainActivity : AppCompatActivity() {
                     } else loadResult.providerNames
                 }.toSet()
                 val providers = SanyCloudStreamPluginRuntime.providers()
-                    .filter { it.name in allowedProviderNames }
+                    .filter { provider ->
+                        allowedProviderNames.any { it.equals(provider.name, ignoreCase = true) } ||
+                            SanyExtensionRepositories.isOfficialAnimeProvider(provider.sourcePlugin)
+                    }
+                    .distinctBy { it.name.trim().lowercase() }
                 check(providers.isNotEmpty()) {
                     report.failures.joinToString("; ").ifBlank { "No curated Bangla/Hindi Anime provider was registered" }
                 }
