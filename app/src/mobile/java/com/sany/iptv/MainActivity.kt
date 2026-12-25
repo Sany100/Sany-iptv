@@ -2762,19 +2762,27 @@ class MainActivity : AppCompatActivity() {
                         mutableListOf<Pair<String, SanyProviderItem>>()
                     )
                     fun buildShelves(entries: List<Pair<String, SanyProviderItem>>): List<SanyProviderShelf> {
-                        // Both approved extensions feed one shared Anime homepage shelf.
-                        // Keep Animedubhindi first, then append Animesalt without a second shelf.
-                        val mergedItems = entries.map { it.second }
-                            .distinctBy { it.url.trim().lowercase() }
-                            .sortedWith(
-                                compareBy<SanyProviderItem> {
-                                    val providerKey = it.sourceProvider.lowercase().replace(Regex("[^a-z0-9]"), "")
-                                    if (providerKey.startsWith("animedubhindi")) 0 else 1
-                                }.thenBy { it.title.trim().lowercase() }
-                            )
-                        return if (mergedItems.isEmpty()) emptyList() else listOf(
-                            SanyProviderShelf("SANY Anime", "ANIME", mergedItems)
-                        )
+                        // Animesalt owns the first homepage block. Its real provider categories
+                        // render first; Animedubhindi's own category/banner shelves follow below
+                        // inside the same Anime Series homepage (not as a separate provider page).
+                        val seenUrls = linkedSetOf<String>()
+                        val grouped = linkedMapOf<Pair<String, String>, MutableList<SanyProviderItem>>()
+                        entries.forEach { (categoryName, item) ->
+                            val urlKey = item.url.trim().lowercase()
+                            if (urlKey.isBlank() || !seenUrls.add(urlKey)) return@forEach
+                            val providerKey = item.sourceProvider.lowercase().replace(Regex("[^a-z0-9]"), "")
+                            val providerLabel = when {
+                                providerKey.startsWith("animesalt") -> "Animesalt"
+                                providerKey.startsWith("animedubhindi") -> "Animedubhindi"
+                                else -> item.sourceProvider.ifBlank { "Anime" }
+                            }
+                            val category = categoryName.trim().ifBlank { "Anime" }
+                                .replace(Regex("\\s+"), " ")
+                            grouped.getOrPut(providerLabel to category) { mutableListOf() }.add(item)
+                        }
+                        return grouped.map { (key, items) ->
+                            SanyProviderShelf(key.first, "${key.first} • ${key.second}", items)
+                        }
                     }
 
                     try {
@@ -2833,9 +2841,8 @@ class MainActivity : AppCompatActivity() {
                                     val sourceFile = runCatching {
                                         java.io.File(provider.sourcePlugin).nameWithoutExtension
                                     }.getOrDefault("")
-                                    if (sourceFile.contains("Animedubhindi", ignoreCase = true) ||
-                                        provider.name.contains("Animedubhindi", ignoreCase = true) ||
-                                        provider.name.contains("AnimeDubHindi", ignoreCase = true)) 0 else 1
+                                    if (sourceFile.contains("Animesalt", ignoreCase = true) ||
+                                        provider.name.contains("Animesalt", ignoreCase = true)) 0 else 1
                                 }
                             android.util.Log.i(
                                 "SANY-Anime-Home",
