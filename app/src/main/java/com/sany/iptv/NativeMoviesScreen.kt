@@ -734,7 +734,7 @@ class NativeMoviesScreen(
             context.resources.displayMetrics.density
         // Show exactly three banners on phones and four on Android TV.
         val visibleCount = if (useTvFocus) 4 else 3
-        val horizontalInset = if (useTvFocus) 28f else 12f
+        val horizontalInset = if (useTvFocus) 28f else 4f
         val cardWidth = ((screenWidthDp - horizontalInset) / visibleCount).toInt().coerceAtLeast(96)
         // Slightly taller phone posters make the three visible Movie banners easier to see.
         val posterHeight = (cardWidth * if (useTvFocus) 1.45f else 1.58f).toInt()
@@ -789,6 +789,11 @@ class NativeMoviesScreen(
             })
         }
         parent.addView(scroller, LinearLayout.LayoutParams(-1, -2).apply {
+            // Phone poster rail bleeds to both screen edges, removing the dark side gutters.
+            if (!useTvFocus && parent === body) {
+                leftMargin = -dp(12)
+                rightMargin = -dp(12)
+            }
             bottomMargin = dp(18)
         })
     }
