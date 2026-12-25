@@ -391,11 +391,18 @@ class NativeMoviesScreen(
                                 var homepage = runCatching {
                                     SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = false)
                                 }.onFailure { lastError = it }.getOrDefault(emptyList())
-                                // A blank/failed cached result must be retried against the provider's live homepage.
-                                if (homepage.isEmpty()) {
+                                // On phones, avoid repeating every homepage request immediately after
+                                // a failed first pass. The visible Retry action (or next visit) performs
+                                // a fresh attempt. Keep the existing Android TV retry behavior unchanged.
+                                if (homepage.isEmpty() && useTvFocus) {
                                     homepage = runCatching {
                                         SanyCloudStreamPluginRuntime.homePage(providerName, 1, forceRefresh = true)
                                     }.onFailure { lastError = it }.getOrDefault(emptyList())
+                                } else if (homepage.isEmpty()) {
+                                    android.util.Log.i(
+                                        "SANY-MOVIE",
+                                        "Phone homepage: skipped duplicate forced refresh for $providerName; retry remains available"
+                                    )
                                 }
                                 Triple(
                                     providerName,
