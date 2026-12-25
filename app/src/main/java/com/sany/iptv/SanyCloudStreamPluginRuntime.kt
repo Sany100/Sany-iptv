@@ -308,7 +308,8 @@ object SanyCloudStreamPluginRuntime {
     suspend fun homePageSections(
         providerName: String,
         page: Int = 1,
-        shelfTimeoutMs: Long = 20_000L
+        shelfTimeoutMs: Long = 20_000L,
+        onDiagnostic: ((String) -> Unit)? = null
     ): List<Pair<String, List<SearchResponse>>> {
         providersContext()?.let { SanyNetworkBypasses.configureCloudStream(it) }
         val provider = providers().firstOrNull { it.name.equals(providerName, ignoreCase = true) }
@@ -317,28 +318,40 @@ object SanyCloudStreamPluginRuntime {
             "$providerName does not publish homepage categories"
         }
         val categories = provider.mainPage.sortedBy { it.name.trim().lowercase() }
+        onDiagnostic?.invoke(
+            "CONFIG: sequential=${provider.sequentialMainPage}, firstDelayMs=${provider.sequentialMainPageDelay}, scrollDelayMs=${provider.sequentialMainPageScrollDelay}, categories=${categories.size}"
+        )
 
         suspend fun fetchCategory(data: com.lagradost.cloudstream3.MainPageData): List<Pair<String, List<SearchResponse>>> =
             kotlinx.coroutines.withContext(Dispatchers.IO) {
                 homePageRequestGate.withPermit {
-                    runCatching {
-                        kotlinx.coroutines.withTimeout(shelfTimeoutMs) {
+                    try {
+                        val shelves = kotlinx.coroutines.withTimeout(shelfTimeoutMs) {
                             provider.getMainPage(
                                 page,
                                 MainPageRequest(data.name, data.data, data.horizontalImages)
-                            )
-                        }?.items.orEmpty().map { shelf -> shelf.name to shelf.list }
-                    }.onFailure { error ->
+                            )?.items.orEmpty()
+                        }
+                        val totalItems = shelves.sumOf { it.list.size }
+                        val usableItems = shelves.sumOf { shelf ->
+                            shelf.list.count { it.name.isNotBlank() && it.url.isNotBlank() }
+                        }
+                        onDiagnostic?.invoke(
+                            "CATEGORY '${data.name}': shelves=${shelves.size}, items=$totalItems, usable=$usableItems"
+                        )
+                        shelves.map { shelf -> shelf.name to shelf.list }
+                    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                        throw cancelled
+                    } catch (error: Throwable) {
+                        val reason = error.cause?.message ?: error.message ?: error.javaClass.simpleName
+                        onDiagnostic?.invoke("CATEGORY '${data.name}': ERROR ${error.javaClass.simpleName}: $reason")
                         Log.w(TAG, "$providerName category failed: ${data.name}", error)
-                    }.getOrDefault(emptyList()).ifEmpty {
                         listOf(data.name to emptyList())
                     }
                 }
             }
 
-        // CloudStream providers may explicitly require sequential homepage requests.
-        // Ignoring this flag and firing every category concurrently can trigger host
-        // rate limits and leave every shelf empty even though provider search works.
+        // Honor the provider's declared request policy to avoid rate limiting.
         val sections = if (provider.sequentialMainPage) {
             val result = mutableListOf<Pair<String, List<SearchResponse>>>()
             val delayMs = if (page <= 1) provider.sequentialMainPageDelay
@@ -353,7 +366,11 @@ object SanyCloudStreamPluginRuntime {
                 categories.map { data -> async { fetchCategory(data) } }.awaitAll().flatten()
             }
         }
-        return sections.distinctBy { it.first.trim().lowercase() }
+        val distinct = sections.distinctBy { it.first.trim().lowercase() }
+        onDiagnostic?.invoke(
+            "SUMMARY: rawSections=${sections.size}, uniqueSections=${distinct.size}, rawItems=${sections.sumOf { it.second.size }}"
+        )
+        return distinct
     }
 
     suspend fun load(providerName: String, url: String): LoadResponse? {
