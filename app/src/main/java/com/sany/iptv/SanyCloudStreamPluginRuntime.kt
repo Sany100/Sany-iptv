@@ -189,6 +189,28 @@ object SanyCloudStreamPluginRuntime {
     private val playbackLocks = ConcurrentHashMap<String, Mutex>()
     private const val PLAYBACK_CACHE_TTL_MS = 60 * 1000L
 
+    // TTL alone is not enough: expired entries otherwise remain strongly reachable
+    // forever when users search many different titles/providers in one app session.
+    private fun trimRuntimeCaches(now: Long = System.currentTimeMillis()) {
+        searchCache.entries.removeIf { now - it.value.savedAt >= SEARCH_CACHE_TTL_MS }
+        while (searchCache.size > 80) {
+            val oldest = searchCache.entries.minByOrNull { it.value.savedAt } ?: break
+            searchCache.remove(oldest.key, oldest.value)
+        }
+
+        homePageCache.entries.removeIf { now - it.value.savedAt >= HOME_PAGE_CACHE_TTL_MS }
+        while (homePageCache.size > 24) {
+            val oldest = homePageCache.entries.minByOrNull { it.value.savedAt } ?: break
+            homePageCache.remove(oldest.key, oldest.value)
+        }
+
+        playbackCache.entries.removeIf { now - it.value.savedAt >= PLAYBACK_CACHE_TTL_MS }
+        while (playbackCache.size > 80) {
+            val oldest = playbackCache.entries.minByOrNull { it.value.savedAt } ?: break
+            playbackCache.remove(oldest.key, oldest.value)
+        }
+    }
+
     suspend fun search(providerName: String, query: String, forceRefresh: Boolean = false): List<SearchResponse> {
         providersContext()?.let { SanyNetworkBypasses.configureCloudStream(it) }
         val provider = providers().firstOrNull { it.name.equals(providerName, ignoreCase = true) }
@@ -199,6 +221,7 @@ object SanyCloudStreamPluginRuntime {
                 it == com.lagradost.cloudstream3.TvType.AnimeMovie
         }
         val startedAt = System.currentTimeMillis()
+        trimRuntimeCaches(startedAt)
         val cacheKey = "${provider.name.lowercase()}:${normalizedQuery.lowercase()}"
         if (!forceRefresh) searchCache[cacheKey]?.takeIf {
             System.currentTimeMillis() - it.savedAt < SEARCH_CACHE_TTL_MS
@@ -241,6 +264,7 @@ object SanyCloudStreamPluginRuntime {
                 it == com.lagradost.cloudstream3.TvType.AnimeMovie
         }
         val startedAt = System.currentTimeMillis()
+        trimRuntimeCaches(startedAt)
         val cacheKey = "${provider.name.lowercase()}:$page"
         fun cachedResult(): List<HomePageList>? = homePageCache[cacheKey]?.takeIf {
             System.currentTimeMillis() - it.savedAt < HOME_PAGE_CACHE_TTL_MS
@@ -394,6 +418,7 @@ object SanyCloudStreamPluginRuntime {
                 it == com.lagradost.cloudstream3.TvType.AnimeMovie
         }
         val resolveStartedAt = System.currentTimeMillis()
+        trimRuntimeCaches(resolveStartedAt)
         if (isMovieProvider) Log.i(
             "SANY-MOVIE",
             "Source resolve started: provider=${provider.name} title=$title dataLength=${episodeData.length}"
