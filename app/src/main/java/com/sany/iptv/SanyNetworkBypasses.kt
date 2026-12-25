@@ -93,8 +93,8 @@ object SanyNetworkBypasses {
         if (current !== configuredCloudClient || cloudConfigKey != key) {
             // Bound queued HTTP work so provider homepages cannot exhaust the app heap
             // by opening dozens of simultaneous HTTP/2 response streams.
-            current.dispatcher.maxRequests = minOf(current.dispatcher.maxRequests, 24)
-            current.dispatcher.maxRequestsPerHost = minOf(current.dispatcher.maxRequestsPerHost, 6)
+            current.dispatcher.maxRequests = minOf(current.dispatcher.maxRequests, 12)
+            current.dispatcher.maxRequestsPerHost = minOf(current.dispatcher.maxRequestsPerHost, 4)
             val configured = client(context, current)
             com.lagradost.cloudstream3.app.baseClient = configured
             configuredCloudClient = configured
@@ -103,8 +103,8 @@ object SanyNetworkBypasses {
 
         val insecureCurrent = com.lagradost.cloudstream3.insecureApp.baseClient
         if (insecureCurrent !== configuredInsecureClient || insecureConfigKey != key) {
-            insecureCurrent.dispatcher.maxRequests = minOf(insecureCurrent.dispatcher.maxRequests, 12)
-            insecureCurrent.dispatcher.maxRequestsPerHost = minOf(insecureCurrent.dispatcher.maxRequestsPerHost, 4)
+            insecureCurrent.dispatcher.maxRequests = minOf(insecureCurrent.dispatcher.maxRequests, 6)
+            insecureCurrent.dispatcher.maxRequestsPerHost = minOf(insecureCurrent.dispatcher.maxRequestsPerHost, 2)
             val configured = client(context, insecureCurrent)
             com.lagradost.cloudstream3.insecureApp.baseClient = configured
             configuredInsecureClient = configured
@@ -137,7 +137,7 @@ object SanyNetworkBypasses {
         } else {
             builder.dns(okhttp3.Dns.SYSTEM)
         }
-        builder.connectionPool(okhttp3.ConnectionPool(4, 2, TimeUnit.MINUTES))
+        builder.connectionPool(okhttp3.ConnectionPool(2, 2, TimeUnit.MINUTES))
         return builder.build()
     }
 
