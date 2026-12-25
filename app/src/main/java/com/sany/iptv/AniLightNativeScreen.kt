@@ -228,8 +228,8 @@ class AniLightNativeScreen(
     fun create(): View {
         body = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            // Keep TV spacing untouched; smartphone Anime uses the same inset glass canvas as the app.
-            setPadding(if (useTvFocus) 0 else dp(12), 0, if (useTvFocus) 0 else dp(12), dp(24))
+            // Smartphone Anime homepage is edge-to-edge; Android TV layout is unchanged.
+            setPadding(0, 0, 0, dp(24))
             clipChildren = false
             clipToPadding = false
             setBackgroundColor(bg)
@@ -288,8 +288,7 @@ class AniLightNativeScreen(
 
         contentHost = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(if (useTvFocus) 0 else dp(2), dp(10),
-                if (useTvFocus) 0 else dp(2), dp(24))
+            setPadding(0, dp(10), 0, dp(24))
             clipChildren = false
             clipToPadding = false
         }
