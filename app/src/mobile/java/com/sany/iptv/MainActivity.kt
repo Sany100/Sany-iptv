@@ -2873,13 +2873,70 @@ class MainActivity : AppCompatActivity() {
                                                 }
                                             }
 
-                                            // Anime providers can publish many independent homepage categories.
-                                            // homePage() waits for every category and fails the entire request if
-                                            // the global 18s screen timeout expires. Fetch sections independently
-                                            // so a slow/empty category cannot hide the provider's other shelves.
-                                            // Do not let one stalled category keep the entire Anime
-                                            // homepage blank. Fetch provider shelves with a short bounded
-                                            // window; search fallback below can still populate the page.
+                                            // Seed the Anime homepage from the same provider search endpoint
+                                            // that powers working manual searches. Some extension getMainPage()
+                                            // implementations block inside synchronous network calls; coroutine
+                                            // timeouts cannot reliably interrupt those calls and previously kept
+                                            // the whole homepage blank while waiting for every category.
+                                            val queries = (
+                                                provider.mainPage.map { it.name.trim() } + listOf(
+                                                    "anime", "latest anime", "popular anime",
+                                                    "hindi dubbed anime", "dubbed anime", "ongoing anime",
+                                                    "completed anime", "action anime", "romance anime",
+                                                    "anime series", "anime movies", "one piece",
+                                                    "naruto", "demon slayer", "solo leveling",
+                                                    "jujutsu kaisen"
+                                                )
+                                            ).filter(String::isNotBlank).distinct().take(12)
+
+                                            val searchItems = kotlinx.coroutines.coroutineScope {
+                                                val completed = kotlinx.coroutines.channels.Channel<Pair<String, List<com.lagradost.cloudstream3.SearchResponse>>>(
+                                                    kotlinx.coroutines.channels.Channel.UNLIMITED
+                                                )
+                                                val jobs = queries.map { query ->
+                                                    launch(kotlinx.coroutines.Dispatchers.IO) {
+                                                        val results = runCatching {
+                                                            kotlinx.coroutines.withTimeout(12_000L) {
+                                                                SanyCloudStreamPluginRuntime.search(
+                                                                    provider.name,
+                                                                    query,
+                                                                    forceRefresh = true
+                                                                )
+                                                            }
+                                                        }.onFailure { error ->
+                                                            android.util.Log.w(
+                                                                "SANY-Anime-Home",
+                                                                "${provider.name} search '$query' failed: ${error.message}",
+                                                                error
+                                                            )
+                                                        }.getOrDefault(emptyList())
+                                                        completed.send(query to results)
+                                                    }
+                                                }
+                                                val collected = mutableListOf<com.lagradost.cloudstream3.SearchResponse>()
+                                                repeat(queries.size) {
+                                                    val (query, results) = completed.receive()
+                                                    android.util.Log.i(
+                                                        "SANY-Anime-Home",
+                                                        "${provider.name} homepage seed '$query': ${results.size} results"
+                                                    )
+                                                    if (results.isNotEmpty()) {
+                                                        collected.addAll(results)
+                                                        val partial = synchronized(accumulated) {
+                                                            accumulated.addAll(mapItems(results, "Anime"))
+                                                            buildShelves(accumulated.toList())
+                                                        }
+                                                        // Publish each completed query immediately. One slow
+                                                        // search must not prevent already-returned titles showing.
+                                                        runOnUiThread { onLoaded(partial) }
+                                                    }
+                                                }
+                                                jobs.forEach { it.join() }
+                                                collected.distinctBy { it.url.trim().lowercase() }
+                                            }
+
+                                            // Keep the extension's real category homepage as an additional
+                                            // source, but do not make it a prerequisite for showing results.
                                             val homepageSections = runCatching {
                                                 kotlinx.coroutines.withTimeout(18_000L) {
                                                     SanyCloudStreamPluginRuntime.homePageSections(
@@ -2891,7 +2948,7 @@ class MainActivity : AppCompatActivity() {
                                             }.onFailure { error ->
                                                 android.util.Log.w(
                                                     "SANY-Anime-Home",
-                                                    "${provider.name} homepage sections failed: ${error.message}",
+                                                    "${provider.name} homepage sections failed after search seed: ${error.message}",
                                                     error
                                                 )
                                             }.getOrDefault(emptyList())
@@ -2901,62 +2958,10 @@ class MainActivity : AppCompatActivity() {
                                             android.util.Log.i(
                                                 "SANY-Anime-Home",
                                                 "${provider.name} homepage response: sections=${homepageSections.size}, " +
-                                                    "items=${homepageItems.size}, categories=" +
-                                                    homepageSections.joinToString { "${it.first}:${it.second.size}" }
+                                                    "items=${homepageItems.size}, searchSeedItems=${searchItems.size}"
                                             )
-
-                                            val providerItems = if (homepageItems.isNotEmpty()) {
-                                                homepageItems
-                                            } else {
-                                                // Some extensions have a working search endpoint but
-                                                // publish empty/broken MainPage categories. Fall back
-                                                // to their own category names plus known Anime searches.
-                                                // Force refresh so an earlier empty response is not reused.
-                                                // Search endpoints are often healthier than a provider's
-                                                // homepage categories. Probe a wider set of broad Anime terms
-                                                // concurrently so at least one useful catalogue can seed Home.
-                                                val queries = (
-                                                    provider.mainPage.map { it.name.trim() } + listOf(
-                                                        "anime", "latest anime", "popular anime",
-                                                        "hindi dubbed anime", "dubbed anime", "ongoing anime",
-                                                        "completed anime", "action anime", "romance anime",
-                                                        "anime series", "anime movies", "one piece",
-                                                        "naruto", "demon slayer", "solo leveling",
-                                                        "jujutsu kaisen"
-                                                    )
-                                                ).filter(String::isNotBlank).distinct().take(12)
-                                                val queryResults = kotlinx.coroutines.coroutineScope {
-                                                    queries.map { query ->
-                                                        this.async(kotlinx.coroutines.Dispatchers.IO) {
-                                                            val result = runCatching {
-                                                                kotlinx.coroutines.withTimeout(9_000L) {
-                                                                    SanyCloudStreamPluginRuntime.search(
-                                                                        provider.name,
-                                                                        query,
-                                                                        forceRefresh = true
-                                                                    )
-                                                                }
-                                                            }.onFailure { error ->
-                                                                android.util.Log.w(
-                                                                    "SANY-Anime-Home",
-                                                                    "${provider.name} search '$query' failed: ${error.message}",
-                                                                    error
-                                                                )
-                                                            }.getOrDefault(emptyList())
-                                                            query to result
-                                                        }
-                                                    }.awaitAll()
-                                                }
-                                                queryResults.forEach { (query, results) ->
-                                                    android.util.Log.i(
-                                                        "SANY-Anime-Home",
-                                                        "${provider.name} fallback '$query': ${results.size} results"
-                                                    )
-                                                }
-                                                queryResults.flatMap { it.second }
-                                                    .let { results -> mapItems(results, "Anime") }
-                                                    .distinctBy { it.second.url.trim().lowercase() }
-                                            }
+                                            val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
+                                                .distinctBy { it.second.url.trim().lowercase() }
                                             android.util.Log.i(
                                                 "SANY-Anime-Home",
                                                 "${provider.name} final homepage item count=${providerItems.size}"
