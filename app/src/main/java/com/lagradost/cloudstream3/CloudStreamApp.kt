@@ -27,9 +27,6 @@ class CloudStreamApp {
             }
 
         @JvmStatic
-        fun getContext(): Context? = context
-
-        @JvmStatic
         fun Context.getActivity(): Activity? = when (this) {
             is Activity -> this
             is ContextWrapper -> baseContext.getActivity()
