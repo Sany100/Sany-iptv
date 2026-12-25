@@ -6699,7 +6699,7 @@ val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
                                 else -> 4000
                             }
                         } else if (section == "Live TV") {
-                            800
+                            2500
                         } else when {
                             wifiOn24Ghz -> 4500
                             wifiOnHighBand -> 2500
@@ -6718,12 +6718,7 @@ val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
                                 else -> 30000
                             }
                         } else if (section == "Live TV") {
-                            when {
-                                wifiOn24Ghz -> 30000
-                                wifiOnHighBand -> 18000
-                                highSpeedStreaming -> 24000
-                                else -> 20000
-                            }
+                            25000
                         } else when {
                             wifiOn24Ghz -> 36000
                             wifiOnHighBand -> 24000
@@ -6736,7 +6731,7 @@ val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
                         },
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 1800 else if (wifiOnHighBand) 1000 else 1500
-                        } else if (section == "Live TV") 400 else when {
+                        } else if (section == "Live TV") 1000 else when {
                             wifiOn24Ghz -> 1200
                             wifiOnHighBand -> 800
                             highSpeedStreaming -> 1200
@@ -6750,7 +6745,7 @@ val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
                         // Keep the rebuffer threshold below the selected minimum for every mode.
                         if (section == "Movies") {
                             if (wifiOn24Ghz) 3000 else if (wifiOnHighBand) 2000 else 3000
-                        } else if (section == "Live TV") 500 else when {
+                        } else if (section == "Live TV") 1800 else when {
                             wifiOn24Ghz -> 2500
                             wifiOnHighBand -> 1500
                             highSpeedStreaming -> 2500
