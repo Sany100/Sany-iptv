@@ -2438,7 +2438,7 @@ class MainActivity : AppCompatActivity() {
             else movieStreamingSourceRequests.add(source)
         }
         if (movieStreamingPlaybackStarted) {
-            val updated = preferredAutoPlaybackSources(movieStreamingSourceRequests)
+            val updated = preferredMovieAutoPlaybackSources(movieStreamingSourceRequests)
             if (updated.isNotEmpty()) {
                 animeFallbackRequests = updated
                 animeFallbackIndex = updated.indexOfFirst { it.url == currentChannel?.url }.takeIf { it >= 0 } ?: 0
@@ -2447,11 +2447,15 @@ class MainActivity : AppCompatActivity() {
             }
             return
         }
-        // Start as soon as the first playable extractor link arrives instead of
-        // waiting for every extractor/provider request to finish (up to 25 seconds).
-        val ordered = preferredAutoPlaybackSources(movieStreamingSourceRequests)
+
+        // Match Anime Series: collect the provider's complete extractor result before
+        // choosing a stream. Starting on the first callback often picks a slow/broken
+        // mirror simply because it happened to respond first.
+        if (!finished) return
+
+        val ordered = preferredMovieAutoPlaybackSources(movieStreamingSourceRequests)
         if (ordered.isEmpty()) {
-            if (finished) toast("এই Movie/Episode-এর কোনো playable source পাওয়া যায়নি")
+            toast("এই Movie-এর কোনো playable source পাওয়া যায়নি")
             return
         }
         movieStreamingPlaybackStarted = true
@@ -2609,6 +2613,38 @@ class MainActivity : AppCompatActivity() {
                     Regex("(^|[^a-z])(hindi|hin|hi|dub)([^a-z]|$)").containsMatchIn(hint) -> 0
                     Regex("(^|[^a-z])(english|eng|en)([^a-z]|$)").containsMatchIn(hint) -> 1
                     else -> 2
+                }
+            }.thenBy { it.index }
+        ).map { it.value }
+    }
+
+    /** Rank Movie extractor links by audio preference, adaptive streaming, then practical quality. */
+    private fun preferredMovieAutoPlaybackSources(requests: List<SanyPlaybackRequest>): List<SanyPlaybackRequest> {
+        return requests.filter { it.url.isNotBlank() }.distinctBy { it.url }.withIndex().sortedWith(
+            compareBy<IndexedValue<SanyPlaybackRequest>> { indexed ->
+                val hint = "${indexed.value.provider} ${indexed.value.quality.orEmpty()}".lowercase()
+                when {
+                    Regex("(^|[^a-z])(hindi|hin|hi|dub)([^a-z]|$)").containsMatchIn(hint) -> 0
+                    Regex("(^|[^a-z])(english|eng|en)([^a-z]|$)").containsMatchIn(hint) -> 1
+                    else -> 2
+                }
+            }.thenBy { indexed ->
+                val request = indexed.value
+                val url = request.url.lowercase()
+                when {
+                    request.streamMimeType?.contains("mpegurl", true) == true || url.contains(".m3u8") -> 0
+                    request.streamMimeType?.contains("dash", true) == true || url.contains(".mpd") -> 1
+                    else -> 2
+                }
+            }.thenBy { indexed ->
+                val quality = Regex("(\\d{3,4})").find(indexed.value.quality.orEmpty())
+                    ?.groupValues?.get(1)?.toIntOrNull() ?: 0
+                when {
+                    quality == 1080 -> 0
+                    quality in 720..1079 -> 1
+                    quality in 480..719 -> 2
+                    quality > 1080 -> 3
+                    else -> 4
                 }
             }.thenBy { it.index }
         ).map { it.value }
