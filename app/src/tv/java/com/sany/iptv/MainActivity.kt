@@ -44,6 +44,9 @@ import android.webkit.WebViewClient
 import android.webkit.WebChromeClient
 import android.media.audiofx.LoudnessEnhancer
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.media3.common.MediaItem
 import androidx.media3.common.C
 import androidx.media3.common.MimeTypes
@@ -209,6 +212,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var categoryHeaderContainer: LinearLayout
     private lateinit var bottomNav: LinearLayout
     private lateinit var listContainer: LinearLayout
+    private var tvChannelRecycler: RecyclerView? = null
+    private var tvChannelAdapter: TvChannelAdapter? = null
     private var playerScreen: FrameLayout? = null
     private var animeEpisodePanel: View? = null
     private var animeCenterPlayButton: TextView? = null
@@ -3933,6 +3938,89 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+
+    /**
+     * Recycled TV channel rows: only visible rows plus a small cache are kept alive.
+     * This avoids inflating hundreds of channel/logo/text views on low-RAM TVs.
+     */
+    private inner class TvChannelAdapter(
+        private var items: List<Channel>
+    ) : RecyclerView.Adapter<TvChannelAdapter.ChannelHolder>() {
+        inner class ChannelHolder(val row: LinearLayout) : RecyclerView.ViewHolder(row) {
+            val number = TextView(this@MainActivity)
+            val logo = ImageView(this@MainActivity)
+            val fallback = TextView(this@MainActivity)
+            val logoFrame = FrameLayout(this@MainActivity)
+            val details = LinearLayout(this@MainActivity)
+            val name = TextView(this@MainActivity)
+            val group = TextView(this@MainActivity)
+            init {
+                row.orientation = LinearLayout.HORIZONTAL
+                row.gravity = Gravity.CENTER_VERTICAL
+                row.setPadding(dp(10), dp(8), dp(10), dp(8))
+                row.background = rounded(panel2, 12)
+                applyTvFocusStyle(row)
+                number.gravity = Gravity.CENTER
+                number.setTextColor(accent)
+                number.textSize = 12f
+                number.typeface = Typeface.DEFAULT_BOLD
+                row.addView(number, LinearLayout.LayoutParams(dp(30), dp(46)))
+                logo.scaleType = ImageView.ScaleType.FIT_CENTER
+                logo.background = rounded(panel2, 10)
+                logo.setPadding(dp(4), dp(4), dp(4), dp(4))
+                fallback.gravity = Gravity.CENTER
+                fallback.textSize = 18f
+                fallback.typeface = Typeface.DEFAULT_BOLD
+                fallback.setTextColor(accent)
+                logoFrame.addView(logo, FrameLayout.LayoutParams(-1, -1))
+                logoFrame.addView(fallback, FrameLayout.LayoutParams(-1, -1))
+                row.addView(logoFrame, LinearLayout.LayoutParams(dp(46), dp(46)))
+                details.orientation = LinearLayout.VERTICAL
+                details.setPadding(dp(12), 0, dp(6), 0)
+                name.textSize = 14f
+                name.typeface = Typeface.DEFAULT_BOLD
+                group.textSize = 11f
+                group.setTextColor(muted)
+                details.addView(name)
+                details.addView(group)
+                row.addView(details, LinearLayout.LayoutParams(0, -2, 1f))
+            }
+        }
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChannelHolder =
+            ChannelHolder(LinearLayout(this@MainActivity))
+        override fun getItemCount(): Int = items.size
+        override fun onBindViewHolder(holder: ChannelHolder, position: Int) {
+            val channel = items[position]
+            val playing = currentChannel?.url == channel.url
+            holder.number.text = (position + 1).toString().padStart(2, '0')
+            holder.name.text = channel.name
+            holder.name.setTextColor(if (playing) 0xFF72B9FF.toInt() else white)
+            holder.group.text = channel.group.ifBlank { "Other" }
+            holder.fallback.text = channel.name.take(1).uppercase()
+            holder.logo.setImageDrawable(null)
+            holder.fallback.visibility = View.VISIBLE
+            holder.logo.tag = null
+            val logoUrl = channel.logo?.takeIf { it.startsWith("http://", true) || it.startsWith("https://", true) }
+            if (logoUrl != null) {
+                holder.logo.tag = logoUrl
+                loadCachedChannelLogo(holder.logo, holder.fallback, logoUrl, allowNetworkFetch = false)
+            }
+            holder.row.background = if (playing) GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                intArrayOf(0xFF126BDF.toInt(), 0xEE0845A4.toInt(), 0xDD071F52.toInt())
+            ).apply {
+                cornerRadius = dp(14).toFloat()
+                setStroke(dp(2), 0xFF35B8FF.toInt())
+            } else rounded(panel2, 12)
+            holder.row.setOnClickListener { play(channel) }
+            holder.row.contentDescription = "Play ${channel.name}"
+        }
+        fun submit(newItems: List<Channel>) {
+            items = newItems
+            notifyDataSetChanged()
+        }
+    }
+
     private fun renderChannelRows(container: LinearLayout) {
         container.removeAllViews()
         val renderToken = ++channelRenderGeneration
@@ -3948,10 +4036,36 @@ class MainActivity : AppCompatActivity() {
             return
         }
         if (prefs.getString("channel_view_mode", "list") == "grid") {
+            tvChannelRecycler?.let { (it.parent as? ViewGroup)?.removeView(it) }
+            tvChannelRecycler = null
+            tvChannelAdapter = null
             renderTvChannelCards(container, filtered)
             return
         }
-        val channelsToRender = if (isTvDevice) filtered else filtered.take(displayedLimit)
+        if (isTvDevice) {
+            val recycler = tvChannelRecycler ?: RecyclerView(this).apply {
+                layoutManager = LinearLayoutManager(this@MainActivity, RecyclerView.VERTICAL, false)
+                itemAnimator = null
+                setHasFixedSize(true)
+                setItemViewCacheSize(10)
+                recycledViewPool.setMaxRecycledViews(0, 16)
+                isNestedScrollingEnabled = true
+                overScrollMode = View.OVER_SCROLL_NEVER
+                setBackgroundColor(bg)
+                tvChannelAdapter = TvChannelAdapter(filtered)
+                adapter = tvChannelAdapter
+                tvChannelRecycler = this
+            }
+            if (recycler.parent !== container) {
+                (recycler.parent as? ViewGroup)?.removeView(recycler)
+                container.removeAllViews()
+                container.addView(recycler, LinearLayout.LayoutParams(-1, -1))
+            } else {
+                tvChannelAdapter?.submit(filtered)
+            }
+            return
+        }
+        val channelsToRender = filtered.take(displayedLimit)
         var renderIndex = 0
         fun renderNextChannelBatch() {
             if (renderToken != channelRenderGeneration || (isTvDevice && section != "Live TV")) return
