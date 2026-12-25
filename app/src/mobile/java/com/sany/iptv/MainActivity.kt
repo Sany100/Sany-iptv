@@ -4060,12 +4060,7 @@ val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
                 alpha = 1f
                 setPadding(0, dp(4), 0, 0)
             }
-            // Keep the SANY IPTV watermark indicator visible without blinking.
-            val liveDot = text("●", 9, Color.rgb(0, 235, 90), true).apply {
-                contentDescription = "SANY IPTV indicator"
-                alpha = 1f
-            }
-            watermarkLine.addView(liveDot, LinearLayout.LayoutParams(-2, -2))
+            // Keep the SANY IPTV watermark text; remove only the green dot.
             watermarkLine.addView(text("SANY IPTV", 8, accent, true).apply {
                 letterSpacing = 0.12f
                 setPadding(dp(4), 0, 0, 0)
