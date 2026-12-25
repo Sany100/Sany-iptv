@@ -2780,9 +2780,16 @@ class MainActivity : AppCompatActivity() {
                                 .replace(Regex("\\s+"), " ")
                             grouped.getOrPut(providerLabel to category) { mutableListOf() }.add(item)
                         }
-                        return grouped.map { (key, items) ->
-                            SanyProviderShelf(key.first, "${key.first} • ${key.second}", items)
-                        }
+                        return grouped.entries
+                            .sortedWith(
+                                compareBy<Map.Entry<Pair<String, String>, MutableList<SanyProviderItem>>> {
+                                    if (it.key.first.equals("Animesalt", ignoreCase = true)) 0 else 1
+                                }.thenBy { it.key.second.lowercase() }
+                            )
+                            .map { entry ->
+                                val key = entry.key
+                                SanyProviderShelf(key.first, "${key.first} • ${key.second}", entry.value)
+                            }
                     }
 
                     try {
