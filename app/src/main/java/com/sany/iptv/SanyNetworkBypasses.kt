@@ -26,6 +26,7 @@ object SanyNetworkBypasses {
     @Volatile private var configuredCloudClient: OkHttpClient? = null
     @Volatile private var configuredInsecureClient: OkHttpClient? = null
     @Volatile private var cloudConfigKey: String? = null
+    @Volatile private var insecureConfigKey: String? = null
     @Volatile private var repositoryClient: OkHttpClient? = null
     @Volatile private var repositoryConfigKey: String? = null
 
@@ -101,12 +102,13 @@ object SanyNetworkBypasses {
         }
 
         val insecureCurrent = com.lagradost.cloudstream3.insecureApp.baseClient
-        if (insecureCurrent !== configuredInsecureClient || cloudConfigKey != key) {
+        if (insecureCurrent !== configuredInsecureClient || insecureConfigKey != key) {
             insecureCurrent.dispatcher.maxRequests = minOf(insecureCurrent.dispatcher.maxRequests, 12)
             insecureCurrent.dispatcher.maxRequestsPerHost = minOf(insecureCurrent.dispatcher.maxRequestsPerHost, 4)
             val configured = client(context, insecureCurrent)
             com.lagradost.cloudstream3.insecureApp.baseClient = configured
             configuredInsecureClient = configured
+            insecureConfigKey = key
         }
     }
 
