@@ -2860,15 +2860,13 @@ class MainActivity : AppCompatActivity() {
                                             // homePage() waits for every category and fails the entire request if
                                             // the global 18s screen timeout expires. Fetch sections independently
                                             // so a slow/empty category cannot hide the provider's other shelves.
-                                            val homepageItems = runCatching {
-                                                kotlinx.coroutines.withTimeout(45_000L) {
+                                            val homepageSections = runCatching {
+                                                kotlinx.coroutines.withTimeout(60_000L) {
                                                     SanyCloudStreamPluginRuntime.homePageSections(
                                                         provider.name,
                                                         page = 1,
-                                                        shelfTimeoutMs = 20_000L
-                                                    ).flatMap { (categoryName, items) ->
-                                                        mapItems(items, categoryName)
-                                                    }
+                                                        shelfTimeoutMs = 25_000L
+                                                    )
                                                 }
                                             }.onFailure { error ->
                                                 android.util.Log.w(
@@ -2877,35 +2875,66 @@ class MainActivity : AppCompatActivity() {
                                                     error
                                                 )
                                             }.getOrDefault(emptyList())
+                                            val homepageItems = homepageSections.flatMap { (categoryName, items) ->
+                                                mapItems(items, categoryName)
+                                            }
+                                            android.util.Log.i(
+                                                "SANY-Anime-Home",
+                                                "${provider.name} homepage response: sections=${homepageSections.size}, " +
+                                                    "items=${homepageItems.size}, categories=" +
+                                                    homepageSections.joinToString { "${it.first}:${it.second.size}" }
+                                            )
 
                                             val providerItems = if (homepageItems.isNotEmpty()) {
                                                 homepageItems
                                             } else {
-                                                // Search fallback queries run concurrently. The old
-                                                // sequential loop could block the whole Anime page
-                                                // for close to a minute when a provider was slow.
-                                                val queries = listOf(
-                                                    "anime", "popular anime",
-                                                    "latest anime", "hindi dubbed anime"
-                                                )
-                                                kotlinx.coroutines.coroutineScope {
+                                                // Some extensions have a working search endpoint but
+                                                // publish empty/broken MainPage categories. Fall back
+                                                // to their own category names plus known Anime searches.
+                                                // Force refresh so an earlier empty response is not reused.
+                                                val queries = (
+                                                    listOf(
+                                                        "anime", "popular anime", "latest anime",
+                                                        "hindi dubbed anime", "one piece", "naruto",
+                                                        "demon slayer", "solo leveling"
+                                                    ) + provider.mainPage.map { it.name.trim() }
+                                                ).filter(String::isNotBlank).distinct().take(12)
+                                                val queryResults = kotlinx.coroutines.coroutineScope {
                                                     queries.map { query ->
                                                         this.async(kotlinx.coroutines.Dispatchers.IO) {
-                                                            runCatching {
-                                                                kotlinx.coroutines.withTimeout(8_000L) {
-                                                                    SanyCloudStreamPluginRuntime.search(provider.name, query)
+                                                            val result = runCatching {
+                                                                kotlinx.coroutines.withTimeout(12_000L) {
+                                                                    SanyCloudStreamPluginRuntime.search(
+                                                                        provider.name,
+                                                                        query,
+                                                                        forceRefresh = true
+                                                                    )
                                                                 }
                                                             }.onFailure { error ->
                                                                 android.util.Log.w(
                                                                     "SANY-Anime-Home",
-                                                                    "${provider.name} search '$query' failed: ${error.message}"
+                                                                    "${provider.name} search '$query' failed: ${error.message}",
+                                                                    error
                                                                 )
                                                             }.getOrDefault(emptyList())
+                                                            query to result
                                                         }
-                                                    }.awaitAll().flatten()
-                                                }.let { results -> mapItems(results, "Anime") }
-                                                    .distinctBy { it.second.title.trim().lowercase() }
+                                                    }.awaitAll()
+                                                }
+                                                queryResults.forEach { (query, results) ->
+                                                    android.util.Log.i(
+                                                        "SANY-Anime-Home",
+                                                        "${provider.name} fallback '$query': ${results.size} results"
+                                                    )
+                                                }
+                                                queryResults.flatMap { it.second }
+                                                    .let { results -> mapItems(results, "Anime") }
+                                                    .distinctBy { it.second.url.trim().lowercase() }
                                             }
+                                            android.util.Log.i(
+                                                "SANY-Anime-Home",
+                                                "${provider.name} final homepage item count=${providerItems.size}"
+                                            )
 
                                             if (providerItems.isNotEmpty()) {
                                                 val snapshot = synchronized(accumulated) {
