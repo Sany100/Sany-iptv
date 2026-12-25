@@ -2765,6 +2765,11 @@ class MainActivity : AppCompatActivity() {
                     val accumulated = java.util.Collections.synchronizedList(
                         mutableListOf<Pair<String, SanyProviderItem>>()
                     )
+                    val animeDiagnostics = java.util.Collections.synchronizedList(mutableListOf<String>())
+                    fun recordAnimeDiagnostic(message: String) {
+                        android.util.Log.i("SANY-Anime-Home-DIAG", message)
+                        animeDiagnostics.add(message)
+                    }
                     fun buildShelves(entries: List<Pair<String, SanyProviderItem>>): List<SanyProviderShelf> {
                         // Animesalt owns the first homepage block. Its real provider categories
                         // render first; Animedubhindi's own category/banner shelves follow below
@@ -2805,7 +2810,9 @@ class MainActivity : AppCompatActivity() {
                             var animeSyncFailures = emptyList<String>()
                             val installedAnimeFiles = SanyExtensionRepositories.syncOfficialAnimePlugins(applicationContext)
                             animeSyncFailures = installedAnimeFiles.failures
+                            recordAnimeDiagnostic("Sync: packages=" + installedAnimeFiles.packages.map { it.name })
                             installedAnimeFiles.failures.forEach {
+                                recordAnimeDiagnostic("Sync failure: " + it)
                                 android.util.Log.e("SANY-Anime-Home", "Anime extension sync: $it")
                             }
                             val approvedProviderPackageByName = linkedMapOf<String, String>()
@@ -2816,8 +2823,10 @@ class MainActivity : AppCompatActivity() {
                                 SanyCloudStreamPluginRuntime.unload(packageFile)
                                 val loaded = SanyCloudStreamPluginRuntime.load(applicationContext, packageFile)
                                 if (!loaded.success) {
+                                    recordAnimeDiagnostic(packageFile.name + ": LOAD FAILED — " + loaded.error)
                                     android.util.Log.e("SANY-Anime-Home", "Extension load failed: ${packageFile.name}: ${loaded.error}")
                                 } else {
+                                    recordAnimeDiagnostic(packageFile.name + ": loaded; providers=" + loaded.providerNames.joinToString().ifBlank { "(none)" })
                                     loaded.providerNames.forEach { providerName ->
                                         approvedProviderPackageByName[providerName.trim().lowercase()] =
                                             packageFile.nameWithoutExtension
@@ -2856,6 +2865,8 @@ class MainActivity : AppCompatActivity() {
                                     if (sourceFile.contains("Animesalt", ignoreCase = true) ||
                                         provider.name.contains("Animesalt", ignoreCase = true)) 0 else 1
                                 }
+                            recordAnimeDiagnostic("Runtime registry=" + registeredAnimeProviders.size + "; approved providers=" + animeProviders.size)
+                            if (animeProviders.isEmpty()) recordAnimeDiagnostic("STOP: no approved Anime provider registered")
                             android.util.Log.i(
                                 "SANY-Anime-Home",
                                 "Verified Anime provider count=${animeProviders.size}; syncFailures=${animeSyncFailures.joinToString()}"
@@ -2927,6 +2938,7 @@ class MainActivity : AppCompatActivity() {
                                             val homepageItems = homepageSections.flatMap { (categoryName, items) ->
                                                 mapItems(items, categoryName)
                                             }
+                                            recordAnimeDiagnostic((animeSourceLabel.ifBlank { provider.name }) + ": homepage sections=" + homepageSections.size + ", mappedItems=" + homepageItems.size)
                                             android.util.Log.i(
                                                 "SANY-Anime-Home",
                                                 "${provider.name} homepage response: sections=${homepageSections.size}, items=${homepageItems.size}"
@@ -3027,16 +3039,20 @@ val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
                                 buildShelves(accumulated.toList())
                             }
                             if (finalShelves.isEmpty()) {
+                                recordAnimeDiagnostic("FINAL: shelves=0; all provider data was empty or filtered")
                                 android.util.Log.e(
                                     "SANY-Anime-Home",
                                     "No Anime shelves loaded. Registered providers=${animeProviders.size}; sync failures=${animeSyncFailures.joinToString()}"
                                 )
-                                runOnUiThread { onLoaded(emptyList()) }
+                                val diagnosticShelf = SanyProviderShelf("__SANY_DIAGNOSTIC__", "Diagnostic", emptyList(), animeDiagnostics.joinToString("\n").ifBlank { "No diagnostic details were collected." })
+                                runOnUiThread { onLoaded(listOf(diagnosticShelf)) }
                             }
                         }
                     } catch (error: Throwable) {
+                        recordAnimeDiagnostic("FATAL: " + error.javaClass.simpleName + ": " + error.message)
                         android.util.Log.e("SANY-Anime-Home", "Could not load Anime extension homepage", error)
-                        runOnUiThread { onLoaded(emptyList()) }
+                        val diagnosticShelf = SanyProviderShelf("__SANY_DIAGNOSTIC__", "Diagnostic", emptyList(), animeDiagnostics.joinToString("\n").ifBlank { "Fatal error: " + error.message })
+                        runOnUiThread { onLoaded(listOf(diagnosticShelf)) }
                     }
                 }
             }
