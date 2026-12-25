@@ -732,10 +732,13 @@ class NativeMoviesScreen(
         scroller.addView(rail)
         val screenWidthDp = context.resources.displayMetrics.widthPixels /
             context.resources.displayMetrics.density
-        // Show three movie banners across the homepage shelf before horizontal scrolling.
-        val cardWidth = ((screenWidthDp - 24f) / 3f).toInt().coerceAtLeast(96)
-        val posterHeight = (cardWidth * 1.45f).toInt()
-        cards.forEach { item ->
+        // Show exactly three banners on phones and four on Android TV.
+        val visibleCount = if (useTvFocus) 4 else 3
+        val horizontalInset = if (useTvFocus) 28f else 12f
+        val cardWidth = ((screenWidthDp - horizontalInset) / visibleCount).toInt().coerceAtLeast(96)
+        // Slightly taller phone posters make the three visible Movie banners easier to see.
+        val posterHeight = (cardWidth * if (useTvFocus) 1.45f else 1.58f).toInt()
+        cards.take(visibleCount).forEach { item ->
             val tile = LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER_HORIZONTAL
