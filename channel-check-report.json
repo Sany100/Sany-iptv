@@ -1,11 +1,11 @@
 {
-  "checked_at_utc": "2026-12-25T06:28:59+00:00",
+  "checked_at_utc": "2026-12-25T06:32:19+00:00",
   "total": 670,
   "unique_urls": 667,
   "counts": {
-    "Working": 527,
-    "Offline": 48,
-    "Restricted": 60,
+    "Working": 529,
+    "Offline": 45,
+    "Restricted": 61,
     "Error": 35
   },
   "note": "Reachability check only; not a guarantee of continuous playback. Playlist entries were not modified.",
@@ -452,8 +452,8 @@
       "name": "Arabica TV",
       "url": "http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8#skym3u.dev",
       "status": "Error",
-      "http_code": null,
-      "detail": "URLError: <urlopen error [Errno 111] Connection refused>"
+      "http_code": 500,
+      "detail": "HTTP 500"
     },
     {
       "name": "Arirang",
@@ -633,7 +633,7 @@
       "url": "https://apollo.ihostman.com:8002/stream?icy=https",
       "status": "Error",
       "http_code": null,
-      "detail": "URLError: <urlopen error [Errno 113] No route to host>"
+      "detail": "URLError: <urlopen error timed out>"
     },
     {
       "name": "Bangla TV",
@@ -917,10 +917,9 @@
     {
       "name": "CMAC TV",
       "url": "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-2/live.m3u8",
-      "status": "Working",
-      "http_code": 206,
-      "detail": "HTTP stream endpoint responded",
-      "final_url": "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-2/live.m3u8"
+      "status": "Restricted",
+      "http_code": 403,
+      "detail": "HTTP 403"
     },
     {
       "name": "CMC TV",
@@ -1456,7 +1455,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "http://1716770.2734260009.aftermarketbulk.com/live/1Aoen7elp5/IgMJ60tmAa/19741.ts?token=ShJcU0BbQQNHDAJbBFZRDwAFAVFTBFQAUFUBA1xUBgUEVlJTUgFbDFAbGBpEF0dcWF1vWQIXXlAIVVYGSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWw9UXAMDBQgYEENaBxtfGwMOBlQGDxscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHBdVUhcXU1aClQWFBUBXE1LUURVRA9GUgdbVhVJRlBdRF5AQEoRWRswahYUFQZNTVxeQ1kJW0ZbExYRFUlGWkFuQlFBR0EGWAhcRhoNQQUbFRJdUR5qBw5fDAdUEQ1cXEISDhACEU8bCFZaUUMMR2ZJWVQSXBdVUwFQVgVXRh8QREVdVhEJQQpQClcAVFMDAAlSUwNfVgAHUFRbDlJdBwJSCFZWVQRbGxg="
+      "final_url": "http://1716770.2734260009.aftermarketbulk.com/live/1Aoen7elp5/IgMJ60tmAa/19741.ts?token=ShJcU0BbQQNHWAwBDlFWX1sIBglfUAZZAQQBA1VWB1cGCAMHAFYGDlIbGBpEF0dcWF1vWQIXXlAIVVYGSUZGQVRCa1tXEVkbVA4FDgBUBRsVEkRZC1BGWwBVWw9UXAMBBQkYEENaBxtfGwMOBlQGDxscElUeQQETXwMOaAEBRVtSVRYIXUYPVUkbW1ZoB1BUWF5UElwXVEMdQAtEFUYJEHxZV0BcQAxfERl1QkIRUBsVElJZEkcFFVRAWBVWUQMLExwWUVxGDU0XQBYCFSR3GxUSVUgSUAoSWA0MFV9GR0ETHBZbQGwRXBZNRl1WDlBLGwoSAEQZRgxQGj1UCgpdV1JEXV1dQEEDRwgWFBUOWldQRF9COUUNBRNYQAZXVAEGAwIWHhFGFlABGw4aU1sFXA0EBwVTBFUFA1VbVFBWUQsFBANWVVFSWAEPBQ4VHg=="
     },
     {
       "name": "Disney Channel India",
@@ -1675,9 +1674,10 @@
     {
       "name": "EPIX TV",
       "url": "https://tvsen3.aynaott.com/Ah3tLAfA/index.m3u8",
-      "status": "Offline",
-      "http_code": 404,
-      "detail": "HTTP 404"
+      "status": "Working",
+      "http_code": 206,
+      "detail": "HTTP stream endpoint responded",
+      "final_url": "https://tvsen3.aynaott.com/Ah3tLAfA/index.m3u8"
     },
     {
       "name": "Espn",
@@ -1832,7 +1832,7 @@
       "url": "http://23.237.104.27:8080/USA_FS1/index.m3u8",
       "status": "Error",
       "http_code": null,
-      "detail": "URLError: <urlopen error [Errno 113] No route to host>"
+      "detail": "URLError: <urlopen error timed out>"
     },
     {
       "name": "Fox Weather",
@@ -2133,7 +2133,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "http://1204786.1567738636.favermeto.com/live/YqXTywueEV/damp2purchase/423.ts?token=ShJcU0BbQQNHXFAMBgAHDVxWAgRWBgVUCFNbBQcHUFQBUgYLBlBVDVUbGBpEF0dcWF1vWQIXXlUDUU4VEBdWQG5ZUBAJEVILVQ0DAAFBGRtNWV1VRA9VVghaUw9VVQYDHRJEW1cRWRtWCgUMBlEDGxUSVUgSUBYPUA49UwASWlFUEg5cRl8PFUdWWmdTBlhYV1QSCkQFRk0TCxFHR14Rc1xRTl1dHQBWCBsYGlUKQUtYRFUSXBdTVgdaQBtHB1xHX0RGSxEJQWw2GxgaUhtBXFdDWV8IF15DRRFAG0cNQG1DVUdGQVYCVABLFgIVUxcVG11RSDlWCw9fBwFDDAtdQRMKFgMRH0FUClddTFgRaklQVBIKRARTVwlaWxVJRkZHWFQWCBFQBwBTDwFaA1VXWgFRCAMDUVBXAFpXB1MBUlYIBAAEAREe"
+      "final_url": "http://1204786.1567738636.favermeto.com/live/YqXTywueEV/damp2purchase/423.ts?token=ShJcU0BbQQNHDFYNUgZTClwAAQJXV1RVVQdTDlVWBVdXCAxXBFZVClwbGBpEF0dcWF1vWQIXXlUDUU4VEBdWQG5ZUBAJEVILVQ0DAAFBGRtNWV1VRA9VVghaUw9VVwYAHRJEW1cRWRtWCgUMBlEDGxUSVUgSUBYPUA49UwASWlFUEg5cRl8PFUdWWmdTBlhYV1QSCkQFRk0TCxFHR14Rf1hTRl1AXAVNRXhOTUUGFxUbUllEFFQQBBNYQABSUgQQHRJXXUZdF0scGw4acCEXFRtVSEQDWxcIXgxADUcQQBAdEl1BbEEGShFLUVlaBkcbAxIAEkoXCQBJPQFYCwpWUUVZW1xAEVkbVBsYGloMW1BNX0JvFlwAQwtAUwBTXAsLExwWR0ZaBxtfGwNbAFYCDQkAVAdVAQBXB1JWU1wGBgJUVgEFVwAFCFIIFkU="
     },
     {
       "name": "India A vs Pakistan Shaheens - 22 Nov 2026 [ENG] - ACC Men's Asia Cup Rising Stars 2026",
@@ -3064,9 +3064,10 @@
     {
       "name": "News 1 India",
       "url": "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8?e=1784102555&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=48799eef4dce6bc5c63337d0e5a2312c",
-      "status": "Offline",
-      "http_code": 404,
-      "detail": "HTTP 404"
+      "status": "Working",
+      "http_code": 206,
+      "detail": "HTTP stream endpoint responded",
+      "final_url": "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8?e=1784102555&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=48799eef4dce6bc5c63337d0e5a2312c"
     },
     {
       "name": "News 21",
@@ -3120,7 +3121,7 @@
       "url": "http://23.237.104.27:8080/USA_NFL_NETWORK/index.m3u8",
       "status": "Error",
       "http_code": null,
-      "detail": "URLError: <urlopen error [Errno 113] No route to host>"
+      "detail": "URLError: <urlopen error timed out>"
     },
     {
       "name": "NH BollyFlix",
@@ -3325,7 +3326,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "https://dzkyvlfyge.erbvr.com/PeaceTvBangla/index.m3u8?sid=RcflfmLna0KqZAh28c5XXg"
+      "final_url": "https://dzkyvlfyge.erbvr.com/PeaceTvBangla/index.m3u8?sid=S1Of9LHjIECXrpypjpe9Qw"
     },
     {
       "name": "Peace TV Urdu HD",
@@ -3333,7 +3334,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "https://dzkyvlfyge.erbvr.com/PeaceTvUrdu/tracks-v4a1/mono.m3u8?sid=0ucGTTt5mEGBK_xclpwEuQ"
+      "final_url": "https://dzkyvlfyge.erbvr.com/PeaceTvUrdu/tracks-v4a1/mono.m3u8?sid=fJgfnRGopUO3yRPerJZCFg"
     },
     {
       "name": "Pear TV",
@@ -3578,7 +3579,7 @@
       "url": "https://apollo.ihostman.com/8002/stream",
       "status": "Error",
       "http_code": null,
-      "detail": "URLError: <urlopen error [Errno 113] No route to host>"
+      "detail": "URLError: <urlopen error timed out>"
     },
     {
       "name": "Raj Music Telugu",
@@ -3963,7 +3964,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "https://1716770.nineteen.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/422.ts?token=ShJcU0BbQQNHCVIBDloDXwxWAwVSBVdVCFAAAFEGUlQCAgJUClJWXwEbGBpEF0dcWF1vWQIXXlUDUE4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghaUw9VVQYLHRJEW1cRWRtWDQULB1YFGxUSVUgSUBYPUA49UwASWlFUEg5cRl8PFUdWWmdTBlhYV1QSCkQFRk0TCxFHR14Rc1xRTl1dHQBWCBsYGlUKQUtYRFUSXBdQWQRUQBtHB1xHX0RGSxEJQWw2GxgaUhtBXFdDWV8IF15DRRFAG0cNQG1DVUdGQVYCVABLFgIVUxcVG11RSDlWCw9fBwFDDAtdQRMKFgMRH0FUClddTFgRaklQVBIKRABRUQBTUBVJRkZHWFQWCBFQVVtcWFFcBlQEWF1TAFYCBl0HVwYDD1NXAAMCBAIEAREe"
+      "final_url": "https://1716770.nineteen.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/422.ts?token=ShJcU0BbQQNHWwAIBQAHDglSUwJXUVEFBVsHVFdQCgFQVg0LAwdUCFcbGBpEF0dcWF1vWQIXXlUDUE4VEBdWQG5ZUBAJEVIOVA8DDwdBGRtNWV1VRA9VVghaUw9VVwUAHRJEW1cRWRtWDQULB1YFGxUSVUgSUBYPUA49UwASWlFUEg5cRl8PFUdWWmdTBlhYV1QSCkQFRk0TCxFHR14Rf1hTRl1AXAVNRXhOTUUGFxUbUllEFFQQBBNYQANdUQoQHRJXXUZdF0scGw4acCEXFRtVSEQDWxcIXgxADUcQQBAdEl1BbEEGShFLUVlaBkcbAxIAEkoXCQBJPQFYCwpWUUVZW1xAEVkbVBsYGloMW1BNX0JvFlwAQwtAVwJVVQIAExwWR0ZaBxtfG1AOBFJXC19WAQcAAV0FBAZWUgABVgoDVFdQAQEFWlBcFkU="
     },
     {
       "name": "Sony ATTH",
@@ -4255,7 +4256,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHAQxZAwZWAA4DCVJeB1UEBldWD1IGAgBXAwBWBFJVWwAbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5dVQsCAAYEHhFDCl1HAxYLB1MGAA4AEhxEUBwVVBAMVgk7V1dHWVdXEQkNTAlVGBpYDWpdXF1RXgIXXkMBQE4VDBdDEAsSdV9SSQxXS1pbVRVPF1tQREJRElBGWxNTVgBRRh8QUl9BXEdBGhtfG2FrFU8XXEFEVV4VXAsPE1hAQxZGHxBYQ2tAVkAXSwBYWV1FQQ8bCRIcEgtUHD5SDQxZAAdHW15eRxAJEVIbSRtZV1kKQVZLb0BZAhdeQwBSVgZSXAAQHRJBR1pXQQNHXAUOVVEADwtRBgcCBFYHUFcEVFAGBFEGAFJTVQZWDgcbSQ=="
+      "final_url": "http://1716770.3285434280.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/130714.ts?token=ShJcU0BbQQNHCwJbU1oBDghRUlMCU1JUV1VVBFEGUFQEUgUFAQIGAFcbGBpEF0dcWF1vWQIXXlACUlUGUUgRR0JVRm1aV0EDRwgDCQFUAgkbHBJED1gBQwtTVQ5dVQsCAgYGHhFDCl1HAxYLB1MGAA4AEhxEUBwVVBAMVgk7V1dHWVdXEQkNTAlVGBpYDWpdXF1RXgIXXkMBQE4VDBdDEAsSeVtQQQxKCl9AGHYZQEtcEhwSBFwQE1AWBxVfRgIGBgMWHhFQDEwLTUZBFVkXfnsSHBIDTRAEXxELWAtGCRBFQxYeEVoQZhdcR0xFBlRUXEISCkQFRk0TDwNPOgdcXF9VV0ZaXA1KRwMWCRVPF1RWXllECUc7EVgGQA1HVQMGAAcMAREfQUwQUFAaDUFWXw0CCVICV1VVUlcAVAECAAtXCARUA1ZQCFwPBQwFAhdE"
     },
     {
       "name": "T Sports 7 (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6)",
@@ -4368,9 +4369,10 @@
     {
       "name": "The Q",
       "url": "https://tvsen6.aynaott.com/3PjZZahm/index.m3u8?e=1784102596&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=92ddc6a5821e135aef133dbd8b8b6fc7",
-      "status": "Offline",
-      "http_code": 404,
-      "detail": "HTTP 404"
+      "status": "Working",
+      "http_code": 206,
+      "detail": "HTTP stream endpoint responded",
+      "final_url": "https://tvsen6.aynaott.com/3PjZZahm/index.m3u8?e=1784102596&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=92ddc6a5821e135aef133dbd8b8b6fc7"
     },
     {
       "name": "The Walking Dead Universe",
@@ -4425,7 +4427,7 @@
       "status": "Working",
       "http_code": 200,
       "detail": "HTTP stream endpoint responded",
-      "final_url": "http://1716770.twenty.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/36.ts?token=ShJcU0BbQQNHCAAAB1pWAQAHVlEDVwJXBltTD1QAVlFQAQNTAlUCXAMbGBpEF0dcWF1vWQIXXlIHTkBCFgFBbVhUFggRAlQIUw4DCBVPF01QXVUSXARTWAlTWgdUUgMeE0BdVhEJQQpUAAQNBFcXFRtVSEQDRwoAXT0GUhMNUFcTClpHX19PGwpXa1xSDlRXXRIKElYXSENYERIVX0ZyX1BKW1wdUAxURxUWWl4XR1hNVRIKRAZSVgNAThUGC0ZcRUJNEAkRNmpHFRZdTxdQV0pZX15ED0YVQkBOFQwXbEBUQ0BAVlIOXBcbDhoHQRkbVFFIbwVaCg9UARZeCgpAEAsSBRAfEQ5WC1BAV0U8RVBdEgoSVwRcVgJVVRVJRkZHWFQWCBFXBQ9TCQ1ZA1dUXwFVVQUEBldQAwZRD1VSVVEECAVWBREe"
+      "final_url": "http://1716770.twenty.growthtry.com/live/1Aoen7elp5/IgMJ60tmAa/36.ts?token=ShJcU0BbQQNHAVBbAgZRCAxRCFRWBVYFVVBTVABRUlRTB1UHCwFaXFMbGBpEF0dcWF1vWQIXXlIHTkBCFgFBbVhUFggRAlQIUw4DCBVPF01QXVUSXARTWAlTWgdWUgAeE0BdVhEJQQpUAAQNBFcXFRtVSEQDRwoAXT0GUhMNUFcTClpHX19PGwpXa1xSDlRXXRIKElYXSENYERIVX0Z+W1JCW0FcVRcZJENBSlJBGRtbWURCB0EBQwtAUQFcVxEeE1NbR11HEUBHAxZ/dUEZG1xIRFUIRg0OX0BYFREXER4TWUdtQVYQTRdcVVVSERcDGwASHERYBRluAQ1ZCwFQRlhfWkERCUEIRxUWVVgNXE1WQm9AD1FGWxNTUw9SVwQFExwWR0ZaBxtfGwJaBVdWDgwCCQZUBlAAUFNQAABdVQEDUgIFAFEHWFQBFkU="
     },
     {
       "name": "TNT Music",
