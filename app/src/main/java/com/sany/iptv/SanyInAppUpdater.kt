@@ -219,8 +219,9 @@ object SanyInAppUpdater {
         }
 
         val dialog = builder.create()
-        dialog.setCancelable(!mandatory)
-        dialog.setCanceledOnTouchOutside(!mandatory)
+        // Keep the update prompt visible until the user chooses an explicit action.
+        dialog.setCancelable(false)
+        dialog.setCanceledOnTouchOutside(false)
         dialog.show()
     }
 
