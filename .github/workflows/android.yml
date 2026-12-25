@@ -122,6 +122,15 @@ jobs:
           gradle assembleMobileRelease assembleTvRelease -PAPP_VERSION_NAME="$VERSION" -PAPP_VERSION_CODE="$VERSION_CODE"
           cp app/build/outputs/apk/mobile/release/app-mobile-release.apk app-release.apk
           cp app/build/outputs/apk/tv/release/app-tv-release.apk app-tv-release.apk
+          # Verify both production APKs are signed and use the same release certificate.
+          APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          "$APKSIGNER" verify --verbose --print-certs app-release.apk | tee /tmp/mobile-signature.txt
+          "$APKSIGNER" verify --verbose --print-certs app-tv-release.apk | tee /tmp/tv-signature.txt
+          MOBILE_CERT="$(sed -n 's/.*certificate SHA-256 digest: //p' /tmp/mobile-signature.txt | head -n 1)"
+          TV_CERT="$(sed -n 's/.*certificate SHA-256 digest: //p' /tmp/tv-signature.txt | head -n 1)"
+          test -n "$MOBILE_CERT" && test -n "$TV_CERT"
+          test "$MOBILE_CERT" = "$TV_CERT" || (echo "Phone and TV APK release certificates do not match." && exit 1)
+          echo "Both APKs are verified and signed with the same release certificate."
           echo "RELEASE_VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "RELEASE_TAG=v$VERSION" >> "$GITHUB_ENV"
       - name: Publish signed APKs to GitHub Release
