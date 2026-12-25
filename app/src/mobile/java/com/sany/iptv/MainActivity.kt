@@ -4235,7 +4235,14 @@ class MainActivity : AppCompatActivity() {
 
     private fun renderBottomNav() {
         bottomNav.removeAllViews()
-        listOf("Live TV" to "⌂", "Live Sports" to "🏆", "Movies" to "▣", "Series" to "▤", "Settings" to "⚙").forEach { (name, symbol) ->
+        // Match the TV app's familiar section emblems and keep phone navigation aligned.
+        listOf(
+            "Live TV" to "📺",
+            "Live Sports" to "🏆",
+            "Movies" to "🎬",
+            "Series" to "▥",
+            "Settings" to "⚙"
+        ).forEach { (name, symbol) ->
             val active = section == name
             val item = LinearLayout(this).apply {
                 isFocusable = true
@@ -4306,10 +4313,11 @@ class MainActivity : AppCompatActivity() {
                 loadingRow.addView(navLabel)
                 item.addView(loadingRow, LinearLayout.LayoutParams(-1, -2))
             } else {
-                item.addView(text(symbol, if (name == "Live Sports") 20 else 22,
+                item.addView(text(symbol, if (name == "Live Sports") 19 else 18,
                     if (active) white else muted, true).apply {
                     gravity = Gravity.CENTER
                     includeFontPadding = false
+                    maxLines = 1
                 }, LinearLayout.LayoutParams(-1, dp(29)))
                 val label = if (name == "Series") "Anime Series" else name
                 val navLabel = text(label, 10,
