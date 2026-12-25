@@ -356,7 +356,7 @@ class AniLightNativeScreen(
                             // Discard legacy mixed caches (Live Sports/Movie shelves) left by
                             // earlier builds. Anime home is exclusively these two extensions.
                             if (title.isNotBlank() && url.isNotBlank() &&
-                                providerKey in setOf("animedubhindi", "animesalt")
+                                (providerKey.startsWith("animedubhindi") || providerKey.startsWith("animesalt"))
                             ) {
                                 add(SanyProviderItem(
                                     title = title,
@@ -470,20 +470,14 @@ class AniLightNativeScreen(
     }.getOrDefault(emptyList())
 
     private fun mergedAnimeHomeShelves(): List<SanyProviderShelf> {
-        val result = cachedProviderShelves.toMutableList()
-        readMovieAnimeShelves().forEach { movieShelf ->
-            val index = result.indexOfFirst { it.shelfName.equals(movieShelf.shelfName, true) }
-            if (index < 0) {
-                result.add(movieShelf)
-            } else {
-                val existing = result[index]
-                val combined = (existing.items + movieShelf.items).distinctBy {
-                    it.url.ifBlank { it.title.lowercase().replace(Regex("[^\\p{L}\\p{N}]"), "") }
-                }
-                result[index] = existing.copy(items = combined)
+        // Anime Series is restricted to the two approved Anime extensions.
+        // Do not import Anime categories from the separate Movie extension cache.
+        return cachedProviderShelves.filter { shelf ->
+            shelf.items.isNotEmpty() && shelf.items.all { item ->
+                val providerKey = item.sourceProvider.lowercase().replace(Regex("[^a-z0-9]"), "")
+                providerKey.startsWith("animedubhindi") || providerKey.startsWith("animesalt")
             }
         }
-        return result
     }
 
     /** Show exactly six Anime categories per numbered homepage page. */
