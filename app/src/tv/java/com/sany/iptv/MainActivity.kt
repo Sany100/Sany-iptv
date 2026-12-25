@@ -4044,7 +4044,7 @@ class MainActivity : AppCompatActivity() {
         }
         if (isTvDevice) {
             val recycler = tvChannelRecycler ?: RecyclerView(this).apply {
-                layoutManager = LinearLayoutManager(this@MainActivity, RecyclerView.VERTICAL, false)
+                layoutManager = LinearLayoutManager(this@MainActivity, LinearLayoutManager.VERTICAL, false)
                 itemAnimator = null
                 setHasFixedSize(true)
                 setItemViewCacheSize(10)
@@ -4056,12 +4056,11 @@ class MainActivity : AppCompatActivity() {
                 adapter = tvChannelAdapter
                 tvChannelRecycler = this
             }
+            tvChannelAdapter?.submit(filtered)
             if (recycler.parent !== container) {
                 (recycler.parent as? ViewGroup)?.removeView(recycler)
                 container.removeAllViews()
                 container.addView(recycler, LinearLayout.LayoutParams(-1, -1))
-            } else {
-                tvChannelAdapter?.submit(filtered)
             }
             return
         }
