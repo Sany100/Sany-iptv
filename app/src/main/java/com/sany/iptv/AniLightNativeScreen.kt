@@ -25,6 +25,8 @@ import java.net.URL
 import java.net.URLEncoder
 import kotlin.concurrent.thread
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CopyOnWriteArrayList
+import java.lang.ref.WeakReference
 import java.util.concurrent.Executors
 import java.io.File
 import android.util.LruCache
@@ -67,6 +69,10 @@ class AniLightNativeScreen(
         override fun sizeOf(key: String, value: Bitmap): Int = (value.byteCount / 1024).coerceAtLeast(1)
     }
     private val posterRequests = ConcurrentHashMap.newKeySet<String>()
+    // Multiple homepage renders can replace ImageViews while the same poster URL is
+    // still downloading. Keep every live target so the in-flight result reaches the
+    // currently visible page, not only the detached ImageView from the first render.
+    private val posterTargets = ConcurrentHashMap<String, CopyOnWriteArrayList<WeakReference<ImageView>>>()
     @Volatile private var posterCacheLastCleanupAt = 0L
     // One poster worker on low-RAM TVs avoids decode/network bursts while keeping
     // the full Anime catalogue available when the user opens the section.
@@ -2167,12 +2173,15 @@ class AniLightNativeScreen(
         }
 
     private fun loadImage(url: String, target: ImageView) {
+        target.tag = url
         posterMemoryCache.get(url)?.let { cached ->
-            target.tag = url
-            target.setImageBitmap(cached)
+            if (!cached.isRecycled) target.setImageBitmap(cached)
             return
         }
-        target.tag = url
+        // Register before checking the in-flight set. If a previous render is already
+        // downloading this URL, its completion will also update this newly-created view.
+        posterTargets.computeIfAbsent(url) { CopyOnWriteArrayList() }
+            .add(WeakReference(target))
         if (!posterRequests.add(url)) return
         posterExecutor.execute {
             var bitmap: Bitmap? = null
@@ -2219,8 +2228,12 @@ class AniLightNativeScreen(
                     posterMemoryCache.put(url, decoded)
                     bitmapTransferredToCache = true
                     ui.post {
-                        if (target.tag == url && !decoded.isRecycled) {
-                            target.setImageBitmap(decoded)
+                        val targets = posterTargets.remove(url).orEmpty()
+                        targets.forEach { reference ->
+                            val imageView = reference.get()
+                            if (imageView != null && imageView.tag == url && !decoded.isRecycled) {
+                                imageView.setImageBitmap(decoded)
+                            }
                         }
                     }
                 }
@@ -2244,6 +2257,9 @@ class AniLightNativeScreen(
                 if (!bitmapTransferredToCache) bitmap?.takeUnless { it.isRecycled }?.recycle()
             } finally {
                 posterRequests.remove(url)
+                // A failed download must not retain stale ImageViews; a later render
+                // can register a fresh target and retry the poster request.
+                if (bitmap == null) posterTargets.remove(url)
             }
         }
     }
