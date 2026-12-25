@@ -5121,7 +5121,11 @@ val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
                     }
                     if (newer) {
                         prefs.edit().putString("last_prompted_update_version", tag).apply()
-                        showSanyUpdateDialog(current, tag, "নতুন সংস্করণ উপলব্ধ।", apkUrl)
+                        val snoozedVersion = prefs.getString("app_update_snooze_version", null)
+                        val snoozeUntil = prefs.getLong("app_update_snooze_until", 0L)
+                        if (snoozedVersion != tag || System.currentTimeMillis() >= snoozeUntil) {
+                            showSanyUpdateDialog(current, tag, "নতুন সংস্করণ উপলব্ধ।", apkUrl)
+                        }
                     } else if (showUpToDate) {
                         showUpToDateDialog(current)
                     }
@@ -5281,11 +5285,17 @@ val providerItems = (homepageItems + mapItems(searchItems, "Anime"))
         })
         val dialog = AlertDialog.Builder(this)
             .setView(card)
-            .setNegativeButton("REMIND ME LATER") { reminderDialog, _ -> reminderDialog.dismiss() }
+            .setNegativeButton("REMIND ME LATER") { reminderDialog, _ ->
+                prefs.edit()
+                    .putString("app_update_snooze_version", latest)
+                    .putLong("app_update_snooze_until", System.currentTimeMillis() + 60L * 60L * 1000L)
+                    .apply()
+                reminderDialog.dismiss()
+            }
             .create()
-        // Let the user postpone the update; the hourly reminder will show it again.
-        dialog.setCancelable(true)
-        dialog.setCanceledOnTouchOutside(true)
+        // Only the explicit Remind Me Later or Download & Install actions may close this prompt.
+        dialog.setCancelable(false)
+        dialog.setCanceledOnTouchOutside(false)
         val actionRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
