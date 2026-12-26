@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at_utc": "2026-12-25T10:42:15.563144+00:00",
+  "generated_at_utc": "2026-12-26T10:10:19.828476+00:00",
   "primary_source": "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u",
   "custom_source": "playlist.custom.m3u",
   "channel_inventory_policy": "Merge existing inventory, refreshed primary upstream, imported archive, and custom playlist; deduplicate by normalized channel name and stream URL.",
@@ -10,7 +10,7 @@
       "name": "Primary upstream",
       "url": "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u",
       "status": "loaded",
-      "entries": 323
+      "entries": 327
     },
     {
       "name": "User uploaded playlist archive",
@@ -34,7 +34,7 @@
       "name": "iptv-org India country playlist",
       "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u",
       "status": "loaded",
-      "entries": 1825
+      "entries": 1827
     },
     {
       "name": "stazeng public Bangladesh IPTV playlist",
@@ -52,13 +52,13 @@
       "name": "BDIX-IPTV International",
       "url": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/International-Playlist.m3u",
       "status": "loaded",
-      "entries": 4230
+      "entries": 4229
     },
     {
       "name": "iptv-org public free channels",
       "url": "https://iptv-org.github.io/iptv/index.m3u",
       "status": "loaded",
-      "entries": 11468
+      "entries": 11482
     },
     {
       "name": "Free-TV official free-to-air collection",
@@ -233,6 +233,7 @@
       "name": "9x Jalwa",
       "group": "General",
       "urls": [
+        "https://fta.ektv.in/live/161/master.m3u8",
         "https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8?e=1784102591&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=6ff3e5a92d4d71f3fc281780d3831c05"
       ]
     },
@@ -417,8 +418,7 @@
       "name": "Amar Bangla",
       "group": "General",
       "urls": [
-        "http://115.187.41.216:8080/hls/amarbangla/index.m3u8",
-        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/amarbanglatv.stream/playlist.m3u8#skym3u.dev"
+        "http://115.187.41.216:8080/hls/amarbangla/index.m3u8"
       ]
     },
     {
@@ -970,6 +970,7 @@
       "name": "Channel I",
       "group": "Entertainment",
       "urls": [
+        "https://nkafmbewiff.gpcdn.net/tile_5/master.m3u8",
         "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channeli-8-org.stream/tracks-v1a1/mono.m3u8"
       ]
     },
@@ -1154,8 +1155,8 @@
       "name": "Cricket Gold",
       "group": "Sports",
       "urls": [
-        "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8?e=1784102657&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=46102f1b8150e3d7fda5eb1ee9ffd94e",
-        "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8?e=1784102529&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ae32567acc583949116a1ea5f4410044"
+        "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8?e=1784102529&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ae32567acc583949116a1ea5f4410044",
+        "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8?e=1784102657&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=46102f1b8150e3d7fda5eb1ee9ffd94e"
       ]
     },
     {
@@ -1179,6 +1180,7 @@
       "name": "Dangal",
       "group": "General",
       "urls": [
+        "https://live-dangal.akamaized.net/liveabr/playlist.m3u8",
         "https://tvsen6.aynaott.com/uS9QwrbB/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1f2a210560b673b66b0d398f2d6fc2fd"
       ]
     },
@@ -1187,8 +1189,7 @@
       "name": "Dangal 2",
       "group": "General",
       "urls": [
-        "https://live-dangal2.akamaized.net/liveabr/playlist.m3u8",
-        "https://tvsen6.aynaott.com/U8SSRsqP/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=e51e1a1419a8e13a78b319b915184125"
+        "https://live-dangal2.akamaized.net/liveabr/playlist.m3u8"
       ]
     },
     {
@@ -1700,8 +1701,8 @@
       "name": "Ekushe ETV",
       "group": "General",
       "urls": [
-        "https://ekusheyserver.com/etvlivesn.m3u8",
-        "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8"
+        "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8",
+        "https://ekusheyserver.com/etvlivesn.m3u8"
       ]
     },
     {
@@ -1965,8 +1966,8 @@
       "name": "G TV",
       "group": "General",
       "urls": [
-        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/gazibdz.stream/tracks-v1a1/mono.m3u8#skym3u.dev",
-        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8"
+        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8",
+        "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/gazibdz.stream/tracks-v1a1/mono.m3u8#skym3u.dev"
       ]
     },
     {
@@ -2046,6 +2047,7 @@
       "name": "Goldmines Bollywood",
       "group": "General",
       "urls": [
+        "https://tvsen6.aynaott.com/55xNrLdf/index.m3u8?e=1784102593&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=bdf9e0d52656d2f220337254a719a208",
         "https://samitaorigin.tangotv.in/GOLDMINESBOLLYWOOD/SAMITAORIGIN/index.m3u8"
       ]
     },
@@ -2118,6 +2120,7 @@
       "name": "HBO 2",
       "group": "Movies",
       "urls": [
+        "http://190.108.91.206:9050/play/a035/index.m3u8",
         "http://45.228.234.30:16000/play/a009/index.m3u8"
       ]
     },
@@ -2654,8 +2657,7 @@
       "name": "LIFE TIME",
       "group": "News",
       "urls": [
-        "http://edge02.cdn.omxx.net/live/en/us/unit/lifetime/index.m3u8",
-        "https://tvsen7.aynaott.com/lifetime/index.m3u8?e=1784102543&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=337f2f905c6a6c7884636d4b7919562d"
+        "http://edge02.cdn.omxx.net/live/en/us/unit/lifetime/index.m3u8"
       ]
     },
     {
@@ -2767,8 +2769,7 @@
       "name": "Matribhumi TV",
       "group": "General",
       "urls": [
-        "https://live.playmax.live/matribhumi/index.m3u8",
-        "http://live.playmax.live/matribhumi/index.m3u8#skym3u.dev"
+        "https://live.playmax.live/matribhumi/index.m3u8"
       ]
     },
     {
@@ -3224,6 +3225,7 @@
       "name": "News 21",
       "group": "News",
       "urls": [
+        "https://stream.ottlive.co.in/news21/index.m3u8",
         "http://103.190.133.68:1935/news21live/live/playlist.m3u8#skym3u.dev"
       ]
     },
@@ -3296,6 +3298,7 @@
       "name": "NHK World",
       "group": "News",
       "urls": [
+        "https://cdn.pishow.tv/ott/live/455/master.m3u8",
         "https://tvsen6.aynaott.com/xfJ3PuYS/index.m3u8?e=1784102545&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=dbc117649b51bf27bb2048647c01a038"
       ]
     },
@@ -3368,8 +3371,7 @@
       "name": "NTV Europe",
       "group": "Entertainment",
       "urls": [
-        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8",
-        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8#skym3u.dev"
+        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8"
       ]
     },
     {
@@ -3761,8 +3763,8 @@
       "name": "Rajdhani TV (1080p)",
       "group": "General",
       "urls": [
-        "https://stream.shariarsuvo.com/hls6/rajdhaniweb.m3u8",
-        "https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8"
+        "https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8",
+        "https://stream.shariarsuvo.com/hls6/rajdhaniweb.m3u8"
       ]
     },
     {
@@ -3834,6 +3836,7 @@
       "name": "Republic TV Bharat",
       "group": "News",
       "urls": [
+        "https://cdn.pishow.tv/ott/live/1053/master.m3u8",
         "https://tvsen6.aynaott.com/faGd3tuq/index.m3u8?e=1784102553&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=8133079644fb0609090a409e519aaa73"
       ]
     },
@@ -3882,8 +3885,8 @@
       "name": "Rongeen TV",
       "group": "Entertainment",
       "urls": [
-        "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8",
-        "https://server.thelegitpro.in/rongeentv/rongeentv/index.m3u8"
+        "https://server.thelegitpro.in/rongeentv/rongeentv/index.m3u8",
+        "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8"
       ]
     },
     {
@@ -3995,8 +3998,7 @@
       "name": "Sananda TV",
       "group": "Entertainment",
       "urls": [
-        "http://live-stream.amarbanglatv.in:8080/hls/sanandatv/index.m3u8",
-        "http://115.187.41.216:8080/sanandatv.ts"
+        "http://live-stream.amarbanglatv.in:8080/hls/sanandatv/index.m3u8"
       ]
     },
     {
@@ -4004,8 +4006,7 @@
       "name": "Sangeet Bangla",
       "group": "Music",
       "urls": [
-        "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8?e=1784102630&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=36c90e8e5a1cee8374378d93fb7c4971",
-        "https://fta.ektv.in/live/379/master.m3u8"
+        "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8?e=1784102630&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=36c90e8e5a1cee8374378d93fb7c4971"
       ]
     },
     {
@@ -4069,8 +4070,8 @@
       "name": "Shemaroo TV",
       "group": "General",
       "urls": [
-        "https://tvsen6.aynaott.com/D3NDt6gn/index.m3u8?e=1784102595&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=2347b8a1b6f0ba558b12440528ea38a5",
-        "https://airtelapp.shemaroo.com/shemarootv/smil:shemarootvadp.smil/playlist.m3u8"
+        "https://airtelapp.shemaroo.com/shemarootv/smil:shemarootvadp.smil/playlist.m3u8",
+        "https://tvsen6.aynaott.com/D3NDt6gn/index.m3u8?e=1784102595&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=2347b8a1b6f0ba558b12440528ea38a5"
       ]
     },
     {
@@ -4430,8 +4431,8 @@
       "name": "T Sports (1080p) (1) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2)",
       "group": "Sports",
       "urls": [
-        "http://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/130714.ts",
-        "http://rgkkw.live:80/live/1Aoen7elp5/IgMJ60tmAa/130714.ts"
+        "http://rgkkw.live:80/live/1Aoen7elp5/IgMJ60tmAa/130714.ts",
+        "http://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/130714.ts"
       ]
     },
     {
@@ -5399,8 +5400,8 @@
       "name": "Ekushey TV (480p)",
       "group": "General",
       "urls": [
-        "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8",
-        "https://ekusheyserver.com/etvlivesn.m3u8"
+        "https://ekusheyserver.com/etvlivesn.m3u8",
+        "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8"
       ]
     },
     {
@@ -5409,6 +5410,30 @@
       "group": "Entertainment",
       "urls": [
         "https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8#skym3u.dev"
+      ]
+    },
+    {
+      "key": "gazitv",
+      "name": "Gazi TV",
+      "group": "Sports",
+      "urls": [
+        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8"
+      ]
+    },
+    {
+      "key": "eurosport1",
+      "name": "Eurosport 1 (1080p) (Alternative)",
+      "group": "Sports",
+      "urls": [
+        "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1/live.livx/playlist.m3u8"
+      ]
+    },
+    {
+      "key": "eurosport2",
+      "name": "Eurosport 2 (Alternative)",
+      "group": "Sports",
+      "urls": [
+        "https://n-2-1.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2/live.livx/playlist.m3u8"
       ]
     },
     {
@@ -5427,15 +5452,6 @@
       "urls": [
         "https://mtv.sunplex.live/MAASRANGA/index.m3u8",
         "https://tvsen5.aynaott.com/maasrangatv/index.m3u8?e=1784102562&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=2044540ee613d44b1175f2885b2ab1ee"
-      ]
-    },
-    {
-      "key": "gazitv",
-      "name": "Gazi TV",
-      "group": "Sports",
-      "urls": [
-        "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8",
-        "https://tvsen5.aynaott.com/Ravc7gPCZpxk/index.m3u8?e=1784102565&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=36497099fc726a799b13d41016259efc"
       ]
     },
     {
