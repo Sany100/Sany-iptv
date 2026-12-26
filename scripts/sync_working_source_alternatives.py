@@ -15,9 +15,13 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 PLAYLIST = ROOT / "playlist.m3u"
-SOURCE_URL = "https://raw.githubusercontent.com/shidul100/Iptv/refs/heads/main/playlist.m3u"
+SOURCE_CONFIG = [
+    ("https://raw.githubusercontent.com/shidul100/Iptv/refs/heads/main/playlist.m3u",
+     {"a sports", "dangal", "jalsha movies", "eurosport 1 (1080p)", "eurosport 2"}),
+    ("https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/refs/heads/main/playlist.m3u",
+     {"cnn", "sangeet bangla", "goal tv", "cowboy movie channel"}),
+]
 MARKER = "# SANY-SOURCE-ALT: "
-APPROVED_NAMES = {"a sports", "dangal", "jalsha movies", "eurosport 1 (1080p)", "eurosport 2"}
 TIMEOUT = 12
 USER_AGENT = "SANY-IPTV-Source-Alternative-Checker/1.0"
 
@@ -76,14 +80,21 @@ def alternative_extinf(extinf: str, source_name: str) -> str:
 
 def main():
     original = PLAYLIST.read_text(encoding="utf-8-sig")
-    source = read_url(SOURCE_URL).decode("utf-8-sig", errors="replace")
-    source_entries = parse_entries(source)
-    candidates = [
-        item for item in source_entries
-        if item["name"].strip().casefold() in APPROVED_NAMES
-    ]
+    candidates = []
+    source_errors = []
+    for source_url, approved_names in SOURCE_CONFIG:
+        try:
+            source_text = read_url(source_url).decode("utf-8-sig", errors="replace")
+            source_entries = parse_entries(source_text)
+            candidates.extend(
+                item for item in source_entries
+                if item["name"].strip().casefold() in approved_names
+            )
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            source_errors.append(f"{source_url}: {exc}")
     if not candidates:
-        raise SystemExit("No approved source channels found; playlist left unchanged.")
+        details = "; ".join(source_errors) or "no exact approved channel names found"
+        raise SystemExit(f"No approved source channels found; playlist left unchanged ({details}).")
 
     # Keep only the first reachable URL for each approved channel name.
     by_name = {}
@@ -136,6 +147,8 @@ def main():
     print("Working approved source channels:", ", ".join(
         item["name"] for item in by_name.values()
     ) or "none")
+    if source_errors:
+        print("Source fetch warnings:", "; ".join(source_errors))
 
 
 if __name__ == "__main__":
