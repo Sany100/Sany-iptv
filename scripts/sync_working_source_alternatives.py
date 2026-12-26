@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PLAYLIST = ROOT / "playlist.m3u"
 SOURCE_URL = "https://raw.githubusercontent.com/shidul100/Iptv/refs/heads/main/playlist.m3u"
 MARKER = "# SANY-SOURCE-ALT: "
-APPROVED_NAMES = {"a sports", "dangal", "jalsha movies"}
+APPROVED_NAMES = {"a sports", "dangal", "jalsha movies", "eurosport 1 (1080p)", "eurosport 2"}
 TIMEOUT = 12
 USER_AGENT = "SANY-IPTV-Source-Alternative-Checker/1.0"
 
