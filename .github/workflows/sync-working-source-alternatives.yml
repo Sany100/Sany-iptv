@@ -1,0 +1,43 @@
+name: SANY IPTV Working Source Alternatives
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync_working_source_alternatives.py"
+      - ".github/workflows/sync-working-source-alternatives.yml"
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sany-working-source-alternatives
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check approved source streams and sync alternatives
+        run: python3 scripts/sync_working_source_alternatives.py
+
+      - name: Commit playlist additions only when changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add playlist.m3u
+          if git diff --cached --quiet; then
+            echo "No playlist changes."
+            exit 0
+          fi
+          git commit -m "chore: add working source playlist alternatives [skip ci]"
+          git push origin HEAD:main
