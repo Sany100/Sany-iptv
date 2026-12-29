@@ -2,7 +2,7 @@
   {
     "name": "Animedubhindi",
     "internalName": "Animedubhindi",
-    "version": 14,
+    "version": 18,
     "apiVersion": 1,
     "status": 1,
     "description": "Anime in Multi Lang",
@@ -15,8 +15,8 @@
       "Anime",
       "Cartoon"
     ],
-    "fileSize": 253771,
-    "fileHash": "sha256-3ecea6db27326842ef4c3e59e8dac8aa7c223cfefe91de3340101b9f354f2a74",
+    "fileSize": 277173,
+    "fileHash": "sha256-17fd1221984b0a1c09fccc3042667c3586792a6563eb3eb8d8d2a093f879c7b4",
     "url": "https://raw.githubusercontent.com/Sany100/Sany-iptv/builds/Animedubhindi.cs3",
     "sourceUrl": "https://github.com/phisher98/cloudstream-extensions-phisher"
   },
