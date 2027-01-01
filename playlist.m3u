@@ -2018,3 +2018,11 @@ http://38.96.178.205/SONYHD/index.m3u8
 
 #EXTINF:-1 tvg-id="9a94b22f-c4a4-4150-8eb9-129d0ddeb934" tvg-name="Maasranga TV" tvg-logo="https://s3.aynaott.com/storage/1b5cb8c7901739cd7d201a38d2ab4737" group-title="Entertainment",Maasranga TV
 https://mtv.sunplex.live/MAASRANGA/index.m3u8
+
+# SANY-SOURCE-ALT: Jalsha Movies
+#EXTINF:-1 group-title="Entertainment" tvg-logo="https://imglink.cc/cdn/hEzUhoTW3x.jpg",Jalsha Movies (Alternative)
+http://premiumtvs.space/live/YqXTywueEV/damp2purchase/23304.ts
+
+# SANY-SOURCE-ALT: Dangal
+#EXTINF:-1 group-title="Indian Entertainment" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/dangal.png",Dangal (Alternative)
+https://live-dangal.akamaized.net/liveabr/playlist.m3u8
