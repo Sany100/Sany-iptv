@@ -2022,3 +2022,11 @@ https://mtv.sunplex.live/MAASRANGA/index.m3u8
 # SANY-SOURCE-ALT: Jalsha Movies
 #EXTINF:-1 group-title="Entertainment" tvg-logo="https://imglink.cc/cdn/hEzUhoTW3x.jpg",Jalsha Movies (Alternative)
 http://premiumtvs.space/live/YqXTywueEV/damp2purchase/23304.ts
+
+# SANY-SOURCE-ALT: Dangal
+#EXTINF:-1 group-title="Indian Entertainment" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/dangal.png",Dangal (Alternative)
+https://live-dangal.akamaized.net/liveabr/playlist.m3u8
+
+# SANY-SOURCE-ALT: Sangeet Bangla
+#EXTINF:-1 tvg-id="75412270-ce20-4376-8e7f-21fc76f84ed4" tvg-name="Sangeet Bangla" tvg-logo="https://s3.aynaott.com/storage/80424ce0682e14e7d51e28de33d5f380" group-title="Music",Sangeet Bangla (Alternative)
+https://tvsen6.aynaott.com/hT5jHczt/index.m3u8?e=1784102630&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=36c90e8e5a1cee8374378d93fb7c4971
